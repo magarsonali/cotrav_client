@@ -162,7 +162,7 @@ useEffect(() => {
 
 const handleActionClick = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/employee/hotel-bookings/current/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Employee/Hotel/Current/view/${rowData.id}`, { state: { rowData } });
 };
 
 
@@ -252,7 +252,7 @@ useEffect(() => {
 
 const handleActionClick1 = (rowData: RowData) => {
   // Navigate to home page with data
-  navigate(`/employee/hotel-bookings/upcoming/view/${rowData.id}`, { state: { rowData } });
+  navigate( `/Employee/Hotel/Upcoming/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Archived
@@ -341,7 +341,7 @@ useEffect(() => {
 
 const handleActionClick2 = (rowData: RowData) => {
   // Navigate to home page with data
-  navigate(`/employee/hotel-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+  navigate(`/Employee/Hotel/Archived/view/${rowData.id}`, { state: { rowData } });
 };
 useEffect(() => {
   // Fetch data from API
@@ -428,11 +428,11 @@ useEffect(() => {
 
 const handleActionClick3 = (rowData: RowData) => {
   // Navigate to home page with data
-  navigate(`/employee/hotel-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+  navigate(`/Employee/Hotel/Cancelled/view/${rowData.id}`, { state: { rowData } });
 };
 const handleAdd = () => {
     // Navigate to home page with data
-    navigate(`/employee/hotel-bookings/AddHotelBooking`, );
+    navigate(`/Employee/Hotel/AddHotelBooking`, );
   };
   
 

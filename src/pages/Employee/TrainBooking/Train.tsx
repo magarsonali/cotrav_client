@@ -151,7 +151,7 @@ const Train = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/train-bookings/current/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Train/Current/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Upcoming
@@ -232,7 +232,7 @@ const Train = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/train-bookings/upcoming/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Train/Upcoming/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Archived
@@ -313,7 +313,7 @@ const Train = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/train-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Train/Archived/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -394,12 +394,12 @@ const Train = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/train-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Train/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/employee/train-bookings/AddTrainBooking`, );
+        navigate(`/Employee/Train/AddTrainBooking`, );
     };
     return ( 
     <div>

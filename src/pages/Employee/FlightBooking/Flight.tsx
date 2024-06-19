@@ -151,7 +151,7 @@ const Flight = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/flight-bookings/current/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Flight/Current/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Upcoming
@@ -233,7 +233,7 @@ const Flight = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/flight-bookings/upcoming/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Flight/Upcoming/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Archived
@@ -314,7 +314,7 @@ const Flight = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/flight-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Flight/Archived/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -395,11 +395,11 @@ const Flight = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/flight-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Flight/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/employee/flight-bookings/AddFlightBooking`, );
+        navigate(`/Employee/Flight/AddFlightBooking`, );
     };
     return (
         <div>

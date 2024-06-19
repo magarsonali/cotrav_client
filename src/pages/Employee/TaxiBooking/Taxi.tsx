@@ -390,24 +390,24 @@ const Taxi = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/taxi-bookings/current/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/Current/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/taxi-bookings/upcoming/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/Upcoming/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/taxi-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/employee/taxi-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/employee/taxi-bookings/AddTaxiBookings`);
+        navigate(`/Employee/Taxi/AddTaxiBooking`);
     };
 
     return (

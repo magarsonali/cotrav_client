@@ -76,7 +76,7 @@ const handleEvent = async(e:any)=>{
 
         if (employeeEmail === email && employeeOTP === otp) {
 
-          window.location.href = "/employee_dashboard";
+          window.location.href = "/Employee_dashboard";
 
           localStorage.setItem("access_token", responseData.response.access_token);
           localStorage.setItem("employee_name", employeeData.employee_name);
@@ -127,7 +127,7 @@ const handleEvent = async(e:any)=>{
     localStorage.setItem("admin_id",data.response.subgroup_id);
     localStorage.setItem("admin_id",data.response.group_id);
     localStorage.setItem("is_employee_self_spoc",data.response.admin.is_employee_self_spoc);
-    navigate('/admin_dashboard');
+    navigate('/Admin_dashboard');
     
 
     } 

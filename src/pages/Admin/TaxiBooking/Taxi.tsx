@@ -912,44 +912,44 @@ const Taxi = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/ActiveUnassignedTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/ActiveUnassignedTaxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/ActiveAssignedTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/ActiveAssignedTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/ArchivedTaxi/view${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/ArchivedTaxi/view${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/CancelledTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/CancelledTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/PendingSpocTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/PendingSpocTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/PendingAdminTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/PendingAdminTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-bookings/ClearedForBillingTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/ClearedForBillingTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/UnderCorreactionTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/UnderCorreactionTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/UnpaidTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/UnpaidTaxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/admin/taxi-booking/PaidTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/admin/taxi/PaidTaxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     useEffect(() => {
