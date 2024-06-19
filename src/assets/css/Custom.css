@@ -1,0 +1,125 @@
+.form-select 
+{
+    height: 25px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    
+}
+.center{
+    align-items: center !important ;
+}
+.btn-danger{
+    height: 30px;
+        font-size: 8px;
+}
+
+.swal2-popup{
+
+ width: 50px;
+ height: 50px;
+}
+.swal2-close{
+    margin-bottom: 20px  !important;
+} 
+.swal2-popup,.swal2-toast ,.swal2-title {
+        font-size: 10px !important ;
+}
+
+/* .swal2-popup2{
+    background-color: red !important;
+   } */
+ /* swal2-toast popupClass swal2-show */
+
+.custom-loader
+{
+    height: 80vh !important;
+    width: 100% !important;
+    color: blue !important;
+    /* background-color: red !important; */
+    position: absolute !important;
+    z-index: 999999999999 !important;
+    display: grid !important;
+    place-items: center !important;
+}
+.text-sm{
+    color: black !important;
+}
+
+.width-adjustment
+{
+    width: 100% !important;
+    /* border: 1px solid black; */
+    padding: 20px !important;
+}
+.width-adjustments
+{
+    width: 170% !important;
+    /* border: 1px solid black; */
+    padding: 10px !important;
+}
+.Height-adjustments{
+    height: 40% !important;
+}
+.newWidthAdj{
+    padding: 30px !important;
+}
+.get-text-middle{
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+.height-adjustment{
+    height: 75% !important;
+}
+.float{
+    float: right !important;
+}
+.button-center{
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 999999999999 !important;
+    place-items: center !important;
+}
+.button-right{
+    float: right !important;
+}
+
+
+
+
+.testMenu
+{
+    width: 100%;
+    height: auto;
+    /* background-color: red; */
+}
+.testMenu ul li
+{
+    display: inline-block;
+    padding: 12px;
+}
+.testMenu ul li {
+    @apply  py-2.5 px-2 rounded-lg hover:bg-[#000]/[0.08] hover:text-black dark:hover:bg-[#181f32] dark:hover:text-white-dark xl:px-4;
+}
+.button_adjustment{
+    float: right !important;
+}
+.table_border th{
+    border: 1px solid !important;
+}
+.cards-top-border {
+    padding: auto !important;
+    text-align: center !important;
+    height: auto !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+    border-top: 3px solid #785eff !important;
+    border-radius: 10px;
+}
+.gap{
+    gap:3px !important;
+}
+.error{
+    font-size: 9px !important;
+}

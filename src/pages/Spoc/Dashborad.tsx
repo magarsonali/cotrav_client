@@ -1,0 +1,524 @@
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import CodeHighlight from '../../components/Highlight';
+import IconCode from '../../components/Icon/IconCode';
+import IconDroplet from '../../components/Icon/IconDroplet';
+import ReactApexChart from 'react-apexcharts';
+import { IRootState } from '../../store';
+import IconUser from '../../components/Icon/IconUser';
+import { bottom } from '@popperjs/core';
+import IconLoader from '../../components/Icon/IconLoader';
+
+interface ChartData {
+    series: number[];
+    options: ApexCharts.ApexOptions;
+}
+
+const Dashboard = () => {
+    const dispatch = useDispatch();
+    const [Card1, setCard1] = useState([]);
+    const [Card2, setCard2] = useState([]);
+    const [Card3, setCard3] = useState([]);
+    const [Card4, setCard4] = useState([]);
+    const [Card5, setCard5] = useState([]);
+    const [Card6, setCard6] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    const [chartData, setChartData] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+    const [chartData2, setChartData2] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    const [chartData1, setChartData1] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    const [pieData, setPieData] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+    const [chartData5, setChartData5] = useState<{
+        options: {
+            chart: {
+                type: string;
+            };
+            xaxis: {
+                categories: string[];
+            };
+        };
+        series: {
+            name: string;
+            data: number[];
+            color?: string;
+        }[];
+    }>({
+        options: {
+            chart: {
+                type: 'bar',
+            },
+            xaxis: {
+                categories: [],
+            },
+        },
+        series: [],
+    });
+    const access_token = localStorage.getItem('access_token');
+    useEffect(() => {
+        fetchData();
+    }, []);
+    
+
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                setLoading(true); // Set loading state to true while fetching data
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch('https://demo.taxivaxi.com/reactapi/spocDashboard', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                const data1 = responseData.response.TotalBookings;
+
+                const total = data1.total_active_users;
+                setCard1(total);
+
+                const total2 = data1.total_bookings_count;
+                setCard2(total2);
+
+                const total3 = data1.uc_total_bookings_count;
+                setCard3(total3);
+
+                const total4 = data1.pa_total_bookings_count;
+                setCard4(total4);
+
+                const total5 = data1.pi_total_bookings_count;
+                setCard5(total5);
+
+                const total6 = data1.tom_total_bookings_count;
+                setCard6(total6);
+
+                const filteredBooking = {
+                    taxi: data1.taxi_invoice_amount,
+                    Bus: data1.bus_invoice_amount,
+                    Train: data1.train_invoice_amount,
+                    Hotel: data1.hotel_invoice_amount,
+                    Flight: data1.flight_invoice_amount,
+                };
+                // console.log(Flight);
+                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
+                const categories4 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const chartData = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: categories4,
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: bottom, // Hide the legend
+                        },
+                    },
+                    series: values,
+                };
+                setChartData(chartData);
+
+                const Tpis = {
+                    taxi: data1.tom_taxi_bookings_count,
+                    Bus: data1.tom_bus_bookings_count,
+                    Train: data1.tom_train_bookings_count,
+                    Hotel: data1.tom_hotel_bookings_count,
+                    Flight: data1.tom_flight_bookings_count,
+                };
+                // console.log(Flight);
+                const values2 = Object.values(Tpis).map((value: any) => parseInt(value));
+                const categories3 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const chartData2 = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: categories3,
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: bottom, // Hide the legend
+                        },
+                    },
+                    series: values2,
+                };
+                setChartData2(chartData2);
+
+                const Upcoming = {
+                    taxi: data1.uc_taxi_bookings_count,
+                    Bus: data1.uc_bus_bookings_count,
+                    Train: data1.uc_train_bookings_count,
+                    Hotel: data1.uc_hotel_bookings_count,
+                    Flight: data1.uc_flight_bookings_count,
+                };
+                // console.log(Flight);
+                const values1 = Object.values(Upcoming).map((value: any) => parseInt(value));
+                const categories2 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const chartData1 = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: categories2,
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: bottom, // Hide the legend
+                        },
+                    },
+                    series: values1,
+                };
+                setChartData1(chartData1);
+
+                const HotelBooking = {
+                    taxi: data1.pi_taxi_bookings_count,
+                    Bus: data1.pi_bus_bookings_count,
+                    Train: data1.pi_train_bookings_count,
+                    Hotel: data1.pi_hotel_bookings_count,
+                    Flight: data1.pi_flight_bookings_count,
+                };
+                // console.log(Flight);
+                const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
+                const categories = ['Bucket 0', 'Bucket 1', 'Bucket 2', 'Bucket 3', 'Bucket 4'];
+                const pieData = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: categories,
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: bottom, // Hide the legend
+                        },
+                    },
+                    series: valuespie,
+                };
+
+                setPieData(pieData);
+
+                const seriesData = [
+                    {
+                        name: 'Hotel Bookings',
+                        data: Object.values(HotelBooking).map((value: any) => parseInt(value)),
+                        color: '#E56958',
+                    },
+                ];
+
+                const chartData5 = {
+                    options: {
+                        chart: {
+                            type: 'bar',
+                        },
+                        xaxis: {
+                            categories: categories,
+                        },
+                    },
+                    series: seriesData,
+                };
+
+                setChartData5(chartData5);
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+
+    return (
+        <div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel">
+                    <div className="grid grid lg:grid-cols-6">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="justify-between mb-5">
+                                    <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card1}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Total Active Users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="justify-between mb-5">
+                                <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card2}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Total Booking Done</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="justify-between mb-5">
+                                <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card3}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Upcoming Trips</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="justify-between mb-5">
+                                <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card4}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Bookings- Pending Approval</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="justify-between mb-5">
+                                <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card5}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Invoice- Pending Approval</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="justify-between mb-5">
+                                <div className="grid lg:grid-rows-2">
+                                        <div className="text-font text-center">{Card6}</div>
+                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Trips: Today/Tomorrow</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Upcoming Bookings</h6>
+                                <div className="mb-5">
+                                    {chartData1 && chartData1.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...chartData1.options, chart: { ...chartData1.options.chart, type: 'pie' } }} series={chartData1.series} type="pie" height="250" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Trips Today/Tomorrow</h6>
+                                <div className="mb-5">
+                                    <div className="mb-5">
+                                        {chartData2 && chartData2.series.length > 0 ? (
+                                            <ReactApexChart
+                                                options={{ ...chartData2.options, chart: { ...chartData2.options.chart, type: 'pie' } }}
+                                                series={chartData2.series}
+                                                type="pie"
+                                                height="250"
+                                            />
+                                        ) : (
+                                            <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                                No data found
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Invoice - Pending Approval</h6>
+                                <div className="mb-5">
+                                    {chartData && chartData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...chartData.options, chart: { ...chartData.options.chart, type: 'pie' } }} series={chartData.series} type="pie" height="250" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="grid lg:grid-cols-2">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
+                                <div className="mb-5">
+                                    {pieData && pieData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
+                                <div className="mb-5">
+                                    {chartData5 && (
+                                        <ReactApexChart
+                                            options={{
+                                                chart: {
+                                                    type: 'bar', // Set the chart type to 'bar'
+                                                },
+                                                xaxis: {
+                                                    categories: chartData5.options.xaxis.categories,
+                                                },
+                                            }}
+                                            series={chartData5.series}
+                                            type="bar"
+                                            // width="auto"
+                                            height="250"
+                                        />
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Dashboard;

@@ -1,0 +1,488 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import IconMail from '../components/Icon/IconMail';
+import IconLockDots from '../components/Icon/IconLockDots';
+import IconInstagram from '../components/Icon/IconInstagram';
+import IconFacebookCircle from '../components/Icon/IconFacebookCircle';
+import IconTwitter from '../components/Icon/IconTwitter';
+import IconGoogle from '../components/Icon/IconGoogle';
+
+const LoginWithOTP = () => {
+  const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [selectedRole, setSelectedRole] = useState('');
+  const navigate = useNavigate();
+  const [isOtpSent, setIsOtpSent] = useState(false);
+
+const handleEvent = async(e:any)=>{
+    setSelectedRole((e));
+    console.log(e);
+    localStorage.setItem('userRole', e)
+
+}
+  const handleLogin = async (event:any) => {
+    event.preventDefault();
+    const userRole = selectedRole; // Replace with actual role fetched from the backend
+//console.log(userRole);
+    // Store the user role in local storage
+    
+
+    const test=localStorage.setItem("userRole", userRole);
+    
+      let loginURL = '';
+      switch (userRole) {
+        case 'employee':
+          loginURL = 'http://demo.taxivaxi.com/mapi/v2_1/employeeLogin';
+          break;
+        case 'admin':
+          loginURL = 'https://demo.taxivaxi.com/reactapi/login';
+          break;
+        case 'spoc':
+          loginURL = 'https://demo.taxivaxi.com/reactapi/spoclogin';
+          break;
+        case 'approver1':
+          loginURL = 'http://demo.taxivaxi.com/reactapi/authonelogin';
+          break;
+        case 'approver2':
+          loginURL = 'https://demo.taxivaxi.com/reactapi/approver2/login';
+          break;
+        default:
+          console.error(`Unknown user role: ${userRole}`); // Handle invalid roles
+      }
+      if (selectedRole === 'employee') {
+      const formData = new URLSearchParams();
+      formData.append('email', email);
+      formData.append('otp', otp);
+  
+      const response = await fetch(loginURL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData.toString(),
+      });
+      const responseData = await response.json();
+      if(responseData.success=='0'){
+        setError('Email id incorrect');
+      }
+      if (response.ok) {
+        const employeeData = responseData.response.Employee;
+        //console.log(employeeData);
+        const employeeEmail = employeeData.employee_email;
+        const employeeOTP = employeeData.validation_code;
+        
+
+        if (employeeEmail === email && employeeOTP === otp) {
+
+          window.location.href = "/employee_dashboard";
+
+          localStorage.setItem("access_token", responseData.response.access_token);
+          localStorage.setItem("employee_name", employeeData.employee_name);
+          localStorage.setItem("employee_email", employeeData.employee_email);
+          localStorage.setItem('admin_id',employeeData.admin_id);
+          localStorage.setItem('group_id',employeeData.group_id);
+          localStorage.setItem('subgroup_id',employeeData.subgroup_id);
+          // window.location.reload();
+        } else {
+          setError('Username or OTP incorrect');
+        }
+      } else {
+        setError('Invalid OTP. Please try again.');
+      }
+    }
+    if (selectedRole === 'admin') {
+      localStorage.setItem("userRole", userRole);
+    const formData = new URLSearchParams();
+    formData.append('username', email);
+    formData.append('password', password);
+
+    const response = await fetch(loginURL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formData.toString(),
+    });
+    const data = await response.json();
+    // console.log(data.response);
+    
+    // console.log(responseData);
+  
+    if(data.success=='0'){
+      setError('Enter The Correct Credentials');
+    }
+    else {
+      const responseData = data.response.admin;
+      
+        localStorage.setItem("userName", responseData.name); // Assuming responseData contains user's name
+    localStorage.setItem("userEmail", responseData.admin_email); // Assuming responseData contains user's email
+    localStorage.setItem("access_token", data.response.access_token);
+    localStorage.setItem("is_bus",data.response.admin.is_bus);
+    localStorage.setItem("is_train",data.response.admin.is_train);
+    localStorage.setItem("is_flight",data.response.admin.is_flight);
+    localStorage.setItem("is_hotel",data.response.admin.is_hotel);
+    localStorage.setItem("admin_id",data.response.admin_id);
+    localStorage.setItem("admin_id",data.response.subgroup_id);
+    localStorage.setItem("admin_id",data.response.group_id);
+    localStorage.setItem("is_employee_self_spoc",data.response.admin.is_employee_self_spoc);
+    navigate('/admin_dashboard');
+    
+
+    } 
+    
+  }
+      if (selectedRole === 'spoc') {
+        localStorage.setItem("userRole", userRole);
+      const formData = new URLSearchParams();
+      formData.append('username', email);
+      formData.append('password', password);
+  
+      const response = await fetch(loginURL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData.toString(),
+      });
+      const responseData = await response.json();
+      
+      // console.log(Data);
+      if(responseData.success=='0'){
+        setError('Enter The Correct Credentials ');
+      }
+      else {
+        const Data = responseData.response.user;
+     
+    localStorage.setItem("userName", Data.user_name); // Assuming responseData contains user's name
+    localStorage.setItem("userEmail", Data.email); // Assuming responseData contains user's email
+    localStorage.setItem('is_train',Data.is_train);
+    localStorage.setItem('admin_id',Data.admin_id);
+    localStorage.setItem('group_id',Data.group_id);
+    localStorage.setItem('subgroup_id',Data.subgroup_id);
+    localStorage.setItem('is_bus',Data.is_bus);
+    localStorage.setItem('is_hotel',Data.is_hotel);
+    localStorage.setItem('is_flight',Data.is_flight);
+    localStorage.setItem('is_employee_self_spoc',Data.is_employee_self_spoc);
+    localStorage.setItem('has_single_employee',Data.has_single_employee);
+    localStorage.setItem("access_token", responseData.response.access_token);
+ 
+    localStorage.setItem("has_auth_level", Data.has_auth_level);
+
+    const array ={
+      userName :Data.user_name,
+      email :Data.email,
+      is_train :Data.is_train,
+      admin_id :Data.admin_id,
+      group_id :Data.group_id,
+      subgroup_id :Data.subgroup_id,
+      is_bus :Data.is_bus,
+      is_hotel :Data.is_hotel,
+      is_flight :Data.is_flight,
+      is_employee_self_spoc :Data.is_employee_self_spoc,
+      has_single_employee :Data.has_single_employee,
+      access_token :Data.access_token,
+      has_auth_level :Data.has_auth_level,
+
+    }
+    // console.log('spoc login');
+    navigate(`/Spoc_Dashborad`,{state:{ array } });
+  
+
+      } 
+      
+    }
+    if (selectedRole === 'approver1') {
+      const formData = new URLSearchParams();
+      formData.append('username', email);
+      formData.append('password', password);
+      formData.append('auth_type', '1');
+     
+      const response = await fetch(loginURL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData.toString(),
+      });
+      const responseData = await response.json();
+      // console.log(responseData);
+      // console.log(userRole);
+      if(responseData.success=='0'){
+        setError('Email id incorrect');
+      }
+      if (response.ok) {
+     
+      navigate ("/Approver1_Dashbord");
+       
+        localStorage.setItem("access_token", responseData.response.access_token);
+        // console.log(responseData.response.access_token);
+        // window.location.reload();
+
+    } else {
+      setError('Invalid Password. Please try again.');
+    }
+    }
+    if (selectedRole === 'approver2') {
+      const formData = new URLSearchParams();
+      formData.append('username', email);
+      formData.append('password', password);
+      // formData.append('auth_type', '2');
+
+      const response = await fetch(loginURL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData.toString(),
+      });
+      const responseData = await response.json();
+      console.log(userRole);
+      if(responseData.success=='0'){
+        setError('Email id incorrect');
+      }
+      else {
+        window.location.href = "/approval2_dashboard";
+        navigate(`/approval2_dashboard`);
+       
+        localStorage.setItem("access_token",responseData.response.access_token);
+      
+
+    } 
+    // else {
+    //   setError('Invalid Password. Please try again.');
+    // }
+    }
+  };
+  
+  return (
+    <div>
+      {/* <div className="absolute inset-0">
+              <img src="/assets/images/auth/bg-gradient.png" alt="image" className="h-full w-full object-cover" />
+          </div> */}
+
+      <div className="relative flex min-h-screen items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
+        {/* <img src="/assets/images/auth/coming-soon-object1.png" alt="image" className="absolute left-0 top-1/2 h-full max-h-[893px] -translate-y-1/2" />
+              <img src="/assets/images/auth/coming-soon-object2.png" alt="image" className="absolute left-24 top-0 h-40 md:left-[30%]" />
+              <img src="/assets/images/auth/coming-soon-object3.png" alt="image" className="absolute right-0 top-0 h-[300px]" />
+              <img src="/assets/images/auth/polygon-object.svg" alt="image" className="absolute bottom-0 end-[28%]" /> */}
+              <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[758px] lg:flex-row lg:gap-10 xl:gap-0">
+                
+                  <div className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] " style={{backgroundColor: '#e3ebfa'}}>
+                  
+                      <div className="absolute inset-y-0 w-8 from-primary/10 via-transparent to-transparent ltr:-right-10 ltr:bg-gradient-to-r rtl:-left-10 rtl:bg-gradient-to-l xl:w-16 ltr:xl:-right-20 rtl:xl:-left-20"></div>
+                      
+                      <div className="ltr:xl:-skew-x-[14deg] rtl:xl:skew-x-[14deg]">
+                        
+                         <div>
+                         <Link to="/" className="w-48 block lg:w-72 ms-10 "style={{marginTop:'-50%'}}>
+                              <img src="/assets/images/taxivaxi_logo.svg" alt="Logo" className="w-full" />
+                          </Link>
+                          <div className=" hidden w-full max-w-[430px] lg:block item-center ">
+                              <img src="/assets/images/auth/signin.svg" alt="Cover Image" className="w-full" />
+                          </div>
+                         </div>
+                      </div>
+                  </div>
+                  <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-16 pt-6 sm:px-6 lg:max-w-[667px]">
+                  <div className="w-full max-w-[440px] lg:mt-16">
+            <div className="mb-10">
+                              <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{color:'#785eff'}}>Sign in</h1>
+                              <p className="text-base font-bold leading-normal text-white-dark ">Enter your email and password to login</p>
+                          </div>
+              <form  className="space-y-5 dark:text-white">
+                <div>
+                  <label htmlFor="Email" className='text-sm'>Email</label>
+                  <div className="relative text-white-dark">
+                    <input
+                      id="Email"
+                      type="email"
+                      placeholder="Enter Email"
+                      className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                      <IconMail fill={true} />
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="UserRole"className='text-sm'>User Role</label>
+                  <select
+                    id="UserRole"
+                    value={selectedRole}
+                    onChange={(e) => handleEvent(e.target.value)}
+                    className="form-select-sm w-full h-full text-white-dark"
+                  >
+                    <option value="">Select Login Type (Admin/SPOC Others)</option>
+                    <option value="admin">Admin</option>
+                    <option value="employee">Employee</option>
+                    <option value="spoc">Spoc</option>
+                    <option value="approver1">Approver1-rom</option>
+                    <option value="approver2">Approver2-zom</option>
+
+                  </select>
+                </div>
+                {selectedRole === 'admin' && (
+                  <div>
+                    <label htmlFor="Password" className='text-sm'>Password</label>
+                    <div className="relative text-white-dark">
+                      <input
+                        id="Password"
+                        type="password"
+                        placeholder="Enter Password"
+                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                      <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                        <IconLockDots fill={true} />
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {selectedRole === 'employee' && (
+                  <div>
+                    <label htmlFor="OTP" className='text-sm'>OTP</label>
+                    <div className="relative text-white-dark">
+                      <input
+                        id="OTP"
+                        type="text"
+                        placeholder="Enter OTP"
+                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                      />
+                      <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                        <IconLockDots fill={true} />
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {selectedRole === 'spoc' && (
+                  <div>
+                    <label htmlFor="Password" className='text-sm'>Password</label>
+                    <div className="relative text-white-dark">
+                      <input
+                        id="Password"
+                        type="password"
+                        placeholder="Enter Password"
+                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                      <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                        <IconLockDots fill={true} />
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {selectedRole === 'approver1' && (
+          <div>
+            <label htmlFor="Password" className='text-sm'>Password</label>
+            <div className="relative text-white-dark">
+              <input
+                id="Password"
+                type="password"
+                placeholder="Enter Password"
+                className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                <IconLockDots fill={true} />
+              </span>
+            </div>
+          </div>
+        )}
+        {selectedRole === 'approver2' && (
+          <div>
+            <label htmlFor="Password" className='text-sm'>Password</label>
+            <div className="relative text-white-dark">
+              <input
+                id="Password"
+                type="password"
+                placeholder="Enter Password"
+                className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                <IconLockDots fill={true} />
+              </span>
+            </div>
+          </div>
+        )}
+        
+                <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
+                  onClick={handleLogin}
+                >
+                  Login
+                </button>
+                
+              </form>
+              <div className="relative my-7 text-center md:mb-9">
+                              <span className="absolute inset-x-0 top-1/2 h-px w-full -translate-y-1/2 bg-white-light dark:bg-white-dark"></span>
+                              <span className="relative bg-white px-2 font-bold uppercase text-white-dark dark:bg-dark dark:text-white-light">or</span>
+                          </div>
+                          <div className="mb-10 md:mb-[60px]">
+                              <ul className="flex justify-center gap-3.5 text-white">
+                                  <li>
+                                      
+<Link
+                                          to="#"
+                                          className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                          // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
+                                      >
+                                          <IconInstagram />
+                                      </Link>
+                                  </li>
+                                  <li>
+                                      <Link
+                                          to="#"
+                                          className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                          // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
+                                      >
+                                          <IconFacebookCircle />
+                                      </Link>
+                                  </li>
+                                  <li>
+                                      <Link
+                                          to="#"
+                                          className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                          // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
+                                      >
+                                          <IconTwitter fill={true} />
+                                      </Link>
+                                  </li>
+                                  <li>
+                                      <Link
+                                          to="#"
+                                          className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                          // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
+                                      >
+                                          <IconGoogle />
+                                      </Link>
+                                  </li>
+                              </ul>
+                              <div className="text-center dark:text-white p-6">
+                              Don't have an account ?&nbsp;
+                              <Link to="/auth/boxed-signup" className="uppercase text-primary underline transition hover:text-black dark:hover:text-white">
+                                  SIGN UP
+                              </Link>
+                          </div>
+                          </div>
+                         
+                          
+                          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+  );
+};
+
+export default LoginWithOTP;

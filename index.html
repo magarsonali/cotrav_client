@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="description" content="Web site created using create-react-app" />
+        <link rel="apple-touch-icon" href="/favicon.ico" />
+        <!--
+    manifest.json provides metadata used when your web app is installed on a
+    user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+  -->
+  <link rel="manifest" href="/manifest.json" />
+        <!--
+    Notice the use of %PUBLIC_URL% in the tags above.
+    It will be replaced with the URL of the `public` folder during the build.
+    Only files inside the `public` folder can be referenced from the HTML.
+
+    Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+    work correctly both with client-side routing and a non-root public URL.
+    Learn how to configure a non-root public URL by running `npm run build`.
+  -->
+        <title>COTRAV</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <script src="https://cdn.jsdelivr.net/npm/mantine-datatable@7.9.1/dist/index.min.js"></script>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mantine-datatable@7.9.1/dist/styles.layer.min.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        
+       
+        <link rel="manifest" href="/manifest.json" />
+        <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-t4Fh30MWVfI9/TZTsH/2PfN6T6XRfmuWpN5JrpgJR6z06QAGKZZASbxSTAOjrXT0xKHESBkHKuUsp3ZJKlwV6w==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+        <!-- <script type="module">
+            // Define the paths to the main.tsx files for each role
+            const mainScripts = {
+                admin: '/src/admin/main.tsx',
+                employee: '/src/employee/main.tsx',
+                spoc: '/src/spoc/main.tsx',
+                approver1: '/src/approver1/main.tsx',
+                approver2: '/src/approver2/main.tsx'
+            };
+    
+            // Retrieve the userRole from localStorage, default to 'spoc' if not set
+            if (!localStorage.getItem('userRole')) localStorage.setItem('userRole', 'spoc');
+    
+            const userRole = localStorage.getItem('userRole');
+            const mainScriptPath = mainScripts[userRole];
+    
+            // Dynamically load the appropriate main.tsx file based on the userRole
+            if (mainScriptPath) {
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.src = mainScriptPath;
+                script.onload = () => console.log('Script loaded successfully.');
+                script.onerror = (e) => console.error('Script failed to load', e);
+                document.body.appendChild(script);
+            } else {
+                console.error('No script path defined for user role:', userRole);
+            }
+        </script> -->
+        
+       
+    </body>
+</html>

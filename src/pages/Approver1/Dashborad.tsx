@@ -1,0 +1,534 @@
+import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import ReactApexChart from 'react-apexcharts';
+import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../API';
+import IconLoader from '../../components/Icon/IconLoader';
+
+
+const dashboard = () => {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    
+    const [loading, setLoading] = useState(true);
+    const [card1, setCard1] = useState(['']);
+    const [card2, setCard2] = useState(['']);
+    const [card3, setCard3] = useState(['']);
+    const [card4, setCard4] = useState(['']);
+    const [card5, setCard5] = useState(['']);
+    const [card6, setCard6] = useState(['']);
+    const access_token = localStorage.getItem('access_token');
+    console.log(access_token);
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                // const access_token = '0db0cc83b9f5e681cf886c7988af1cb2';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+console.log(access_token);
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+    useEffect(() => {
+        detailsData();
+    }, []);
+    const detailsData = async () => {
+        try {
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                console.log(access_token);
+                
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                console.log(data);
+                const total = data.response.TotalBookings;
+                // console.log(total);
+                // console.log(data.response.TotalBookings);
+
+                //pending taxi
+                const totalbooking = total.total_active_users;
+                // console.log(pending_taxi);
+                setCard1(totalbooking);
+                // pendingbus
+                const pending_booking = total.total_bookings_count;
+                // console.log(pending_booking);
+                setCard2(pending_booking);
+                //pendingtrain
+                const pending_train = total.uc_total_bookings_count;
+                // console.log(pending_train);
+                setCard3(pending_train);
+                //pendingflight
+                const pending_flight = total.pa_total_bookings_count;
+                // console.log(pending_flight);
+                setCard4(pending_flight);
+                //pendingHotel
+                const pending_hotel = total.pi_total_bookings_count;
+                // console.log(pending_hotel);
+                setCard5(pending_hotel);
+                //pendingtotal
+                const pending_total = total.total_invoice_amount;
+                // console.log(pending_total);
+                setCard6(pending_total);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+
+    // pie Total booking
+    const [pieData, setPieData] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    useEffect(() => {
+        fetchPieData();
+    }, []);
+
+    const fetchPieData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                // console.log(data.response);
+                const Booking = data.response.TotalBookings;
+                //console.log(Booking);
+
+                // Filter out the desired keys
+                const filteredBooking = {
+                    busbooking: Booking.taxi_bookings_count,
+                    flightbooking: Booking.bus_bookings_count,
+                    hotelbooking: Booking.train_bookings_count,
+                    trainbooking: Booking.hotel_bookings_count,
+                    taxibooking: Booking.flight_bookings_count,
+                };
+
+                // const categories = Object.keys(filteredBooking);
+                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
+
+                const pieData = {
+                    options: {
+                        chart: {
+                            height: 300, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 300,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: 'bottom', // Hide the legend
+                        },
+                    },
+                    series: values,
+                };
+
+                setPieData(pieData);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    //pie Upcoming trips
+    const [pieData1, setPieData1] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    useEffect(() => {
+        fetchPieData1();
+    }, []);
+
+    const fetchPieData1 = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch( `${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                // console.log(data.response);
+                const Booking = data.response.TotalBookings;
+                //console.log(Booking);
+
+                // Filter out the desired keys
+                const filteredBooking = {
+                    busbooking: Booking.uc_taxi_bookings_count,
+                    flightbooking: Booking.uc_bus_bookings_count,
+                    hotelbooking: Booking.uc_train_bookings_count,
+                    trainbooking: Booking.uc_hotel_bookings_count,
+                    taxibooking: Booking.uc_flight_bookings_count,
+                };
+
+                // const categories = Object.keys(filteredBooking);
+                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
+
+                const pieData1 = {
+                    options: {
+                        chart: {
+                            height: 300, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 300,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: 'bottom', // Hide the legend
+                        },
+                    },
+                    series: values,
+                };
+
+                setPieData1(pieData1);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    //pie pending invoice
+
+    const [pieData2, setPieData2] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    useEffect(() => {
+        fetchPieData2();
+    }, []);
+
+    const fetchPieData2 = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1c2';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                // console.log(data.response);
+                const Booking = data.response.TotalBookings;
+                //console.log(Booking);
+
+                // Filter out the desired keys
+                const filteredBooking = {
+                    busbooking: Booking.pi_taxi_bookings_count,
+                    flightbooking: Booking.pi_bus_bookings_count,
+                    hotelbooking: Booking.pi_train_bookings_count,
+                    trainbooking: Booking.pi_hotel_bookings_count,
+                    taxibooking: Booking.pi_flight_bookings_count,
+                };
+
+                // const categories = Object.keys(filteredBooking);
+                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
+
+                const pieData2 = {
+                    options: {
+                        chart: {
+                            height: 300, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 300,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            position: 'bottom', // Hide the legend
+                        },
+                    },
+                    series: values,
+                };
+
+                setPieData2(pieData2);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    return (
+        <div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div>
+                    
+                    <div className="grid grid lg:grid-cols-6 ">
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card1}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Active Users </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment cards-1">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none cards">
+                                <div className="flex justify-between mb-5">
+                                    <div className="cards cards-1 line-height">
+                                        {/* <FontAwesomeIcon icon={faBusSimple} style={{width:'15px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card2}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex  justify-center">Total Booking Done</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment cards-1">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards">
+                                <div className="flex justify-between mb-5">
+                                    <div className="cards cards-1 line-height">
+                                        {/* <FontAwesomeIcon icon={faTrainSubway} style={{width:'15px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card3}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment cards-1">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards">
+                                <div className="flex justify-between mb-5">
+                                    <div className="cards cards-1 line-height">
+                                        {/* <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'20px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card4}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings Pending</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center justify-center width-adjustment cards-1">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards">
+                                <div className="flex justify-between mb-5">
+                                    <div className="cards cards-1 line-height">
+                                        {/* <FontAwesomeIcon icon={faHotel} style={{width:'15px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card5}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Invoice Pending</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment cards-1">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none cards">
+                                <div className="flex justify-between mb-5">
+                                    <div className="cards cards-1 line-height">
+                                        {/* <FontAwesomeIcon icon={faUsers} style={{width:'20px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Invoice Amount </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="py-3"></div>
+                    <div className="grid grid lg:grid-cols-3 w-auto  h ">
+                        <div className=" flex items-center justify-center width-adjustment p-6">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>
+                                <div className="mb-5">
+                                    {pieData && pieData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="300" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                    {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment p-6">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h5 className="font-bold mt-2 text-sm text-center">Upcoming Booking </h5>
+                                <div className="mb-5">
+                                    {pieData1 && pieData1.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...pieData1.options, chart: { ...pieData1.options.chart, type: 'pie' } }} series={pieData1.series} type="pie" height="300" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                    {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" flex items-center justify-center width-adjustment p-6">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h5 className="font-bold mt-2 text-sm text-center">Pending Invoice </h5>
+                                <div className="mb-4">
+                                    {pieData2 && pieData2.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="300" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                    {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default dashboard;
