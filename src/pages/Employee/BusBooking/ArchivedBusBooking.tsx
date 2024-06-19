@@ -1,0 +1,165 @@
+
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../../store';
+
+import { useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { setPageTitle } from '../../../store/themeConfigSlice';
+
+
+const ArchivedBusDetail = () => {
+    const location = useLocation();
+    const rowData = location.state?.rowData;
+    console.log(rowData);
+    if (!rowData) {
+        // Handle the case where rowData is undefined or null
+        return <div>No data available</div>;
+    }
+    // Render details using rowData...
+    return (
+
+        <div className="panel">
+            <div className="flex flex-wrap justify-center ">
+            <div className="mb-5 mr-5 flex" style={{ flexBasis: '23%' }}>
+                    <div className="w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                        <div className="py-7 px-6">
+
+                            <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Trip Details</h5>
+                            <div className="datatables">
+                            <table>
+                                    <tbody>
+                                    <tr>
+                                            <td className="mb-5 mr-5">Tour Type: </td>
+                                            <td className="mb-5 mr-5">{rowData.tour_type}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Pickup Location: </td>
+                                            <td className="mb-5 mr-5">{rowData.pickup_location}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Pickup Date-Time:</td>
+                                            <td className="mb-5 mr-5">{rowData.pickup_datetime}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Destination Location: </td>
+                                            <td className="mb-5 mr-5">{rowData.drop_location}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Status: </td>
+                                            <td className="mb-5 mr-5">{rowData.status_tv}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="mb-5 mr-5 flex" style={{ flexBasis: '23%' }}>
+                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                        <div className="py-7 px-6">
+
+                            <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Basic Details</h5>
+                            <div className="datatables">
+                            <table>
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Booking ID:</td>
+                                            <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Booking Date:</td>
+                                            <td className="mb-5 mr-5">{rowData.pickup_datetime}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment Code:</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment City:</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_city}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Booking Reason</td>
+                                            <td className="mb-5 mr-5">{rowData.booking_reason}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="mb-5 mr-5 flex" style={{ flexBasis: '23%' }}>
+                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                        <div className="py-7 px-6">
+
+                            <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Spoc Details</h5>
+                            <div className="datatables">
+                            <table>
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Name </td>
+                                            <td className="mb-5 mr-5">{rowData.spoc_details.spoc_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5">{rowData.spoc_details.spoc_contact_no}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                            <td className="mb-5 mr-5">{rowData.spoc_details.spoc_contact_email}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="mb-5 mr-5 flex" style={{ flexBasis: '23%' }}>
+                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                        <div className="py-7 px-6">
+
+                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Bus Details</h5>
+                            <div className="datatables">
+                            <table>
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Operator Name:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.operator_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Operator Contact no:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.operator_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Ticket No.:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.ticket_number}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">PNR No.:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.pnr_number}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Seat No.:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.seat_number}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Bus Type:</td>
+                                            <td className="mb-5 mr-5">{rowData.bus_details.bus_type_allocated}</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ArchivedBusDetail;
