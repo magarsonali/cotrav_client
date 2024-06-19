@@ -44,6 +44,9 @@
 .text-sm{
     color: black !important;
 }
+.text-font{
+    font-size: 20px!important;
+}
 
 .width-adjustment
 {
@@ -56,9 +59,6 @@
     width: 170% !important;
     /* border: 1px solid black; */
     padding: 10px !important;
-}
-.Height-adjustments{
-    height: 40% !important;
 }
 .newWidthAdj{
     padding: 30px !important;
@@ -84,7 +84,11 @@
 .button-right{
     float: right !important;
 }
-
+.Add_form{
+    float: inherit !important;
+    padding-right: 0px !important;
+    margin-left: 55px !important;
+}
 
 
 
@@ -105,21 +109,20 @@
 .button_adjustment{
     float: right !important;
 }
-.table_border th{
-    border: 1px solid !important;
+
+.swal2-popup, .swal2-modal, .sweet-alerts, .swal2-icon-success, .swal2-show
+{
+    /* height: auto !important; */
+    display: inline-table !important;
 }
-.cards-top-border {
-    padding: auto !important;
-    text-align: center !important;
-    height: auto !important;
-    width: auto !important;
-    box-sizing: border-box !important;
-    border-top: 3px solid #785eff !important;
-    border-radius: 10px;
+.swal2-title{
+    font-size: large !important;
+} 
+.swal2-confirm .swal2-styled
+{
+    font-size: 11px !important;
+    height: 20px !important;
 }
-.gap{
-    gap:3px !important;
-}
-.error{
-    font-size: 9px !important;
+.theme_color{
+    background-color:#785eff !important;
 }

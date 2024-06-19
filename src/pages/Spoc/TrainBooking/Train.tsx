@@ -822,47 +822,47 @@ useEffect(() => {
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/active-unassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Cancel/view/${rowData.id}`, { state: { rowData } });
     };
     const  handleunbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/Unbilled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/PendingAdminApproval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Unpaid/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Paid/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/spoc/train-bookings/AddTrainBooking`);
+        navigate(`/Spoc/Train/AddBooking`);
     };
 
     return (

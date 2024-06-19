@@ -816,47 +816,47 @@ const OrderSorting = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/active-unassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Cancel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/Unbilled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/PendingAdminApproval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Unpaid/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Paid/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/spoc/flight-bookings/AddFlightBooking`);
+        navigate(`/Spoc/Flight/AddBooking`);
     };
 
     return (

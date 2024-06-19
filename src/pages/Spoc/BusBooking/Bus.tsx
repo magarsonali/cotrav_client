@@ -822,47 +822,47 @@ const Bus = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/active-unassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/ActiveAssigned/view/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Cancel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/Unbilled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/AdminApproval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/bus-bookings/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
-        navigate('/spoc/bus-bookings/Add-Bus-Booking');
+        navigate('/Spoc/Bus/Add_Booking');
     };
  //canncel Booking
  const [cancelledIds, setCancelledIds] = useState<string[]>([]);

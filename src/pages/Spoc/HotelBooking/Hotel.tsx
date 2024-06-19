@@ -869,47 +869,47 @@ const Hotel = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/active-unassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Cancel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/Unbilled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/PendingAdminApproval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`Spoc/Hotel/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Unpaid/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Paid/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
-        navigate(`/spoc/hotel-bookings/AddHotelBooking`);
+        navigate(`/Spoc/Hotel/AddBooking`);
     };
 
     return (
