@@ -824,47 +824,47 @@ const OrderSorting = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/active-unassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Cancel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/unbillied/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/AdminApproval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/ClearedForBillingTaxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Unpaid/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/spoc/taxi-bookings/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
-        navigate('/spoc/taxi-bookings/Add-Taxi-Bookings');
+        navigate('/Spoc/Taxi/AddBooking');
     };
 
     //canncel Booking

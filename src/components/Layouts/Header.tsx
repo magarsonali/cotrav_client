@@ -342,7 +342,7 @@ const Header: React.FC = () => {
                                 </li>
                             )}
                             <li className="menu nav-item relative">
-                                <NavLink to="/Spoc/taxi" className="nav-link">
+                                <NavLink to="/Spoc/Taxi" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }} className="nav-icon-color shrink-0" />
                                         <span className="px-1 test nav-color">{t('Taxi')}</span>
@@ -393,26 +393,8 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
                             )}
-                            {/* {Employee &&( */}
-                            <li className="menu nav-item relative">
-                                <NavLink to="/Spoc/Meals" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faUtensils} style={{ width: '12px' }} className="nav-icon-color shrink-0 " />
-                                        <span className="px-1 test nav-color">{t('Meals')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            {/* )} */}
-                            {Employee && (
-                                <li className="menu nav-item relative">
-                                    <NavLink to="/Spoc/Water-Bottel-Booking" className="nav-link">
-                                        <div className="flex items-center">
-                                            <IconMenuCalendar className="shrink-0" />
-                                            <span className="px-1 test">{t('Water Bottels')}</span>
-                                        </div>
-                                    </NavLink>
-                                </li>
-                            )}
+                           
+                           
                         </ul>
                     </div>
                 )}
@@ -482,7 +464,7 @@ const Header: React.FC = () => {
                             style={{ backgroundColor: '#785eff' }}
                         >
                             <li className="menu nav-item relative">
-                                <NavLink to="/approval2_dashboard" className="nav-link">
+                                <NavLink to="/Approver2_Dashbord" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('dashboard')}</span>
@@ -490,7 +472,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/approver2/taxi-bookings/Taxi" className="nav-link">
+                                <NavLink to="/Approver_2/Taxi" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Taxi')}</span>
@@ -498,7 +480,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/approver2/bus-bookings/Bus" className="nav-link">
+                                <NavLink to="/Approver_2/Bus" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faBus} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Bus')}</span>
@@ -506,7 +488,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/approver2/train-bookings/Train" className="nav-link">
+                                <NavLink to="/Approver_2/Train" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faTrainSubway} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Train')}</span>
@@ -514,7 +496,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/approver2/hotel-bookings/Hotel" className="nav-link">
+                                <NavLink to="/Approver_2/Hotel" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Hotel')}</span>
@@ -522,7 +504,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/approver2/flight-bookings/Flight" className="nav-link">
+                                <NavLink to="/Approver_2/Flight" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Flight')}</span>
