@@ -72,15 +72,15 @@ const LoginWithOTP = () => {
                 const employeeOTP = employeeData.validation_code;
 
                 if (employeeEmail === email && employeeOTP === otp) {
-                    navigate ('/Employee_dashborad');
+                    navigate ('/Employee_dashboard');
 
                     localStorage.setItem('access_token', responseData.response.access_token);
-                    localStorage.setItem('employee_name', employeeData.employee_name);
-                    localStorage.setItem('employee_email', employeeData.employee_email);
+                    localStorage.setItem('userName', employeeData.employee_name);
+                    localStorage.setItem('userEmail', employeeData.employee_email);
                     localStorage.setItem('admin_id', employeeData.admin_id);
                     localStorage.setItem('group_id', employeeData.group_id);
                     localStorage.setItem('subgroup_id', employeeData.subgroup_id);
-                    // window.location.reload();
+                    // console.log(employeeData.employee_email);                    // window.location.reload();
                 } else {
                     setError('Username or OTP incorrect');
                 }
