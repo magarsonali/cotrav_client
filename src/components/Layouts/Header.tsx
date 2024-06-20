@@ -171,7 +171,7 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
                 <li className="menu nav-item relative">
-                    <NavLink to="/admin/Groups" className="nav-link">
+                    <NavLink to="/admin/Group" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faUserGroup} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Group')}</span>
@@ -179,7 +179,7 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
                 <li className="menu nav-item relative">
-                    <NavLink to="/admin/Sub-Groups" className="nav-link">
+                    <NavLink to="/admin/SubGroup" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faPeopleGroup} style={{width:'15px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Sub Group')}</span>
@@ -195,7 +195,7 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
                 <li className="menu nav-item relative">
-                    <NavLink to="/admin/Empolyee" className="nav-link">
+                    <NavLink to="/admin/Employee" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Employee')}</span>
