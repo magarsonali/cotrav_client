@@ -5,6 +5,7 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
+import { useNavigate } from 'react-router-dom';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -51,6 +52,7 @@ interface PlaceResult {
 
 const AddBusBookings = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(0);
+    const navigate = useNavigate();
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
     const subgroup_id = localStorage.getItem('subgroup_id');
@@ -280,7 +282,7 @@ const AddBusBookings = () => {
 
                                 if (result.isConfirmed) {
 
-                                    window.location.reload();
+                                   navigate('/SPOC/BUS');
                                 }
                         });
                     } else {

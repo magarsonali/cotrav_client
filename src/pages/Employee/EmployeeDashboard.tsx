@@ -1,0 +1,542 @@
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import CodeHighlight from '../../components/Highlight';
+import IconCode from '../../components/Icon/IconCode';
+import IconDroplet from '../../components/Icon/IconDroplet';
+import { useNavigate } from 'react-router-dom';
+import { IRootState } from '../../store';
+import IconUser from '../../components/Icon/IconUser';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBusSimple, faCab, faHotel, faPaperclip, faPerson, faPlaneDeparture, faTaxi, faTrainSubway, faUser, faUsers } from '@fortawesome/free-solid-svg-icons';
+import ReactApexChart from 'react-apexcharts';
+import { colors } from 'react-select/dist/declarations/src/theme';
+import IconLoader from '../../components/Icon/IconLoader';
+
+const access_token=localStorage.getItem("access_token");
+const dashboard = () => {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Dashborad'));
+    }, [dispatch]);
+
+    const [loading, setLoading] = useState(true); // State to track loading
+    const access_token = localStorage.getItem("access_token");
+    const[card, setCard]= useState(['']);
+    const[card1, setCard1]= useState(['']);
+    const[card3, setCard3]= useState(['']);
+    const[card4, setCard4]= useState(['']);
+    const[card5, setCard5]= useState(['']);
+    const[card6, setCard6]= useState(['']);
+    const[taxi, settaxi]= useState(['']);
+    const[bus, setbus]= useState(['']);
+    const[train, settrain]= useState(['']);
+    const[flight, setflight]= useState(['']);
+    const[hotel, sethotel]= useState(['']);
+    const[total, settotal]= useState(['']);
+    const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+         
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                
+            
+                const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+            setLoading(false); // Set loading state to false when data fetching is complete
+        }
+    } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+
+
+    useEffect(()=>{
+        detailsData();
+    },[]);
+    const detailsData = async () => {
+        try {
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                
+            
+                const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            // setCard(data.TotalBookings);
+            const total = data.response.PendingApprovalBookings;
+// console.log(total);
+            // console.log(data.response.TotalBookings);
+
+            //pending taxi
+            const pending_taxi =total.taxi_bookings_count;
+            console.log(pending_taxi);
+            setCard(pending_taxi);
+             // pendingbus
+             const pending_booking =total.bus_bookings_count;
+             console.log(pending_booking);
+             setCard1(pending_booking);
+             //pendingtrain
+             const pending_train =total.train_bookings_count;
+            console.log(pending_train);
+            setCard3(pending_train);
+            //pendingflight
+            const pending_flight =total.flight_bookings_count;
+            console.log(pending_flight);
+            setCard4(pending_flight);
+            //pendingHotel
+            const pending_hotel =total.hotel_bookings_count;
+            console.log(pending_hotel);
+            setCard5(pending_hotel)
+            //pendingtotal
+            const pending_total =total.total_bookings_count;
+            console.log(pending_total);
+            setCard6(pending_total);
+            //tomorrowtaxi
+            const total1= data.response.TomorrowBookings;
+            const pending_t =total1.taxi_bookings_count;
+            console.log(pending_t);
+            settaxi(pending_t);
+            //tomorrowbus
+            const pending_b =total1.bus_bookings_count;
+            console.log(pending_b);
+            setbus(pending_b);
+            //tomorrowtrain
+            const pending_tr =total1.train_bookings_count;
+            console.log(pending_tr);
+            settrain(pending_tr);
+            //tomorrowflight
+            const pending_f =total1.flight_bookings_count;
+            console.log(pending_f);
+            setflight(pending_f);
+            
+            //tomorrowhotel
+            const pending_h =total1.hotel_bookings_count;
+            console.log(pending_h);
+            sethotel(pending_h);
+            //tomorrowtotal
+            const pending_tt =total1.total_bookings_count;
+            // console.log(pending_booking);
+            settotal(pending_tt);
+        }
+     } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    
+
+//Bar Graph 2
+const [chartData, setChartData] = useState<{
+    options: {
+        chart: {
+            type: string;
+        };
+        xaxis: {
+            categories: string[];
+        };
+    };
+    series: {
+        name: string;
+        data: number[];
+        color?: string;
+    }[];
+}>({
+    options: {
+        chart: {
+            type: 'bar',
+            
+        },
+        xaxis: {
+            categories: [],
+        },
+    },
+    series: [],
+});
+
+useEffect(() => {
+    fetchData1();
+}, []);
+
+const fetchData1 = async () => {
+    try {
+        if (access_token) {
+
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+        
+            const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            // console.log(data.response.MonthlyBookingDetails[5]);
+            const monthly = data.response.TotalBookings;
+            // console.log(monthly);
+            // console.log(data.response.MonthlyBookingDetails);
+
+            const categories = ['Total','Taxi','Bus','Train','Flight','Hotel'];
+           const colors =['#757575','#ff5722','ffff00','#E74C3C','#2ECC71','#F7DC6F ']
+
+            const seriesData = [
+                {
+                    name: 'Total',
+                    data: Object.values(monthly).map((value: any) => parseInt(value)),
+                    colors:"colors[0]",
+                },
+                
+            ];
+
+            const chartData = {
+                options: {
+                    chart: {
+                        type: 'bar',
+                    },
+                    
+                    xaxis: {
+                        categories: categories,
+                                            },
+                },
+                
+                series: seriesData,
+                datasets: [{
+                    backgroundColor: colors,
+        
+                  }]
+            };
+
+            setChartData(chartData);
+        }
+    }catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    //pie
+    const [pieData, setPieData] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+    useEffect(() => {
+        fetchPieData();
+    }, []);
+
+    const fetchPieData = async () => {
+        try {
+            if (access_token) {
+            // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+            
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            
+
+            const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            // console.log(data.response);
+            const Booking = data.response.PendingInvoice;
+            //console.log(Booking);
+
+            // Filter out the desired keys
+            const filteredBooking = {
+                busbooking: Booking.bus_bookings_count,
+                flightbooking: Booking.flight_bookings_count,
+                hotelbooking: Booking.hotel_bookings_count,
+                trainbooking: Booking.train_bookings_count,
+                taxibooking: Booking.taxi_bookings_count,
+            };
+
+            // const categories = Object.keys(filteredBooking);
+            const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
+
+            const pieData = {
+                options: {
+                    chart: {
+                        height: 300, // Add the height property
+                        type: 'pie',
+                    },
+                    labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                    colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                    responsive: [
+                        {
+                            breakpoint: 480,
+                            options: {
+                                chart: {
+                                    width: 300,
+                                },
+                            },
+                        },
+                    ],
+                    stroke: {
+                        show: false,
+                    },
+                    legend: {
+                        position: 'bottom', // Hide the legend
+                    },
+                    
+                },
+                series: values,
+            };
+
+            setPieData(pieData);
+        }} catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    
+    return (
+        <div>
+        {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
+        <div className="p-6 panel">
+            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">PENDING FOR APPROVAL</h5>
+        <div className="grid grid lg:grid-cols-6 w-auto  h ">
+            <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                        <div className="cards cards-1 line-height">
+                    {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                    <span className='text-lg justify-center flex line-height'>{card}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height"> Taxi</h6>
+                   
+                    </div>
+                    </div>
+                    
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    {/* <FontAwesomeIcon icon={faBusSimple} style={{width:'15px'}}/> */}
+                     <span className='text-lg justify-center flex line-height'>{card1}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex  justify-center">Bus</h6>
+                    </div>
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    {/* <FontAwesomeIcon icon={faTrainSubway} style={{width:'15px'}}/> */}
+                    <span className='text-lg justify-center flex line-height'>{card3}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Train</h6>
+                    </div>
+            </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    {/* <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'20px'}}/> */}
+                    <span className='text-lg justify-center flex line-height'>{card4}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Flight</h6>
+                    </div>
+                    </div>
+                </div>  
+            </div>
+           
+            <div className="flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                <div className="flex justify-between mb-5">
+                <div className="cards cards-1 line-height">
+                     {/* <FontAwesomeIcon icon={faHotel} style={{width:'15px'}}/> */}
+                     <span className='text-lg justify-center flex line-height'>{card5}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Hotel</h6>
+                   </div> 
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    {/* <FontAwesomeIcon icon={faUsers} style={{width:'20px'}}/> */}
+                    <span className='text-lg justify-center flex line-height'>{card6}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total </h6>
+                    </div> 
+                </div>  
+                </div>
+            </div>
+            </div>
+            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TOMMOROW</h5>
+            <div className="grid grid lg:grid-cols-6 h">
+            <div className=" flex items-center justify-center width-adjustment cards-1 ">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{taxi}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Taxi </h6>
+                    </div> 
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{bus}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bus </h6>
+                    </div> 
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{train}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Train </h6>
+                    </div> 
+                </div>  
+                </div>
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{flight}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Flight </h6>
+                    </div> 
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{hotel}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Hotel </h6>
+                    </div> 
+                    </div>
+                </div>  
+            </div>
+            <div className=" flex items-center justify-center width-adjustment cards-1">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
+                    <div className="flex justify-between mb-5">
+                    <div className="cards cards-1 line-height">
+                    <span className='text-lg justify-center flex line-height'>{total}</span>
+                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total </h6>
+                    </div> 
+                    </div>
+                </div>  
+            </div>
+            </div>
+            <div className="grid grid lg:grid-cols-2 ">
+            <div className=" flex items-center justify-center width-adjustment p-6">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6">
+                                <h5 className="font-bold mt-2 text-sm text-center">TOTAL BOOKINGS</h5>
+                                {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
+                                {chartData && (
+                                    <ReactApexChart
+                                        options={{
+                                            chart: {
+                                                type: 'bar', // Set the chart type to 'bar'
+                                            },
+                                            xaxis: {
+                                                categories: chartData.options.xaxis.categories,
+                                            },
+                                        }}
+                                        series={chartData.series.map(series => ({
+                                            name: series.name,
+                                            data: series.data,
+                                            color: series.color, // Assign color from series data
+                                        }))}
+                                        // series={chartData.series}
+                                        type="bar"
+                                        // width="auto"
+                                        height="270"
+                                    />
+                                )}
+                            </div>
+            </div>
+            
+            <div className=" flex items-center justify-center width-adjustment p-6">
+            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h5 className="font-bold mt-2 text-sm text-center">PENDING INVOICE </h5>
+                                {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                                 {pieData && pieData.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="300" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )} 
+                            </div>
+            </div>
+            </div>
+            </div>
+  )}
+        </div>
+    )
+};
+
+export default dashboard;

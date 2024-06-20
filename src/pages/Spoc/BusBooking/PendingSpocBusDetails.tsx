@@ -2,6 +2,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import IconX from '../../../components/Icon/IconX';
+import { API_BASE_URL } from '../../API';
 interface Passenger {
     people_cid: string;
     people_name: string;

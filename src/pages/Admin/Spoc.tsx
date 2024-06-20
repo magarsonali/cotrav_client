@@ -1,0 +1,955 @@
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { Fragment, useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../store';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import IconBell from '../../components/Icon/IconBell';
+import { useNavigate } from 'react-router-dom';
+import IconCode from '../../components/Icon/IconCode';
+import IconEdit from '../../components/Icon/IconEdit';
+import IconPencil from '../../components/Icon/IconPencil';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../components/Icon/IconX';
+import IconHome from '../../components/Icon/IconHome';
+import IconLoader from '../../components/Icon/IconLoader';
+import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../pages/API';
+interface Booking {
+    group_id: string;
+    subgroup_id: string;
+    user_cid: number;
+    user_name: string;
+    user_contact: number;
+    email: string;
+    username: string;
+    status: string;
+    employee_id: string;
+
+    group_id2: string;
+    subgroup_id2: string;
+    user_cid2: number;
+    user_name2: string;
+    user_contact2: number;
+    email2: string;
+    username2: string;
+    status2: string;
+}
+interface RowData {
+    [key: string]: string;
+    user_cid: string;
+    user_name: string;
+    email: string;
+    user_contact: string;
+    subgroup_name: string;
+    group_name: string;
+}
+interface SubGroup {
+    subgroup_name: string;
+    group_id: number;
+}
+interface EmployeeId {
+    user_cid: string;
+    user_name: string;
+}
+const OrderSorting = () => {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Spoc'));
+    }, [dispatch]);
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+
+    const [showPopup, setShowPopup] = useState<boolean>(false);
+
+    const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
+    const [modal3, setModal3] = useState(false);
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
+    const [recordsData, setRecordsData] = useState<RowData[]>([]);
+    const [search, setSearch] = useState('');
+    const [grouId, setGroupId] = useState('');
+    const [subgroupId, setSubgroupId] = useState('');
+    const [employeeId, setEmployeeId] = useState<EmployeeId[]>([]);
+    const [subgroup, setSubgroup] = useState<SubGroup[]>([]);
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const access_token = localStorage.getItem('access_token');
+    const closeModal2AndOpenModal3 = () => {
+        setModal2(false); // Close modal2
+        setModal3(true); // Open modal3
+    };
+    const [activeTab, setActiveTab] = useState<any>(1);
+    const [activeTab1, setActiveTab1] = useState<any>(1);
+    // const [activeTab2, setActiveTab2] = useState<any>(1);
+    const [activeTab3, setActiveTab3] = useState<any>(1);
+    const [activeTab2, setActiveTab2] = useState<any>(1);
+
+    const [inputValues, setInputValues] = useState({
+        user_name: '',
+        group_id: '',
+        subgroup_id: '',
+        username: '',
+        user_cid: '',
+        email: '',
+        user_contact: '',
+        status: '',
+    });
+    const [checkboxValues, setCheckboxValues] = useState({
+        is_bus: false,
+        is_train: false,
+        is_flight: false,
+        is_local: false,
+        is_outstation: false,
+        is_hotel: false,
+        is_radio: false,
+        is_meal: false,
+        is_frro: false,
+    });
+    const handleInputChange = (fieldName: keyof Booking, value: string) => {
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            [fieldName]: value,
+        }));
+    };
+
+    const handleCheckboxChange = (name: string, value: boolean) => {
+        setCheckboxValues((prevState) => ({
+            ...prevState,
+            [name]: value,
+        }));
+    };
+
+    const [loading, setLoading] = useState(true); // State to track loading
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                const bookings = data;
+                const employees = bookings.map((booking: Booking) => ({
+                    user_cid: booking.user_cid,
+                }));
+                console.log(employees);
+                setEmployeeId(employees);
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData([...initialRecords.slice(from, to)]);
+    }, [page, pageSize, initialRecords]);
+
+    useEffect(() => {
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
+        setRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...initialRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    useEffect(() => {
+        fetchsubgroup();
+    }, []);
+    const fetchsubgroup = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/getAllSubgroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                const subgroup = responseData.response.Subgroups;
+
+                setSubgroup(subgroup);
+                const bookings = subgroup;
+                const groupId = bookings.map((booking: Booking) => booking.group_id);
+                setGroupId(groupId);
+                const subgroupId = bookings.map((booking: Booking) => booking.subgroup_id);
+                // console.log(subgroupId);
+
+                setSubgroupId(subgroupId);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false);
+        }
+    };
+
+    const handleSubmit = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('group_id',inputValues.username);
+                formData.append('subgroup_id', subgroupId);
+                formData.append('user_cid', inputValues.user_cid);
+                formData.append('username', inputValues.username);
+                formData.append('user_name', inputValues.user_name);
+                formData.append('email', inputValues.email);
+                formData.append('status', inputValues.status);
+                formData.append('user_contact', inputValues.user_contact);
+                formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                formData.append('is_bus', checkboxValues.is_bus.toString());
+                formData.append('is_flight', checkboxValues.is_flight.toString());
+                formData.append('is_hotel', checkboxValues.is_hotel.toString());
+                formData.append('is_local', checkboxValues.is_local.toString());
+                formData.append('is_train', checkboxValues.is_train.toString());
+                // console.log('Request Body:', formData.toString());
+                const response = await fetch(`${API_BASE_URL}/addSpoc`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData,
+                });
+                const responseData = await response.json();
+                if (response.ok) {
+                    // If the API call is successful, display the success message
+                    Swal.fire({
+                        title: 'Coporate.taxivaxi.com Says ',
+                        text: 'You have successfully submitted the form!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload();
+                        }
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false);
+        }
+    };
+
+    const handleEdit = async () => {
+        try {
+            if (access_token && subgroupId && grouId) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('group_id', grouId);
+                formData.append('subgroup_id', subgroupId);
+                formData.append('user_cid', inputValues.user_cid);
+                formData.append('user_name', inputValues.user_name);
+                formData.append('email', inputValues.email);
+                formData.append('user_contact', inputValues.user_contact);
+                formData.append('status', inputValues.status);
+                formData.append('is_radio', checkboxValues.is_radio.toString());
+                formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                formData.append('is_bus', checkboxValues.is_bus.toString());
+                formData.append('is_flight', checkboxValues.is_flight.toString());
+                formData.append('is_hotel', checkboxValues.is_hotel.toString());
+                formData.append('is_local', checkboxValues.is_local.toString());
+                formData.append('is_train', checkboxValues.is_train.toString());
+                formData.append('is_train', checkboxValues.is_train.toString());
+                formData.append('is_meal', checkboxValues.is_meal.toString());
+                formData.append('is_frro', checkboxValues.is_frro.toString());
+                // console.log('Request Body:', formData.toString());
+                const response = await fetch(`${API_BASE_URL}/editSpoc`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData,
+                });
+                const responseData = await response.json();
+                if (response.ok) {
+                    // If the API call is successful, display the success message
+                    Swal.fire({
+                        title: 'Coporate.taxivaxi.com Says ',
+                        text: 'You have successfully submitted the form!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload();
+                        }
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 bg-[black]/60 z-[999] overflow-y-auto">
+                            <div className="flex items-start justify-center min-h-screen px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
+                                        <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
+                                            <div className="text-lg font-bold">Add New User</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="mb-5">
+                                            <div className="inline-block w-full">
+                                                <ul className="mb-5 grid grid-cols-2 text-center">
+                                                    <li>
+                                                        <div
+                                                            className={`${activeTab2 === 1 ? '!bg-primary text-white' : ''}
+                                            flex items-center justify-center rounded-full bg-[#f3f2ee] p-0.5 dark:bg-[#1b2e4b]`}
+                                                            onClick={() => setActiveTab(1)}
+                                                        ></div>
+                                                    </li>
+
+                                                    <li>
+                                                        <div
+                                                            className={`${activeTab === 2 ? '!bg-primary text-white' : ''}  bg-[#f3f2ee] p-0.5 ml-0.5 dark:bg-[#1b2e4b]`}
+                                                            onClick={() => setActiveTab(2)}
+                                                        ></div>
+                                                    </li>
+                                                </ul>
+
+                                                <div>
+                                                    {activeTab === 1 && (
+                                                        <div className="p-5">
+                                                            <form className="space-y-3">
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Empolyee ID<span>*</span>
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalEmail"
+                                                                        type="text"
+                                                                        placeholder="Employee id"
+                                                                        className="form-input"
+                                                                        value={inputValues.user_cid}
+                                                                        onChange={(e) => handleInputChange('user_cid', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Name<span>*</span>
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalName"
+                                                                        type="text"
+                                                                        placeholder="Name"
+                                                                        className="form-input"
+                                                                        value={inputValues.user_name}
+                                                                        onChange={(e) => handleInputChange('user_name', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Email<span>*</span>
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalEmail"
+                                                                        type="email"
+                                                                        placeholder="Email"
+                                                                        className="form-input"
+                                                                        value={inputValues.email}
+                                                                        onChange={(e) => handleInputChange('email', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        UserName<span>*</span>
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalUserName"
+                                                                        type="text"
+                                                                        placeholder="Username for Login"
+                                                                        className="form-input"
+                                                                        value={inputValues.username}
+                                                                        onChange={(e) => handleInputChange('username', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Contact Number<span>*</span>
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalContact"
+                                                                        type="text"
+                                                                        placeholder="Contact Number"
+                                                                        className="form-input"
+                                                                        value={inputValues.user_contact}
+                                                                        onChange={(e) => handleInputChange('user_contact', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    )}
+                                                    {activeTab === 2 && (
+                                                        <div className="p-5">
+                                                            <form className="space-y-3">
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Gender<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        <option>--Select--</option>
+                                                                        <option>Male</option>
+                                                                        <option>Female</option>
+                                                                        <option>Others</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Sub Group<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        <option>Select</option>
+                                                                        {subgroup.length > 0 &&
+                                                                            subgroup.map((SubGroup) => (
+                                                                                <option key={SubGroup.group_id} value={SubGroup.subgroup_name}>
+                                                                                    {SubGroup.subgroup_name}
+                                                                                </option>
+                                                                            ))}
+                                                                    </select>
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Acquire SPOC<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        {employeeId.length > 0 &&
+                                                                            employeeId.map((employee) => (
+                                                                                <option key={employee.user_cid} value={employee.user_cid}>
+                                                                                    {employee.user_cid}
+                                                                                </option>
+                                                                            ))}
+                                                                    </select>
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Status<span>*</span>
+                                                                    </label>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.status}
+                                                                        onChange={(e) => handleInputChange('status', e.target.value)}
+                                                                        required
+                                                                    >
+                                                                        <option>--Select--</option>
+                                                                        <option>Activate</option>
+                                                                        <option>Deactivate</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div className="Row">
+                                                                    <div className="flex sm:flex-row flex-col center ">
+                                                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                            Service Type<span>*</span>
+                                                                        </label>
+                                                                        <div className="row">
+                                                                            <div className="grid grid-cols-3">
+                                                                                <label className="inline-flex ">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_local}
+                                                                                        onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Local</span>
+                                                                                </label>
+
+                                                                                <label className="inline-flex">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_bus}
+                                                                                        onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Bus</span>
+                                                                                </label>
+                                                                                <label className="inline-flex">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_hotel}
+                                                                                        onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Hotel</span>
+                                                                                </label>
+                                                                            </div>
+                                                                            <div className="grid grid-cols-3">
+                                                                                <label className="inline-flex">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_flight}
+                                                                                        onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Flight</span>
+                                                                                </label>
+
+                                                                                <label className="inline-flex">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_train}
+                                                                                        onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Train</span>
+                                                                                </label>
+                                                                                <label className="inline-flex">
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        className="form-checkbox w-3 h-3"
+                                                                                        checked={checkboxValues.is_outstation}
+                                                                                        onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                                                                                    />
+                                                                                    <span className="test2">Outstation</span>
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
+                                                        Back
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2"
+                                                        onClick={() => {
+                                                            if (activeTab === 2) {
+                                                                handleSubmit();
+                                                            } else {
+                                                                setActiveTab(2);
+                                                            }
+                                                        }}
+                                                    >
+                                                        {activeTab === 1 ? 'Next' : 'Finish'}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 bg-[black]/60 z-[999] overflow-y-auto">
+                            <div className="flex items-start justify-center min-h-screen px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
+                                        <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
+                                            <div className="text-lg font-bold">Edit SPOC</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-5">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        SPOC ID
+                                                    </label>
+                                                    <input
+                                                        id="horizontalPassword"
+                                                        type="text"
+                                                        value={inputValues.user_cid}
+                                                        onChange={(e) => handleInputChange('user_cid', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocname" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        SPOC Name
+                                                    </label>
+                                                    <input
+                                                        id="horizontalPassword"
+                                                        type="text"
+                                                        value={inputValues.user_name}
+                                                        onChange={(e) => handleInputChange('user_name', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        SPOC contact
+                                                    </label>
+                                                    <input
+                                                        id="horizontalcontact"
+                                                        type="text"
+                                                        value={inputValues.user_contact}
+                                                        onChange={(e) => handleInputChange('user_contact', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Email
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="email"
+                                                        value={inputValues.email}
+                                                        onChange={(e) => handleInputChange('email', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Status
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={inputValues.status}
+                                                        onChange={(e) => handleInputChange('status', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option>Activate</option>
+                                                        <option>Deactivate</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Service Type
+                                                    </label>
+                                                    <div className="row">
+                                                        <div className="grid grid-cols-4">
+                                                            <label className="inline-flex ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_radio}
+                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Radio</span>
+                                                            </label>
+
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_local}
+                                                                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Local</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_outstation}
+                                                                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Outstaion</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_bus}
+                                                                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Bus</span>
+                                                            </label>
+                                                        </div>
+                                                        <div className="grid grid-cols-5">
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_train}
+                                                                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Train</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_hotel}
+                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Hotel</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_flight}
+                                                                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Flight</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_meal}
+                                                                    onChange={(e) => handleCheckboxChange('is_meal', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Meals</span>
+                                                            </label>
+                                                            <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_frro}
+                                                                    onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
+                                                                />
+                                                                <span className="test2">FRRO</span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                            <div className="flex justify-end items-center mt-8">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    cancel
+                                                </button>
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onSubmit={() => handleEdit()}>
+                                                    Save changes
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel mt-6">
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light">SPOC</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div>
+                                <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
+                                    Add&nbsp;New&nbsp;User
+                                </button>
+                            </div>
+                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        </div>
+                    </div>
+
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                { accessor: 'user_cid', title: 'Employee ID', sortable: true },
+                                { accessor: 'user_name', title: 'User Name', sortable: true },
+                                { accessor: 'email', title: 'User Email', sortable: true },
+                                { accessor: 'user_contact', title: 'User Mobile', sortable: true },
+                                { accessor: 'subgroup_name', title: 'Sub Group name', sortable: true },
+                                { accessor: 'group_name', title: 'Group name', sortable: true },
+                                {
+                                    accessor: 'status',
+                                    title: 'Status',
+                                    sortable: true,
+                                    render: (rowData: RowData) => {
+                                        return rowData.status === '1' ? 'Active' : <span style={{ color: 'green' }}>Active</span>;
+                                    },
+                                },
+                                {
+                                    accessor: '',
+                                    title: 'Edit',
+                                    sortable: true,
+                                    render: (rowData: RowData) => {
+                                        return (
+                                            <div onClick={() => setModal1(true)}>
+                                                {' '}
+                                                <IconPencil />
+                                            </div>
+                                        );
+                                    },
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default OrderSorting;

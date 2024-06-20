@@ -1,6 +1,82 @@
 import { lazy } from 'react';
 
 const Index = lazy(() => import('../pages/Index'));
+//ADMIN
+const Admindashboard =lazy (() => import('../pages/Admin/AdminDashboard'));
+const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
+const AdminAssignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveAssignedTaxiDetail'));
+const AdminUnassignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveUnassignedTaxiDetail'));
+const AdminArchivedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ArchivedTaxiDetail'));
+const AdminCancelledTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/CancelledTaxiDetail'));
+const AdminPendingSpocTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PendingSpocApproverTaxiDetail'));
+const AdminPendingAdminTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PendingAdminApproverTaxiDetail'));
+const AdminClearForBillingTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ClearForBillingTaxiDetail'));
+const AdminUnderCorreactionTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/UnderCorreactionTaxiDetail'));
+const AdminUnpaidTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/UnpaidTaxiDetail'));
+const AdminPaidTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PaidTaxiDetail'));
+const AdminSearchTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/Search'));
+
+const AdminBus = lazy(() => import('../pages/Admin/BusBooking/Bus'));
+const AdminAssignedBus = lazy (() => import('../pages/Admin/BusBooking/ActiveAssignedBusDetail'));
+const AdminUnassignedBus =lazy (() => import('../pages/Admin/BusBooking/ActiveUnassignedBusDetail'));
+const AdminArchivedBus =lazy (() => import ('../pages/Admin/BusBooking/ArchivedBusDetail'));
+const AdminCancelledBus = lazy (() => import('../pages/Admin/BusBooking/CancelledBusDetail'));
+const AdminPendingAdminBus = lazy(() => import('../pages/Admin/BusBooking/PendingAdminApprovalBusDetail'));
+const AdminPendingSpocBus = lazy(() => import('../pages/Admin/BusBooking/PendingSpocApprovalBusDetail'));
+const AdminClearForBillingBus = lazy(() => import('../pages/Admin/BusBooking/ClearForBillingBusDetail'));
+const AdminUnderCorreactionBus = lazy(() => import('../pages/Admin/BusBooking/UnderCorreactionBusDetail'));
+const AdminUnPaidBus = lazy(() => import('../pages/Admin/BusBooking/UnpaidBusDetail'));
+const AdminPaidBus = lazy(() => import('../pages/Admin/BusBooking/PaidBusDetail'));
+const AdminSearchBus= lazy(() => import ('../pages/Admin/BusBooking/SearchBus'));
+
+const AdminTrain = lazy(() => import('../pages/Admin/TrainBooking/Train'));
+const AdminAssignedTrain = lazy (() => import('../pages/Admin/TrainBooking/ActiveAssignedTrainDetail'));
+const AdminUnassignedTrain =lazy (() => import('../pages/Admin/TrainBooking/ActiveUnassignedTrainDetail'));
+const AdminArchivedTrain =lazy (() => import ('../pages/Admin/TrainBooking/ArchivedTrainDetail'));
+const AdminCancelledTrain= lazy (() => import('../pages/Admin/TrainBooking/CancelledTrainDetail'));
+const AdminPendingAdminTrain= lazy(() => import('../pages/Admin/TrainBooking/PendingAdminApprovalTrainDetail'));
+const AdminPendingSpocTrain = lazy(() => import('../pages/Admin/TrainBooking/PendingSpocApprovalTrainDetail'));
+const AdminClearForBillingTrain = lazy(() => import('../pages/Admin/TrainBooking/ClearForBillingTrainDetail'));
+const AdminUnderCorreactionTrain = lazy(() => import('../pages/Admin/TrainBooking/UnderCorreactionTraindetail'));
+const AdminUnpaidTrain = lazy(() => import('../pages/Admin/TrainBooking/UnpaidTrainDetail'));
+const AdminPaidTrain = lazy(() => import('../pages/Admin/TrainBooking/PaidTraindetail'));
+const AdminSearchTrain= lazy(() => import ('../pages/Admin/TrainBooking/SearchTrain'));
+
+const AdminHotel = lazy(() => import('../pages/Admin/HotelBooking/Hotel'));
+const AdminAssignedHotel = lazy (() => import('../pages/Admin/HotelBooking/ActiveAssignedHoteldetail'));
+const AdminUnassignedHotel=lazy (() => import('../pages/Admin/HotelBooking/ActiveUnassignedHotelDetail'));
+const AdminArchivedHotel =lazy (() => import ('../pages/Admin/HotelBooking/ArchivedHotelDetail'));
+const AdminCancelledHotel = lazy (() => import('../pages/Admin/HotelBooking/CancelledHoteldetail'));
+const AdminPendingAdminHotel= lazy(() => import('../pages/Admin/HotelBooking/PendingAdminHotelDetail'));
+const AdminPendingSpocHotel = lazy(() => import('../pages/Admin/HotelBooking/PendingSpocHotelDetail'));
+const AdminClearForBillingHotel = lazy(() => import('../pages/Admin/HotelBooking/ClearForBillingHotelDetail'));
+const AdminUnderCorreactionHotel = lazy(() => import('../pages/Admin/HotelBooking/UnderCorreactionHotelDetail'));
+const AdminUnPaidHotel = lazy(() => import('../pages/Admin/HotelBooking/UnpaidHotelDetail'));
+const AdminPaidHotel = lazy(() => import('../pages/Admin/HotelBooking/PaidHotelDetail'));
+const AdminSearchHotel= lazy(() => import ('../pages/Admin/HotelBooking/SearchHotel'));
+
+const AdminFlight = lazy(() => import('../pages/Admin/FlightBooking/Flight'));
+const AdminAssignedFlight = lazy (() => import('../pages/Admin/FlightBooking/ActiveAssignedFlightDetail'));
+const AdminUnassignedFlight =lazy (() => import('../pages/Admin/FlightBooking/ActiveUnassignedFlightDetail'));
+const AdminArchivedFlight =lazy (() => import ('../pages/Admin/FlightBooking/ArchivedFlightDetail'));
+const AdminCancelledFlight= lazy (() => import('../pages/Admin/FlightBooking/CancelledFlightDetail'));
+const AdminPendingAdminFlight= lazy(() => import('../pages/Admin/FlightBooking/PendingSpocFlightDetail'));
+const AdminPendingSpocFlight= lazy(() => import('../pages/Admin/FlightBooking/PendingAdminApprovalFlightDetail'));
+const AdminClearForBillingFlight = lazy(() => import('../pages/Admin/FlightBooking/ClearForBillingFlightDetail'));
+const AdminUnderCorreactionFlight = lazy(() => import('../pages/Admin/FlightBooking/UnderCorreactionFlightDeatil'));
+const AdminUnPaidFlight = lazy(() => import('../pages/Admin/FlightBooking/UnpaidFlightDetail'));
+const AdminPaidFlight = lazy(() => import('../pages/Admin/FlightBooking/PaidFlightDetail'));
+const AdminSearchFlight= lazy(() => import ('../pages/Admin/FlightBooking/SearchFlight'));
+
+const AdminAssessmentCode = lazy (() => import('../pages/Admin/AssessmentCode'));
+const AdminBill = lazy (() => import('../pages/Admin/Bill'));
+const AdminEmployee = lazy (() => import('../pages/Admin/Employee'));
+const AdminGroup = lazy (() => import('../pages/Admin/Group'));
+const AdminMeal = lazy (() => import('../pages/Admin/Meal'));
+const AdminRates = lazy (() => import('../pages/Admin/Rates'));
+const AdminSubGroup = lazy (() => import('../pages/Admin/SubGroup'));
+const AdminTaxiEmployee = lazy (() => import('../pages/Admin/TaxiEmployee'));
+const AdminSpoc = lazy (() => import('../pages/Admin/Spoc'));
 //SPOC 
 const Dashborad_spoc = lazy(() => import('../pages/Spoc/Dashborad'));
 const Spoc_Taxi = lazy(() => import('../pages/Spoc/TaxiBooking/Taxi'));
@@ -131,6 +207,43 @@ const Approver1_ClearedForBillingFlight = lazy(() => import('../pages/Approver1/
 const Approver1_UnpaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/UnpaidFlightDetails'));
 const Approver1_PaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/PaidFlightDetails'));
 
+//EMPLOYEE
+ 
+const EmployeeDashboard = lazy (() => import('../pages/Employee/EmployeeDashboard'));
+const Employee_Taxi = lazy (() => import('../pages/Employee/TaxiBooking/Taxi'));
+const Employee_CurrentTaxi = lazy (() => import('../pages/Employee/TaxiBooking/CurrentTaxiDetail'));
+const Employee_UpcomingtTaxi = lazy (() => import('../pages/Employee/TaxiBooking/UpcomingTaxiDetail'));
+const Employee_ArchivedTaxi = lazy (() => import('../pages/Employee/TaxiBooking/ArchivedTaxiDetail'));
+const Employee_CancelledTaxi = lazy (() => import('../pages/Employee/TaxiBooking/CancelledTaxiDetail'));
+const Employee_AddTaxiBooking = lazy (() => import('../pages/Employee/TaxiBooking/AddTaxiBooking'));
+
+const Employee_Bus = lazy (() => import('../pages/Employee/BusBooking/Bus'));
+const Employee_CurrentBus = lazy (() => import('../pages/Employee/BusBooking/CurrentBusBooking'));
+const Employee_UpcomingtBus = lazy (() => import('../pages/Employee/BusBooking/UpcomingBusBooking'));
+const Employee_ArchivedBus = lazy (() => import('../pages/Employee/BusBooking/ArchivedBusBooking'));
+const Employee_CancelledBus = lazy (() => import('../pages/Employee/BusBooking/CancelledBusBooking'));
+const Employee_AddBusBooking = lazy (() => import('../pages/Employee/BusBooking/AddBusBooking'));
+
+const Employee_Train = lazy (() => import('../pages/Employee/TrainBooking/Train'));
+const Employee_CurrentTrain = lazy (() => import('../pages/Employee/TrainBooking/CurrentTrainDetail'));
+const Employee_UpcomingtTrain = lazy (() => import('../pages/Employee/TrainBooking/UpcomingTrainDetail'));
+const Employee_ArchivedTrain = lazy (() => import('../pages/Employee/TrainBooking/ArchivedTrainDetail'));
+const Employee_CancelledTrain = lazy (() => import('../pages/Employee/TrainBooking/CancelledTrainDetail'));
+const Employee_AddTrainBooking = lazy (() => import('../pages/Employee/TrainBooking/AddTrainBooking'));
+
+const Employee_Hotel = lazy (() => import('../pages/Employee/HotelBooking/Hotel'));
+const Employee_CurrentHotel = lazy (() => import('../pages/Employee/HotelBooking/CurrentHotelDetail'));
+const Employee_UpcomingtHotel = lazy (() => import('../pages/Employee/HotelBooking/UpcomingHotelDetail'));
+const Employee_ArchivedHotel = lazy (() => import('../pages/Employee/HotelBooking/ArchivedHotelDetail'));
+const Employee_CancelledHotel = lazy (() => import('../pages/Employee/HotelBooking/CancelledHotelDetail'));
+const Employee_AddHotelBooking = lazy (() => import('../pages/Employee/HotelBooking/AddHotelBooking'));
+
+const Employee_Flight = lazy (() => import('../pages/Employee/FlightBooking/Flight'));
+const Employee_CurrentFlight = lazy (() => import('../pages/Employee/FlightBooking/CurrentFlightBooking'));
+const Employee_UpcomingtFlight = lazy (() => import('../pages/Employee/FlightBooking/UpcomingFlightBooking'));
+const Employee_ArchivedFlight = lazy (() => import('../pages/Employee/FlightBooking/ArchivedFlightBooking'));
+const Employee_CancelledFlight = lazy (() => import('../pages/Employee/FlightBooking/CancelledFlightBooking'));
+const Employee_AddFlightBooking = lazy (() => import('../pages/Employee/FlightBooking/AddFlightBooking'));
 
 //Approver 2
 const Dashborad_Approver2 = lazy(() => import('../pages/Approver2/Dashbord'));
@@ -562,7 +675,314 @@ const routes = [
         path: '/Approver1_Dashbord',
         element: <Dashborad_Approver1 />,
     },
+    //ADMIN
+    {
+        path:'/Admin_dashboard',
+        element:<Admindashboard/>
+    },
+    //EMPLOYEE
+    {
+        path:'/Employee_dashboard',
+        element:<EmployeeDashboard/>
+    },
+//ADMIN
+    //Taxi
+    {
+        path:'/Admin_dashboard',
+        element:<Admindashboard/>
+    },
+    {
+        path:'admin/taxi',
+        element:<AdminTaxi/>
+    },
+    {
+        path:'admin/taxi/ActiveAssignedTaxi/view/:id',
+        element:<AdminAssignedTaxi/>
+    },
+    {
+        path:'admin/taxi/ActiveUnassignedTaxi/view/:id',
+        element:<AdminUnassignedTaxi/>
+    },
+    {
+        path:'admin/taxi/ArchivedTaxi/view/:id',
+        element:<AdminArchivedTaxi/>
+    },
+    {
+        path:'admin/taxi/CancelledTaxi/view/:id',
+        element:<AdminCancelledTaxi/>
+    },
+   
+    {
+        path:'admin/taxi/PendingSpocTaxi/view/:id',
+        element:<AdminPendingSpocTaxi/>
+    },
+    {
+        path:'admin/taxi/PendingAdminTaxi/view/:id',
+        element:<AdminPendingAdminTaxi/>
+    },
+    {
+        path:'admin/taxi/ClearForBillingTaxi/view/:id',
+        element:<AdminClearForBillingTaxi/>
+    },
+    {
+        path:'admin/taxi/UnderCorreactionTaxi/view/:id',
+        element:<AdminUnderCorreactionTaxi/>
+    },
+    {
+        path:'admin/taxi/UnpaidTaxi/view/:id',
+        element:<AdminUnpaidTaxi/>
+    },
+    {
+        path:'admin/taxi/PaidTaxi/view/:id',
+        element:<AdminPaidTaxi/>
+    },
+    {
+        path:'admin/taxi/SearchTaxi',
+        element:<AdminSearchTaxi/>
+    },
 
+    //BUS
+
+    {
+        path:'admin/Bus',
+        element:<AdminBus/>
+    },
+    {
+        path:'admin/bus/ActiveAssignedBus/view/:id',
+        element:<AdminAssignedBus/>
+    },
+    {
+        path:'admin/bus/ActiveUnassignedBus/view/:id',
+        element:<AdminUnassignedBus/>
+    },
+    {
+        path:'admin/bus/ArchivedBus/view/:id',
+        element:<AdminArchivedBus/>
+    },
+    {
+        path:'admin/bus/CancelledBus/view/:id',
+        element:<AdminCancelledBus/>
+    },
+   
+    {
+        path:'admin/bus/PendingSpocBus/view/:id',
+        element:<AdminPendingSpocBus/>
+    },
+    {
+        path:'admin/bus/PendingAdminBus/view/:id',
+        element:<AdminPendingAdminBus/>
+    },
+    {
+        path:'admin/bus/ClearForBillingBus/view/:id',
+        element:<AdminClearForBillingBus/>
+    },
+    {
+        path:'admin/bus/UnderCorreactionBus/view/:id',
+        element:<AdminUnderCorreactionBus/>
+    },
+    {
+        path:'admin/bus/UnpaidBus/view/:id',
+        element:<AdminUnPaidBus/>
+    },
+    {
+        path:'admin/bus/UnpaidBus/view/:id',
+        element:<AdminPaidBus/>
+    },
+    {
+        path:'admin/bus/SearchBus',
+        element:<AdminSearchBus/>
+    },
+
+    // Train
+    {
+        path:'admin/Train',
+        element:<AdminTrain/>
+    },
+    {
+        path:'admin/train/ActiveAssignedTrain/view/:id',
+        element:<AdminAssignedTrain/>
+    },
+    {
+        path:'admin/train/ActiveUnassignedTrain/view/:id',
+        element:<AdminUnassignedTrain/>
+    },
+    {
+        path:'admin/train/ArchivedTrain/view/:id',
+        element:<AdminArchivedTrain/>
+    },
+    {
+        path:'admin/train/CancelledTrain/view/:id',
+        element:<AdminCancelledTaxi/>
+    },
+   
+    {
+        path:'admin/train/PendingSpocTaxi/view/:id',
+        element:<AdminPendingSpocTrain/>
+    },
+    {
+        path:'admin/train/PendingAdminTrain/view/:id',
+        element:<AdminPendingAdminTrain/>
+    },
+    {
+        path:'admin/train/ClearForBillingTrain/view/:id',
+        element:<AdminClearForBillingTrain/>
+    },
+    {
+        path:'admin/train/UnderCorreactionTrain/view/:id',
+        element:<AdminUnderCorreactionTrain/>
+    },
+    {
+        path:'admin/train/UnpaidTrain/view/:id',
+        element:<AdminUnpaidTrain/>
+    },
+    {
+        path:'admin/train/PaidTrain/view/:id',
+        element:<AdminPaidTrain/>
+    },
+    {
+        path:'admin/train/SearchTrain',
+        element:<AdminSearchTrain/>
+    },
+
+    //Hotel
+    {
+        path:'admin/Hotel',
+        element:<AdminHotel/>
+    },
+    {
+        path:'admin/hotel/ActiveAssignedHotel/view/:id',
+        element:<AdminAssignedHotel/>
+    },
+    {
+        path:'admin/hotel/ActiveUnassignedHotel/view/:id',
+        element:<AdminUnassignedHotel/>
+    },
+    {
+        path:'admin/hotel/ArchivedHotel/view/:id',
+        element:<AdminArchivedHotel/>
+    },
+    {
+        path:'admin/hotel/CancelledHotel/view/:id',
+        element:<AdminCancelledHotel/>
+    },
+   
+    {
+        path:'admin/hotel/PendingSpocHotel/view/:id',
+        element:<AdminPendingSpocHotel/>
+    },
+    {
+        path:'admin/hotel/PendingAdminHotel/view/:id',
+        element:<AdminPendingAdminHotel/>
+    },
+    {
+        path:'admin/hotel/ClearForBillingHotel/view/:id',
+        element:<AdminClearForBillingHotel/>
+    },
+    {
+        path:'admin/hotel/UnderCorreactionHotel/view/:id',
+        element:<AdminUnderCorreactionHotel/>
+    },
+    {
+        path:'admin/hotel/UnpaidHotel/view/:id',
+        element:<AdminUnPaidHotel/>
+    },
+    {
+        path:'admin/hotel/PaidHotel/view/:id',
+        element:<AdminPaidHotel/>
+    },
+    {
+        path:'admin/hotel/SearchHotel',
+        element:<AdminSearchHotel/>
+    },
+
+    //Flight
+    {
+        path:'admin/Flight',
+        element:<AdminFlight/>
+    },
+    {
+        path:'admin/flight/ActiveAssignedFlight/view/:id',
+        element:<AdminAssignedFlight/>
+    },
+    {
+        path:'admin/flight/ActiveUnassignedFlight/view/:id',
+        element:<AdminUnassignedFlight/>
+    },
+    {
+        path:'admin/flight/ArchivedFlight/view/:id',
+        element:<AdminArchivedFlight/>
+    },
+    {
+        path:'admin/flight/CancelledFlight/view/:id',
+        element:<AdminCancelledFlight/>
+    },
+   
+    {
+        path:'admin/flight/PendingSpocFlight/view/:id',
+        element:<AdminPendingSpocFlight/>
+    },
+    {
+        path:'admin/flight/PendingAdminFlight/view/:id',
+        element:<AdminPendingAdminFlight/>
+    },
+    {
+        path:'admin/flight/ClearForBillingFlight/view/:id',
+        element:<AdminClearForBillingFlight/>
+    },
+    {
+        path:'admin/flight/UnderCorreactionTaxi/view/:id',
+        element:<AdminUnderCorreactionFlight/>
+    },
+    {
+        path:'admin/flight/UnpaidFlight/view/:id',
+        element:<AdminUnPaidFlight/>
+    },
+    {
+        path:'admin/flight/PaidFlight/view/:id',
+        element:<AdminPaidFlight/>
+    },
+    {
+        path:'admin/flight/SearchFlight',
+        element:<AdminSearchFlight/>
+    },
+    {
+        path:'admin/AssessmentCode',
+        element:<AdminAssessmentCode/>
+    },
+    {
+        path:'admin/Bills',
+        element:<AdminBill/>
+    },
+    {
+        path:'admin/Employee',
+        element:<AdminEmployee/>
+    },
+    {
+        path:'admin/Group',
+        element:<AdminGroup/>
+    },
+    {
+        path:'admin/Meal',
+        element:<AdminMeal/>
+    },
+    {
+        path:'admin/Rates',
+        element:<AdminRates/>
+    },
+    {
+        path:'admin/SubGroup',
+        element:<AdminSubGroup/>
+    },
+    {
+        path:'admin/TaxiEmployee',
+        element:<AdminTaxiEmployee/>
+    },
+    {
+        path:'admin/Spoc',
+        element:<AdminSpoc/>
+    },
+
+    //Approver1
     //Taxi
     {
         path: '/Approver_1/Taxi',
@@ -1028,6 +1448,132 @@ const routes = [
 },
 
 
+    //EMPLOYEE
+    //Taxi
+    {
+        path: '/Employee/Taxi',
+        element: <Employee_Taxi/>,
+    },
+    {
+        path: '/Employee/Taxi/Current/view/:id',
+        element: <Employee_CurrentTaxi/>,
+    },
+    {
+        path: '/Employee/Taxi/Upcoming/view/:id',
+        element: <Employee_UpcomingtTaxi/>,
+    },
+    {
+        path: '/Employee/Taxi/Archived/view/:id',
+        element: <Employee_ArchivedTaxi/>,
+    },
+    {
+        path: '/Employee/Taxi/Cancelled/view/:id',
+        element: <Employee_CancelledTaxi/>,
+    },
+    {
+        path: '/Employee/Taxi/AddTaxiBooking',
+        element: <Employee_AddTaxiBooking/>,
+    },
+    //BUS
+    {
+        path: '/Employee/Bus',
+        element: <Employee_Bus/>,
+    },
+    {
+        path: '/Employee/Bus/Current/view/:id',
+        element: <Employee_CurrentBus/>,
+    },
+    {
+        path: '/Employee/Bus/Upcoming/view/:id',
+        element: <Employee_UpcomingtBus/>,
+    },
+    {
+        path: '/Employee/Bus/Archived/view/:id',
+        element: <Employee_ArchivedBus/>,
+    },
+    {
+        path: '/Employee/Bus/Cancelled/view/:id',
+        element: <Employee_CancelledBus/>,
+    },
+    {
+        path: '/Employee/Bus/AddBusBooking',
+        element: <Employee_AddBusBooking/>,
+    },
+    //TRAIN
+    {
+        path: '/Employee/Train',
+        element: <Employee_Train/>,
+    },
+    {
+        path: '/Employee/Train/Current/view/:id',
+        element: <Employee_CurrentTrain/>,
+    },
+    {
+        path: '/Employee/Train/Upcoming/view/:id',
+        element: <Employee_UpcomingtTrain/>,
+    },
+    {
+        path: '/Employee/Train/Archived/view/:id',
+        element: <Employee_ArchivedTrain/>,
+    },
+    {
+        path: '/Employee/Train/Cancelled/view/:id',
+        element: <Employee_CancelledTrain/>,
+    },
+    {
+        path: '/Employee/Train/AddTrainBooking',
+        element: <Employee_AddTrainBooking/>,
+    },
+    //HOTEL
+    {
+        path: '/Employee/Hotel',
+        element: <Employee_Hotel/>,
+    },
+    {
+        path: '/Employee/Hotel/Current/view/:id',
+        element: <Employee_CurrentHotel/>,
+    },
+    {
+        path: '/Employee/Hotel/Upcoming/view/:id',
+        element: <Employee_UpcomingtHotel/>,
+    },
+    {
+        path: '/Employee/Hotel/Archived/view/:id',
+        element: <Employee_ArchivedHotel/>,
+    },
+    {
+        path: '/Employee/Hotel/Cancelled/view/:id',
+        element: <Employee_CancelledHotel/>,
+    },
+    {
+        path: '/Employee/Hotel/AddHotelBooking',
+        element: <Employee_AddHotelBooking/>,
+    },
+    //FLIGHT
+    {
+        path: '/Employee/Flight',
+        element: <Employee_Flight/>,
+    },
+    {
+        path: '/Employee/Flight/Current/view/:id',
+        element: <Employee_CurrentFlight/>,
+    },
+    {
+        path: '/Employee/Flight/Upcoming/view/:id',
+        element: <Employee_UpcomingtFlight/>,
+    },
+    {
+        path: '/Employee/Flight/Archived/view/:id',
+        element: <Employee_ArchivedFlight/>,
+    },
+    {
+        path: '/Employee/Flight/Cancelled/view/:id',
+        element: <Employee_CancelledFlight/>,
+    },
+    {
+        path: '/Employee/Flight/AddFlightBooking',
+        element: <Employee_AddFlightBooking/>,
+    },
     // analytics page
     {
         path: '/analytics',

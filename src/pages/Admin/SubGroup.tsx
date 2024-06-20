@@ -1,0 +1,534 @@
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { Fragment, useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../store';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import IconBell from '../../components/Icon/IconBell';
+import { useNavigate } from 'react-router-dom';
+import IconCode from '../../components/Icon/IconCode';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../components/Icon/IconX';
+import IconLoader from '../../components/Icon/IconLoader';
+import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../API';
+
+interface Booking {
+    budget: string;
+    group_id: string;
+    subgroup_name: string;
+    subgroup_auth_email: string;
+    subgroup_auth_contact: string;
+    approve_password: string;
+    auth_name: string;
+    approve_id: string;
+}
+interface RowData {
+    [key: string]: string;
+    subgroup_name: string;
+    group_name: string;
+    subgroup_auth_cid: string;
+    subgroup_auth_name: string;
+    subgroup_auth_email: string;
+    subgroup_auth_contact: string;
+}
+
+const OrderSorting = () => {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Sub group'));
+    }, [dispatch]);
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+    const [modal1, setModal1] = useState(false);
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
+    const [recordsData, setRecordsData] = useState<RowData[]>([]);
+    const [search, setSearch] = useState('');
+    const [group_id, setGroupId] = useState('');
+    const [subgroupName, setSubgroupName] = useState('');
+    const [budget, setBudget] = useState('');
+    const access_token = localStorage.getItem('access_token');
+    const Admin_id = localStorage.getItem('admin_id');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+
+    const [inputValues, setInputValues] = useState({
+        subgroup_auth_email: '',
+        subgroup_auth_contact: '',
+        approve_password: '',
+        auth_name: '',
+        approve_id: '',
+    });
+    const [checkboxValues, setCheckboxValues] = useState({
+        is_bus: false,
+        is_train: false,
+        is_flight: false,
+        is_local: false,
+        is_outstation: false,
+        is_hotel: false,
+    });
+    const handleInputChange = (fieldName: keyof Booking, value: string) => {
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            [fieldName]: value,
+        }));
+    };
+
+    const handleCheckboxChange = (name: string, value: boolean) => {
+        setCheckboxValues((prevState) => ({
+            ...prevState,
+            [name]: value,
+        }));
+    };
+    const [loading, setLoading] = useState(true); // State to track loading
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/getAllSubgroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSubgroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+
+                const data = responseData.response.Subgroups;
+
+                const bookings = data;
+                const groupIds = bookings.map((booking: Booking) => booking.group_id);
+                // console.log(groupIds); // For debugging
+                const subgroupIds = bookings.map((booking: Booking) => booking.subgroup_name);
+                const budget = bookings.map((booking: Booking) => booking.budget);
+                setBudget(budget);
+                // console.log(budget); // For debugging
+                setGroupId(groupIds);
+                setSubgroupName(subgroupIds);
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData([...initialRecords.slice(from, to)]);
+    }, [page, pageSize, initialRecords]);
+
+    useEffect(() => {
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
+        setRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...initialRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+
+    const handleActionClick = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+    };
+
+    const handleSubmit = async () => {
+        try {
+            if (access_token && group_id && subgroupName && Admin_id) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id', Admin_id);
+                formData.append('group_id', group_id);
+                formData.append('subgroup_name', subgroupName);
+                if (parseInt(budget) === 0) {
+                    formData.append('auth_name', inputValues.auth_name);
+                    formData.append('auth_cid', inputValues.approve_id);
+                    formData.append('auth_password ', inputValues.approve_password);
+                    formData.append('auth_contact ', inputValues.subgroup_auth_contact);
+                    formData.append('auth_email ', inputValues.subgroup_auth_email);
+                    formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                    formData.append('is_bus', checkboxValues.is_bus.toString());
+                    formData.append('is_flight', checkboxValues.is_flight.toString());
+                    formData.append('is_hotel', checkboxValues.is_hotel.toString());
+                    formData.append('is_local', checkboxValues.is_local.toString());
+                    formData.append('is_train', checkboxValues.is_train.toString());
+                    // console.log(access_token);
+                    // console.log(Admin_id);
+                    // console.log(group_id);
+                    // console.log(subgroupName);
+                    // console.log(inputValues.auth_name);
+                    // console.log(inputValues.approve_id);
+                    // console.log(inputValues.approve_password);
+                    // console.log(inputValues.subgroup_auth_contact);
+                    // console.log(inputValues.subgroup_auth_email);
+                    // console.log( checkboxValues.is_local.toString());
+                    // console.log(checkboxValues.is_bus.toString());
+                    // console.log( checkboxValues.is_outstation.toString());
+                    // console.log(checkboxValues.is_flight.toString());
+                    // console.log( checkboxValues.is_train.toString());
+                    // console.log(checkboxValues.is_hotel.toString());
+
+                    const response = await fetch(`${API_BASE_URL}/addSubgroup`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const responseData = await response.json();
+                    if (response.ok) {
+                        // If the API call is successful, display the success message
+                        Swal.fire({
+                            title: 'Coporate.taxivaxi.com Says ',
+                            text: 'You have successfully submitted the form!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload();
+                            }
+                        });
+                    } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                    //   console.log(data);
+                    // console.log(responseData);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    return (
+        <div>
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Add New Group</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-3">
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Sub Group Name<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalName" type="text" placeholder="Sub Group Name " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Approver Name<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalName"
+                                                        type="text"
+                                                        placeholder="Approver Name"
+                                                        className="form-input"
+                                                        value={inputValues.auth_name}
+                                                        onChange={(e) => handleInputChange('auth_name', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Approver Email<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalName"
+                                                        type="text"
+                                                        placeholder="Approver Email"
+                                                        className="form-input"
+                                                        value={inputValues.subgroup_auth_email}
+                                                        onChange={(e) => handleInputChange('subgroup_auth_email', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Group
+                                                    </label>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                        <option>Select</option>
+                                                        <option>Demo SubGroup</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Group Approver Contact No<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalName"
+                                                        type="text"
+                                                        placeholder="Group Approver Contact Number"
+                                                        className="form-input"
+                                                        value={inputValues.subgroup_auth_contact}
+                                                        onChange={(e) => handleInputChange('subgroup_auth_contact', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Approver Password<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalName"
+                                                        type="text"
+                                                        placeholder="Approver Password"
+                                                        className="form-input"
+                                                        value={inputValues.approve_password}
+                                                        onChange={(e) => handleInputChange('approve_password', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Approver Empolyee ID<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalName"
+                                                        type="text"
+                                                        placeholder="Empolyee ID O f Approver"
+                                                        className="form-input"
+                                                        value={inputValues.approve_id}
+                                                        onChange={(e) => handleInputChange('approve_id', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Tour Type<span>*</span>
+                                                    </label>
+                                                    <div className="Row">
+                                                        <div className="grid grid-cols-3 get-text-middle">
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_local}
+                                                                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Local</span>
+                                                            </label>
+
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_outstation}
+                                                                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Outstation</span>
+                                                            </label>
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_bus}
+                                                                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Bus</span>
+                                                            </label>
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_train}
+                                                                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Train</span>
+                                                            </label>
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_flight}
+                                                                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Flight</span>
+                                                            </label>
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_hotel}
+                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Radio</span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                            <div className="mt-8 flex items-center  justify-end">
+                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                    Add Sub Group
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel mt-6">
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light">Sub Group</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div>
+                                <button className="btn btn-success btn-sm mr-2 " onClick={() => setModal1(true)}>
+                                    Add&nbsp;New&nbsp;Sub&nbsp;Group
+                                </button>
+                            </div>
+                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                { accessor: 'subgroup_name', title: 'Sub Group Name', sortable: true },
+                                { accessor: 'group_name', title: 'Group Name', sortable: true },
+                                { accessor: 'subgroup_auth_cid', title: 'Sub Group Auth Employee ID', sortable: true },
+                                { accessor: 'subgroup_auth_name', title: 'Sub Group Auth Name', sortable: true },
+                                { accessor: 'subgroup_auth_email', title: 'Sub Group Auth Email', sortable: true },
+                                { accessor: 'subgroup_auth_contact', title: 'Sub Group Auth Contact', sortable: true },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default OrderSorting;

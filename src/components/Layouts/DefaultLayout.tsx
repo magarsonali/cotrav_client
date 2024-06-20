@@ -75,12 +75,12 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
                 </div>
 
                 {/* BEGIN APP SETTING LAUNCHER */}
-                <Setting />
+                {/* <Setting /> */}
                 {/* END APP SETTING LAUNCHER */}
 
-                <div className={`${themeConfig.navbar} main-container text-black dark:text-white-dark min-h-screen`}>
+                {/* <div className={`${themeConfig.navbar} main-container text-black dark:text-white-dark min-h-screen`}> */}
                     {/* BEGIN SIDEBAR */}
-                    <Sidebar />
+                    {/* <Sidebar /> */}
                     {/* END SIDEBAR */}
 
                     <div className="main-content flex flex-col min-h-screen">
@@ -99,7 +99,7 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
                         {/* END FOOTER */}
                     </div>
                 </div>
-            </div>
+            {/* </div> */}
             {/* END MAIN CONTAINER */}
             <Portals />
         </App>

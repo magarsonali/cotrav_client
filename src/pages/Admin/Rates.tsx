@@ -1,0 +1,229 @@
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../store';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import IconBell from '../../components/Icon/IconBell';
+import { useNavigate } from 'react-router-dom';
+import IconDownload from '../../components/Icon/IconDownload';
+import IconLoader from '../../components/Icon/IconLoader';
+import { API_BASE_URL } from '../API';
+
+interface RowData {
+    [key: string]: string;
+    city_name: string;
+    package_name: string;
+    taxi_type: string;
+    tour_type: string;
+    kms: string;
+    booking_datetime: string;
+    status_company: string;
+    status_tv: string;
+    booking_type: string;
+}
+
+const Rate = () => {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Rates'));
+    }, [dispatch]);
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
+    const [recordsData, setRecordsData] = useState<RowData[]>([]);
+    const [search, setSearch] = useState('');
+    const access_token = localStorage.getItem('access_token');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const [loading, setLoading] = useState(true); // State to track loading
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                
+
+                const response = await fetch(`${API_BASE_URL}/getAllRates`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+                const user = 'Admin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllRates`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Rates;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData([...initialRecords.slice(from, to)]);
+    }, [page, pageSize, initialRecords]);
+
+    useEffect(() => {
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        setRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...initialRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    useEffect
+
+    // const handleActionClick = (rowData: RowData) => {
+    //     // Navigate to home page with data
+    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+    // };
+
+    return (
+        <div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel mt-6">
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light test">Rates</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
+                                <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">
+                                    <button className="btn btn-success"><IconDownload/>Download</button>
+                                    <button className="btn btn-success">Fare T&C</button>
+                                    <button className="btn btn-success">Signed Fare Docs</button>
+                                </div>
+                            </div>
+                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                <div className="ltr:ml-auto rtl:mr-auto ">
+                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                { accessor: 'city_name', title: 'City', sortable: true },
+                                { accessor: 'package_name', title: 'Package Name', sortable: true },
+                                { accessor: 'taxi_type_id', title: 'Taxi Type	', sortable: true },
+                                { accessor: 'tour_type', title: 'Tour Type', sortable: true },
+                                { accessor: 'kms', title: 'Kms Include', sortable: true },
+                                { accessor: 'hours', title: 'Hours Include', sortable: true },
+                                { accessor: 'km_rate', title: 'Extra Kms Charges', sortable: true },
+                                { accessor: 'hour_rate', title: 'Extra Hours Rate', sortable: true },
+                                { accessor: 'base_rate', title: ' Base Rate', sortable: true },
+                                { accessor: 'night_rate', title: 'Driver/Night Charges', sortable: true },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Rate;

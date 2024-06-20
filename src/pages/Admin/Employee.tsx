@@ -1,0 +1,608 @@
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { Fragment, useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../store';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import IconBell from '../../components/Icon/IconBell';
+import { Navigate, useNavigate } from 'react-router-dom';
+import IconCode from '../../components/Icon/IconCode';
+import IconPencil from '../../components/Icon/IconPencil';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../components/Icon/IconX';
+import withReactContent from 'sweetalert2-react-content';
+import Swal from 'sweetalert2';
+import IconLoader from '../../components/Icon/IconLoader';
+import IconMenuMore from '../../components/Icon/Menu/IconMenuMore';
+import IconPlus from '../../components/Icon/IconPlus';
+
+interface RowData {
+    [key: string]: string;
+    group_name: string;
+    zone_name: string;
+    group_auth_cid: string;
+    group_auth_name: string;
+    group_auth_email: string;
+    group_auth_contact: string;
+}
+
+const Employee = () => {
+    const dispatch = useDispatch();
+    // const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Group'));
+    }, [dispatch]);
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+
+    const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [data, setData] = useState({});
+    const [group_name, setGroupName] = useState('');
+    const [auth_name, setAuthName] = useState('');
+    const [auth_cid, setAuthId] = useState('');
+    const [auth_contact, setAuthNo] = useState('');
+    const [auth_email, setEmail] = useState('');
+    const [auth_password, setAuthPass] = useState('');
+    // const [tourType, setTourType] = useState([]);
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
+    const [recordsData, setRecordsData] = useState<RowData[]>([]);
+    const [search, setSearch] = useState('');
+    const [message, setMessage] = useState('');
+    const [activeTab, setActiveTab] = useState<any>(1);
+    const [activeTab1, setActiveTab1] = useState<any>(1);
+    const [activeTab2, setActiveTab2] = useState<any>(1);
+    const [activeTab3, setActiveTab3] = useState<any>(1);
+    const access_token = localStorage.getItem('access_token');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const [loading, setLoading] = useState(true); // State to track loading
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                const year = '2023';
+                const month = '5';
+                const from_date = '01/05/2023';
+                const to_date = '30/05/2023';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('month', month);
+                formData.append('year', year);
+                formData.append('from_date', from_date);
+                formData.append('to_date', to_date);
+
+                const response = await fetch('https://corporate.taxivaxi.com/api/getAllGroups', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                setLoading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+    useEffect(() => {
+        // Fetch data from API
+        handleSumbit();
+    }, []);
+    const MySwal = withReactContent(Swal);
+    let notificationShown = false;
+
+    const handleSumbit = async () => {
+        try {
+            if (access_token) {
+                // const access_token ='33ebf68a8b294b1f2b63c4e0e3bcd03a';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('group_name', group_name);
+                formData.append('auth_name', auth_name);
+                formData.append('auth_cid', auth_cid);
+                formData.append('auth_contact', auth_contact);
+                formData.append('auth_email', auth_email);
+                formData.append('auth_password', auth_password);
+
+                const response = await fetch('https://demo.taxivaxi.com/reactapi/addGroup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                // const data = responseData.response.Groups;
+                // console.log(responseData);
+                // if (responseData["success"]==1) {
+                //     coloredToast(responseData["response"]["message"], ('success'));
+                // } else if(responseData["success"]==0) {
+                //     coloredToast(responseData["error"], ('danger'));
+                // }
+                // showNotification();
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+    // const coloredToast = (title:string ,color: any) => {
+    //     const toast = Swal.mixin({
+    //         toast: true,
+    //         position: isRtl ? 'top-start' : 'top-end',
+    //         showConfirmButton: false,
+    //         timer: 3000,
+    //         showCloseButton: true,
+    //         customClass: {
+    //             popup: `color-${color}`,
+    //         },
+    //     });
+
+    //     toast.fire({
+    //         title: title,
+    //     });
+    // }
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch('https://corporate.taxivaxi.com/api/getAllGroups', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Groups;
+                console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData([...initialRecords.slice(from, to)]);
+    }, [page, pageSize, initialRecords]);
+
+    useEffect(() => {
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        setRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...initialRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    const handledisplay = (rowdata:RowData)=>{
+        // navigate('', { state: { rowData } });
+    };
+    // const handleActionClick = (rowData: RowData) => {
+    //     // Navigate to home page with data
+    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+    // };
+
+    return (
+        <div>
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Edit Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-3">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee ID <span>*</span>
+                                                    </label>
+                                                    <input id="horizontalName" type="text" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Name<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalEmail" type="text" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Email<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalUserName" type="email" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Contact Number<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalUserName" type="email" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Base Location City<span>*</span>
+                                                    </label>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                        <option></option>
+                                                        <option></option>
+                                                        <option></option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Date Of Birth<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalUserName" type="date" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Gender<span>*</span>
+                                                    </label>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                        <option>Male</option>
+                                                        <option>Female</option>
+                                                        <option>Other</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        AadharCard Number<span>*</span>
+                                                    </label>
+                                                    <input id="horizontalUserName" type="text" placeholder=" " className="form-input" />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Select SPOC<span>*</span>
+                                                    </label>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                        <option></option>
+                                                        <option></option>
+                                                        <option></option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Is Active<span>*</span>
+                                                    </label>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                        <option>Yes</option>
+                                                        <option>No</option>
+                                                        
+                                                    </select>
+                                                </div>
+                                                
+                                            </form>
+                                            <div className="mt-8 flex items-center  justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    Close
+                                                </button>
+                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={() => setModal1(false)}>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                   <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
+                                        <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
+                                            <div className="text-lg font-bold">Add New Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="mb-5">
+                                            <div className="inline-block w-full">
+                                                <ul className="mb-5 grid grid-cols-2 text-center">
+                                                    <li>
+                                                        <div
+                                                            className={`${activeTab2 === 1 ? '!bg-primary text-white' : ''}
+                                            flex items-center justify-center rounded-full bg-[#f3f2ee] p-0.5 dark:bg-[#1b2e4b]`}
+                                                            onClick={() => setActiveTab(1)}
+                                                        ></div>
+                                                    </li>
+
+                                                    <li>
+                                                        <div
+                                                            className={`${activeTab === 2 ? '!bg-primary text-white' : ''}  bg-[#f3f2ee] p-0.5 ml-0.5 dark:bg-[#1b2e4b]`}
+                                                            onClick={() => setActiveTab(2)}
+                                                        ></div>
+                                                    </li>
+                                                </ul>
+
+                                                <div>
+                                                    {activeTab === 1 && (
+                                                        <div className="p-5">
+                                                            <form className="space-y-3">
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Empolyee Name<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalEmail" type="text" placeholder="Employee Name" className="form-input" />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee ID<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalName" type="text" placeholder="Employee ID" className="form-input" />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                      Employee  Email<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalEmail" type="email" placeholder="Employee Email" className="form-input" />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee Mobile<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalUserName" type="text" placeholder="Employee Mobile Number" className="form-input" />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Select SPOC<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        <option>Select</option>
+                                                                        <option></option>
+                                                                        <option></option>
+                                                                    </select>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    )}
+                                                    {activeTab === 2 && (
+                                                        <div className="p-5">
+                                                            <form className="space-y-3">
+                                                            <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Select Base Location City<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        <option>Select Base Location City </option>
+                                                                    </select>
+                                                                </div>
+                                                            <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Date Of Birth<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalContact text-semibold" type="date" placeholder="" className="form-input" />
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Gender<span>*</span>
+                                                                    </label>
+                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                        <option>Male</option>
+                                                                        <option>Female</option>
+                                                                        <option>Others</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        AadharCard Number<span>*</span>
+                                                                    </label>
+                                                                    <input id="horizontalName" type="text" placeholder="AadharCard Number" className="form-input" />
+                                                                </div>
+                                                                
+                                                                
+                                                                
+                                                            </form>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(activeTab === 3 ? 2 : 1)}>
+                                                        Back
+                                                    </button>
+                                                    <button type="button" className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2" onClick={() => setActiveTab(activeTab === 1 ? 2 : 3)}>
+                                                        {activeTab === 2 ? 'Finish' : 'Next'}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel mt-6">
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light">Employees</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div>
+                                <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
+                                    Add&nbsp;New&nbsp;Employee
+                                </button>
+                            </div>
+                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                { accessor: 'group_name', title: 'Employee Name', sortable: true },
+                                { accessor: 'zone_name', title: 'Employee ID', sortable: true },
+                                { accessor: 'group_auth_cid', title: 'Employee Email', sortable: true },
+                                { accessor: 'group_auth_name', title: 'Employee Contact', sortable: true },
+                                { accessor: 'group_auth_email', title: 'Age', sortable: true },
+                                { accessor: 'group_auth_email', title: 'Manager', sortable: true },
+                                { accessor: 'group_auth_email', title: 'Band', sortable: true },
+                                { accessor: 'group_auth_email', title: 'Department', sortable: true },
+                                { accessor: 'group_auth_name', title: 'Group Name', sortable: true },
+                                { accessor: 'Group Name', title: 'Sub Group Name', sortable: true },
+                                { accessor: 'Group Name', title: 'SPOC Name', sortable: true },
+                                { accessor: 'group_auth_email', title: 'Cost Centered Code', sortable: true },
+                                { accessor: 'Group Name', title: 'is Active', sortable: true },
+                                {
+                                    accessor: '',
+                                    title: 'Edit ',
+                                    sortable: true,
+                                    render: (rowData: RowData) => {
+                                        return (
+                                            <div onClick={() => setModal1(true)}>
+                                                {''}
+                                                <IconPencil />
+                                            </div>
+                                        );
+                                    },
+                                },
+                                {
+                                    accessor: 'details',
+                                    title: 'Details',
+                                    sortable: false,
+                                    render: (rowData: RowData) => (
+                                        <button className="btn btn-primary" onClick={() => handledisplay(rowData)}>
+                                            Details
+                                        </button>
+                                    ),
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Employee;

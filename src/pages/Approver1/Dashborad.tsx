@@ -6,12 +6,10 @@ import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../API';
 import IconLoader from '../../components/Icon/IconLoader';
 
-
 const dashboard = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    
     const [loading, setLoading] = useState(true);
     const [card1, setCard1] = useState(['']);
     const [card2, setCard2] = useState(['']);
@@ -34,7 +32,7 @@ const dashboard = () => {
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-console.log(access_token);
+                console.log(access_token);
                 const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
                     headers: {
@@ -61,7 +59,7 @@ console.log(access_token);
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 console.log(access_token);
-                
+
                 const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
                     headers: {
@@ -239,7 +237,7 @@ console.log(access_token);
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch( `${API_BASE_URL}/authoneHome`, {
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -406,9 +404,8 @@ console.log(access_token);
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-                <div>
-                    
-                    <div className="grid grid lg:grid-cols-6 ">
+                <div className="panel">
+                    <div className="grid  lg:grid-cols-6 ">
                         <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">
@@ -477,8 +474,8 @@ console.log(access_token);
                             </div>
                         </div>
                     </div>
-                    <div className="py-3"></div>
-                    <div className="grid grid lg:grid-cols-3 w-auto  h ">
+                    <div className="py-3">
+                    <div className="grid lg:grid-cols-3 w-auto  h ">
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>
@@ -524,6 +521,7 @@ console.log(access_token);
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             )}

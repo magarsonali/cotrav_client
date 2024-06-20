@@ -6,6 +6,7 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../API';
+import { useNavigate } from 'react-router-dom';
 
 interface InputState {
     pickupLocation: string;
@@ -80,6 +81,7 @@ interface Prediction {
 }
 
 const AddTaxiBookings = () => {
+    const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(0);
     const [numberOfEmployees2, setNumberOfEmployees2] = useState(0);
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
@@ -329,7 +331,8 @@ const AddTaxiBookings = () => {
                             customClass: 'sweet-alerts',
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                window.location.reload();
+                                navigate('/Spoc/Taxi');
+                               
                             }
                         });
                     } else {
@@ -441,7 +444,7 @@ const AddTaxiBookings = () => {
                             customClass: 'sweet-alerts',
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                window.location.reload();
+                                navigate('/Spoc/Taxi');
                             }
                         });
                     } else {
