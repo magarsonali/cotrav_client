@@ -89,7 +89,7 @@ const dashborad = () => {
                 // formData.append('from_date', from_date);
                 // formData.append('to_date', to_date);
             
-                const response = await fetch('https://corporate.taxivaxi.com/api/adminDashboard', {
+                const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -102,12 +102,12 @@ const dashborad = () => {
             }
 
             const data = await response.json();
-            // setCard(data.TotalBookings);
+            // console.log(data);
             const total = data.response.TotalBookings;
 // console.log(total);
             // console.log(data.response.TotalBookings);
             const total_amount =total.total_active_users;
-            console.log(total_amount);
+            // console.log(total_amount);
             setCard(total_amount);
         }
      } catch (error) {
@@ -148,7 +148,7 @@ const dashborad = () => {
 // console.log(total);
             // console.log(data.response.TotalBookings);
             const total_booking =total.total_bookings_count;
-            console.log(total);
+            // console.log(total);
             setCard2(total_booking);
         } 
     }catch (error) {

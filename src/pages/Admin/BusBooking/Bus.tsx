@@ -386,7 +386,7 @@ const Bus = () => {
             const data = responseData.response;
             const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-            console.log(clearBookings);
+            // console.log(clearBookings);
             if (Array.isArray(clearBookings)) {
                 setClearedRecords(clearBookings);
                 setClearedRecordsData(clearBookings.slice(0, pageSize));

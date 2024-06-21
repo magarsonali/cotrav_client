@@ -888,7 +888,7 @@ useEffect(() => {
                             {({ selected }) => (
                                 <button
                                     className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        selected ? '!border-white-light !border-b-white nav-color theme_color text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                     } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                 >
                                     Train Bookings
@@ -899,7 +899,7 @@ useEffect(() => {
                             {({ selected }) => (
                                 <button
                                     className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        selected ? '!border-white-light !border-b-white nav-color theme_color text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                     } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                 >
                                     Train Invoice
@@ -914,7 +914,7 @@ useEffect(() => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                className={`${selected ? '!border-white-light nav-color theme_color !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
                                             >
                                                 Active Bookings: UnAssigned
@@ -924,7 +924,7 @@ useEffect(() => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                className={`${selected ? '!border-white-light nav-color theme_color !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
                                             >
                                                 Active Bookings: Assigned
@@ -934,7 +934,7 @@ useEffect(() => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                className={`${selected ? '!border-white-light  nav-color theme_color !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
                                             >
                                                 Archived Bookings
@@ -944,7 +944,7 @@ useEffect(() => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                className={`${selected ? '!border-white-light nav-color theme_color !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
                                             >
                                                 Canncelled / Rejected Bookings

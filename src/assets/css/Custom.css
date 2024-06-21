@@ -56,7 +56,7 @@
 }
 .width-adjustments
 {
-    width: 170% !important;
+    width: 150% !important;
     /* border: 1px solid black; */
     padding: 10px !important;
 }
@@ -70,6 +70,9 @@
 }
 .height-adjustment{
     height: 75% !important;
+}
+.Height-adjustments{
+    height: 40% !important;
 }
 .float{
     float: right !important;
@@ -239,4 +242,7 @@
 }
 label{
     font-size: 10px;
+}
+.text-lg{
+    font-size: 20px !important;
 }

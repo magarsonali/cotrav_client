@@ -125,7 +125,7 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-                console.log(unassignedbookings);
+              //  console.log(unassignedbookings);
 
                 if (Array.isArray(unassignedbookings)) {
                     setUnAssignedRecords(unassignedbookings);
@@ -253,7 +253,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
 
-                console.log(rejectedBookings);
+                // console.log(rejectedBookings);
                 if (Array.isArray(rejectedBookings)) {
                     setRejectedRecords(rejectedBookings);
                     setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
@@ -340,7 +340,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending admin approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
@@ -384,7 +384,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-                console.log(clearBookings);
+                // console.log(clearBookings);
                 if (Array.isArray(clearBookings)) {
                     setClearedRecords(clearBookings);
                     setClearedRecordsData(clearBookings.slice(0, pageSize));
@@ -428,7 +428,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correaction');
 
-                console.log(Bookings);
+                // console.log(Bookings);
                 if (Array.isArray(Bookings)) {
                     setCorreactionRecords(Bookings);
                     setCorreactionRecordsData(Bookings.slice(0, pageSize));
@@ -472,7 +472,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'Billed');
 
-                console.log(unpaidBookings);
+                // console.log(unpaidBookings);
                 if (Array.isArray(unpaidBookings)) {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
@@ -516,7 +516,7 @@ const Flight = () => {
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
 
-                console.log(paidBookings);
+                // console.log(paidBookings);
                 if (Array.isArray(paidBookings)) {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));

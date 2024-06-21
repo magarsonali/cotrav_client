@@ -72,7 +72,7 @@ function Hotel() {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
     
-                const response = await fetch(`${API_BASE_URL}getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -106,7 +106,7 @@ function Hotel() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -195,7 +195,7 @@ function Hotel() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -281,7 +281,7 @@ function Hotel() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllHotelBookings` , {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings` , {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -365,7 +365,7 @@ function Hotel() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -448,7 +448,7 @@ function Hotel() {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -527,7 +527,7 @@ function Hotel() {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -606,7 +606,7 @@ function Hotel() {
             formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -685,7 +685,7 @@ function Hotel() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -765,7 +765,7 @@ function Hotel() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -845,7 +845,7 @@ function Hotel() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -921,7 +921,7 @@ function Hotel() {
                      formData.append('booking_id', id);
                      // Fetch data from API
      
-                     const response = await fetch(`${API_BASE_URL}/hotels/rejectAuthoneHotelBooking`, {
+                     const response = await fetch(`${API_BASE_URL}/approver2/hotels/rejectAuthoneHotelBooking`, {
                          method: 'POST',
                          headers: {
                              'Content-Type': 'application/x-www-form-urlencoded',

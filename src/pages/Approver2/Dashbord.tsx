@@ -39,7 +39,7 @@ const dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/Home`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -65,7 +65,7 @@ const dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch(`https://demo.taxivaxi.com/reactapi/approver2/Home`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -146,7 +146,7 @@ const dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/Home`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -242,7 +242,7 @@ const dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch( `${API_BASE_URL}/Home`, {
+                const response = await fetch( `${API_BASE_URL}/approver2/Home`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -339,7 +339,7 @@ const dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/Home`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

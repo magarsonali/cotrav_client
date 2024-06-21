@@ -839,11 +839,11 @@ const Bus = () => {
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data

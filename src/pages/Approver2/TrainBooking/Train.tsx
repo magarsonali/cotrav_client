@@ -93,7 +93,7 @@ const loderData = async () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -125,7 +125,7 @@ const fetchData = async () => {
         // formData.append('booking_type', booking_type);
 
         //console.log(JSON.stringify({ access_token, status }));
-        const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+        const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -209,7 +209,7 @@ const fetchData1 = async () => {
         // formData.append('booking_type', booking_type);
 
         //console.log(JSON.stringify({ access_token, status }));
-        const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+        const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -293,7 +293,7 @@ const fetchData2 = async () => {
         // formData.append('booking_type', booking_type);
 
         //console.log(JSON.stringify({ access_token, status }));
-        const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+        const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -443,7 +443,7 @@ const fetchData3= async () => {
         // formData.append('booking_type', booking_type);
 
         //console.log(JSON.stringify({ access_token, status }));
-        const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+        const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -525,7 +525,7 @@ const SpocData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -610,7 +610,7 @@ const AdminData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -693,7 +693,7 @@ const clearedData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -776,7 +776,7 @@ const PendingData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -858,7 +858,7 @@ const UnpaidData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -941,7 +941,7 @@ const paidData = async () => {
             formData.append('user_type', user_type);
             // Fetch data from API
 
-            const response = await fetch(`${API_BASE_URL}/getAllTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -1020,7 +1020,7 @@ const handleActionClick9 = (rowData: RowData) => {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/rejectTrainBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/rejectTrainBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',
@@ -1065,7 +1065,7 @@ const handleActionClick9 = (rowData: RowData) => {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/acceptTrainBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/acceptTrainBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',

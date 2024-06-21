@@ -72,7 +72,7 @@ function Flight() {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -106,7 +106,7 @@ function Flight() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -194,7 +194,7 @@ function Flight() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -278,7 +278,7 @@ function Flight() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllFlightBookings` , {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings` , {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -360,7 +360,7 @@ function Flight() {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -442,7 +442,7 @@ function Flight() {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -521,7 +521,7 @@ function Flight() {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -600,7 +600,7 @@ function Flight() {
             formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -679,7 +679,7 @@ function Flight() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -759,7 +759,7 @@ function Flight() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -839,7 +839,7 @@ function Flight() {
                 formData.append('user_type', user_type);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -913,7 +913,7 @@ function Flight() {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/flights/rejectAuthtwoFlightBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/flights/rejectAuthtwoFlightBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',
@@ -958,7 +958,7 @@ function Flight() {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/flights/acceptAuthtwoFlightBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/flights/acceptAuthtwoFlightBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',
