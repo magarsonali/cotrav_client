@@ -9,6 +9,7 @@ import { formatDate } from '@fullcalendar/core';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
 import { CSVLink } from 'react-csv';
+import Swal from 'sweetalert2';
 interface InputState {
     fromdate: string;
     todate: string;
@@ -964,15 +965,30 @@ const loderData = async () => {
   }
   //Accept Bookings
   const [acceptIds, setAcceptIds] = useState<string[]>([]);
-  const handleAccept = async(rowData: RowData) =>{
-      try{
-              if(access_token){
-                  const id = rowData.id;
-                  const formData = new URLSearchParams();
-                  formData.append('access_token', access_token);
-                  formData.append('booking_id', id);
-                  // Fetch data from API
   
+  // Function to handle acceptance request
+  const handleAccept = async (rowData: RowData) => {
+      try {
+         
+          if (access_token) {
+              const id = rowData.id;
+              const formData = new URLSearchParams();
+              formData.append('access_token', access_token);
+              formData.append('booking_id', id);
+
+              // Show confirmation dialog
+              const confirmation = await Swal.fire({
+                  title: 'Confirm Acceptance',
+                  text: 'Are you sure you want to accept this booking?',
+                  icon: 'warning',
+                  showCancelButton: true,
+                  confirmButtonColor: '#3085d6',
+                  cancelButtonColor: '#d33',
+                  confirmButtonText: 'Yes, accept it!'
+              });
+
+              if (confirmation.isConfirmed) {
+                  // Proceed with acceptance
                   const response = await fetch(`${API_BASE_URL}/bus/acceptAuthoneBusBooking`, {
                       method: 'POST',
                       headers: {
@@ -980,33 +996,57 @@ const loderData = async () => {
                       },
                       body: formData.toString(),
                   });
-  
-                  if (!response.ok) {
-                      throw new Error('Network response was not ok');
+
+                  if (response.ok) {
+                      // Display success message
+                      Swal.fire({
+                          title: 'Booking Accepted',
+                          text: 'The booking has been successfully accepted.',
+                          icon: 'success',
+                      });
+
+                      // Update UI to reflect acceptance
+                      setAcceptIds(prevIds => [...prevIds, id]);
+                  } else {
+                      // Handle error or display error message
+                      Swal.fire({
+                          title: 'Error',
+                          text: 'Failed to accept booking. Please try again later.',
+                          icon: 'error',
+                      });
                   }
-  
-                     // Update AcceptIds state with the cancelled booking id
-                     setAcceptIds(prevIds => [...prevIds, id]);
-
               }
-              const renderAcceptButton = (rowData: RowData) => {
-                  const id = rowData.id;
-          
-                  // Check if the booking is already cancelled or if cancellation request is successful
-                  const isAccepted = acceptIds.includes(id);
-          
-                  return (
-                      <button className="btn btn-success" onClick={() => handleAccept(rowData)} disabled={isAccepted}>
-                          {isAccepted ? 'Accept' : 'Accept Booking'}
-                      </button>
-                  );
-              };
-
-      }catch (error){
-          console.log(error);
-
+          }
+      } catch (error) {
+          console.error('Error accepting booking:', error);
+          // Handle error, e.g., display a generic error message
+          Swal.fire({
+              title: 'Error',
+              text: 'An error occurred while processing your request. Please try again later.',
+              icon: 'error',
+          });
       }
-  }
+  };
+
+  // Function to render accept button with proper status
+  const renderAcceptButton = (rowData: RowData) => {
+      const id = rowData.id;
+
+      // Check if the booking is already accepted or if acceptance request is successful
+      const isAccepted = acceptIds.includes(id);
+
+      return (
+          <>
+              {isAccepted ? (
+                  <p style={{ color: 'green' }}>Accepted</p>
+              ) : (
+                  <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                      Accept Booking
+                  </button>
+              )}
+          </>
+      );
+  };
 
 //DOWNLOAD BOOKING DETAILS
 const [fromDate, setFromDate] = useState([]);

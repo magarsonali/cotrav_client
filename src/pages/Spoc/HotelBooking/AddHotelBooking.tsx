@@ -52,7 +52,7 @@ interface City {
 
 
 const AddHotelBookings = () => {
-    const [numberOfEmployees, setNumberOfEmployees] = useState(1);
+    const [numberOfEmployees, setNumberOfEmployees] = useState(0);
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
     const subgroup_id = localStorage.getItem('subgroup_id');
@@ -76,7 +76,7 @@ const AddHotelBookings = () => {
 
     // Function to handle change in the number of employees dropdown
     const handleNumberOfEmployeesChange = (e: any) => {
-        setNumberOfEmployees(parseInt(e.target.value));
+        setNumberOfEmployees(parseInt(e));
     };
     const [inputValues, setInputValues] = useState({
         Location: '',
@@ -134,7 +134,7 @@ const AddHotelBookings = () => {
       };
     
       const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
-        console.log('Selected place:', place);
+        // console.log('Selected place:', place);
         let city = '';
         const addressComponents = place.address_components;
     
@@ -281,7 +281,7 @@ const AddHotelBookings = () => {
                     formData.append('dep_datetime', inputValues.check_out);
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    // formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', inputValues.nearby_location);
                     formData.append('to_city', inputValues.Location);
                    
                     Object.keys(employeeDetails).forEach((index) => {
@@ -404,7 +404,7 @@ const AddHotelBookings = () => {
             console.error('Error adding booking:', error);
         }
     };
-    console.log(inputValues.room_occupancy);
+    // console.log(inputValues.room_occupancy);
     useEffect(() => {
         fetchEmployee();
     }, []);
@@ -612,14 +612,14 @@ const AddHotelBookings = () => {
                                 <select
                                     id="ctnSelect1"
                                     className="form-select text-white-dark"
-                                    value={inputValues.numberOfEmployees}
+                                    // value={inputValues.numberOfEmployees}
                                     // onBlur={() => handleInputBlur('suggestedPackage')}
                                     onChange={handleNumberOfEmployeesChange}
                                     required
                                 >
                                     <option>--Select--</option>
-                                    <option>1</option>
-                                    <option>2</option>
+                                    <option value='1'>1</option>
+                                    <option value='2'>2</option>
                                 </select>
                             </div>
                         </div>

@@ -90,7 +90,7 @@ const loderData = async () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
 
-            const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+            const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -126,7 +126,7 @@ const loderData = async () => {
                 // formData.append('booking_type', booking_type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -209,7 +209,7 @@ const loderData = async () => {
             // formData.append('booking_type', booking_type);
 
   //console.log(JSON.stringify({ access_token, status }));
-  const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+  const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
     method: 'POST',
     headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -295,7 +295,7 @@ const loderData = async () => {
                 // formData.append('booking_type', booking_type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -376,7 +376,7 @@ const loderData = async () => {
                 // formData.append('booking_type', booking_type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -456,7 +456,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings `, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -535,7 +535,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -614,7 +614,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -693,7 +693,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings `, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -771,7 +771,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -850,7 +850,7 @@ const loderData = async () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
     
-                const response = await fetch(`${API_BASE_URL}/getAllBusBookings `, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllBusBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -924,7 +924,7 @@ const loderData = async () => {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/rejectBusBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/rejectBusBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',
@@ -969,7 +969,7 @@ const loderData = async () => {
                   formData.append('booking_id', id);
                   // Fetch data from API
   
-                  const response = await fetch(`${API_BASE_URL}/acceptBusBooking`, {
+                  const response = await fetch(`${API_BASE_URL}/approver2/acceptBusBooking`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',

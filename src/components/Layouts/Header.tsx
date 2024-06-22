@@ -53,7 +53,7 @@ const Header: React.FC = () => {
     const location = useLocation();
 
     const userRole = localStorage.getItem('userRole');
-    console.log(userRole);
+    // console.log(userRole);
     const userName = localStorage.getItem('userName');
     const userEmail = localStorage.getItem('userEmail');
 
@@ -86,9 +86,9 @@ const Header: React.FC = () => {
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-2.5 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
-                        <Link to="/" className="main-logo flex items-center shrink-0">
-                            <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="public/assets/images/taxivaxi_logo.svg" alt="logo" />
-                        </Link>
+                       
+                            <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="assets/images/taxivaxi_logo.svg" alt="logo" />
+                       
                         <button
                             type="button"
                             className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
@@ -142,7 +142,7 @@ const Header: React.FC = () => {
                 </div>
                 {UserRole1 && (
                     <div className="testMenu">
-                        <ul className=" py-1.5 font-semibold  bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark" style={{backgroundColor:"#785eff"}}>
+                        <ul className=" font-semibold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 
                 <li className="menu nav-item relative">
                     <NavLink to="/admin_dashboard" className="nav-link">
@@ -309,9 +309,7 @@ const Header: React.FC = () => {
                 {UserRole2 && (
                     <div className="testMenu">
                         <ul
-                            className=" py-1.5 font-semibold  bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark"
-                            style={{ backgroundColor: '#785eff' }}
-                        >
+                            className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
                             <li className="menu nav-item relative">
                                 <NavLink to="/Spoc_Dashborad" className="nav-link">
                                     <div className="flex items-center">
@@ -401,9 +399,7 @@ const Header: React.FC = () => {
                 {UserRole3 && (
                     <div className="testMenu">
                         <ul
-                            className="py-1.5 font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark"
-                            style={{ backgroundColor: '#785eff' }}
-                        >
+                            className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className="menu nav-item relative">
                                 <NavLink to="/Approver1_Dashbord" className="nav-link">
                                     <div className="flex items-center">
@@ -459,10 +455,7 @@ const Header: React.FC = () => {
                 )}
                 {UserRole4 && (
                     <div className="testMenu">
-                        <ul
-                            className="py-1.5 font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark"
-                            style={{ backgroundColor: '#785eff' }}
-                        >
+                        <ul className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className="menu nav-item relative">
                                 <NavLink to="/Approver2_Dashbord" className="nav-link">
                                     <div className="flex items-center">

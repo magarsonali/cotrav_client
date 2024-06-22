@@ -315,7 +315,7 @@ const AddBusBookings = () => {
                     formData.append('bus_type_priority_2', inputValues.busPriority_2);
                     formData.append('bus_type_priority_3', inputValues.busPriority_3);
                     formData.append('preferred_bus', inputValues.Preferred);
-                    formData.append('ass_code"', inputValues.assessment_code);
+                    formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');

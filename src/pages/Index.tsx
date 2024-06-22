@@ -18,7 +18,7 @@ const LoginWithOTP = () => {
 
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
-        console.log(e);
+        // /console.log(e);
         localStorage.setItem('userRole', e);
     };
     const handleLogin = async (event: any) => {
@@ -32,7 +32,7 @@ const LoginWithOTP = () => {
         let loginURL = '';
         switch (userRole) {
             case 'employee':
-                loginURL = 'http://demo.taxivaxi.com/mapi/v2_1/employeeLogin';
+                loginURL = 'https://demo.taxivaxi.com/mapi/v2_1/employeeLogin';
                 break;
             case 'admin':
                 loginURL = 'https://demo.taxivaxi.com/reactapi/login';
@@ -41,7 +41,7 @@ const LoginWithOTP = () => {
                 loginURL = 'https://demo.taxivaxi.com/reactapi/spoclogin';
                 break;
             case 'approver1':
-                loginURL = 'http://demo.taxivaxi.com/reactapi/authonelogin';
+                loginURL = 'https://demo.taxivaxi.com/reactapi/authonelogin';
                 break;
             case 'approver2':
                 loginURL = 'https://demo.taxivaxi.com/reactapi/approver2/login';
@@ -72,7 +72,7 @@ const LoginWithOTP = () => {
                 const employeeOTP = employeeData.validation_code;
 
                 if (employeeEmail === email && employeeOTP === otp) {
-                    navigate ('/Employee_dashboard');
+                    // navigate ('/Employee_dashboard');
 
                     localStorage.setItem('access_token', responseData.response.access_token);
                     localStorage.setItem('userName', employeeData.employee_name);
@@ -80,7 +80,8 @@ const LoginWithOTP = () => {
                     localStorage.setItem('admin_id', employeeData.admin_id);
                     localStorage.setItem('group_id', employeeData.group_id);
                     localStorage.setItem('subgroup_id', employeeData.subgroup_id);
-                    // console.log(employeeData.employee_email);                    // window.location.reload();
+                    // console.log(employeeData.employee_email); 
+                    navigate ('/Employee_dashboard');                   // window.location.reload();
                 } else {
                     setError('Username or OTP incorrect');
                 }

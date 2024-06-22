@@ -812,7 +812,7 @@ const routes = [
     },
     {
         path:'admin/train/CancelledTrain/view/:id',
-        element:<AdminCancelledTaxi/>
+        element:<AdminCancelledTrain/>
     },
    
     {
