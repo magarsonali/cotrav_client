@@ -372,7 +372,7 @@ const Detail = () => {
                         </div>
                     )}
                     {/* <div className="grid grid-rows-1"> */}
-                <div className="mb-5 mr-5 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>
+                <div className="md:py-2 md:px-8 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 {Company.map((CompanyData, index) => (
                                                         <React.Fragment key={index}>

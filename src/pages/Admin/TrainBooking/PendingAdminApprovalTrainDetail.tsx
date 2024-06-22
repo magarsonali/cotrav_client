@@ -307,7 +307,7 @@ const PendingAdminApprovalTrainDetail = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Ticket</td>
-                                                            <td className="mb-5 mr-5">  <a href={Company.ticket} target="_blank">Click To Open</a></td>
+                                                            <td className="mb-5 mr-5">  <a href={Company.ticket} target="_blank" style={{ color: 'blue' }}>Click To Open</a></td>
                                                         </tr>
                                                     
                                                 <tr>

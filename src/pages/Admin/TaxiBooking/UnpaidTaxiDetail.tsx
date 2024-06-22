@@ -110,15 +110,81 @@ const UnpaidTaxiDetail = () => {
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
-                <div className="grid grid lg:grid-cols-2">
+            <div className="grid  lg:grid-cols-2">
                     {Data && (
-                        <div className="grid grid-rows-7">
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Company Billing Details </h5>
-                                        <div className="datatables">
-                                            <table>
+                        <div className="grid-rows-7  " style={{width: '80%'}}>
+                             <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Booking ID</td>
+                                                        <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Booking Reason</td>
+                                                        <td className="mb-5 mr-5">{rowData.booking_type}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Booking Date | Time</td>
+                                                        <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Approval Date | Time</td>
+                                                        <td className="mb-5 mr-5">{formatDate(rowData.approved_date)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Usage Type</td>
+                                                        <td className="mb-5 mr-5">{rowData.tour_type}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Taxi Type</td>
+                                                        <td className="mb-5 mr-5">{rowData.taxi_type_name}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">City</td>
+                                                        <td className="mb-5 mr-5">{rowData.assessment_city}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Pickup Location</td>
+                                                        <td className="mb-5 mr-5">{rowData.pickup_location}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Drop Location</td>
+                                                        <td className="mb-5 mr-5">{rowData.drop_location}</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                                        <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5">{rowData.status}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Assessment Code</td>
+                                                        <td className="mb-5 mr-5">{rowData.ass_code}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Reason For Booking</td>
+                                                        <td className="mb-5 mr-5">{rowData.reason_booking}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Invoice Date</td>
@@ -205,7 +271,7 @@ const UnpaidTaxiDetail = () => {
                                                     <tr>
                                                         <td className="mb-5 mr-5">Duty Slip</td>
                                                         <td className="mb-5 mr-5">
-                                                            <a href={rowData.duty_slip} target="blank">
+                                                            <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                 {' '}
                                                                 Click To Open
                                                             </a>
@@ -222,12 +288,12 @@ const UnpaidTaxiDetail = () => {
                                 </div>
                             </div>
                         {/* <div className="grid grid-rows-7"> */}
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Package Details </h5>
-                                        <div className="datatables">
-                                            <table>
+                        <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Package Name</td>
@@ -261,80 +327,14 @@ const UnpaidTaxiDetail = () => {
                             {/* </div> */}
                         </div>
                         {/* <div className="grid grid-rows-7"> */}
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3  mb-4 dark:text-white-light">Booking Details</h5>
-                                        <div className="datatables">
-                                            <table>
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Booking ID</td>
-                                                        <td className="mb-5 mr-5">{rowData.reference_no}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Booking Reason</td>
-                                                        <td className="mb-5 mr-5">{rowData.booking_type}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Approval Date | Time</td>
-                                                        <td className="mb-5 mr-5">{formatDate(rowData.approved_date)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Usage Type</td>
-                                                        <td className="mb-5 mr-5">{rowData.tour_type}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Taxi Type</td>
-                                                        <td className="mb-5 mr-5">{rowData.taxi_type_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">City</td>
-                                                        <td className="mb-5 mr-5">{rowData.assessment_city}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Pickup Location</td>
-                                                        <td className="mb-5 mr-5">{rowData.pickup_location}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Drop Location</td>
-                                                        <td className="mb-5 mr-5">{rowData.drop_location}</td>
-                                                    </tr>
-
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                                        <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
-                                                        <td className="mb-5 mr-5">{rowData.status}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Assessment Code</td>
-                                                        <td className="mb-5 mr-5">{rowData.ass_code}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Reason For Booking</td>
-                                                        <td className="mb-5 mr-5">{rowData.reason_booking}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                       
                             {/* </div> */}
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                {/* <div className="mb-5 mr-5 flex" style={{ flexBasis: '23%' }}> */}
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6 ">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Spoc Details</h5>
-                                        <div className="datatables">
-                                            <table>
+                            <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Name </td>
@@ -354,12 +354,12 @@ const UnpaidTaxiDetail = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className="w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Passenger Details</h5>
-                                        <div className="datatables">
-                                            <table>
+                            <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENEGR DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
@@ -393,12 +393,12 @@ const UnpaidTaxiDetail = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Assigned Vehical Details</h5>
-                                        <div className="datatables">
-                                            <table>
+                            <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
@@ -427,12 +427,12 @@ const UnpaidTaxiDetail = () => {
                                 </div>
                             </div>
 
-                            <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <div className="py-7 px-6">
-                                        <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">Comments</h5>
-                                        <div className="datatables">
-                                            <table>
+                            <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Company Comment</td>
@@ -451,10 +451,10 @@ const UnpaidTaxiDetail = () => {
                         </div>
                     )}
                     {/* <div className="grid grid-rows-1"> */}
-                <div className="mb-5 mr-5 flex width-adjustments  newWidthAdj Height-adjustments" style={{ flexBasis: '30%' }}>
+                <div className=" md:py-6 md:px-8 flex width-adjustments  newWidthAdj Height-adjustments" style={{ flexBasis: '30%' }}>
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 
-                                <img className='w-full h-full' src={rowData.duty_slip} ></img>
+                                <iframe className='w-full h-full' src={rowData.duty_slip} ></iframe>
                 </div>
                 </div>
                 </div>

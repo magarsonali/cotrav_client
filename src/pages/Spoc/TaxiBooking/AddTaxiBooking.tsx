@@ -335,7 +335,8 @@ const AddTaxiBookings = () => {
                                
                             }
                         });
-                    } else {
+                    } 
+                    else {
                         // Handle other response status codes if needed
                         // For example, display an error message
                         Swal.fire({
@@ -911,7 +912,7 @@ const AddTaxiBookings = () => {
                                     </div>
 
                                     <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2" >
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -941,7 +942,7 @@ const AddTaxiBookings = () => {
                                                 value={inputValues.pickupDateTime}
                                                 onChange={(e) => handleInputChange('pickupDateTime', e.target.value)}
                                                 onBlur={() => handleInputBlur('pickupDateTime')}
-                                            />
+                                             required/>
                                             <div className="error test2 text-danger">{errors.pickupDateTime}</div>
                                         </div>
                                     </div>
