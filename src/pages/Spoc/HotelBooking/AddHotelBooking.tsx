@@ -4,6 +4,7 @@ import { Tab } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
+import { Navigate, useNavigate } from 'react-router-dom';
 interface InputState {
     From_city:string;
     Room_type1:string;
@@ -54,6 +55,7 @@ interface City {
 }
 
 const AddHotelBookings = () => {
+    const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(0);
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
@@ -65,6 +67,8 @@ const AddHotelBookings = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
@@ -270,7 +274,88 @@ const AddHotelBookings = () => {
 
         try {
             if (hasSingleEmployee === 0) {
-                if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                if (access_token && admin_id_1 && subgroup_id && group_id && user_type) {
+                    const admin_id_1= '1';
+                    // const token ='f1f3402b6adbcf051f458ade9733abbd';
+
+                    // const user_type  ='userRole';
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    formData.append('admin_id', admin_id_1);
+                    formData.append('user_type', user_type);
+                    formData.append('group_id', group_id);
+                    formData.append('subgroup_id', subgroup_id);
+                    formData.append('reason_booking', inputValues.bookingReason);
+                    formData.append('room_occupancy', inputValues.room_occupancy);
+                    formData.append('arrival_datetime', inputValues.check_in);
+                    formData.append('dep_datetime', inputValues.check_out);
+                    formData.append('ass_code', inputValues.assessment_code);
+                    formData.append('assessment_city', inputValues.assessment_city);
+                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('to_city', inputValues.Location);
+                    formData.append('from_city', inputValues.From_city);
+                    formData.append('room_type', inputValues.Room_type1);
+                    formData.append('room_type_2', inputValues.Room_type2);
+                    formData.append('no_of_seats', numberOfEmployees.toString());
+
+                    Object.keys(employeeDetails).forEach((index) => {
+                        const empIndex = parseInt(index, 10) + 1;
+                        const emp = employeeDetails[parseInt(index, 10)];
+                        if (emp) {
+                            formData.append(`employee_id_${empIndex}`, emp.id); // Assuming people_cid is the id
+                            formData.append(`employee_name_${empIndex}`, emp.people_name);
+                            formData.append(`employee_contact_${empIndex}`, emp.people_contact);
+                            formData.append(`age_${empIndex}`, emp.age);
+                            formData.append(`gender_${empIndex}`, emp.gender);
+                            formData.append(`id_proof_type_${empIndex}`, emp.id_proof_type);
+                            formData.append(`id_proof_no_${empIndex}`, emp.id_proof_no);
+                        }
+                    });
+
+                    // console.log(inputValues.pickupDateTime);
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
+                    const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    if (response.ok) {
+                        // If the API call is successful, display the success message
+                        Swal.fire({
+                            title: 'Booking Added',
+                            text: 'The booking has been successfully Added.',
+                            icon: 'success',
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                navigate('/Spoc/Hotel');
+                            }
+                        });
+                    } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                    //   console.log(data);
+                }
+                 else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // console.log(access_token);
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
@@ -293,9 +378,9 @@ const AddHotelBookings = () => {
 
                     Object.keys(employeeDetails).forEach((index) => {
                         const empIndex = parseInt(index, 10) + 1;
-                        const emp = employeeDetails[empIndex - 1];
+                        const emp = employeeDetails[parseInt(index, 10)];
                         if (emp) {
-                            formData.append(`employee_id_${empIndex}`, emp.id);
+                            formData.append(`employee_id_${empIndex}`, emp.id); // Assuming people_cid is the id
                             formData.append(`employee_name_${empIndex}`, emp.people_name);
                             formData.append(`employee_contact_${empIndex}`, emp.people_contact);
                             formData.append(`age_${empIndex}`, emp.age);
@@ -304,9 +389,17 @@ const AddHotelBookings = () => {
                             formData.append(`id_proof_no_${empIndex}`, emp.id_proof_no);
                         }
                     });
-
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
                     // console.log(inputValues.pickupDateTime);
-
+                    console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                         method: 'POST',
                         headers: {
@@ -319,13 +412,12 @@ const AddHotelBookings = () => {
                     if (response.ok) {
                         // If the API call is successful, display the success message
                         Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
+                            title: 'Booking Added',
+                            text: 'The booking has been successfully Added.',
+                            icon: 'success',
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                window.location.reload();
+                                navigate('/Spoc/Hotel');
                             }
                         });
                     } else {
@@ -607,20 +699,30 @@ const AddHotelBookings = () => {
                         </div>
                     </div>
                 </div>
+                {admin_id_1 && (
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             From City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="checking"
-                                type="datetime-local"
-                                className="form-input"
-                                value={inputValues.From_city}
-                                onChange={(e) => handleInputChange('From_city', e.target.value)}
+                        <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                onChange={(e) => handle('From_city', e.target.value)}
                                 onBlur={() => handleInputBlur('From_city')}
-                            />
+                                // onChange={(e)=> handle}
+                                value={inputValues.From_city}
+                                required
+                            >
+                                <option value="">Select a city</option>
+                                {cities.length > 0 &&
+                                    cities.map((city) => (
+                                        <option key={city.id} value={city.name}>
+                                            {city.name}
+                                        </option>
+                                    ))}
+                            </select>
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -631,7 +733,7 @@ const AddHotelBookings = () => {
                             <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
-
+                                value={inputValues.Room_type1}
                                 onChange={(e) => handleInputChange('Room_type1', e.target.value)}
                                 onBlur={() => handleInputBlur('Room_type1')}
                                 required
@@ -643,6 +745,7 @@ const AddHotelBookings = () => {
                         </div>
                     </div>
                 </div>
+                )}
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                 
                         {hasSingleEmployee === 0 && inputValues.room_occupancy && (
@@ -654,7 +757,7 @@ const AddHotelBookings = () => {
                                     <select
                                         id="numberOfEmployees"
                                         className="form-select text-white-dark"
-                                        value={inputValues.numberOfEmployees || ''}
+                                        // value={inputValues.numberOfEmployees || ''}
                                         onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                         required
                                     >
@@ -668,6 +771,7 @@ const AddHotelBookings = () => {
                                 </div>
                             </div>
                         )}
+                        {admin_id_1 && (
                          <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Room Type 2<span>*</span>
@@ -676,6 +780,7 @@ const AddHotelBookings = () => {
                             <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
+                                value={inputValues.Room_type1}
                                 onChange={(e) => handleInputChange('Room_type2', e.target.value)}
                                 onBlur={() => handleInputBlur('Room_type2')}
                                 required
@@ -686,93 +791,154 @@ const AddHotelBookings = () => {
                             </select>
                         </div>
                     </div>
+                    )}
                 </div>
 
                 <hr></hr>
                 <br></br>
-                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center mb-2">EMPLOYEE DETAILS</h5>}</div>
+               
                 <div>
-                    {hasSingleEmployee === 0 && (
-                        <>
-                            <div className="grid lg:grid-cols-1 p-2 Add_form">
-                                {[...Array(numberOfEmployees)].map((_, index) => (
-                                    <div key={index} className="flex sm:flex-row flex-col center">
-                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 sm:ltr:mr-2 rtl:ml-2">
-                                            Employee {index + 1}
-                                            <span>*</span>
-                                        </label>
-                                        <div className="grid lg:grid-cols-6 w-full">
-                                            <select id={`employee${index + 1}`} className="form-select text-white-dark" onChange={(e) => handleEvent(index, e.target.value)} required>
-                                                <option value="">--Select--</option>
-                                                {employee.length > 0 &&
-                                                    employee.map((Employee) => (
-                                                        <option key={Employee.people_cid} value={Employee.people_name}>
-                                                            {Employee.people_name} | {Employee.people_cid}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id="contact_number"
-                                                        type="text"
-                                                        placeholder="Contact Number"
-                                                        className="form-input"
-                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
-                                                        value={employeeDetails[index]?.people_contact || ''}
-                                                    />
-                                                    <div className="error test2 text-danger">{errors.employee}</div>
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input id={`Age${index + 1}`} type="text" placeholder="Age Of Passenger" className="form-input" value={employeeDetails[index]?.age || ''} />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`genderSelect${index + 1}`}
-                                                        type="text"
-                                                        className="form-input text-white-dark"
-                                                        value={employeeDetails[index]?.gender || ''}
-
-                                                        // onChange={handleNumberOfEmployeesChange}
-                                                    />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input id={`genderSelect${index + 1}`} className="form-input text-white-dark" value={employeeDetails[index]?.id_proof_type || ''} readOnly />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="flex sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`idCardNumber${index + 1}`}
-                                                        type="text"
-                                                        placeholder="ID Card Number"
-                                                        className="form-textarea"
-                                                        value={employeeDetails[index]?.id_proof_no || ''}
-                                                    />
-                                                </div>
-                                            )}
-                                        </div>
+                
+                {hasSingleEmployee === 0 && (
+            <>
+                <div>
+                    <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                </div>
+                <br />
+                <div className="grid lg:grid-cols-1 p-2 Add_form">
+                    {[...Array(numberOfEmployees)].map((_, index) => (
+                        <div key={index} className="flex sm:flex-row flex-col center">
+                            <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 sm:ltr:mr-2 rtl:ml-2">
+                                Employee {index + 1}
+                                <span>*</span>
+                            </label>
+                            <div className="grid lg:grid-cols-6 w-full">
+                                <select
+                                    id={`employee${index + 1}`}
+                                    className="form-select text-white-dark"
+                                    value={employeeDetails[index]?.people_name || ''}
+                                    onChange={(e) => handleEvent(index, e.target.value)}
+                                    required
+                                >
+                                    <option value="">--Select--</option>
+                                    {employee.length > 0 &&
+                                        employee.map((emp) => (
+                                            <option key={emp.people_cid} value={emp.people_name}>
+                                                {emp.people_name} | {emp.people_cid}
+                                            </option>
+                                        ))}
+                                </select>
+                                {employeeDetails[index] && (
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`contact_number${index + 1}`}
+                                            type="text"
+                                            placeholder="Contact Number"
+                                            className="form-input"
+                                            value={employeeDetails[index]?.people_contact || ''}
+                                            onChange={(e) =>
+                                                setEmployeeDetails((prevDetails) => ({
+                                                    ...prevDetails,
+                                                    [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
+                                                }))
+                                            }
+                                        />
+                                      
                                     </div>
-                                ))}
+                                )}
+                                {employeeDetails[index] && (
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`Age${index + 1}`}
+                                            type="text"
+                                            placeholder="Age Of Passenger"
+                                            className="form-input"
+                                            value={employeeDetails[index]?.age || ''}
+                                            onChange={(e) =>
+                                                setEmployeeDetails((prevDetails) => ({
+                                                    ...prevDetails,
+                                                    [index]: { ...prevDetails[index], age: e.target.value } as Employee,
+                                                }))
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {employeeDetails[index] && (
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`gender${index + 1}`}
+                                            type="text"
+                                            placeholder="Gender"
+                                            className="form-input text-white-dark"
+                                            value={employeeDetails[index]?.gender || ''}
+                                            onChange={(e) =>
+                                                setEmployeeDetails((prevDetails) => ({
+                                                    ...prevDetails,
+                                                    [index]: { ...prevDetails[index], gender: e.target.value } as Employee,
+                                                }))
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {employeeDetails[index] && (
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`idProofType${index + 1}`}
+                                            placeholder="ID Proof Type"
+                                            className="form-input text-white-dark"
+                                            value={employeeDetails[index]?.id_proof_type || ''}
+                                            onChange={(e) =>
+                                                setEmployeeDetails((prevDetails) => ({
+                                                    ...prevDetails,
+                                                    [index]: { ...prevDetails[index], id_proof_type: e.target.value } as Employee,
+                                                }))
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {employeeDetails[index] && (
+                                    <div className="flex sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`idCardNumber${index + 1}`}
+                                            type="text"
+                                            placeholder="ID Card Number"
+                                            className="form-textarea"
+                                            value={employeeDetails[index]?.id_proof_no || ''}
+                                            onChange={(e) =>
+                                                setEmployeeDetails((prevDetails) => ({
+                                                    ...prevDetails,
+                                                    [index]: { ...prevDetails[index], id_proof_no: e.target.value } as Employee,
+                                                }))
+                                            }
+                                        />
+                                    </div>
+                                )}
                             </div>
-                         
-                        </>
-                    )}
+                        </div>
+                    ))}
                 </div>
-
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
-                            Apply For Approval And Book
-                        </button>
+                <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+            </>
+        )}
+                        </div>
+                {has_auth_level && (
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
+                        <div className="ltr:ml-auto rtl:mr-auto">
+                            <button type="button" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                                Apply For Approval And Book
+                            </button>
+                        </div>
                     </div>
-                </div>
+                )}
+                {has_auth_level2 && (
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
+                        <div className="ltr:ml-auto rtl:mr-auto">
+                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                )}
             </form>
         </div>
     );

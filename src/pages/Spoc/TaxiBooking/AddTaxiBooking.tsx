@@ -1232,7 +1232,7 @@ const AddTaxiBookings = () => {
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
-                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit2)}>
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit)}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
