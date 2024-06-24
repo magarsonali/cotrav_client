@@ -911,10 +911,9 @@ const Hotel = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
-                                >
+                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                             >
                                     Hotel Bookings
                                 </button>
                             )}
@@ -922,10 +921,9 @@ const Hotel = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
-                                >
+                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                            >
                                     Hotel Invoice
                                 </button>
                             )}
@@ -938,9 +936,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
                                                 Active Bookings: UnAssigned
                                             </button>
                                         )}
@@ -948,9 +946,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
                                                 Active Bookings: Assigned
                                             </button>
                                         )}
@@ -958,9 +956,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
                                                 Archived Bookings
                                             </button>
                                         )}
@@ -968,10 +966,10 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
-                                                Canncelled / Rejected Bookings
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
+                                                Cancelled / Rejected Bookings
                                             </button>
                                         )}
                                     </Tab>
@@ -1227,9 +1225,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                        >
                                                 Unbilled | Pending SPOC Approval
                                             </button>
                                         )}
@@ -1237,9 +1235,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
                                                 Unbilled | Pending Admin Approval
                                             </button>
                                         )}
@@ -1247,9 +1245,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                        >
                                                 Unbilled | Cleared For Billing
                                             </button>
                                         )}
@@ -1257,9 +1255,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                         >
                                                 Pending | Under Correaction / Comments
                                             </button>
                                         )}
@@ -1267,9 +1265,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                        >
                                                 Billed|Unpaid
                                             </button>
                                         )}
@@ -1277,9 +1275,9 @@ const Hotel = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                            >
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                               >
                                                 Billed|Paid
                                             </button>
                                         )}

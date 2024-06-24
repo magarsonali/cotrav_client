@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import IconDownload from '../../components/Icon/IconDownload';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import { CSVLink } from 'react-csv';
 
 interface RowData {
     [key: string]: string;
@@ -42,6 +43,7 @@ const Rate = () => {
     const access_token = localStorage.getItem('access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const [download , setDownload] =useState([]);
     useEffect(() => {
         loderData();
     }, []);
@@ -103,7 +105,7 @@ const Rate = () => {
                 const data = responseData.response.Rates;
                 // console.log(data);
                 const bookings = data;
-
+                setDownload(bookings)
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
@@ -179,7 +181,7 @@ const Rate = () => {
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
                                 <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">
-                                    <button className="btn btn-success"><IconDownload/>Download</button>
+                                <CSVLink data={download} filename="TaxiBookingReport" className='btn btn-success'><IconDownload/>&nbsp;&nbsp;Download Rates</CSVLink>
                                     <button className="btn btn-success">Fare T&C</button>
                                     <button className="btn btn-success">Signed Fare Docs</button>
                                 </div>

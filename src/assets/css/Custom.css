@@ -246,3 +246,9 @@ label{
 .text-lg{
     font-size: 20px !important;
 }
+.gap{
+    gap:3px !important;
+}
+.error{
+    font-size: 10px !important;
+}

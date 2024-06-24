@@ -59,7 +59,7 @@ const Bus = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`${API_BASE_URL}/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -93,7 +93,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -175,7 +175,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -256,7 +256,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -339,7 +339,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

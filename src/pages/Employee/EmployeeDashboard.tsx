@@ -53,7 +53,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -81,7 +81,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -195,7 +195,7 @@ const fetchData1 = async () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
         
-            const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+            const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -283,7 +283,7 @@ const fetchData1 = async () => {
             formData.append('access_token', access_token);
             
 
-            const response = await fetch('http://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+            const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',

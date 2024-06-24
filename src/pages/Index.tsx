@@ -107,8 +107,8 @@ const LoginWithOTP = () => {
 
             // console.log(responseData);
 
-            if (data.success == '0') {
-                setError('Enter The Correct Credentials');
+            if (data.error) {
+                setError(data.error);
             } else {
                 const responseData = data.response.admin;
 
@@ -142,8 +142,8 @@ const LoginWithOTP = () => {
             const responseData = await response.json();
 
             // console.log(Data);
-            if (responseData.success == '0') {
-                setError('Enter The Correct Credentials ');
+            if (responseData.error) {
+                setError(responseData.error);
             } else {
                 const Data = responseData.response.user;
 
@@ -182,8 +182,8 @@ const LoginWithOTP = () => {
             const responseData = await response.json();
             console.log(responseData);
             // console.log(userRole);
-            if (responseData.success == '0') {
-                setError('Email id incorrect');
+            if (responseData.error) {
+                setError(responseData.error);
             }
             if (response.ok) {
              
@@ -215,8 +215,8 @@ const LoginWithOTP = () => {
             const responseData = await response.json();
             // console.log(responseData);
             // /console.log(userRole);
-            if (responseData.success == '0') {
-                setError('Email id incorrect');
+            if (responseData.error) {
+                setError(responseData.error);
             } else {
                 // window.location.href = "/approval2_dashboard";
                 
@@ -405,6 +405,7 @@ const LoginWithOTP = () => {
                                 <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                     Login
                                 </button>
+                                {error && <div className="text-red-500 text-xs">{error}</div>}
                             </form>
                             <div className="relative my-7 text-center md:mb-9">
                                 <span className="absolute inset-x-0 top-1/2 h-px w-full -translate-y-1/2 bg-white-light dark:bg-white-dark"></span>
@@ -449,12 +450,7 @@ const LoginWithOTP = () => {
                                         </Link>
                                     </li>
                                 </ul>
-                                <div className="text-center dark:text-white p-6">
-                                    Don't have an account ?&nbsp;
-                                    <Link to="/auth/boxed-signup" className="uppercase text-primary underline transition hover:text-black dark:hover:text-white">
-                                        SIGN UP
-                                    </Link>
-                                </div>
+                                
                             </div>
                         </div>
                     </div>

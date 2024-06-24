@@ -60,7 +60,7 @@ const loderData = async () => {
 
             formData.append('type', type);
         
-            const response = await fetch(`${API_BASE_URL}/hotels/getAllEmployeeHotelBookings`, {
+            const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -94,7 +94,7 @@ const fetchData = async () => {
         formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`${API_BASE_URL}/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
     'Content-Type': 'application/x-www-form-urlencoded',
@@ -184,7 +184,7 @@ const fetchData1 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`${API_BASE_URL}/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',
@@ -273,7 +273,7 @@ const fetchData2 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`${API_BASE_URL}/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',
@@ -360,7 +360,7 @@ const fetchData3 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`${API_BASE_URL}/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',

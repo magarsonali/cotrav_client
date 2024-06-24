@@ -325,7 +325,6 @@ function Taxi() {
                 const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
                setOne(bookings);
 
-
                 if (Array.isArray(archivedbookings)) {
                     setArchivedRecords(archivedbookings);
                     setArchivedRecordsData(archivedbookings.slice(0, pageSize));
@@ -427,7 +426,7 @@ function Taxi() {
             }
             else{
                 setError('');
-        console.log(InputValues.bookingtype);
+        // console.log(InputValues.bookingtype);
             let filteredBookings = one.filter((booking: { booking_date: string }) => {
                 let bookingDate = new Date(booking.booking_date);
                 return bookingDate >= fromDate && bookingDate <= toDate;
@@ -463,7 +462,7 @@ function Taxi() {
 
         }
     }
-        console.log(DownloadData);
+        // console.log(DownloadData);
         
        
     };
