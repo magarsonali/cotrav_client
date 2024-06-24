@@ -288,7 +288,7 @@ const AddTaxiBookings = () => {
 
     const onSubmit = async () => {
         // event.preventDefault();
-        console.log('hello');
+        // console.log('hello');
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
@@ -401,8 +401,8 @@ const AddTaxiBookings = () => {
         }
     };
 
-    const handleSubmit2 = async (e:any) => {
-        e.preventDefault();
+    const onSubmit2 = async () => {
+        // e.preventDefault();
 
         try {
             if (hasSingleEmployee === 0) {
@@ -889,7 +889,7 @@ const AddTaxiBookings = () => {
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
-                            <form className="space-y-0.5 p-5 " onSubmit={onSubmit}>
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit)} >
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -897,9 +897,10 @@ const AddTaxiBookings = () => {
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
-                                                id="ctnSelect1"
+                                                id="pickupCity"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.pickupCity}
+                                                //  {...register('pickupCity', { required: '  required' })}
                                                 onChange={(e) => handle('pickupCity', e.target.value)}
                                                 // onBlur={() => handleInputBlur('pickupCity')}
                                                 // onChange={(e)=> handle}
@@ -913,6 +914,8 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
+                                              {errors.pickupCity && <p>{String(errors.pickupCity.message)}</p>}
+
                                         </div>
                                     </div>
 
@@ -969,7 +972,7 @@ const AddTaxiBookings = () => {
                                                 onInput={(e) => handle}
                                                 required
                                             >
-                                                <option>--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {taxiType.length > 0 &&
                                                     taxiType.map((Taxi) => (
                                                         <option key={Taxi.id} value={Taxi.id}>
@@ -1031,6 +1034,7 @@ const AddTaxiBookings = () => {
                                                 value={packages.length > 0 ? packages[0].package_name : ''}
                                                 onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
                                                 // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                required
                                             />
                                             {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
                                         </div>
@@ -1047,7 +1051,7 @@ const AddTaxiBookings = () => {
                                                 // onBlur={() => handleInputBlur('selectedPackage')}
                                                 required
                                             >
-                                                <option>--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {packages.map((pkg) => (
                                                     <option key={pkg.id} value={pkg.id}>
                                                         {pkg.package_name}
@@ -1210,7 +1214,7 @@ const AddTaxiBookings = () => {
                                 {has_auth_level && (
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto">
-                                            <button type="button" className="btn btn-primary mr-2" >
+                                            <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -1219,7 +1223,7 @@ const AddTaxiBookings = () => {
                                 {has_auth_level2 && (
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto">
-                                            <button type="submit" className="btn btn-primary mr-2" >
+                                            <button type="submit" className="btn btn-primary mr-2"  >
                                                 Book Now
                                             </button>
                                         </div>
@@ -1228,7 +1232,7 @@ const AddTaxiBookings = () => {
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
-                            <form className="space-y-0.5 p-5 ">
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit2)}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1243,7 +1247,7 @@ const AddTaxiBookings = () => {
                                                 // onBlur={() => handleInputBlur('pickupCity2')}
                                                 required
                                             >
-                                                <option value="">Select a city</option>
+                                                <option value=''>Select a city</option>
                                                 {cities.length > 0 &&
                                                     cities.map((city) => (
                                                         <option key={city.id} value={city.id}>
@@ -1267,6 +1271,7 @@ const AddTaxiBookings = () => {
                                                 // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
                                                 // country="country:in|country:ca"
                                                 onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
+                                                required
                                             />
 
                                             {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
@@ -1287,6 +1292,7 @@ const AddTaxiBookings = () => {
                                                 // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('dropLocation', e.target.value)}
                                                 // country="country:in|country:ca"
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
+                                                required
                                             />
                                             {/* <div className="error test2 text-danger">{errors.dropLocation}</div> */}
                                         </div>
@@ -1304,6 +1310,7 @@ const AddTaxiBookings = () => {
                                                 value={inputValues.pickupDateTime2}
                                                 onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('pickupDateTime2')}
+                                                required
                                             />
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime2}</div> */}
                                         </div>
@@ -1323,6 +1330,7 @@ const AddTaxiBookings = () => {
                                                 value={inputValues.numberOfDays2}
                                                 onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('numberOfDays2')}
+                                                required
                                             />
                                             {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
                                         </div>
@@ -1341,7 +1349,7 @@ const AddTaxiBookings = () => {
                                                 onInput={(e) => handle}
                                                 required
                                             >
-                                                <option value="">--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {taxiType.length > 0 &&
                                                     taxiType.map((Taxi) => (
                                                         <option key={Taxi.id} value={Taxi.id}>
@@ -1367,7 +1375,7 @@ const AddTaxiBookings = () => {
                                                 required
                                             >
 
-                                                <option>--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {packages2.map((Package2) => (
                                                     <option key={Package2.id} value={Package2.id}>
                                                         {Package2.package_name}
@@ -1389,7 +1397,7 @@ const AddTaxiBookings = () => {
                                                 // onBlur={() => handleInputBlur('assessment_code2')}
                                                 required
                                             >
-                                                <option value="">--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {code.length > 0 &&
                                                     code.map((Assessment) => (
                                                         <option key={Assessment.id} value={Assessment.assessment_code}>
@@ -1414,7 +1422,7 @@ const AddTaxiBookings = () => {
                                                 // onBlur={() => handleInputBlur('assessment_city2')}
                                                 required
                                             >
-                                                <option>--Select--</option>
+                                                <option value=''>--Select--</option>
                                                 {asseCity.length > 0 &&
                                                     asseCity.map((Assessment_city) => (
                                                         <option key={Assessment_city.id} value={Assessment_city.name}>
@@ -1437,6 +1445,7 @@ const AddTaxiBookings = () => {
                                                 value={inputValues.bookingReason2}
                                                 onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
+                                                required
                                             />
                                         </div>
                                     </div>
@@ -1455,7 +1464,7 @@ const AddTaxiBookings = () => {
                                                     onChange={(e) => handleNumberOfEmployeesChange2(e.target.value)}
                                                     required
                                                 >
-                                                    <option>--select--</option>
+                                                    <option value=''>--select--</option>
                                                     {employeeOptions2.map((option) => (
                                                         <option key={option} value={option}>
                                                             {option}
@@ -1521,7 +1530,7 @@ const AddTaxiBookings = () => {
                                 {has_auth_level && (
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto">
-                                            <button type="button" className="btn btn-primary mr-2" onClick={handleSubmit2}>
+                                            <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -1530,7 +1539,7 @@ const AddTaxiBookings = () => {
                                 {has_auth_level2 && (
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto">
-                                            <button type="submit" className="btn btn-primary mr-2" onSubmit={handleSubmit2}>
+                                            <button type="submit" className="btn btn-primary mr-2">
                                                 Book Now
                                             </button>
                                         </div>

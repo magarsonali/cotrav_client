@@ -321,7 +321,7 @@ const AddBusBookings: React.FC = ()=> {
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
-                    formData.append('contact_1"', '');
+                    formData.append('employee_contact_1"', '');
                     formData.append('age_1', '');
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
@@ -796,8 +796,8 @@ const AddBusBookings: React.FC = ()=> {
                 </div>
 
                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <button type="submit" className="btn btn-primary mr-2" >
+                    <div className="center">
+                        <button type="submit" className="btn btn-primary mr-2 " >
                             Apply For Approval And Book
                         </button>
                     </div>
