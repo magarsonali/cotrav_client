@@ -37,7 +37,7 @@ interface Assessment_city {
     name: string;
 }
 interface Employee {
-    id:string;
+    id: string;
     people_name: string;
     people_cid: string;
     people_contact: string;
@@ -61,6 +61,8 @@ const AddBusBookings = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // console.log(group_id);
 
     const createHandleSelect = (field: 'pickupLocation' | 'dropLocation') => (place: PlaceResult, ref: RefObject<HTMLInputElement>) => {
@@ -81,7 +83,6 @@ const AddBusBookings = () => {
     // Function to handle change in the number of employees dropdown
     const handleNumberOfEmployeesChange = (e: any) => {
         setNumberOfEmployees(parseInt(e));
-    
     };
     // console.log(numberOfEmployees);
     const [inputValues, setInputValues] = useState({
@@ -103,7 +104,7 @@ const AddBusBookings = () => {
         boarding: '',
         assessment_city: '',
         assessment_code: '',
-        people_contact:'',
+        people_contact: '',
     });
 
     const [errors, setErrors] = useState({
@@ -277,13 +278,10 @@ const AddBusBookings = () => {
                             text: 'You have successfully submitted the form!',
                             padding: '2em',
                             customClass: 'sweet-alerts',
-
-                            }).then((result) => {
-
-                                if (result.isConfirmed) {
-
-                                   navigate('/SPOC/BUS');
-                                }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                navigate('/SPOC/BUS');
+                            }
                         });
                     } else {
                         // Handle other response status codes if needed
@@ -637,7 +635,7 @@ const AddBusBookings = () => {
                                     className="form-select text-white-dark"
                                     // value={inputValues.numberOfEmployees}
                                     // onBlur={() => handleInputBlur('suggestedPackage')}
-                                    onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
+                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
                                     <option>--select--</option>
@@ -652,7 +650,8 @@ const AddBusBookings = () => {
                         </div>
                     </div>
                 )}
-                <hr></hr><br></br>
+                <hr></hr>
+                <br></br>
                 <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center mb-2">EMPLOYEE DETAILS</h5>}</div>
                 <div>
                     {hasSingleEmployee === 0 && (
@@ -681,9 +680,13 @@ const AddBusBookings = () => {
                                                         type="text"
                                                         placeholder="Contact Number"
                                                         className="form-input"
-                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                         value={employeeDetails[index]?.people_contact || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                     <div className="error test2 text-danger">{errors.employee}</div>
                                                 </div>
@@ -696,7 +699,12 @@ const AddBusBookings = () => {
                                                         placeholder="Age Of Passenger"
                                                         className="form-input"
                                                         value={employeeDetails[index]?.age || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], age: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                 </div>
                                             )}
@@ -704,18 +712,33 @@ const AddBusBookings = () => {
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <input
                                                         id={`genderSelect${index + 1}`}
-                                                        type='text'
+                                                        type="text"
                                                         className="form-input text-white-dark"
                                                         value={employeeDetails[index]?.gender || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], gender: e.target.value } as Employee,
+                                                            }))
+                                                        }
+
                                                         // onChange={handleNumberOfEmployeesChange}
-                                                
                                                     />
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                    <input id={`genderSelect${index + 1}`} className="form-input text-white-dark" value={employeeDetails[index]?.id_proof_type || ''} readOnly />
+                                                    <input
+                                                        id={`genderSelect${index + 1}`}
+                                                        className="form-input text-white-dark"
+                                                        value={employeeDetails[index]?.id_proof_type || ''}
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], id_proof_type: e.target.value } as Employee,
+                                                            }))
+                                                        }
+                                                    />
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
@@ -726,7 +749,12 @@ const AddBusBookings = () => {
                                                         placeholder="ID Card Number"
                                                         className="form-textarea"
                                                         value={employeeDetails[index]?.id_proof_no || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], id_proof_no: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                 </div>
                                             )}
@@ -739,13 +767,24 @@ const AddBusBookings = () => {
                     )}
                 </div>
 
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
-                            Apply For Approval And Book
-                        </button>
+                {has_auth_level && (
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
+                        <div className="ltr:ml-auto rtl:mr-auto">
+                            <button type="button" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                                Apply For Approval And Book
+                            </button>
+                        </div>
                     </div>
-                </div>
+                )}
+                {has_auth_level2 && (
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
+                        <div className="ltr:ml-auto rtl:mr-auto">
+                            <button type="submit" className="btn btn-primary mr-2" onSubmit={handleSubmit}>
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                )}
             </form>
         </div>
     );

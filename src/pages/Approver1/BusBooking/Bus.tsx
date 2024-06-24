@@ -920,133 +920,166 @@ const loderData = async () => {
 
   //canncel Booking
   const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-  const handleCancel = async(rowData: RowData) =>{
-      try{
-              if(access_token){
-                  const id = rowData.id;
-                  const formData = new URLSearchParams();
-                  formData.append('access_token', access_token);
-                  formData.append('booking_id', id);
-                  // Fetch data from API
-  
-                  const response = await fetch(`${API_BASE_URL}/bus/rejectAuthoneBusBooking`, {
-                      method: 'POST',
-                      headers: {
-                          'Content-Type': 'application/x-www-form-urlencoded',
-                      },
-                      body: formData.toString(),
-                  });
-  
-                  if (!response.ok) {
-                      throw new Error('Network response was not ok');
-                  }
-  
-                     // Update cancelledIds state with the cancelled booking id
-          setCancelledIds(prevIds => [...prevIds, id]);
+  const handleCancel = async (rowData: RowData) => {
+    try {
+       
+        if (access_token) {
+            const id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
 
-              }
-              const renderCancelButton = (rowData: RowData) => {
-                  const id = rowData.id;
-          
-                  // Check if the booking is already cancelled or if cancellation request is successful
-                  const isCancelled = cancelledIds.includes(id);
-          
-                  return (
-                      <button className="btn btn-danger" onClick={() => handleCancel(rowData)} disabled={isCancelled}>
-                          {isCancelled ? 'Cancelled' : 'Cancel Booking'}
-                      </button>
-                  );
-              };
+            // Show confirmation dialog
+            const confirmation = await Swal.fire({
+                title: 'Confirm Cancellation',
+                text: 'Are you sure you want to cancel this booking?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, cancel it!'
+            });
 
-      }catch (error){
-          console.log(error);
+            if (confirmation.isConfirmed) {
+                // Proceed with cancellation
+                const response = await fetch(`${API_BASE_URL}/bus/rejectAuthoneBusBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-      }
-  }
+                const data = await response.json();
+                if (response.ok) {
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Cancelled',
+                        text: 'The booking has been successfully cancelled.',
+                        icon: 'success',
+                    });
+
+                    // Update UI to reflect cancellation
+                    setCancelledIds(prevIds => [...prevIds, id]);
+                } else {
+                    // Handle error or display error message
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Failed to cancel booking. Please try again later.',
+                        icon: 'error',
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while processing your request. Please try again later.',
+            icon: 'error',
+        });
+    }
+};
+
   //Accept Bookings
   const [acceptIds, setAcceptIds] = useState<string[]>([]);
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
   
   // Function to handle acceptance request
   const handleAccept = async (rowData: RowData) => {
-      try {
-         
-          if (access_token) {
-              const id = rowData.id;
-              const formData = new URLSearchParams();
-              formData.append('access_token', access_token);
-              formData.append('booking_id', id);
-
-              // Show confirmation dialog
-              const confirmation = await Swal.fire({
-                  title: 'Confirm Acceptance',
-                  text: 'Are you sure you want to accept this booking?',
-                  icon: 'warning',
-                  showCancelButton: true,
-                  confirmButtonColor: '#3085d6',
-                  cancelButtonColor: '#d33',
-                  confirmButtonText: 'Yes, accept it!'
-              });
-
-              if (confirmation.isConfirmed) {
-                  // Proceed with acceptance
-                  const response = await fetch(`${API_BASE_URL}/bus/acceptAuthoneBusBooking`, {
-                      method: 'POST',
-                      headers: {
-                          'Content-Type': 'application/x-www-form-urlencoded',
-                      },
-                      body: formData.toString(),
-                  });
-
-                  if (response.ok) {
-                      // Display success message
-                      Swal.fire({
-                          title: 'Booking Accepted',
-                          text: 'The booking has been successfully accepted.',
-                          icon: 'success',
-                      });
-
-                      // Update UI to reflect acceptance
-                      setAcceptIds(prevIds => [...prevIds, id]);
-                  } else {
-                      // Handle error or display error message
-                      Swal.fire({
-                          title: 'Error',
-                          text: 'Failed to accept booking. Please try again later.',
-                          icon: 'error',
-                      });
-                  }
-              }
-          }
-      } catch (error) {
-          console.error('Error accepting booking:', error);
-          // Handle error, e.g., display a generic error message
-          Swal.fire({
-              title: 'Error',
-              text: 'An error occurred while processing your request. Please try again later.',
-              icon: 'error',
+    try {
+      if (access_token) {
+        const id = rowData.id;
+        const formData = new URLSearchParams();
+        formData.append('access_token', access_token);
+        formData.append('booking_id', id);
+  
+        // Show confirmation dialog
+        const confirmation = await Swal.fire({
+          title: 'Confirm Acceptance',
+          text: 'Are you sure you want to accept this booking?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, accept it!',
+        });
+  
+        if (confirmation.isConfirmed) {
+          // Immediately show "Accepted"
+          setAcceptIds((prevIds) => [...prevIds, id]);
+  
+          // Proceed with acceptance
+          const response = await fetch(`${API_BASE_URL}/bus/acceptAuthoneBusBooking`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData.toString(),
           });
+  
+          if (response.ok) {
+            // Display success message
+         
+  
+            // Set a timeout to transition from "Accepted" to hidden after 2 seconds
+            setTimeout(() => {
+              setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
+              setHiddenIds((prevIds) => {
+                const newHiddenIds = [...prevIds, id];
+                localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
+                return newHiddenIds;
+              });
+            }, 2000);
+          } else {
+            // Handle error or display error message
+            Swal.fire({
+              title: 'Error',
+              text: 'Failed to accept booking. Please try again later.',
+              icon: 'error',
+            });
+          }
+        }
       }
+    } catch (error) {
+      console.error('Error accepting booking:', error);
+      // Handle error, e.g., display a generic error message
+      Swal.fire({
+        title: 'Error',
+        text: 'An error occurred while processing your request. Please try again later.',
+        icon: 'error',
+      });
+    }
   };
-
+  
   // Function to render accept button with proper status
   const renderAcceptButton = (rowData: RowData) => {
-      const id = rowData.id;
-
-      // Check if the booking is already accepted or if acceptance request is successful
-      const isAccepted = acceptIds.includes(id);
-
-      return (
-          <>
-              {isAccepted ? (
-                  <p style={{ color: 'green' }}>Accepted</p>
-              ) : (
-                  <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                      Accept Booking
-                  </button>
-              )}
-          </>
-      );
+    const id = rowData.id;
+    const isAccepted = acceptIds.includes(id);
+    const isHidden = hiddenIds.includes(id);
+  
+    if (isHidden) {
+      return null; // Render nothing if ID is in hiddenIds
+    }
+  
+    return (
+      isAccepted ? (
+        <p style={{ color: 'green' }}>Accepted</p>
+      ) : (
+        <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+          Accept 
+        </button>
+      )
+    );
   };
+  useEffect(() => {
+    // Retrieve hidden IDs from local storage on initial load
+    const storedHiddenIds = localStorage.getItem('hiddenIds');
+    if (storedHiddenIds) {
+      setHiddenIds(JSON.parse(storedHiddenIds));
+    }
+  }, []);  
 
 //DOWNLOAD BOOKING DETAILS
 const [fromDate, setFromDate] = useState([]);
@@ -1142,30 +1175,30 @@ const Download = () => {
         <div className="panel">
             {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
             <Tab.Group>
-                <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
-                    <Tab as={Fragment}>
-                        {({ selected }) => (
-                            <button
-                                className={`${
-                                    selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
-                            >
-                                Bus Bookings
-                            </button>
-                        )}
-                    </Tab>
-                    <Tab as={Fragment}>
-                        {({ selected }) => (
-                            <button
-                                className={`${
-                                    selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
-                            >
-                                Bus Invoice
-                            </button>
-                        )}
-                    </Tab>
-                </Tab.List>
+            <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`${
+                                            selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                    >
+                                        Bus Bookings
+                                    </button>
+                                )}
+                            </Tab>
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`${
+                                            selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                    >
+                                        Bus Invoice
+                                    </button>
+                                )}
+                            </Tab>
+                        </Tab.List>
                 <Tab.Panels>
                     <Tab.Panel>
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
@@ -1213,62 +1246,51 @@ const Download = () => {
                                             </div>
                                             {error && <p className=" ltr:ml-auto rtl:mr-auto error display" style={{ color: 'red' }}>{error}</p>}
                         <Tab.Group>
-                            <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Active Bookings: UnAssigned
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Active Bookings: Assigned
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Archived Bookings
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Cancelled / Rejected Bookings
-                                        </button>
-                                    )}
-                                </Tab>
-                            </Tab.List>
+                        <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Active Bookings: UnAssigned
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Active Bookings: Assigned
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
+                                                >
+                                                    Archived Bookings
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Canncelled / Rejected Bookings
+                                                </button>
+                                            )}
+                                        </Tab>
+                                    </Tab.List>
                             <Tab.Panels>
                                 <Tab.Panel>
-                                    {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                <option>--By--</option>
-                                                <option>Booking Date</option>
-                                                <option>Service Date</option>
-                                            </select>
-                                            <button className="btn btn-success">Download Booking Reports</button>
-                                        </div>
-                                    </div> */}
+                                   
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -1292,24 +1314,8 @@ const Download = () => {
                                                     accessor: 'actions',
                                                     title: 'Accept Booking',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => {
-                                                        const id = rowData.id;
-                                                        const isAccepted = acceptIds.includes(id);
+                                                    render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
-                                                        return (
-                                                            isAccepted ? (
-                                                                <p style={{color:'green'}}>
-                                                                    Accepted
-                                                                </p>
-                                                                
-                                                            ) : (
-                                                                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                                                                    Accept
-                                                                </button>
-                                                            )
-                                                        );
-                                                        
-                                                    }
                                                 },
                                                 {
                                                     accessor: 'actions',
@@ -1359,18 +1365,7 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                <option>--By--</option>
-                                                <option>Booking Date</option>
-                                                <option>Service Date</option>
-                                            </select>
-                                            <button className="btn btn-success">Download Booking Reports</button>
-                                        </div>
-                                    </div> */}
+                                   
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search1} onChange={(e) => setSearch1(e.target.value)} />
@@ -1413,18 +1408,7 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                <option>--By--</option>
-                                                <option>Booking Date</option>
-                                                <option>Service Date</option>
-                                            </select>
-                                            <button className="btn btn-success">Download Booking Reports</button>
-                                        </div>
-                                    </div> */}
+                                   
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search2} onChange={(e) => setSearch2(e.target.value)} />
@@ -1469,18 +1453,7 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <input id="horizontalCode_desc" type="date" className="form-input w-auto" />
-                                            <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                <option>--By--</option>
-                                                <option>Booking Date</option>
-                                                <option>Service Date</option>
-                                            </select>
-                                            <button className="btn btn-success">Download Booking Reports</button>
-                                        </div>
-                                    </div> */}
+                                    
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search3} onChange={(e) => setSearch3(e.target.value)} />
@@ -1529,68 +1502,68 @@ const Download = () => {
                     </Tab.Panel>
                     <Tab.Panel>
                         <Tab.Group>
-                            <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Unbilled | Pending SPOC Approval
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Unbilled | Pending Admin Approval
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Unbilled | Cleared For Billing
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Pending | Under Correaction / Comments
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Billed|Unpaid
-                                        </button>
-                                    )}
-                                </Tab>
-                                <Tab as={Fragment}>
-                                    {({ selected }) => (
-                                        <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
-                                        >
-                                            Billed|Paid
-                                        </button>
-                                    )}
-                                </Tab>
-                            </Tab.List>
+                        <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Unbilled | Pending SPOC Approval
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Unbilled | Pending Admin Approval
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Unbilled | Cleared For Billing
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Pending | Under Correaction / Comments
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Billed|Unpaid
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
+                                                    Billed|Paid
+                                                </button>
+                                            )}
+                                        </Tab>
+                                    </Tab.List>
                             <Tab.Panels>
                                 <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">

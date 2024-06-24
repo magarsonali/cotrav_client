@@ -10,6 +10,7 @@ import IconLoader from '../../../components/Icon/IconLoader';
 
 import { CSVLink } from 'react-csv';
 import { API_BASE_URL } from '../../API';
+import Swal from 'sweetalert2';
 
 interface InputState {
     fromdate: string;
@@ -113,31 +114,7 @@ function Taxi() {
         }
     };
 
-    // const handleAcceptBooking = () => {
-    //     // Make API call to accept booking
-    //     // Example using fetch API
-    //     fetch('your-api-endpoint', {
-    //         method: 'POST',
-    //         body: JSON.stringify({
-    //             // Include any data needed for the booking acceptance
-    //         }),
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //         },
-    //     })
-    //         .then((response) => {
-    //             if (response.ok) {
-    //                 setShowSuccessModal(true);
-    //             } else {
-    //                 setShowErrorModal(true);
-    //             }
-    //         })
-    //         .catch((error) => {
-    //             console.error('Error accepting booking:', error);
-    //             setShowErrorModal(true);
-    //         });
-    // };
-
+    
     //UNASSIGNED
     useEffect(() => {
         // Fetch data from API
@@ -1009,96 +986,169 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
         // Navigate to home page with data
         navigate(`/Approver_2/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
     };
-     //canncel Booking
-     const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-     const handleCancel = async(rowData: RowData) =>{
-         try{
-                 if(access_token){
-                     const id = rowData.id;
-                     const formData = new URLSearchParams();
-                     formData.append('access_token', access_token);
-                     formData.append('booking_id', id);
-                     // Fetch data from API
-     
-                     const response = await fetch(`${API_BASE_URL}/approver2/rejectTaxiBooking`, {
-                         method: 'POST',
-                         headers: {
-                             'Content-Type': 'application/x-www-form-urlencoded',
-                         },
-                         body: formData.toString(),
-                     });
-     
-                     if (!response.ok) {
-                         throw new Error('Network response was not ok');
-                     }
-     
-                        // Update cancelledIds state with the cancelled booking id
-             setCancelledIds(prevIds => [...prevIds, id]);
+ //canncel Booking
+ const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+ const handleCancel = async (rowData: RowData) => {
+    try {
+       
+        if (access_token) {
+            const id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
+
+            // Show confirmation dialog
+            const confirmation = await Swal.fire({
+                title: 'Confirm Cancellation',
+                text: 'Are you sure you want to cancel this booking?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, cancel it!'
+            });
+
+            if (confirmation.isConfirmed) {
+                // Proceed with cancellation
+                const response = await fetch(`${API_BASE_URL}/approver2/rejectTaxiBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Cancelled',
+                        text: 'The booking has been successfully cancelled.',
+                        icon: 'success',
+                    });
+
+                    // Update UI to reflect cancellation
+                    setCancelledIds(prevIds => [...prevIds, id]);
+                } else {
+                    // Handle error or display error message
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Failed to cancel booking. Please try again later.',
+                        icon: 'error',
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while processing your request. Please try again later.',
+            icon: 'error',
+        });
+    }
+};
+
+ //Accept Bookings
+ const [acceptIds, setAcceptIds] = useState<string[]>([]);
+ const [hiddenIds, setHiddenIds] = useState<string[]>([]);
  
-                 }
-                 const renderCancelButton = (rowData: RowData) => {
-                     const id = rowData.id;
-             
-                     // Check if the booking is already cancelled or if cancellation request is successful
-                     const isCancelled = cancelledIds.includes(id);
-             
-                     return (
-                         <button className="btn btn-danger" onClick={() => handleCancel(rowData)} disabled={isCancelled}>
-                             {isCancelled ? 'Cancelled' : 'Cancel Booking'}
-                         </button>
-                     );
-                 };
+ // Function to handle acceptance request
+ const handleAccept = async (rowData: RowData) => {
+   try {
+     if (access_token) {
+       const id = rowData.id;
+       const formData = new URLSearchParams();
+       formData.append('access_token', access_token);
+       formData.append('booking_id', id);
  
-         }catch (error){
-             console.log(error);
+       // Show confirmation dialog
+       const confirmation = await Swal.fire({
+         title: 'Confirm Acceptance',
+         text: 'Are you sure you want to accept this booking?',
+         icon: 'warning',
+         showCancelButton: true,
+         confirmButtonColor: '#3085d6',
+         cancelButtonColor: '#d33',
+         confirmButtonText: 'Yes, accept it!',
+       });
  
+       if (confirmation.isConfirmed) {
+         // Immediately show "Accepted"
+         setAcceptIds((prevIds) => [...prevIds, id]);
+ 
+         // Proceed with acceptance
+         const response = await fetch(`${API_BASE_URL}/approver2/acceptTaxiBooking`, {
+           method: 'POST',
+           headers: {
+             'Content-Type': 'application/x-www-form-urlencoded',
+           },
+           body: formData.toString(),
+         });
+ 
+         if (response.ok) {
+           // Display success message
+        
+ 
+           // Set a timeout to transition from "Accepted" to hidden after 2 seconds
+           setTimeout(() => {
+             setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
+             setHiddenIds((prevIds) => {
+               const newHiddenIds = [...prevIds, id];
+               localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
+               return newHiddenIds;
+             });
+           }, 2000);
+         } else {
+           // Handle error or display error message
+           Swal.fire({
+             title: 'Error',
+             text: 'Failed to accept booking. Please try again later.',
+             icon: 'error',
+           });
          }
+       }
      }
-     //Accept Bookings
-     const [acceptIds, setAcceptIds] = useState<string[]>([]);
-     const handleAccept = async(rowData: RowData) =>{
-         try{
-                 if(access_token){
-                     const id = rowData.id;
-                     const formData = new URLSearchParams();
-                     formData.append('access_token', access_token);
-                     formData.append('booking_id', id);
-                     // Fetch data from API
-     
-                     const response = await fetch(`${API_BASE_URL}/approver2/acceptTaxiBooking`, {
-                         method: 'POST',
-                         headers: {
-                             'Content-Type': 'application/x-www-form-urlencoded',
-                         },
-                         body: formData.toString(),
-                     });
-     
-                     if (!response.ok) {
-                         throw new Error('Network response was not ok');
-                     }
-     
-                        // Update AcceptIds state with the cancelled booking id
-                        setAcceptIds(prevIds => [...prevIds, id]);
+   } catch (error) {
+     console.error('Error accepting booking:', error);
+     // Handle error, e.g., display a generic error message
+     Swal.fire({
+       title: 'Error',
+       text: 'An error occurred while processing your request. Please try again later.',
+       icon: 'error',
+     });
+   }
+ };
  
-                 }
-                 const renderAcceptButton = (rowData: RowData) => {
-                     const id = rowData.id;
-             
-                     // Check if the booking is already cancelled or if cancellation request is successful
-                     const isAccepted = acceptIds.includes(id);
-             
-                     return (
-                         <button className="btn btn-success" onClick={() => handleAccept(rowData)} disabled={isAccepted}>
-                             {isAccepted ? 'Accept' : 'Accept Booking'}
-                         </button>
-                     );
-                 };
+ // Function to render accept button with proper status
+ const renderAcceptButton = (rowData: RowData) => {
+   const id = rowData.id;
+   const isAccepted = acceptIds.includes(id);
+   const isHidden = hiddenIds.includes(id);
  
-         }catch (error){
-             console.log(error);
+   if (isHidden) {
+     return null; // Render nothing if ID is in hiddenIds
+   }
  
-         }
-     }
+   return (
+     isAccepted ? (
+       <p style={{ color: 'green' }}>Accepted</p>
+     ) : (
+       <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+         Accept
+       </button>
+     )
+   );
+ };
+ useEffect(() => {
+   // Retrieve hidden IDs from local storage on initial load
+   const storedHiddenIds = localStorage.getItem('hiddenIds');
+   if (storedHiddenIds) {
+     setHiddenIds(JSON.parse(storedHiddenIds));
+   }
+ }, []);  
+
 
 
     return (
@@ -1111,12 +1161,12 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                 <div className="panel">
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <Tab.Group>
-                        <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+                    <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
                                         className={`${
-                                            selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                         } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                     >
                                         Taxi Bookings
@@ -1127,7 +1177,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                 {({ selected }) => (
                                     <button
                                         className={`${
-                                            selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                         } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                     >
                                         Taxi Invoice
@@ -1138,12 +1188,12 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                         <Tab.Panels>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: UnAssigned
                                                 </button>
@@ -1152,8 +1202,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: Assigned
                                                 </button>
@@ -1162,8 +1212,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
                                                 >
                                                     Archived Bookings
                                                 </button>
@@ -1172,10 +1222,10 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Cancelled / Rejected Bookings
+                                                    Canncelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1218,24 +1268,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                             accessor: 'actions',
                                                             title: 'Accept Booking',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => {
-                                                                const id = rowData.id;
-                                                                const isAccepted = acceptIds.includes(id);
+                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         
-                                                                return (
-                                                                    isAccepted ? (
-                                                                        <p style={{color:'green'}}>
-                                                                            Accepted
-                                                                        </p>
-                                                                        
-                                                                    ) : (
-                                                                        <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                                                                            Accept
-                                                                        </button>
-                                                                    )
-                                                                );
-                                                                
-                                                            }
                                                         },
                                                         {
                                                             accessor: 'actions',
@@ -1488,12 +1522,12 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Pending SPOC Approval
                                                 </button>
@@ -1502,8 +1536,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Pending Admin Approval
                                                 </button>
@@ -1512,8 +1546,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Cleared For Billing
                                                 </button>
@@ -1522,8 +1556,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Pending | Under Correaction / Comments
                                                 </button>
@@ -1532,8 +1566,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Billed|Unpaid
                                                 </button>
@@ -1542,8 +1576,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary text-xs`}
+                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Billed|Paid
                                                 </button>
