@@ -6,6 +6,7 @@ import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -37,7 +38,7 @@ interface Assessment_city {
     name: string;
 }
 interface Employee {
-    id:string;
+    id: string;
     people_name: string;
     people_cid: string;
     people_contact: string;
@@ -51,6 +52,7 @@ interface PlaceResult {
 }
 
 const AddBusBookings: React.FC = ()=> {
+    const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(0);
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
@@ -60,6 +62,8 @@ const AddBusBookings: React.FC = ()=> {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // console.log(group_id);
     const { register, handleSubmit, formState: { errors } } = useForm();
     const createHandleSelect = (field: 'pickupLocation' | 'dropLocation') => (place: PlaceResult, ref: RefObject<HTMLInputElement>) => {
@@ -80,7 +84,6 @@ const AddBusBookings: React.FC = ()=> {
     // Function to handle change in the number of employees dropdown
     const handleNumberOfEmployeesChange = (e: any) => {
         setNumberOfEmployees(parseInt(e));
-    
     };
     // console.log(numberOfEmployees);
     const [inputValues, setInputValues] = useState({
@@ -102,7 +105,7 @@ const AddBusBookings: React.FC = ()=> {
         boarding: '',
         assessment_city: '',
         assessment_code: '',
-        people_contact:'',
+        people_contact: '',
     });
     
 
@@ -280,10 +283,8 @@ const AddBusBookings: React.FC = ()=> {
                             customClass: 'sweet-alerts',
 
                             }).then((result) => {
-
                                 if (result.isConfirmed) {
-
-                                    window.location.reload();
+                                    navigate('/Spoc/Bus');
                                 }
                         });
                     } else {
@@ -316,7 +317,7 @@ const AddBusBookings: React.FC = ()=> {
                     formData.append('bus_type_priority_2', inputValues.busPriority_2);
                     formData.append('bus_type_priority_3', inputValues.busPriority_3);
                     formData.append('preferred_bus', inputValues.Preferred);
-                    formData.append('ass_code"', inputValues.assessment_code);
+                    formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
@@ -415,7 +416,7 @@ const AddBusBookings: React.FC = ()=> {
                                 id="busPriority_1" 
                                 className="form-select text-white-dark"
                                 value={inputValues.busPriority_1}
-                                {...register('busPriority_1', { required: ' Select Bus Priority' })}
+                                // {...register('busPriority_1', { required: ' Select Bus Priority' })}
                                 onChange={(e) => handleInputChange('busPriority_1', e.target.value)}
                                 // onBlur={() => handleInputBlur('busPriority_1')}
                                 required
@@ -425,7 +426,7 @@ const AddBusBookings: React.FC = ()=> {
                                 <option>AC Sleeper</option>
                                 <option>NON AC Seater</option>
                                 <option>NON AC Sleeper</option>
-                                {errors.busPriority_1 && <p>{String(errors.busPriority_1.message)}</p>}
+                                
                             </select>
                             
                         </div>
@@ -462,7 +463,7 @@ const AddBusBookings: React.FC = ()=> {
                                 id="busPriority_2"
                                 className="form-select text-white-dark"
                                 value={inputValues.busPriority_2}
-                                {...register('busPriority_2', { required: 'Select Bus Priority' })}
+                                // {...register('busPriority_2', { required: 'Select Bus Priority' })}
                                 onChange={(e) => handleInputChange('busPriority_2', e.target.value)}
                                 // onBlur={() => handleInputBlur('busPriority_2')}
                                 required
@@ -505,7 +506,7 @@ const AddBusBookings: React.FC = ()=> {
                                 id="ctnSelect3"
                                 className="form-select text-white-dark"
                                 value={inputValues.busPriority_3}
-                                {...register('ctnSelect3', { required: ' Select Bus Priority' })}
+                                // {...register('ctnSelect3', { required: ' Select Bus Priority' })}
                                 onChange={(e) => handleInputChange('busPriority_3', e.target.value)}
                                 // onBlur={() => handleInputBlur('busPriority_3')}
                                 required
@@ -569,7 +570,7 @@ const AddBusBookings: React.FC = ()=> {
                                 id="assessment_city"
                                 className={`form-select text-white-dark ${errors.assessment_city ? 'border-red-500' : ''}`}
                                 value={inputValues.assessment_city}
-                                {...register('assessment_city', { required: true })}
+                                // {...register('assessment_city', { required: true })}
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_city')}
                                 required
@@ -596,7 +597,7 @@ const AddBusBookings: React.FC = ()=> {
                                 placeholder="Boarding Point"
                                 className="form-input"
                                 value={inputValues.boarding}
-                                {...register('boarding', { required: '  required' })}
+                                // {...register('boarding', { required: '  required' })}
                                 onChange={(e) => handleInputChange('boarding', e.target.value)}
                                 // onBlur={() => handleInputBlur('boarding')}
                                 required
@@ -615,7 +616,7 @@ const AddBusBookings: React.FC = ()=> {
                                 id="assessment_code"
                                 className="form-select text-white-dark"
                                 value={inputValues.assessment_code}
-                                {...register('assessment_code', { required: '  required' })}
+                                // {...register('assessment_code', { required: '  required' })}
                                 onChange={(e) => handleInputChange('assessment_code', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_code')}
                                 required
@@ -642,7 +643,7 @@ const AddBusBookings: React.FC = ()=> {
                                 placeholder="Reason/Comment For Booking"
                                 className="form-textarea"
                                 value={inputValues.bookingReason}
-                                {...register('bookingReason', { required: ' is required' })}
+                                // {...register('bookingReason', { required: ' is required' })}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                                 required
@@ -663,7 +664,7 @@ const AddBusBookings: React.FC = ()=> {
                                     className="form-select text-white-dark"
                                     // value={inputValues.numberOfEmployees}
                                     // onBlur={() => handleInputBlur('suggestedPackage')}
-                                    onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
+                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
                                     <option value=''>--select--</option>
@@ -678,7 +679,8 @@ const AddBusBookings: React.FC = ()=> {
                         </div>
                     </div>
                 )}
-                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>}</div>
+                <hr></hr><br></br>
+                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center mb-2">EMPLOYEE DETAILS</h5>}</div>
                 <div>
                     {hasSingleEmployee === 0 && (
                         <>
@@ -706,9 +708,13 @@ const AddBusBookings: React.FC = ()=> {
                                                         type="text"
                                                         placeholder="Contact Number"
                                                         className="form-input"
-                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                         value={employeeDetails[index]?.people_contact || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                       {errors.employee && <p>{String(errors.employee.message)}</p>}
                                                 </div>
@@ -721,7 +727,12 @@ const AddBusBookings: React.FC = ()=> {
                                                         placeholder="Age Of Passenger"
                                                         className="form-input"
                                                         value={employeeDetails[index]?.age || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], age: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                 </div>
                                             )}
@@ -729,18 +740,33 @@ const AddBusBookings: React.FC = ()=> {
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <input
                                                         id={`genderSelect${index + 1}`}
-                                                        type='text'
+                                                        type="text"
                                                         className="form-input text-white-dark"
                                                         value={employeeDetails[index]?.gender || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], gender: e.target.value } as Employee,
+                                                            }))
+                                                        }
+
                                                         // onChange={handleNumberOfEmployeesChange}
-                                                
                                                     />
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                    <input id={`genderSelect${index + 1}`} className="form-input text-white-dark" value={employeeDetails[index]?.id_proof_type || ''} readOnly />
+                                                    <input
+                                                        id={`genderSelect${index + 1}`}
+                                                        className="form-input text-white-dark"
+                                                        value={employeeDetails[index]?.id_proof_type || ''}
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], id_proof_type: e.target.value } as Employee,
+                                                            }))
+                                                        }
+                                                    />
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
@@ -751,7 +777,12 @@ const AddBusBookings: React.FC = ()=> {
                                                         placeholder="ID Card Number"
                                                         className="form-textarea"
                                                         value={employeeDetails[index]?.id_proof_no || ''}
-                                                        
+                                                        onChange={(e) =>
+                                                            setEmployeeDetails((prevDetails) => ({
+                                                                ...prevDetails,
+                                                                [index]: { ...prevDetails[index], id_proof_no: e.target.value } as Employee,
+                                                            }))
+                                                        }
                                                     />
                                                 </div>
                                             )}

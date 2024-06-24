@@ -11,6 +11,7 @@ import { API_BASE_URL } from '../../API';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { CSVLink } from 'react-csv';
 import { saveAs } from 'file-saver';
+import Swal from 'sweetalert2';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -974,49 +975,89 @@ const Download = () => {
 
     //canncel Booking
     const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-    const handleCancel = async(rowData: RowData) =>{
-        try{
-                if(access_token){
-                    const id = rowData.id;
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('booking_id', id);
-                    // Fetch data from API
-    
-                    const response = await fetch(`${API_BASE_URL}/taxis/rejectSpocBooking`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
+   // Function to handle cancellation request
+const handleCancel = async (rowData: RowData) => {
+    try {
+       
+        if (access_token) {
+            const id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
+
+            // Show confirmation dialog
+            const confirmation = await Swal.fire({
+                title: 'Confirm Cancellation',
+                text: 'Are you sure you want to cancel this booking?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, cancel it!'
+            });
+
+            if (confirmation.isConfirmed) {
+                // Proceed with cancellation
+                const response = await fetch(`${API_BASE_URL}/taxis/rejectSpocBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Cancelled',
+                        text: 'The booking has been successfully cancelled.',
+                        icon: 'success',
                     });
-    
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-    
-                       // Update cancelledIds state with the cancelled booking id
-            setCancelledIds(prevIds => [...prevIds, id]);
 
+                    // Update UI to reflect cancellation
+                    setCancelledIds(prevIds => [...prevIds, id]);
+                } else {
+                    // Handle error or display error message
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Failed to cancel booking. Please try again later.',
+                        icon: 'error',
+                    });
                 }
-                const renderCancelButton = (rowData: RowData) => {
-                    const id = rowData.id;
-            
-                    // Check if the booking is already cancelled or if cancellation request is successful
-                    const isCancelled = cancelledIds.includes(id);
-            
-                    return (
-                        <button className="btn btn-danger" onClick={() => handleCancel(rowData)} disabled={isCancelled}>
-                            {isCancelled ? 'Cancelled' : 'Cancel Booking'}
-                        </button>
-                    );
-                };
-
-        }catch (error){
-            console.log(error);
-
+            }
         }
+    } catch (error) {
+        console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while processing your request. Please try again later.',
+            icon: 'error',
+        });
     }
+};
+
+// Function to render cancel button with proper status
+const renderCancelButton = (rowData: RowData) => {
+    const id = rowData.id;
+
+    // Check if the booking is already cancelled or if cancellation request is successful
+    const isCancelled = cancelledIds.includes(id);
+
+    return (
+        <>
+            {isCancelled ? (
+                <p style={{ color: 'red' }}>Cancelled</p>
+            ) : (
+                <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                    Cancel Booking
+                </button>
+            )}
+        </>
+    );
+};
+
     return (
         <div>
             {loading ? ( // Display loader if loading state is true

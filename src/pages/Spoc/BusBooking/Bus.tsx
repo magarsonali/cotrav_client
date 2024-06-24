@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
+import Swal from 'sweetalert2';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -866,50 +867,91 @@ const Bus = () => {
     };
  //canncel Booking
  const [cancelledIds, setCancelledIds] = useState<string[]>([]);
- const handleCancel = async(rowData: RowData) =>{
-     try{
-             if(access_token){
-                 const id = rowData.id;
-                 const formData = new URLSearchParams();
-                 formData.append('access_token', access_token);
-                 formData.append('booking_id', id);
-                 // Fetch data from API
-//                  console.log(access_token);
-//  console.log(id);
-                 const response = await fetch(`${API_BASE_URL}/bus/rejectSpocBusBooking`, {
-                     method: 'POST',
-                     headers: {
-                         'Content-Type': 'application/x-www-form-urlencoded',
-                     },
-                     body: formData.toString(),
-                 });
  
-                 if (!response.ok) {
-                     throw new Error('Network response was not ok');
-                 }
- 
-                    // Update cancelledIds state with the cancelled booking id
-         setCancelledIds(prevIds => [...prevIds, id]);
 
-             }
-             const renderCancelButton = (rowData: RowData) => {
-                 const id = rowData.id;
-         
-                 // Check if the booking is already cancelled or if cancellation request is successful
-                 const isCancelled = cancelledIds.includes(id);
-         
-                 return (
-                     <button className="btn btn-danger" onClick={() => handleCancel(rowData)} disabled={isCancelled}>
-                         {isCancelled ? 'Cancelled' : 'Cancel Booking'}
-                     </button>
-                 );
-             };
+// Function to handle cancellation request
+const handleCancel = async (rowData: RowData) => {
+    try {
+       
+        if (access_token) {
+            const id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
 
-     }catch (error){
-         console.log(error);
+            // Show confirmation dialog
+            const confirmation = await Swal.fire({
+                title: 'Confirm Cancellation',
+                text: 'Are you sure you want to cancel this booking?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, cancel it!'
+            });
 
-     }
- }
+            if (confirmation.isConfirmed) {
+                // Proceed with cancellation
+                const response = await fetch(`${API_BASE_URL}/bus/rejectSpocBusBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Cancelled',
+                        text: 'The booking has been successfully cancelled.',
+                        icon: 'success',
+                    });
+
+                    // Update UI to reflect cancellation
+                    setCancelledIds(prevIds => [...prevIds, id]);
+                } else {
+                    // Handle error or display error message
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Failed to cancel booking. Please try again later.',
+                        icon: 'error',
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while processing your request. Please try again later.',
+            icon: 'error',
+        });
+    }
+};
+
+// Function to render cancel button with proper status
+const renderCancelButton = (rowData: RowData) => {
+    const id = rowData.id;
+
+    // Check if the booking is already cancelled or if cancellation request is successful
+    const isCancelled = cancelledIds.includes(id);
+
+    return (
+        <>
+            {isCancelled ? (
+                <p style={{ color: 'red' }}>Cancelled</p>
+            ) : (
+                <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                    Cancel Booking
+                </button>
+            )}
+        </>
+    );
+};
+
 
     return (
         <div>
@@ -1072,19 +1114,7 @@ const Bus = () => {
                                         </div>
                                     </Tab.Panel>
                                     <Tab.Panel>
-                                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <h5 className="font-semibold text-lg dark:text-white-light">Active Assigned Taxi Booking</h5>
-                                            <input id="horizontalCode_desc" type="date" className="form-input" />
-                                            <input id="horizontalCode_desc" type="date" className="form-input" />
-                                            <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                <option>--By--</option>
-                                                <option>Booking Date</option>
-                                                <option>Service Date</option>
-                                            </select>
-                                            <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                            </div>
-                                        </div> */}
+                                       
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             {/* <h5 className="font-semibold text-lg dark:text-white-light">Archived Taxi Booking</h5> */}
                                             <div className="ltr:ml-auto rtl:mr-auto">

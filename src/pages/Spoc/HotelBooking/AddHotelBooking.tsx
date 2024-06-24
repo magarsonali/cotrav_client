@@ -5,6 +5,9 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 interface InputState {
+    From_city:string;
+    Room_type1:string;
+    Room_type2:string;
     pickupLocation: string;
     pickupDateTime: string;
     taxiType: string;
@@ -34,6 +37,7 @@ interface Assessment_city {
     name: string;
 }
 interface Employee {
+    id: string;
     people_name: string;
     people_cid: string;
     people_contact: string;
@@ -49,12 +53,11 @@ interface City {
     place_id: string;
 }
 
-
-
 const AddHotelBookings = () => {
-    const [numberOfEmployees, setNumberOfEmployees] = useState(1);
+    const [numberOfEmployees, setNumberOfEmployees] = useState(0);
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
+    const admin_id_1 = localStorage.getItem('admin_id')=='1';
     const subgroup_id = localStorage.getItem('subgroup_id');
     const group_id = localStorage.getItem('group_id');
     const user_type = localStorage.getItem('userRole');
@@ -62,24 +65,22 @@ const AddHotelBookings = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
-    const [selectedEmployee, setSelectedEmployee] = useState(null);
-    // console.log(group_id);
 
-    
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
-    // Function to handle change in the number of employees dropdown
 
-    // Function to handle change in the number of employees dropdown
     const handleNumberOfEmployeesChange = (e: any) => {
-        setNumberOfEmployees(parseInt(e.target.value));
+        setNumberOfEmployees(parseInt(e));
     };
-    const [inputValues, setInputValues] = useState({
+    const [inputValues, setInputValues] = useState<InputState>({
         Location: '',
+        From_city:'',
+        Room_type1:'',
+        Room_type2:'',
         pickupLocation: '',
         pickupDateTime: '',
         taxiType: '',
@@ -125,36 +126,41 @@ const AddHotelBookings = () => {
             [fieldName]: value,
         }));
     };
+    const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
     // Function to handle input field change
-    const handleInputChange = (field: string, value: string) => {
-        setInputValues((prevValues) => ({
-          ...prevValues,
-          [field]: value,
-        }));
-      };
-    
-      const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
-        console.log('Selected place:', place);
+    const handleInputChange = (fieldName: string, value: string) => {
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+        if (fieldName === 'room_occupancy') {
+            if (value === '1') {
+                setEmployeeOptions([1]);
+            } else {
+                setEmployeeOptions([1, 2]);
+            }
+        }
+    };
+
+    const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
+        // console.log('Selected place:', place);
         let city = '';
         const addressComponents = place.address_components;
-    
+
         if (addressComponents) {
-          for (let i = 0; i < addressComponents.length; i++) {
-            if (addressComponents[i].types.includes('locality')) {
-              city = addressComponents[i].long_name;
-              break;
+            for (let i = 0; i < addressComponents.length; i++) {
+                if (addressComponents[i].types.includes('locality')) {
+                    city = addressComponents[i].long_name;
+                    break;
+                }
             }
-          }
         }
-    
+
         console.log('Extracted city:', city);
-    
+
         setInputValues((prevValues) => ({
-          ...prevValues,
-          [field]: place.formatted_address || '',
-          nearby_location: place.formatted_address || '',
+            ...prevValues,
+            [field]: place.formatted_address || '',
+            nearby_location: place.formatted_address || '',
         }));
-      };
+    };
     // Function to handle input field blur
     const handleInputBlur = (fieldName: keyof InputState) => {
         if (!inputValues[fieldName].trim()) {
@@ -281,68 +287,63 @@ const AddHotelBookings = () => {
                     formData.append('dep_datetime', inputValues.check_out);
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    // formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', inputValues.nearby_location);
                     formData.append('to_city', inputValues.Location);
-                   
+                    formData.append('no_of_seats', numberOfEmployees.toString());
+
                     Object.keys(employeeDetails).forEach((index) => {
                         const empIndex = parseInt(index, 10) + 1;
                         const emp = employeeDetails[empIndex - 1];
                         if (emp) {
-                            formData.append(`employee_id_${empIndex}`, emp.people_cid);
+                            formData.append(`employee_id_${empIndex}`, emp.id);
+                            formData.append(`employee_name_${empIndex}`, emp.people_name);
+                            formData.append(`employee_contact_${empIndex}`, emp.people_contact);
                             formData.append(`age_${empIndex}`, emp.age);
-                            formData.append(`gender${empIndex}`, emp.gender);
-                            formData.append(`id_proof_type${empIndex}`, emp.id_proof_type);
-                            formData.append(`id_proof_no${empIndex}`, emp.id_proof_no);
+                            formData.append(`gender_${empIndex}`, emp.gender);
+                            formData.append(`id_proof_type_${empIndex}`, emp.id_proof_type);
+                            formData.append(`id_proof_no_${empIndex}`, emp.id_proof_no);
                         }
                     });
-                    
-                        
-                      
 
-                        // console.log(inputValues.pickupDateTime);
+                    // console.log(inputValues.pickupDateTime);
 
-                        const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
+                    const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    if (response.ok) {
+                        // If the API call is successful, display the success message
+                        Swal.fire({
+                            title: 'Coporate.taxivaxi.com Says ',
+                            text: 'You have successfully submitted the form!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload();
+                            }
                         });
-
-                        const data = await response.json();
-                        if (response.ok) {
-                            // If the API call is successful, display the success message
-                            Swal.fire({
-                                title: 'Coporate.taxivaxi.com Says ',
-                                text: 'You have successfully submitted the form!',
-                                padding: '2em',
-                                customClass: 'sweet-alerts',
-                            }).then((result) => {
-                                if (result.isConfirmed) {
-                                    window.location.reload();
-                                }
-                            });
-                        } else {
-                            // Handle other response status codes if needed
-                            // For example, display an error message
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Oops...',
-                                text: 'Something went wrong!',
-                                padding: '2em',
-                                customClass: 'sweet-alerts',
-                            });
-                        }
-                        //   console.log(data);
-                    
+                    } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                    //   console.log(data);
                 }
             }
-            if (hasSingleEmployee === 1) {
+           else if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    // console.log(access_token);
-                    // const token ='f1f3402b6adbcf051f458ade9733abbd';
-
-                    // const user_type  ='userRole';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('admin_id', admin_id);
@@ -404,7 +405,7 @@ const AddHotelBookings = () => {
             console.error('Error adding booking:', error);
         }
     };
-    console.log(inputValues.room_occupancy);
+    // console.log(inputValues.room_occupancy);
     useEffect(() => {
         fetchEmployee();
     }, []);
@@ -479,6 +480,28 @@ const AddHotelBookings = () => {
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="room_occupancy" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Room Occupancy<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <select
+                                id="room_occupancy"
+                                className="form-select text-white-dark"
+                                value={inputValues.room_occupancy}
+                                onChange={(e) => handleInputChange('room_occupancy', e.target.value)}
+                                onBlur={() => handleInputBlur('room_occupancy')}
+                                required
+                            >
+                                <option>--select--</option>
+                                <option value="1">Single</option>
+                                <option value="2">Double</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                    <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Check-in Datetime<span>*</span>
                         </label>
@@ -493,77 +516,6 @@ const AddHotelBookings = () => {
                             />
                         </div>
                     </div>
-                </div>
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Check-Out DateTime<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="preferredBus"
-                                type="datetime-local"
-                                placeholder="Preferred Bus (If Any)"
-                                className="form-input"
-                                value={inputValues.check_out}
-                                onChange={(e) => handleInputChange('check_out', e.target.value)}
-                                onBlur={() => handleInputBlur('check_out')}
-                            />
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Room Occupancy<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.room_occupancy}
-                                onChange={(e) => handleInputChange('room_occupancy', e.target.value)}
-                                required
-                            >
-                                <option>--select--</option>
-                                <option>Single</option>
-                                <option>Double</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Nearby Location<span>*</span>
-                        </label>
-                         <div className="sm:flex-row flex-col center w-full">
-          <ReactGoogleAutocomplete
-            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-            language="en"
-            className="form-input"
-            // componentRestrictions={{ country: ['in', 'ca'] }}
-            onPlaceSelected={(place) => handleSelect('nearby_location', place)}
-          />
-        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Assessmet Code<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleInputChange('assessment_code', e.target.value)} required>
-                                <option value="">--Select--</option>
-                                {code.length > 0 &&
-                                    code.map((Assessment) => (
-                                        <option key={Assessment.id} value={Assessment.assessment_code}>
-                                            {Assessment.assessment_code} {Assessment.code_desc}
-                                        </option>
-                                    ))}
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Assessment City<span>*</span>
@@ -586,6 +538,57 @@ const AddHotelBookings = () => {
                             </select>
                         </div>
                     </div>
+                </div>
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Check-Out DateTime<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <input
+                                id="preferredBus"
+                                type="datetime-local"
+                                placeholder="Preferred Bus (If Any)"
+                                className="form-input"
+                                value={inputValues.check_out}
+                                onChange={(e) => handleInputChange('check_out', e.target.value)}
+                                onBlur={() => handleInputBlur('check_out')}
+                            />
+                        </div>
+                    </div>
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Assessmet Code<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleInputChange('assessment_code', e.target.value)} required>
+                                <option value="">--Select--</option>
+                                {code.length > 0 &&
+                                    code.map((Assessment) => (
+                                        <option key={Assessment.id} value={Assessment.assessment_code}>
+                                            {Assessment.assessment_code} {Assessment.code_desc}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Nearby Location<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <ReactGoogleAutocomplete
+                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                language="en"
+                                className="form-input"
+                                // componentRestrictions={{ country: ['in', 'ca'] }}
+                                onPlaceSelected={(place) => handleSelect('nearby_location', place)}
+                            />
+                        </div>
+                    </div>
 
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -603,30 +606,91 @@ const AddHotelBookings = () => {
                             />
                         </div>
                     </div>
-                    {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col center ">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Number Of Employee<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="ctnSelect1"
-                                    className="form-select text-white-dark"
-                                    value={inputValues.numberOfEmployees}
-                                    // onBlur={() => handleInputBlur('suggestedPackage')}
-                                    onChange={handleNumberOfEmployeesChange}
-                                    required
-                                >
-                                    <option>--Select--</option>
-                                    <option>1</option>
-                                    <option>2</option>
-                                </select>
-                            </div>
-                        </div>
-                    )}
                 </div>
-                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>}</div>
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            From City<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <input
+                                id="checking"
+                                type="datetime-local"
+                                className="form-input"
+                                value={inputValues.From_city}
+                                onChange={(e) => handleInputChange('From_city', e.target.value)}
+                                onBlur={() => handleInputBlur('From_city')}
+                            />
+                        </div>
+                    </div>
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Room Type 1<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
 
+                                onChange={(e) => handleInputChange('Room_type1', e.target.value)}
+                                onBlur={() => handleInputBlur('Room_type1')}
+                                required
+                            >
+                                <option>--select--</option>
+                                <option value="1">Bucket 0</option>
+                                <option value="2">Bucket 1</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                
+                        {hasSingleEmployee === 0 && inputValues.room_occupancy && (
+                            <div className="flex sm:flex-row flex-col center">
+                                <label htmlFor="numberOfEmployees" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    Number Of Employee<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <select
+                                        id="numberOfEmployees"
+                                        className="form-select text-white-dark"
+                                        value={inputValues.numberOfEmployees || ''}
+                                        onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
+                                        required
+                                    >
+                                        <option>--select--</option>
+                                        {employeeOptions.map((option) => (
+                                            <option key={option} value={option}>
+                                                {option}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            </div>
+                        )}
+                         <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Room Type 2<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                onChange={(e) => handleInputChange('Room_type2', e.target.value)}
+                                onBlur={() => handleInputBlur('Room_type2')}
+                                required
+                            >
+                                <option>--select--</option>
+                                <option value="1">Bucket 0</option>
+                                <option value="2">Bucket 1</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <hr></hr>
+                <br></br>
+                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center mb-2">EMPLOYEE DETAILS</h5>}</div>
                 <div>
                     {hasSingleEmployee === 0 && (
                         <>
@@ -654,33 +718,26 @@ const AddHotelBookings = () => {
                                                         type="text"
                                                         placeholder="Contact Number"
                                                         className="form-input"
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                         value={employeeDetails[index]?.people_contact || ''}
-                                                        readOnly
                                                     />
                                                     <div className="error test2 text-danger">{errors.employee}</div>
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`Age${index + 1}`}
-                                                        type="text"
-                                                        placeholder="Age Of Passenger"
-                                                        className="form-input"
-                                                        value={employeeDetails[index]?.age || ''}
-                                                        readOnly
-                                                    />
+                                                    <input id={`Age${index + 1}`} type="text" placeholder="Age Of Passenger" className="form-input" value={employeeDetails[index]?.age || ''} />
                                                 </div>
                                             )}
                                             {employeeDetails[index] && (
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <input
                                                         id={`genderSelect${index + 1}`}
+                                                        type="text"
                                                         className="form-input text-white-dark"
                                                         value={employeeDetails[index]?.gender || ''}
-                                                        readOnly
-                                                        onChange={handleNumberOfEmployeesChange}
-                                                        required
+
+                                                        // onChange={handleNumberOfEmployeesChange}
                                                     />
                                                 </div>
                                             )}
@@ -697,7 +754,6 @@ const AddHotelBookings = () => {
                                                         placeholder="ID Card Number"
                                                         className="form-textarea"
                                                         value={employeeDetails[index]?.id_proof_no || ''}
-                                                        readOnly
                                                     />
                                                 </div>
                                             )}
@@ -705,7 +761,7 @@ const AddHotelBookings = () => {
                                     </div>
                                 ))}
                             </div>
-                            <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                         
                         </>
                     )}
                 </div>

@@ -18,7 +18,7 @@ const LoginWithOTP = () => {
 
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
-        console.log(e);
+        // /console.log(e);
         localStorage.setItem('userRole', e);
     };
     const handleLogin = async (event: any) => {

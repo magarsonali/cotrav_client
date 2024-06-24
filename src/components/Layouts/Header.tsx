@@ -53,7 +53,7 @@ const Header: React.FC = () => {
     const location = useLocation();
 
     const userRole = localStorage.getItem('userRole');
-    console.log(userRole);
+    // console.log(userRole);
     const userName = localStorage.getItem('userName');
     const userEmail = localStorage.getItem('userEmail');
 
@@ -86,9 +86,9 @@ const Header: React.FC = () => {
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-2.5 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
-                        <Link to="/" className="main-logo flex items-center shrink-0">
+                       
                             <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="assets/images/taxivaxi_logo.svg" alt="logo" />
-                        </Link>
+                       
                         <button
                             type="button"
                             className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"

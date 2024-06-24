@@ -222,10 +222,10 @@ const ActveUnassignBustDetail = () => {
                                                                 {passenger.id_proof_type}|{passenger.id_proof_no}
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5">Seat Number</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
-                                                        </tr>
+                                                        </tr> */}
                                                     </React.Fragment>
                                                 ))}
                                             </tbody>
