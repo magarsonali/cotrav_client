@@ -259,8 +259,17 @@ const AddBusBookings = () => {
                             formData.append(`id_proof_no_${empIndex}`, emp.id_proof_no);
                         }
                     });
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
 
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -269,15 +278,17 @@ const AddBusBookings = () => {
                         },
                         body: formData.toString(),
                     });
+                    
 
                     const data = await response.json();
                     if (response.ok) {
                         // If the API call is successful, display the success message
+                        // Display success message
                         Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
+                            title: 'Booking Cancelled',
+                            text: 'The booking has been successfully cancelled.',
+                            icon: 'success',
+    
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/SPOC/BUS');
@@ -322,6 +333,15 @@ const AddBusBookings = () => {
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -331,8 +351,35 @@ const AddBusBookings = () => {
                         body: formData.toString(),
                     });
 
+                   
                     const data = await response.json();
+                    if (response.ok) {
+                        // If the API call is successful, display the success message
+                        // Display success message
+                        Swal.fire({
+                            title: 'Booking Cancelled',
+                            text: 'The booking has been successfully cancelled.',
+                            icon: 'success',
+    
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                navigate('/SPOC/BUS');
+                            }
+                        });
+                    } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                    //   console.log(data);
                 }
+                
             }
         } catch (error) {
             console.error('Error adding booking:', error);
@@ -779,7 +826,7 @@ const AddBusBookings = () => {
                 {has_auth_level2 && (
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                         <div className="ltr:ml-auto rtl:mr-auto">
-                            <button type="submit" className="btn btn-primary mr-2" onSubmit={handleSubmit}>
+                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
                                 Book Now
                             </button>
                         </div>
