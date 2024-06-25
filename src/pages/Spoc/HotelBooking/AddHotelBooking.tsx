@@ -5,6 +5,8 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { useForm , SubmitHandler} from 'react-hook-form';
+
 interface InputState {
     From_city:string;
     Room_type1:string;
@@ -71,6 +73,7 @@ const AddHotelBookings = () => {
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+    const { register, handleSubmit, formState: { errors } } = useForm();
 
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -104,26 +107,26 @@ const AddHotelBookings = () => {
         card: '',
     });
 
-    const [errors, setErrors] = useState({
-        Location: '',
-        pickupLocation: '',
-        pickupDateTime: '',
-        taxiType: '',
-        Preferred: '',
-        bookingReason: '',
-        numberOfEmployees: '',
-        employee: '',
-        nearby_location: '',
-        numberOfDays: '',
-        check_in: '',
-        check_out: '',
-        pickupTo: '',
-        room_occupancy: '',
-        boarding: '',
-        assessment_code: '',
-        assessment_city: '',
-        card: '',
-    });
+    // const [errors, setErrors] = useState({
+    //     Location: '',
+    //     pickupLocation: '',
+    //     pickupDateTime: '',
+    //     taxiType: '',
+    //     Preferred: '',
+    //     bookingReason: '',
+    //     numberOfEmployees: '',
+    //     employee: '',
+    //     nearby_location: '',
+    //     numberOfDays: '',
+    //     check_in: '',
+    //     check_out: '',
+    //     pickupTo: '',
+    //     room_occupancy: '',
+    //     boarding: '',
+    //     assessment_code: '',
+    //     assessment_city: '',
+    //     card: '',
+    // });
     const handle = (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
@@ -166,19 +169,19 @@ const AddHotelBookings = () => {
         }));
     };
     // Function to handle input field blur
-    const handleInputBlur = (fieldName: keyof InputState) => {
-        if (!inputValues[fieldName].trim()) {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: 'Please Put Something Here',
-            }));
-        } else {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '', // Clear error message if field is not empty
-            }));
-        }
-    };
+    // const handleInputBlur = (fieldName: keyof InputState) => {
+    //     if (!inputValues[fieldName].trim()) {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: 'Please Put Something Here',
+    //         }));
+    //     } else {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: '', // Clear error message if field is not empty
+    //         }));
+    //     }
+    // };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -269,8 +272,8 @@ const AddHotelBookings = () => {
         }
     };
 
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+    const OnSubmit = async () => {
+        // e.preventDefault();
 
         try {
             if (hasSingleEmployee === 0) {
@@ -545,7 +548,7 @@ const AddHotelBookings = () => {
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
 
-            <form className="space-y-2 p-5 center ">
+            <form className="space-y-2 p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -556,12 +559,12 @@ const AddHotelBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handle('Location', e.target.value)}
-                                onBlur={() => handleInputBlur('Location')}
+                                // onBlur={() => handleInputBlur('Location')}
                                 // onChange={(e)=> handle}
                                 value={inputValues.Location}
                                 required
                             >
-                                <option value="">Select a city</option>
+                                <option value=''>Select a city</option>
                                 {cities.length > 0 &&
                                     cities.map((city) => (
                                         <option key={city.id} value={city.name}>
@@ -581,10 +584,10 @@ const AddHotelBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.room_occupancy}
                                 onChange={(e) => handleInputChange('room_occupancy', e.target.value)}
-                                onBlur={() => handleInputBlur('room_occupancy')}
+                                // onBlur={() => handleInputBlur('room_occupancy')}
                                 required
                             >
-                                <option>--select--</option>
+                                <option value=''>--select--</option>
                                 <option value="1">Single</option>
                                 <option value="2">Double</option>
                             </select>
@@ -604,7 +607,8 @@ const AddHotelBookings = () => {
                                 className="form-input"
                                 value={inputValues.check_in}
                                 onChange={(e) => handleInputChange('check_in', e.target.value)}
-                                onBlur={() => handleInputBlur('check_in')}
+                                // onBlur={() => handleInputBlur('check_in')}
+                                required
                             />
                         </div>
                     </div>
@@ -617,10 +621,10 @@ const AddHotelBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                onBlur={() => handleInputBlur('assessment_city')}
+                                // onBlur={() => handleInputBlur('assessment_city')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 {asseCity.length > 0 &&
                                     asseCity.map((Assessment_city) => (
                                         <option key={Assessment_city.id} value={Assessment_city.name}>
@@ -644,7 +648,8 @@ const AddHotelBookings = () => {
                                 className="form-input"
                                 value={inputValues.check_out}
                                 onChange={(e) => handleInputChange('check_out', e.target.value)}
-                                onBlur={() => handleInputBlur('check_out')}
+                                // onBlur={() => handleInputBlur('check_out')}
+                                required
                             />
                         </div>
                     </div>
@@ -654,7 +659,7 @@ const AddHotelBookings = () => {
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleInputChange('assessment_code', e.target.value)} required>
-                                <option value="">--Select--</option>
+                                <option value=''>--Select--</option>
                                 {code.length > 0 &&
                                     code.map((Assessment) => (
                                         <option key={Assessment.id} value={Assessment.assessment_code}>
@@ -678,6 +683,7 @@ const AddHotelBookings = () => {
                                 className="form-input"
                                 // componentRestrictions={{ country: ['in', 'ca'] }}
                                 onPlaceSelected={(place) => handleSelect('nearby_location', place)}
+                                required
                             />
                         </div>
                     </div>
@@ -694,7 +700,8 @@ const AddHotelBookings = () => {
                                 className="form-textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                onBlur={() => handleInputBlur('bookingReason')}
+                                // onBlur={() => handleInputBlur('bookingReason')}
+                                required
                             />
                         </div>
                     </div>
@@ -710,12 +717,12 @@ const AddHotelBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handle('From_city', e.target.value)}
-                                onBlur={() => handleInputBlur('From_city')}
+                                // onBlur={() => handleInputBlur('From_city')}
                                 // onChange={(e)=> handle}
                                 value={inputValues.From_city}
                                 required
                             >
-                                <option value="">Select a city</option>
+                                <option value=''>Select a city</option>
                                 {cities.length > 0 &&
                                     cities.map((city) => (
                                         <option key={city.id} value={city.name}>
@@ -735,10 +742,10 @@ const AddHotelBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.Room_type1}
                                 onChange={(e) => handleInputChange('Room_type1', e.target.value)}
-                                onBlur={() => handleInputBlur('Room_type1')}
+                                // onBlur={() => handleInputBlur('Room_type1')}
                                 required
                             >
-                                <option>--select--</option>
+                                <option value=''>--select--</option>
                                 <option value="1">Bucket 0</option>
                                 <option value="2">Bucket 1</option>
                             </select>
@@ -761,7 +768,7 @@ const AddHotelBookings = () => {
                                         onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                         required
                                     >
-                                        <option>--select--</option>
+                                        <option value=''>--select--</option>
                                         {employeeOptions.map((option) => (
                                             <option key={option} value={option}>
                                                 {option}
@@ -782,10 +789,10 @@ const AddHotelBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.Room_type1}
                                 onChange={(e) => handleInputChange('Room_type2', e.target.value)}
-                                onBlur={() => handleInputBlur('Room_type2')}
+                                // onBlur={() => handleInputBlur('Room_type2')}
                                 required
                             >
-                                <option>--select--</option>
+                                <option value=''>--select--</option>
                                 <option value="1">Bucket 0</option>
                                 <option value="2">Bucket 1</option>
                             </select>
@@ -842,6 +849,7 @@ const AddHotelBookings = () => {
                                                     [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
                                                 }))
                                             }
+                                            required
                                         />
                                       
                                     </div>
@@ -922,18 +930,18 @@ const AddHotelBookings = () => {
         )}
                         </div>
                 {has_auth_level && (
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                        <div className="ltr:ml-auto rtl:mr-auto">
-                            <button type="button" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                    <div className="flex justify-center mb-5 gap-20 mt-6">
+                        <div >
+                            <button type="submit" className="btn btn-primary mr-2" >
                                 Apply For Approval And Book
                             </button>
                         </div>
                     </div>
                 )}
                 {has_auth_level2 && (
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                        <div className="ltr:ml-auto rtl:mr-auto">
-                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                    <div className="flex justify-center">
+                        <div>
+                            <button type="submit" className="btn btn-primary mr-2" >
                                 Book Now
                             </button>
                         </div>

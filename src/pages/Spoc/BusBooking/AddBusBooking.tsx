@@ -795,8 +795,8 @@ const AddBusBookings: React.FC = ()=> {
                     )}
                 </div>
 
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="center">
+                <div className="flex justify-center">
+                    <div>
                         <button type="submit" className="btn btn-primary mr-2 " >
                             Apply For Approval And Book
                         </button>

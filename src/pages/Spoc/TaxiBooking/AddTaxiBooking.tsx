@@ -1212,8 +1212,8 @@ const AddTaxiBookings = () => {
                                     </>
                                 )}
                                 {has_auth_level && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div >
                                             <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
@@ -1221,8 +1221,8 @@ const AddTaxiBookings = () => {
                                     </div>
                                 )}
                                 {has_auth_level2 && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div >
                                             <button type="submit" className="btn btn-primary mr-2"  >
                                                 Book Now
                                             </button>
@@ -1232,7 +1232,7 @@ const AddTaxiBookings = () => {
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
-                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit)}>
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit(onSubmit2)}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1528,8 +1528,8 @@ const AddTaxiBookings = () => {
                                 )}
 
                                 {has_auth_level && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div>
                                             <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
@@ -1537,8 +1537,8 @@ const AddTaxiBookings = () => {
                                     </div>
                                 )}
                                 {has_auth_level2 && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div>
                                             <button type="submit" className="btn btn-primary mr-2">
                                                 Book Now
                                             </button>
