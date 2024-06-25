@@ -323,7 +323,15 @@ const AddTaxiBookings = () => {
                             formData.append(`employee_contact_${empIndex}`, emp.people_contact);
                         }
                     });
-
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
                     console.log('Form Data:', formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -337,10 +345,10 @@ const AddTaxiBookings = () => {
                     if (response.ok) {
                         // If the API call is successful, display the success message
                         Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
+                            title: 'Booking Added',
+                            text: 'The booking has been successfully Added.',
+                            icon: 'success',
+    
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Taxi');
@@ -384,6 +392,15 @@ const AddTaxiBookings = () => {
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to Add this booking?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!'
+                });
 
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                     method: 'POST',
@@ -394,7 +411,32 @@ const AddTaxiBookings = () => {
                 });
 
                 const data = await response.json();
-                console.log(data);
+                if (response.ok) {
+                    // If the API call is successful, display the success message
+                    Swal.fire({
+                        title: 'Booking Added',
+                        text: 'The booking has been successfully Added.',
+                        icon: 'success',
+
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            
+
+              
             }
         } catch (error) {
             console.error('Error adding booking:', error);
@@ -438,6 +480,15 @@ const AddTaxiBookings = () => {
                         }
                     });
 
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
                     console.log('Form Data:', formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -451,10 +502,10 @@ const AddTaxiBookings = () => {
                     if (response.ok) {
                         // If the API call is successful, display the success message
                         Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
+                            title: 'Booking Added',
+                            text: 'The booking has been successfully Added.',
+                            icon: 'success',
+    
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Taxi');
@@ -501,6 +552,15 @@ const AddTaxiBookings = () => {
                 formData.append('employee_contact_1', '');
 
                 // console.log(inputValues.pickupDateTime);
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to Add this booking?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!'
+                });
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                     method: 'POST',
                     headers: {
@@ -510,6 +570,30 @@ const AddTaxiBookings = () => {
                 });
 
                 const data = await response.json();
+                if (response.ok) {
+                    // If the API call is successful, display the success message
+                    Swal.fire({
+                        title: 'Booking Added',
+                        text: 'The booking has been successfully Added.',
+                        icon: 'success',
+
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            
                 // console.log(data);
             }
         } catch (error) {

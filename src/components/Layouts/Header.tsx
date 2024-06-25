@@ -145,7 +145,7 @@ const Header: React.FC = () => {
                         <ul className=" font-semibold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 
                 <li className="menu nav-item relative">
-                    <NavLink to="/Admin_dashboard" className="nav-link">
+                    <NavLink to="/Admin/Dashboard" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Dashboard')}</span>
@@ -311,7 +311,7 @@ const Header: React.FC = () => {
                         <ul
                             className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
                             <li className="menu nav-item relative">
-                                <NavLink to="/Spoc_Dashborad" className="nav-link">
+                                <NavLink to="/Spoc/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 test nav-color">{t('Dashborad')}</span>
@@ -401,7 +401,7 @@ const Header: React.FC = () => {
                         <ul
                             className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className="menu nav-item relative">
-                                <NavLink to="/Approver1_Dashbord" className="nav-link">
+                                <NavLink to="/Approver1/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('dashboard')}</span>
@@ -457,7 +457,7 @@ const Header: React.FC = () => {
                     <div className="testMenu">
                         <ul className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className="menu nav-item relative">
-                                <NavLink to="/Approver2_Dashbord" className="nav-link">
+                                <NavLink to="/Approver2/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('dashboard')}</span>

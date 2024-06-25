@@ -251,9 +251,9 @@ const AddBusBookings: React.FC = ()=> {
 
                     Object.keys(employeeDetails).forEach((index) => {
                         const empIndex = parseInt(index, 10) + 1;
-                        const emp = employeeDetails[empIndex - 1];
+                        const emp = employeeDetails[parseInt(index, 10)];
                         if (emp) {
-                            formData.append(`employee_id_${empIndex}`, emp.id);
+                            formData.append(`employee_id_${empIndex}`, emp.id); // Assuming people_cid is the id
                             formData.append(`employee_name_${empIndex}`, emp.people_name);
                             formData.append(`employee_contact_${empIndex}`, emp.people_contact);
                             formData.append(`age_${empIndex}`, emp.age);
@@ -262,8 +262,18 @@ const AddBusBookings: React.FC = ()=> {
                             formData.append(`id_proof_no_${empIndex}`, emp.id_proof_no);
                         }
                     });
+                    
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
 
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -272,20 +282,21 @@ const AddBusBookings: React.FC = ()=> {
                         },
                         body: formData.toString(),
                     });
+                    
 
                     const data = await response.json();
                     if (response.ok) {
                         // If the API call is successful, display the success message
+                        // Display success message
                         Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-
-                            }).then((result) => {
-                                if (result.isConfirmed) {
-                                    navigate('/Spoc/Bus');
-                                }
+                            title: 'Booking Added',
+                            text: 'The booking has been successfully Added.',
+                            icon: 'success',
+    
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                navigate('/Spoc/Bus');
+                            }
                         });
                     } else {
                         // Handle other response status codes if needed
@@ -321,11 +332,20 @@ const AddBusBookings: React.FC = ()=> {
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
-                    formData.append('employee_contact_1"', '');
+                    formData.append('contact_1"', '');
                     formData.append('age_1', '');
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!'
+                    });
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -335,8 +355,35 @@ const AddBusBookings: React.FC = ()=> {
                         body: formData.toString(),
                     });
 
+                   
                     const data = await response.json();
+                    if (response.ok) {
+                        // If the API call is successful, display the success message
+                        // Display success message
+                        Swal.fire({
+                            title: 'Booking Cancelled',
+                            text: 'The booking has been successfully cancelled.',
+                            icon: 'success',
+    
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                navigate('/SPOC/BUS');
+                            }
+                        });
+                    } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            padding: '2em',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                    //   console.log(data);
                 }
+                
             }
         } catch (error) {
             console.error('Error adding booking:', error);
@@ -371,13 +418,14 @@ const AddBusBookings: React.FC = ()=> {
     };
     const [employeeDetails, setEmployeeDetails] = useState<{ [key: number]: Employee | null }>({});
 
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
-        setEmployeeDetails((prevDetails) => ({
-            ...prevDetails,
-            [employeeIndex]: selectedEmployee,
-        }));
-    };
+const handleEvent = (employeeIndex: number, people_name: string) => {
+    const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
+    setEmployeeDetails((prevDetails) => ({
+        ...prevDetails,
+        [employeeIndex]: selectedEmployee,
+    }));
+};
+
     
     return (
         <div className="panel" id="justify_pills">
@@ -680,119 +728,130 @@ const AddBusBookings: React.FC = ()=> {
                     </div>
                 )}
                 <hr></hr><br></br>
-                <div>{hasSingleEmployee === 0 && <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center mb-2">EMPLOYEE DETAILS</h5>}</div>
+              
                 <div>
-                    {hasSingleEmployee === 0 && (
-                        <>
-                            <div className="grid lg:grid-cols-1 p-2 Add_form">
-                                {[...Array(numberOfEmployees)].map((_, index) => (
-                                    <div key={index} className="flex sm:flex-row flex-col center">
-                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 sm:ltr:mr-2 rtl:ml-2">
-                                            Employee {index + 1}
-                                            <span>*</span>
-                                        </label>
-                                        <div className="grid lg:grid-cols-6 w-full">
-                                            <select id={`employee${index + 1}`} className="form-select text-white-dark" onChange={(e) => handleEvent(index, e.target.value)} required>
-                                                <option value="">--Select--</option>
-                                                {employee.length > 0 &&
-                                                    employee.map((Employee) => (
-                                                        <option key={Employee.people_cid} value={Employee.people_name}>
-                                                            {Employee.people_name} | {Employee.people_cid}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id="contact_number"
-                                                        type="text"
-                                                        placeholder="Contact Number"
-                                                        className="form-input"
-                                                        value={employeeDetails[index]?.people_contact || ''}
-                                                        onChange={(e) =>
-                                                            setEmployeeDetails((prevDetails) => ({
-                                                                ...prevDetails,
-                                                                [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
-                                                            }))
-                                                        }
-                                                    />
-                                                      {errors.employee && <p>{String(errors.employee.message)}</p>}
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`Age${index + 1}`}
-                                                        type="text"
-                                                        placeholder="Age Of Passenger"
-                                                        className="form-input"
-                                                        value={employeeDetails[index]?.age || ''}
-                                                        onChange={(e) =>
-                                                            setEmployeeDetails((prevDetails) => ({
-                                                                ...prevDetails,
-                                                                [index]: { ...prevDetails[index], age: e.target.value } as Employee,
-                                                            }))
-                                                        }
-                                                    />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`genderSelect${index + 1}`}
-                                                        type="text"
-                                                        className="form-input text-white-dark"
-                                                        value={employeeDetails[index]?.gender || ''}
-                                                        onChange={(e) =>
-                                                            setEmployeeDetails((prevDetails) => ({
-                                                                ...prevDetails,
-                                                                [index]: { ...prevDetails[index], gender: e.target.value } as Employee,
-                                                            }))
-                                                        }
-
-                                                        // onChange={handleNumberOfEmployeesChange}
-                                                    />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`genderSelect${index + 1}`}
-                                                        className="form-input text-white-dark"
-                                                        value={employeeDetails[index]?.id_proof_type || ''}
-                                                        onChange={(e) =>
-                                                            setEmployeeDetails((prevDetails) => ({
-                                                                ...prevDetails,
-                                                                [index]: { ...prevDetails[index], id_proof_type: e.target.value } as Employee,
-                                                            }))
-                                                        }
-                                                    />
-                                                </div>
-                                            )}
-                                            {employeeDetails[index] && (
-                                                <div className="flex sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        id={`idCardNumber${index + 1}`}
-                                                        type="text"
-                                                        placeholder="ID Card Number"
-                                                        className="form-textarea"
-                                                        value={employeeDetails[index]?.id_proof_no || ''}
-                                                        onChange={(e) =>
-                                                            setEmployeeDetails((prevDetails) => ({
-                                                                ...prevDetails,
-                                                                [index]: { ...prevDetails[index], id_proof_no: e.target.value } as Employee,
-                                                            }))
-                                                        }
-                                                    />
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
+                
+        {hasSingleEmployee === 0 && (
+    <>
+        <div>
+            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+        </div>
+        <br />
+        <div className="grid lg:grid-cols-1 p-2 Add_form">
+            {[...Array(numberOfEmployees)].map((_, index) => (
+                <div key={index} className="flex sm:flex-row flex-col center">
+                    <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 sm:ltr:mr-2 rtl:ml-2">
+                        Employee {index + 1}
+                        <span>*</span>
+                    </label>
+                    <div className="grid lg:grid-cols-6 w-full">
+                        <select
+                            id={`employee${index + 1}`}
+                            className="form-select text-white-dark"
+                            value={employeeDetails[index]?.people_name || ''}
+                            onChange={(e) => handleEvent(index, e.target.value)}
+                            required
+                        >
+                            <option value="">--Select--</option>
+                            {employee.length > 0 &&
+                                employee.map((emp) => (
+                                    <option key={emp.people_cid} value={emp.people_name}>
+                                        {emp.people_name} | {emp.people_cid}
+                                    </option>
                                 ))}
+                        </select>
+                        {employeeDetails[index] && (
+                            <div className="sm:flex-row flex-col center w-full">
+                                <input
+                                    id={`contact_number${index + 1}`}
+                                    type="text"
+                                    placeholder="Contact Number"
+                                    className="form-input"
+                                    value={employeeDetails[index]?.people_contact || ''}
+                                    onChange={(e) =>
+                                        setEmployeeDetails((prevDetails) => ({
+                                            ...prevDetails,
+                                            [index]: { ...prevDetails[index], people_contact: e.target.value } as Employee,
+                                        }))
+                                    }
+                                />
+                                {errors.employee && <p>{String(errors.employee.message)}</p>}
                             </div>
-                            <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                        </>
-                    )}
+                        )}
+                        {employeeDetails[index] && (
+                            <div className="sm:flex-row flex-col center w-full">
+                                <input
+                                    id={`Age${index + 1}`}
+                                    type="text"
+                                    placeholder="Age Of Passenger"
+                                    className="form-input"
+                                    value={employeeDetails[index]?.age || ''}
+                                    onChange={(e) =>
+                                        setEmployeeDetails((prevDetails) => ({
+                                            ...prevDetails,
+                                            [index]: { ...prevDetails[index], age: e.target.value } as Employee,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        )}
+                        {employeeDetails[index] && (
+                            <div className="sm:flex-row flex-col center w-full">
+                                <input
+                                    id={`gender${index + 1}`}
+                                    type="text"
+                                    placeholder="Gender"
+                                    className="form-input text-white-dark"
+                                    value={employeeDetails[index]?.gender || ''}
+                                    onChange={(e) =>
+                                        setEmployeeDetails((prevDetails) => ({
+                                            ...prevDetails,
+                                            [index]: { ...prevDetails[index], gender: e.target.value } as Employee,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        )}
+                        {employeeDetails[index] && (
+                            <div className="sm:flex-row flex-col center w-full">
+                                <input
+                                    id={`idProofType${index + 1}`}
+                                    placeholder="ID Proof Type"
+                                    className="form-input text-white-dark"
+                                    value={employeeDetails[index]?.id_proof_type || ''}
+                                    onChange={(e) =>
+                                        setEmployeeDetails((prevDetails) => ({
+                                            ...prevDetails,
+                                            [index]: { ...prevDetails[index], id_proof_type: e.target.value } as Employee,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        )}
+                        {employeeDetails[index] && (
+                            <div className="flex sm:flex-row flex-col center w-full">
+                                <input
+                                    id={`idCardNumber${index + 1}`}
+                                    type="text"
+                                    placeholder="ID Card Number"
+                                    className="form-textarea"
+                                    value={employeeDetails[index]?.id_proof_no || ''}
+                                    onChange={(e) =>
+                                        setEmployeeDetails((prevDetails) => ({
+                                            ...prevDetails,
+                                            [index]: { ...prevDetails[index], id_proof_no: e.target.value } as Employee,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
+        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+    </>
+)}
                 </div>
 
                 <div className="flex justify-center">

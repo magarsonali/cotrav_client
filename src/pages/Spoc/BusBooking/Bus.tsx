@@ -906,6 +906,7 @@ const handleCancel = async (rowData: RowData) => {
                     Swal.fire({
                         title: 'Booking Cancelled',
                         text: 'The booking has been successfully cancelled.',
+                        color: "#716add",
                         icon: 'success',
                     });
 

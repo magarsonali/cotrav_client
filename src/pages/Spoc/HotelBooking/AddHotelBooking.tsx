@@ -402,7 +402,7 @@ const AddHotelBookings = () => {
                         confirmButtonText: 'Yes!'
                     });
                     // console.log(inputValues.pickupDateTime);
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                         method: 'POST',
                         headers: {
