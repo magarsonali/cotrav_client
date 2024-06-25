@@ -439,7 +439,7 @@ const loderData = async () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Cancel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval

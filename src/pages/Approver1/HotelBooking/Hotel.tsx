@@ -435,7 +435,7 @@ function Hotel() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Hotel/Cancel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Hotel/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval

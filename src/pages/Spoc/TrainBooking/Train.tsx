@@ -834,7 +834,7 @@ useEffect(() => {
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Train/Cancel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
     const  handleunbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -933,10 +933,10 @@ useEffect(() => {
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
-                                                <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                               <button
+                                               className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                               dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                           >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -947,7 +947,7 @@ useEffect(() => {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>

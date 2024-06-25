@@ -303,7 +303,7 @@ const AddHotelBookings = () => {
 
                     Object.keys(employeeDetails).forEach((index) => {
                         const empIndex = parseInt(index, 10) + 1;
-                        const emp = employeeDetails[parseInt(index, 10)];
+                        const emp = employeeDetails[empIndex - 1];
                         if (emp) {
                             formData.append(`employee_id_${empIndex}`, emp.id); // Assuming people_cid is the id
                             formData.append(`employee_name_${empIndex}`, emp.people_name);
@@ -381,7 +381,7 @@ const AddHotelBookings = () => {
 
                     Object.keys(employeeDetails).forEach((index) => {
                         const empIndex = parseInt(index, 10) + 1;
-                        const emp = employeeDetails[parseInt(index, 10)];
+                        const emp = employeeDetails[empIndex - 1];
                         if (emp) {
                             formData.append(`employee_id_${empIndex}`, emp.id); // Assuming people_cid is the id
                             formData.append(`employee_name_${empIndex}`, emp.people_name);

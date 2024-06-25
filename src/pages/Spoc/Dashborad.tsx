@@ -363,63 +363,63 @@ const Dashboard = () => {
                 </div>
             ) : (
                 <div className="panel">
-                    <div className="grid grid lg:grid-cols-6">
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="justify-between mb-5">
-                                    <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card1}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Total Active Users</div>
+                    <div className="grid  lg:grid-cols-6">
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card1}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Active Users </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="justify-between mb-5">
-                                <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card2}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Total Booking Done</div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card2}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Booking Done </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="justify-between mb-5">
-                                <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card3}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Upcoming Trips</div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card3}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Upcoming Trips</h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="justify-between mb-5">
-                                <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card4}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Bookings- Pending Approval</div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card4}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Bookings </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="justify-between mb-5">
-                                <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card5}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Invoice- Pending Approval</div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card5}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Invoice </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="justify-between mb-5">
-                                <div className="grid lg:grid-rows-2">
-                                        <div className="text-font text-center">{Card6}</div>
-                                        <div className="text-black  text-center font-semibold text-xs text-base dark:text-white-light tems-center justify-center">Trips: Today/Tomorrow</div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        <span className="text-lg justify-center flex line-height">{Card6}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Trips: Today/Tomorrow </h6>
                                     </div>
                                 </div>
                             </div>

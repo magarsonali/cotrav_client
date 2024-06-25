@@ -510,7 +510,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/approver2/taxi-bookings/Cancellled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/approver2/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     ///Spocaprroval

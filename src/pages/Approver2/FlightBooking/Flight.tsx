@@ -425,7 +425,7 @@ function Flight() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Cancel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval

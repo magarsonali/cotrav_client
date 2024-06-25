@@ -481,7 +481,7 @@ const dashboard = () => {
                                 <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>
                                 <div className="mb-5">
                                     {pieData && pieData.series.length > 0 ? (
-                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="300" />
+                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data found
@@ -496,7 +496,7 @@ const dashboard = () => {
                                 <h5 className="font-bold mt-2 text-sm text-center">Upcoming Booking </h5>
                                 <div className="mb-5">
                                     {pieData1 && pieData1.series.length > 0 ? (
-                                        <ReactApexChart options={{ ...pieData1.options, chart: { ...pieData1.options.chart, type: 'pie' } }} series={pieData1.series} type="pie" height="300" />
+                                        <ReactApexChart options={{ ...pieData1.options, chart: { ...pieData1.options.chart, type: 'pie' } }} series={pieData1.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data found
@@ -511,7 +511,7 @@ const dashboard = () => {
                                 <h5 className="font-bold mt-2 text-sm text-center">Pending Invoice </h5>
                                 <div className="mb-4">
                                     {pieData2 && pieData2.series.length > 0 ? (
-                                        <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="300" />
+                                        <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data found

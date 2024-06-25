@@ -1154,7 +1154,6 @@ const AddTaxiBookings = () => {
                                         </div>
                                     )}
                                 </div>
-
                                 <hr></hr>
                                 <br></br>
                                 {hasSingleEmployee === 0 && (
