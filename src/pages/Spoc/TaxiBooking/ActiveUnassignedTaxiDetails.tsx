@@ -39,26 +39,20 @@ const Detail = () => {
     const access_token = localStorage.getItem('access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
-    const [inputValues, setInputValues] = useState<InputState>({
-        issue_type: '',
-        comment: '',
-        rating: '',
-    });
-    const handle = (fieldName: keyof InputState, value: string) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [fieldName]: value,
-        }));
-    };
+    const [Comment, setComment] = useState('');
+    
+   
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
     };
     const handleRatingChange = (e: any) => {
         setRating(e);
-        console.log(e);
+        // console.log(e);
     };
-
+const handlecomment=(e:any) =>{
+    setComment(e);
+}
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -112,7 +106,7 @@ const Detail = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
                 formData.append('user_type', user_type);
-                formData.append('comment', inputValues.comment);
+                formData.append('comment', Comment.toString());
                 formData.append('issue_type', isuueType.toString());
 
                 const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
@@ -316,13 +310,16 @@ const Detail = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5">Comment</td>
                                                     <td className="mb-5 mr-5">
-                                                        <textarea id="horizontalPassword" value={inputValues.comment} className="textarea text-white-dark" />
+                                                        <textarea id="horizontalPassword" placeholder='Comment' className="from-textarea" onChange={(e)=>handlecomment(e.target.value)}/>
                                                     </td>
                                                 </tr>
                                                 <div className="button-center">
-                                                    <button type="button" className="btn btn-primary ml-2 mt-2 button_adjustment" onClick={handlesubmit}>
+                                                <div className='ltr:ml-auto rtl:mr-auto'>
+                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
                                                         Submit Feedback
                                                     </button>
+                                                    </div>
+                                                    
                                                 </div>
                                             </tbody>
                                         </table>
