@@ -1296,8 +1296,8 @@ const AddTaxiBookings = () => {
                                     </>
                                 )}
                                 {has_auth_level && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div >
                                             <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
@@ -1305,8 +1305,8 @@ const AddTaxiBookings = () => {
                                     </div>
                                 )}
                                 {has_auth_level2 && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div >
                                             <button type="submit" className="btn btn-primary mr-2"  >
                                                 Book Now
                                             </button>
@@ -1612,8 +1612,8 @@ const AddTaxiBookings = () => {
                                 )}
 
                                 {has_auth_level && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div>
                                             <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
@@ -1621,8 +1621,8 @@ const AddTaxiBookings = () => {
                                     </div>
                                 )}
                                 {has_auth_level2 && (
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
+                                    <div className="flex justify-center">
+                                        <div>
                                             <button type="submit" className="btn btn-primary mr-2">
                                                 Book Now
                                             </button>

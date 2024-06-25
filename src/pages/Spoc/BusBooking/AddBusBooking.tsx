@@ -854,9 +854,9 @@ const handleEvent = (employeeIndex: number, people_name: string) => {
 )}
                 </div>
 
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <button type="submit" className="btn btn-primary mr-2" >
+                <div className="flex justify-center">
+                    <div>
+                        <button type="submit" className="btn btn-primary mr-2 " >
                             Apply For Approval And Book
                         </button>
                     </div>

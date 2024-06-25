@@ -416,7 +416,7 @@ const routes = [
     },
     //spoc
     {
-        path: '/Spoc_Dashborad',
+        path: '/Spoc/Dashboard',
         element: <Dashborad_spoc />,
     },
      //Taxi
@@ -672,7 +672,7 @@ const routes = [
 
     //Approver1
     {
-        path: '/Approver1_Dashbord',
+        path: '/Approver1/Dashboard',
         element: <Dashborad_Approver1 />,
     },
     //ADMIN
@@ -682,13 +682,13 @@ const routes = [
     },
     //EMPLOYEE
     {
-        path:'/Employee_dashboard',
+        path:'/Employee/Dashborad',
         element:<EmployeeDashboard/>
     },
 //ADMIN
     //Taxi
     {
-        path:'/Admin_dashboard',
+        path:'/Admin/Dashborad',
         element:<Admindashboard/>
     },
     {
@@ -1214,7 +1214,7 @@ const routes = [
 
 //Approver2
 {
-    path: '/Approver2_Dashbord',
+    path: '/Approver2/Dashboard',
     element: <Dashborad_Approver2 />,
 },
 

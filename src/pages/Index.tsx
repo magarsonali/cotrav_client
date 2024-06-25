@@ -81,7 +81,7 @@ const LoginWithOTP = () => {
                     localStorage.setItem('group_id', employeeData.group_id);
                     localStorage.setItem('subgroup_id', employeeData.subgroup_id);
                     // console.log(employeeData.employee_email); 
-                    navigate ('/Employee_dashboard');                   // window.location.reload();
+                    navigate ('/Employee/Dashboard');                   // window.location.reload();
                 } else {
                     setError('Username or OTP incorrect');
                 }
@@ -123,7 +123,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('admin_id', data.response.subgroup_id);
                 localStorage.setItem('admin_id', data.response.group_id);
                 localStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
-                navigate('/Admin_dashboard');
+                navigate('/Admin/Dashboard');
             }
         }
         if (selectedRole === 'spoc') {
@@ -163,7 +163,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('has_auth_level', Data.has_auth_level);
 
                 // console.log('spoc login');
-                navigate(`/Spoc_Dashborad`);
+                navigate(`/Spoc/Dashboard`);
             }
         }
         if (selectedRole === 'approver1') {
@@ -191,7 +191,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', responseData.response.access_token);
                 localStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
                 localStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
-                   navigate('/Approver1_Dashbord');
+                   navigate('/Approver1/Dashboard');
                 // console.log(Data.name);
                 // console.log(Data.email);
                 // // window.location.reload();
@@ -224,7 +224,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', responseData.response.access_token);
                 localStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
                 localStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
-                navigate(`/Approver2_Dashbord`);
+                navigate(`/Approver2/Dashboard`);
             }
             // else {
             //   setError('Invalid Password. Please try again.');
