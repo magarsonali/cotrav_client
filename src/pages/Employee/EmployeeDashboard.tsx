@@ -364,7 +364,6 @@ const fetchData1 = async () => {
                     {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
                     <span className='text-lg justify-center flex line-height'>{card}</span>
                     <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height"> Taxi</h6>
-                   
                     </div>
                     </div>
                     

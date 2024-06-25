@@ -536,7 +536,7 @@ useEffect(() => {
 
 const handleActionClick3 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Cancel/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/Cancelled/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Spocapproval

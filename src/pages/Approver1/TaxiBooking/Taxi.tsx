@@ -544,7 +544,7 @@ function Taxi() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Cancel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
     ///Spocaprroval

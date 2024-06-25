@@ -437,7 +437,7 @@ const routes = [
         element: <Spoc_ArchivedTaxi />,
     },
     {
-        path: '/Spoc/Taxi/Cancel/view/:id',
+        path: '/Spoc/Taxi/Cancelled/view/:id',
         element: <Spoc_CancelTaxi />,
     },
     {
@@ -488,7 +488,7 @@ const routes = [
         element: <Spoc_ArchivedBus />,
     },
     {
-        path: '/Spoc/Bus/Cancel/view/:id',
+        path: '/Spoc/Bus/Cancelled/view/:id',
         element: <Spoc_CancelBus />,
     },
     {
@@ -538,7 +538,7 @@ const routes = [
         element: <Spoc_ArchivedHotel />,
     },
     {
-        path: '/Spoc/Hotel/Cancel/view/:id',
+        path: '/Spoc/Hotel/Cancelled/view/:id',
         element: <Spoc_CancelHotel />,
     },
     {
@@ -587,7 +587,7 @@ const routes = [
         element: <Spoc_ArchivedTrain />,
     },
     {
-        path: '/Spoc/Train/Cancel/view/:id',
+        path: '/Spoc/Train/Cancelled/view/:id',
         element: <Spoc_CancelTrain />,
     },
     {
@@ -637,7 +637,7 @@ const routes = [
         element: <Spoc_ArchivedFlight />,
     },
     {
-        path: '/Spoc/Flight/Cancel/view/:id',
+        path: '/Spoc/Flight/Cancelled/view/:id',
         element: <Spoc_CancelFlight />,
     },
     {
@@ -687,298 +687,295 @@ const routes = [
     },
 //ADMIN
     //Taxi
+   
     {
-        path:'/Admin/Dashborad',
-        element:<Admindashboard/>
-    },
-    {
-        path:'admin/taxi',
+        path:'/Admin/Taxi',
         element:<AdminTaxi/>
     },
     {
-        path:'admin/taxi/ActiveAssignedTaxi/view/:id',
+        path:'/Admin/Taxi/ActiveAssigned/view/:id',
         element:<AdminAssignedTaxi/>
     },
     {
-        path:'admin/taxi/ActiveUnassignedTaxi/view/:id',
+        path:'/Admin/Taxi/ActiveUnassigned/view/:id',
         element:<AdminUnassignedTaxi/>
     },
     {
-        path:'admin/taxi/ArchivedTaxi/view/:id',
+        path:'/Admin/Taxi/Archived/view/:id',
         element:<AdminArchivedTaxi/>
     },
     {
-        path:'admin/taxi/CancelledTaxi/view/:id',
+        path:'/Admin/Taxi/Cancelled/view/:id',
         element:<AdminCancelledTaxi/>
     },
    
     {
-        path:'admin/taxi/PendingSpocTaxi/view/:id',
+        path:'/Admin/Taxi/PendingSpoc/view/:id',
         element:<AdminPendingSpocTaxi/>
     },
     {
-        path:'admin/taxi/PendingAdminTaxi/view/:id',
+        path:'/Admin/Taxi/PendingAdmin/view/:id',
         element:<AdminPendingAdminTaxi/>
     },
     {
-        path:'admin/taxi/ClearForBillingTaxi/view/:id',
+        path:'/Admin/Taxi/ClearForBilling/view/:id',
         element:<AdminClearForBillingTaxi/>
     },
     {
-        path:'admin/taxi/UnderCorreactionTaxi/view/:id',
+        path:'/Admin/Taxi/UnderCorreaction/view/:id',
         element:<AdminUnderCorreactionTaxi/>
     },
     {
-        path:'admin/taxi/UnpaidTaxi/view/:id',
+        path:'/Admin/Taxi/Unpaid/view/:id',
         element:<AdminUnpaidTaxi/>
     },
     {
-        path:'admin/taxi/PaidTaxi/view/:id',
+        path:'/Admin/Taxi/Paid/view/:id',
         element:<AdminPaidTaxi/>
     },
     {
-        path:'admin/taxi/SearchTaxi',
+        path:'/Admin/Taxi/SearchTaxi',
         element:<AdminSearchTaxi/>
     },
 
     //BUS
 
     {
-        path:'admin/Bus',
+        path:'/Admin/Bus',
         element:<AdminBus/>
     },
     {
-        path:'admin/bus/ActiveAssignedBus/view/:id',
+        path:'/Admin/Bus/ActiveAssigned/view/:id',
         element:<AdminAssignedBus/>
     },
     {
-        path:'admin/bus/ActiveUnassignedBus/view/:id',
+        path:'/Admin/Bus/ActiveUnassigned/view/:id',
         element:<AdminUnassignedBus/>
     },
     {
-        path:'admin/bus/ArchivedBus/view/:id',
+        path:'/Admin/Bus/Archived/view/:id',
         element:<AdminArchivedBus/>
     },
     {
-        path:'admin/bus/CancelledBus/view/:id',
+        path:'/Admin/Bus/Cancelled/view/:id',
         element:<AdminCancelledBus/>
     },
    
     {
-        path:'admin/bus/PendingSpocBus/view/:id',
+        path:'/Admin/Bus/PendingSpoc/view/:id',
         element:<AdminPendingSpocBus/>
     },
     {
-        path:'admin/bus/PendingAdminBus/view/:id',
+        path:'/Admin/Bus/PendingAdmin/view/:id',
         element:<AdminPendingAdminBus/>
     },
     {
-        path:'admin/bus/ClearForBillingBus/view/:id',
+        path:'/Admin/Bus/ClearForBilling/view/:id',
         element:<AdminClearForBillingBus/>
     },
     {
-        path:'admin/bus/UnderCorreactionBus/view/:id',
+        path:'/Admin/Bus/UnderCorreaction/view/:id',
         element:<AdminUnderCorreactionBus/>
     },
     {
-        path:'admin/bus/UnpaidBus/view/:id',
+        path:'/Admin/Bus/Unpaid/view/:id',
         element:<AdminUnPaidBus/>
     },
     {
-        path:'admin/bus/UnpaidBus/view/:id',
+        path:'/Admin/Bus/Paid/view/:id',
         element:<AdminPaidBus/>
     },
     {
-        path:'admin/bus/SearchBus',
+        path:'/Admin/Bus/SearchBus',
         element:<AdminSearchBus/>
     },
 
     // Train
     {
-        path:'admin/Train',
+        path:'/Admin/Train',
         element:<AdminTrain/>
     },
     {
-        path:'admin/train/ActiveAssignedTrain/view/:id',
+        path:'/Admin/Train/ActiveAssigned/view/:id',
         element:<AdminAssignedTrain/>
     },
     {
-        path:'admin/train/ActiveUnassignedTrain/view/:id',
+        path:'/Admin/Train/ActiveUnassigned/view/:id',
         element:<AdminUnassignedTrain/>
     },
     {
-        path:'admin/train/ArchivedTrain/view/:id',
+        path:'/Admin/Train/Archived/view/:id',
         element:<AdminArchivedTrain/>
     },
     {
-        path:'admin/train/CancelledTrain/view/:id',
+        path:'/Admin/Train/Cancelled/view/:id',
         element:<AdminCancelledTrain/>
     },
    
     {
-        path:'admin/train/PendingSpocTaxi/view/:id',
+        path:'/Admin/Train/PendingSpoc/view/:id',
         element:<AdminPendingSpocTrain/>
     },
     {
-        path:'admin/train/PendingAdminTrain/view/:id',
+        path:'/Admin/Train/PendingAdmin/view/:id',
         element:<AdminPendingAdminTrain/>
     },
     {
-        path:'admin/train/ClearForBillingTrain/view/:id',
+        path:'/Admin/Train/ClearForBilling/view/:id',
         element:<AdminClearForBillingTrain/>
     },
     {
-        path:'admin/train/UnderCorreactionTrain/view/:id',
+        path:'/Admin/Train/UnderCorreaction/view/:id',
         element:<AdminUnderCorreactionTrain/>
     },
     {
-        path:'admin/train/UnpaidTrain/view/:id',
+        path:'/Admin/Train/Unpaid/view/:id',
         element:<AdminUnpaidTrain/>
     },
     {
-        path:'admin/train/PaidTrain/view/:id',
+        path:'/Admin/Train/Paid/view/:id',
         element:<AdminPaidTrain/>
     },
     {
-        path:'admin/train/SearchTrain',
+        path:'/Admin/Train/SearchTrain',
         element:<AdminSearchTrain/>
     },
 
     //Hotel
     {
-        path:'admin/Hotel',
+        path:'/Admin/Hotel',
         element:<AdminHotel/>
     },
     {
-        path:'admin/hotel/ActiveAssignedHotel/view/:id',
+        path:'/Admin/Hotel/ActiveAssigned/view/:id',
         element:<AdminAssignedHotel/>
     },
     {
-        path:'admin/hotel/ActiveUnassignedHotel/view/:id',
+        path:'/Admin/Hotel/ActiveUnassigned/view/:id',
         element:<AdminUnassignedHotel/>
     },
     {
-        path:'admin/hotel/ArchivedHotel/view/:id',
+        path:'/Admin/hotel/Archived/view/:id',
         element:<AdminArchivedHotel/>
     },
     {
-        path:'admin/hotel/CancelledHotel/view/:id',
+        path:'/Admin/Hotel/Cancelled/view/:id',
         element:<AdminCancelledHotel/>
     },
    
     {
-        path:'admin/hotel/PendingSpocHotel/view/:id',
+        path:'/Admin/Hotel/PendingSpoc/view/:id',
         element:<AdminPendingSpocHotel/>
     },
     {
-        path:'admin/hotel/PendingAdminHotel/view/:id',
+        path:'/Admin/Hotel/PendingAdmin/view/:id',
         element:<AdminPendingAdminHotel/>
     },
     {
-        path:'admin/hotel/ClearForBillingHotel/view/:id',
+        path:'/Admin/Hotel/ClearForBilling/view/:id',
         element:<AdminClearForBillingHotel/>
     },
     {
-        path:'admin/hotel/UnderCorreactionHotel/view/:id',
+        path:'/Admin/Hotel/UnderCorreaction/view/:id',
         element:<AdminUnderCorreactionHotel/>
     },
     {
-        path:'admin/hotel/UnpaidHotel/view/:id',
+        path:'/Admin/Hotel/Unpaid/view/:id',
         element:<AdminUnPaidHotel/>
     },
     {
-        path:'admin/hotel/PaidHotel/view/:id',
+        path:'/Admin/Hotel/Paid/view/:id',
         element:<AdminPaidHotel/>
     },
     {
-        path:'admin/hotel/SearchHotel',
+        path:'/Admin/Hotel/SearchHotel',
         element:<AdminSearchHotel/>
     },
 
     //Flight
     {
-        path:'admin/Flight',
+        path:'/Admin/Flight',
         element:<AdminFlight/>
     },
     {
-        path:'admin/flight/ActiveAssignedFlight/view/:id',
+        path:'/Admin/Flight/ActiveAssigned/view/:id',
         element:<AdminAssignedFlight/>
     },
     {
-        path:'admin/flight/ActiveUnassignedFlight/view/:id',
+        path:'/Admin/Flight/ActiveUnassigned/view/:id',
         element:<AdminUnassignedFlight/>
     },
     {
-        path:'admin/flight/ArchivedFlight/view/:id',
+        path:'/Admin/Flight/Archived/view/:id',
         element:<AdminArchivedFlight/>
     },
     {
-        path:'admin/flight/CancelledFlight/view/:id',
+        path:'/Admin/Flight/Cancelled/view/:id',
         element:<AdminCancelledFlight/>
     },
    
     {
-        path:'admin/flight/PendingSpocFlight/view/:id',
+        path:'/Admin/Flight/PendingSpoc/view/:id',
         element:<AdminPendingSpocFlight/>
     },
     {
-        path:'admin/flight/PendingAdminFlight/view/:id',
+        path:'/Admin/Flight/PendingAdmin/view/:id',
         element:<AdminPendingAdminFlight/>
     },
     {
-        path:'admin/flight/ClearForBillingFlight/view/:id',
+        path:'/Admin/Flight/ClearForBilling/view/:id',
         element:<AdminClearForBillingFlight/>
     },
     {
-        path:'admin/flight/UnderCorreactionTaxi/view/:id',
+        path:'/Admin/Flight/UnderCorreaction/view/:id',
         element:<AdminUnderCorreactionFlight/>
     },
     {
-        path:'admin/flight/UnpaidFlight/view/:id',
+        path:'/Admin/Flight/Unpaid/view/:id',
         element:<AdminUnPaidFlight/>
     },
     {
-        path:'admin/flight/PaidFlight/view/:id',
+        path:'/Admin/Flight/Paid/view/:id',
         element:<AdminPaidFlight/>
     },
     {
-        path:'admin/flight/SearchFlight',
+        path:'/Admin/Flight/SearchFlight',
         element:<AdminSearchFlight/>
     },
     {
-        path:'admin/AssessmentCode',
+        path:'/Admin/AssessmentCode',
         element:<AdminAssessmentCode/>
     },
     {
-        path:'admin/Bills',
+        path:'/Admin/Bills',
         element:<AdminBill/>
     },
     {
-        path:'admin/Employee',
+        path:'/Admin/Employee',
         element:<AdminEmployee/>
     },
     {
-        path:'admin/Group',
+        path:'/Admin/Group',
         element:<AdminGroup/>
     },
     {
-        path:'admin/Meal',
+        path:'/Admin/Meal',
         element:<AdminMeal/>
     },
     {
-        path:'admin/Rates',
+        path:'/Admin/Rates',
         element:<AdminRates/>
     },
     {
-        path:'admin/SubGroup',
+        path:'/Admin/SubGroup',
         element:<AdminSubGroup/>
     },
     {
-        path:'admin/TaxiEmployee',
+        path:'/Admin/TaxiEmployee',
         element:<AdminTaxiEmployee/>
     },
     {
-        path:'admin/Spoc',
+        path:'/Admin/Spoc',
         element:<AdminSpoc/>
     },
 
@@ -1001,7 +998,7 @@ const routes = [
         element: <Approver1_ArchivedTaxi />,
     },
     {
-        path: '/Approver_1/Taxi/Cancel/view/:id',
+        path: '/Approver_1/Taxi/Cancelled/view/:id',
         element: <Approver1_CancelTaxi />,
     },
     {
@@ -1047,7 +1044,7 @@ const routes = [
         element: <Approver1_ArchivedBus />,
     },
     {
-        path: '/Approver_1/Bus/Cancel/view/:id',
+        path: '/Approver_1/Bus/Cancelled/view/:id',
         element: <Approver1_CancelBus />,
     },
     {
@@ -1093,7 +1090,7 @@ const routes = [
         element: <Approver1_ArchivedHotel />,
     },
     {
-        path: '/Approver_1/Hotel/Cancel/view/:id',
+        path: '/Approver_1/Hotel/Cancelled/view/:id',
         element: <Approver1_CancelHotel />,
     },
     {
@@ -1138,7 +1135,7 @@ const routes = [
         element: <Approver1_ArchivedTrain />,
     },
     {
-        path: '/Approver_1/Train/Cancel/view/:id',
+        path: '/Approver_1/Train/Cancelled/view/:id',
         element: <Approver1_CancelTrain />,
     },
     {
@@ -1184,7 +1181,7 @@ const routes = [
         element: <Approver1_ArchivedFlight />,
     },
     {
-        path: '/Approver_1/Flight/Cancel/view/:id',
+        path: '/Approver_1/Flight/Cancelled/view/:id',
         element: <Approver1_CancelFlight />,
     },
     {
@@ -1236,7 +1233,7 @@ const routes = [
     element: <Approver2_ArchivedTaxi />,
 },
 {
-    path: '/Approver_2/Taxi/Cancel/view/:id',
+    path: '/Approver_2/Taxi/Cancelled/view/:id',
     element: <Approver2_CancelTaxi />,
 },
 {
@@ -1282,7 +1279,7 @@ const routes = [
     element: <Approver2_ArchivedBus />,
 },
 {
-    path: '/Approver_2/Bus/Cancel/view/:id',
+    path: '/Approver_2/Bus/Cancelled/view/:id',
     element: <Approver2_CancelBus />,
 },
 {
@@ -1328,7 +1325,7 @@ const routes = [
     element: <Approver2_ArchivedHotel />,
 },
 {
-    path: '/Approver_2/Hotel/Cancel/view/:id',
+    path: '/Approver_2/Hotel/Cancelled/view/:id',
     element: <Approver2_CancelHotel />,
 },
 {
@@ -1373,7 +1370,7 @@ const routes = [
     element: <Approver2_ArchivedTrain />,
 },
 {
-    path: '/Approver_2/Train/Cancel/view/:id',
+    path: '/Approver_2/Train/Cancelled/view/:id',
     element: <Approver2_CancelTrain />,
 },
 {
