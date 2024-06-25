@@ -677,7 +677,7 @@ const routes = [
     },
     //ADMIN
     {
-        path:'/Admin_dashboard',
+        path:'/Admin/Dashboard',
         element:<Admindashboard/>
     },
     //EMPLOYEE
