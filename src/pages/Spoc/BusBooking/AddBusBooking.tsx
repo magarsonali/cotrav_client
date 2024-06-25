@@ -109,28 +109,7 @@ const AddBusBookings: React.FC = ()=> {
     });
     
 
-    // const [errors, setErrors] = useState({
-    //     pickupCity: '',
-    //     pickupLocation: '',
-    //     pickupDateTime: '',
-    //     taxiType: '',
-    //     Preferred: '',
-    //     bookingReason: '',
-    //     numberOfEmployees: '',
-    //     employee: '',
-    //     dropLocation: '',
-    //     numberOfDays: '',
-    //     pickup_time_from: '',
-    //     pickup_time_to: '',
-    //     busPriority_1: '',
-    //     busPriority_2: '',
-    //     busPriority_3: '',
-    //     boarding: '',
-    //     assessment_city: '',
-    //     assessment_code: '',
-    // });
-
-    // Function to handle input field change
+   
     const handleInputChange = (field: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
@@ -138,20 +117,7 @@ const AddBusBookings: React.FC = ()=> {
         }));
     };
 
-    // Function to handle input field blur
-    // const handleInputBlur = (fieldName: keyof InputState) => {
-    //     if (!inputValues[fieldName].trim()) {
-    //         setErrors((prevErrors) => ({
-    //             ...prevErrors,
-    //             [fieldName]: 'Please Put Something Here',
-    //         }));
-    //     } else {
-    //         setErrors((prevErrors) => ({
-    //             ...prevErrors,
-    //             [fieldName]: '', // Clear error message if field is not empty
-    //         }));
-    //     }
-    // };
+   
     useEffect(() => {
         fetchCode();
     }, []);
@@ -214,10 +180,9 @@ const AddBusBookings: React.FC = ()=> {
             console.error('Error fetching :', error);
         }
     };
-    // console.log(inputValues.pickupCity);
+   
     const onSubmit =  async () => {
-        // e.preventDefault();
-        // console.log('Done');
+       
 
         try {
             if (hasSingleEmployee === 0) {
@@ -273,7 +238,7 @@ const AddBusBookings: React.FC = ()=> {
                         confirmButtonText: 'Yes!'
                     });
 
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -358,8 +323,7 @@ const AddBusBookings: React.FC = ()=> {
                    
                     const data = await response.json();
                     if (response.ok) {
-                        // If the API call is successful, display the success message
-                        // Display success message
+                        
                         Swal.fire({
                             title: 'Booking Cancelled',
                             text: 'The booking has been successfully cancelled.',
@@ -371,8 +335,7 @@ const AddBusBookings: React.FC = ()=> {
                             }
                         });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
+                       
                         Swal.fire({
                             icon: 'error',
                             title: 'Oops...',

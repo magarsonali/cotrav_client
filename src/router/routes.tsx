@@ -677,12 +677,12 @@ const routes = [
     },
     //ADMIN
     {
-        path:'/Admin_dashboard',
+        path:'/Admin/Dashboard',
         element:<Admindashboard/>
     },
     //EMPLOYEE
     {
-        path:'/Employee/Dashborad',
+        path:'/Employee/Dashboard',
         element:<EmployeeDashboard/>
     },
 //ADMIN
