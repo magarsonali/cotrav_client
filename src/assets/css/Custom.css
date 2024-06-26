@@ -170,6 +170,9 @@
 .label_width{
     width: 39% !important;
 }
+.label_width_employee{
+    width: 10% !important;
+}
 .button_adjustment{
     float: right !important;
 }

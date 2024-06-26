@@ -78,7 +78,7 @@ const OrderSorting = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/flights/getAllSpocFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -122,16 +122,24 @@ const OrderSorting = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                // console.log(data);
+                // const data2 = data.People;
+                //  console.log(data);
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-                console.log(unassignedbookings);
-
-                if (Array.isArray(unassignedbookings)) {
-                    setUnAssignedRecords(unassignedbookings);
-                    setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+                const bookingsWithEmployeeNames = unassignedbookings.map((booking:any) => {
+                    const employeeName = booking.People.map((person:any) => person.employee_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
+                console.log('Bookings with employee names:', bookingsWithEmployeeNames);
+            if (Array.isArray(bookingsWithEmployeeNames)) {
+                setUnAssignedRecords(bookingsWithEmployeeNames);
+                setUnAssignedRecordsData(bookingsWithEmployeeNames.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -166,11 +174,19 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
+                const AssignedWithEmployee = assignedbookings.map((booking:any) => {
+                    const employeeName = booking.People.map((person:any) => person.employee_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(assignedbookings);
 
-                if (Array.isArray(assignedbookings)) {
-                    setAssignedRecords(assignedbookings);
-                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+                if (Array.isArray(AssignedWithEmployee)) {
+                    setAssignedRecords(AssignedWithEmployee);
+                    setAssignedRecordsData(AssignedWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -339,7 +355,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending admin approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
@@ -427,7 +443,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correaction');
 
-                console.log(Bookings);
+                // console.log(Bookings);
                 if (Array.isArray(Bookings)) {
                     setCorreactionRecords(Bookings);
                     setCorreactionRecordsData(Bookings.slice(0, pageSize));
@@ -471,7 +487,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'Bills');
 
-                console.log(unpaidBookings);
+                // console.log(unpaidBookings);
                 if (Array.isArray(unpaidBookings)) {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
@@ -515,7 +531,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
 
-                console.log(paidBookings);
+                // console.log(paidBookings);
                 if (Array.isArray(paidBookings)) {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));
@@ -973,7 +989,7 @@ const OrderSorting = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: '', title: 'Passenger Names', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'no_of_seats', title: 'No. of seats', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
@@ -984,8 +1000,26 @@ const OrderSorting = () => {
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
                                                         { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.departure_date) },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',
@@ -1036,7 +1070,7 @@ const OrderSorting = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: '', title: 'Passenger Names', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'no_of_seats', title: 'No. of seats', sortable: true },
 
                                                         { accessor: 'from_city', title: 'From City', sortable: true },

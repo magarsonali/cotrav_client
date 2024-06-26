@@ -1079,8 +1079,26 @@ const Hotel = () => {
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
 
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         // { accessor: '', title: 'Employee(s)', sortable: true },
                                                         {
                                                             accessor: 'actions',
@@ -1233,8 +1251,26 @@ const Hotel = () => {
                                                         { accessor: 'status_company', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
 
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Action',
@@ -1298,8 +1334,26 @@ const Hotel = () => {
                                                         { accessor: 'status_company', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
 
-                                                        { accessor: 'status_company', title: 'Client Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Action',
