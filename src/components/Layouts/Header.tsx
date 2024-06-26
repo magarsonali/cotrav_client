@@ -511,7 +511,7 @@ const Header: React.FC = () => {
                     <div className='testMenu'>
                         <ul className="font-semibold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 <li className="menu nav-item relative">
-                    <NavLink to="/Employee_dashboard" className="nav-link">
+                    <NavLink to="/Employee/Dashboard" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 nav-color">{t('dashboard')}</span>

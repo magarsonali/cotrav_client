@@ -173,7 +173,9 @@ const loderData = async () => {
     }, [page, pageSize, unassignedRecords]);
 
     useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = unassignedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUnassignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -259,7 +261,9 @@ const loderData = async () => {
     }, [page, pageSize, assignedRecords]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search1.toLowerCase())));
+        const filteredData = assignedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search1]);
@@ -341,7 +345,9 @@ const loderData = async () => {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search2.toLowerCase())));
+        const filteredData = archivedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search2]);
@@ -422,7 +428,9 @@ const loderData = async () => {
     }, [page, pageSize, cancelledRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search3.toLowerCase())));
+        const filteredData = cancelledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search3]);
@@ -501,7 +509,9 @@ const loderData = async () => {
     }, [page, pageSize, spocapproRecords]);
 
     useEffect(() => {
-        const filteredData = spocapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = spocapproRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setSpocapproRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -580,7 +590,9 @@ const loderData = async () => {
     }, [page, pageSize, adminapproRecords]);
 
     useEffect(() => {
-        const filteredData = adminapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = adminapproRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAdminapproRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -659,7 +671,9 @@ const loderData = async () => {
     }, [page, pageSize, unbilledRecords]);
 
     useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = unbilledRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUnbilledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -738,7 +752,9 @@ const loderData = async () => {
     }, [page, pageSize, pendingRecords]);
 
     useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = pendingRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setPendingRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -816,7 +832,9 @@ const loderData = async () => {
     }, [page, pageSize, billunpaidRecords]);
 
     useEffect(() => {
-        const filteredData = billunpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = billunpaidRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setBillunpaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -895,7 +913,9 @@ const loderData = async () => {
     }, [page, pageSize, billpaidRecords]);
 
     useEffect(() => {
-        const filteredData = billpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = billpaidRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setBillpaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -1269,10 +1289,10 @@ const Download = () => {
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
-                                                <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                                 <button
+                                                 className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                 dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                             >
                                                     Archived Bookings
                                                 </button>
                                             )}

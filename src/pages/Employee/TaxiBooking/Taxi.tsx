@@ -276,7 +276,9 @@ const Taxi = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = initialRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setInitialRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -307,7 +309,9 @@ const Taxi = () => {
     }, [page, pageSize, upcomingRecords]);
 
     useEffect(() => {
-        const filteredData = upcomingRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = upcomingRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUpcomingRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -338,7 +342,9 @@ const Taxi = () => {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = archivedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUpcomingRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -369,7 +375,9 @@ const Taxi = () => {
     }, [page, pageSize, cancelledRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = cancelledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);

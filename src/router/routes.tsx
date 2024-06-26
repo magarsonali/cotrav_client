@@ -682,7 +682,7 @@ const routes = [
     },
     //EMPLOYEE
     {
-        path:'/Employee/Dashborad',
+        path:'/Employee/Dashboard',
         element:<EmployeeDashboard/>
     },
 //ADMIN

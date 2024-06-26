@@ -542,7 +542,9 @@ const OrderSorting = () => {
     }, [page, pageSize, unassignedRecords]);
 
     useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = unassignedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUnAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -569,7 +571,9 @@ const OrderSorting = () => {
     }, [page, pageSize, assignedRecords]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = assignedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -596,7 +600,9 @@ const OrderSorting = () => {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = archivedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -623,7 +629,9 @@ const OrderSorting = () => {
     }, [page, pageSize, rejectedRecords]);
 
     useEffect(() => {
-        const filteredData = rejectedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = rejectedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setRejectedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -649,7 +657,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = unbilledRecords.filter((item) => {
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setUnbilledRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -675,7 +685,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = pendingRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setPendingRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -702,7 +714,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = clearedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = clearedRecords.filter((item) => {
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setClearedRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -729,7 +743,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = correactionRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = correactionRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setCorreactionRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -756,7 +772,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = unpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = unpaidRecords.filter((item) => {
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setUnpaidRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -783,7 +801,9 @@ useEffect(() => {
 }, [page, pageSize, rejectedRecords]);
 
 useEffect(() => {
-    const filteredData = paidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = paidRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setPaidRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);

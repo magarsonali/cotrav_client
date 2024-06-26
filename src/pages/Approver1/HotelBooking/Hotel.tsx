@@ -153,30 +153,25 @@ function Hotel() {
     }, [page, pageSize, unassignedRecords]);
 
     useEffect(() => {
-        setUnassignedRecords(() => {
-            return unassignedRecords.filter((item) => {
-                return (
-                    item.reference_no.toString().includes(search.toLowerCase()) ||
-                    item.user_name.toString().includes(search.toLowerCase()) ||
-                    item.city.toString().includes(search.toLowerCase()) ||
-                    item.booking_date.toString().includes(search.toLowerCase())||
-                    item.arrival_datetime.toString().includes(search.toLowerCase())||
-                    item.dep_datetime.toString().includes(search.toLowerCase())||
-                    item.days.toString().includes(search.toLowerCase())||
-                    item.room_type_name.toString().includes(search.toLowerCase())||
-                    item.status_company.toString().includes(search.toLowerCase())||
-                    item.status_taxivaxi.toString().includes(search.toLowerCase())
-                     
-                );
-            });
-        });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [search]);
-    useEffect(() => {
-        const data = sortBy(unassignedRecords, sortStatus.columnAccessor);
-        setUnassignedRecords(sortStatus.direction === 'desc' ? data.reverse() : data);
+        const filteredData = unassignedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setUnassignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...unassignedRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setUnassignedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
     }, [sortStatus]);
 
     const handleActionClick1 = (rowData: RowData) => {
@@ -244,7 +239,9 @@ function Hotel() {
     }, [page, pageSize, assignedRecords]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = assignedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -329,11 +326,13 @@ function Hotel() {
         setArchivedRecordsData([...archivedRecords.slice(from, to)]);
     }, [page, pageSize, archivedRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setArchivedRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = archivedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setArchivedRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...archivedRecords].sort((a, b) => {
@@ -413,11 +412,13 @@ function Hotel() {
         setCancelledRecordsData([...cancelledRecords.slice(from, to)]);
     }, [page, pageSize, cancelledRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setCancelledRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = cancelledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setCancelledRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...cancelledRecords].sort((a, b) => {
@@ -492,11 +493,13 @@ function Hotel() {
         setSpocapproRecordsData([...spocapproRecords.slice(from, to)]);
     }, [page, pageSize, spocapproRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = spocapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setSpocapproRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = spocapproRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setSpocapproRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...spocapproRecords].sort((a, b) => {
@@ -570,11 +573,13 @@ function Hotel() {
         setAdminapproRecordsData([...adminapproRecords.slice(from, to)]);
     }, [page, pageSize, adminapproRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = adminapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setAdminapproRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = adminapproRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setAdminapproRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...adminapproRecords].sort((a, b) => {
@@ -649,11 +654,13 @@ function Hotel() {
         setUnbilledRecordsData([...unbilledRecords.slice(from, to)]);
     }, [page, pageSize, unbilledRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setUnbilledRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = unbilledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setUnbilledRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...unbilledRecords].sort((a, b) => {
@@ -728,11 +735,13 @@ function Hotel() {
         setPendingRecordsData([...pendingRecords.slice(from, to)]);
     }, [page, pageSize, pendingRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setPendingRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = pendingRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setPendingRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...pendingRecords].sort((a, b) => {
@@ -809,11 +818,13 @@ function Hotel() {
         setBillunpaidRecordsData([...billunpaidRecords.slice(from, to)]);
     }, [page, pageSize, billunpaidRecords]);
 
-    // useEffect(() => {
-    //     const filteredData = billunpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-    //     setBillunpaidRecordsData(filteredData.slice(0, pageSize));
-    //     setPage(1);
-    // }, [search]);
+    useEffect(() => {
+        const filteredData = billunpaidRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setBillunpaidRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...billunpaidRecords].sort((a, b) => {
@@ -888,7 +899,14 @@ function Hotel() {
         setBillpaidRecordsData([...billpaidRecords.slice(from, to)]);
     }, [page, pageSize, billpaidRecords]);
 
-   
+    useEffect(() => {
+        const filteredData = billpaidRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+        setBillpaidRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
 
     useEffect(() => {
         const sortedData = [...billpaidRecords].sort((a, b) => {

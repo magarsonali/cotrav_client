@@ -269,7 +269,7 @@ const dashboard = () => {
                 const pieData1 = {
                     options: {
                         chart: {
-                            height: 300, // Add the height property
+                            height: 250, // Add the height property
                             type: 'pie',
                         },
                         labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
@@ -314,7 +314,7 @@ const dashboard = () => {
     }>({
         options: {
             chart: {
-                height: 350,
+                height: 250,
                 type: 'pie', // Use pie chart type
             },
             labels: [],
@@ -366,7 +366,7 @@ const dashboard = () => {
                 const pieData2 = {
                     options: {
                         chart: {
-                            height: 300, // Add the height property
+                            height: 250, // Add the height property
                             type: 'pie',
                         },
                         labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
