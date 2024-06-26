@@ -1660,7 +1660,7 @@ const fetchPieData10 = async () => {
                                         series={chartData2.series}
                                         type="bar"
                                         // width="auto"
-                                        height="350"
+                                        height="250"
                                     />
                                 )}
                             </div>
@@ -1671,9 +1671,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">Breakup Of Booking Amount</h6>
                                 {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData && pieData.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1698,7 +1698,7 @@ const fetchPieData10 = async () => {
                                         series={chartData.series}
                                         type="bar"
                                         // width="auto"
-                                        height="350"
+                                        height="250"
                                     />
                                 )}
                             </div>
@@ -1708,9 +1708,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
                                 {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData2 && pieData2.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1721,9 +1721,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
                                 {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData3 && pieData3.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1736,9 +1736,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
                                 {/* <ReactApexChart series={pieChart3.series} options={pieChart3.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
                                 {pieData4 && pieData4.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1749,9 +1749,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
                                 {/* <ReactApexChart series={pieChart4.series} options={pieChart4.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
                                 {pieData5 && pieData5.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1763,9 +1763,9 @@ const fetchPieData10 = async () => {
                                 {/* <ReactApexChart series={pieChart5.series} options={pieChart5.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
 
                                 {pieData6 && pieData6.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1790,7 +1790,7 @@ const fetchPieData10 = async () => {
                                         series={chartData3.series}
                                         type="bar"
                                         // width="auto"
-                                        height="350"
+                                        height="250"
                                     />
                                 )}
                             </div>
@@ -1801,9 +1801,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
                                 {/* <ReactApexChart series={pieChart6.series} options={pieChart6.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData7 && pieData7.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }} series={pieData7.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }} series={pieData7.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1816,9 +1816,9 @@ const fetchPieData10 = async () => {
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
                                 {/* <ReactApexChart series={pieChart7.series} options={pieChart7.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
                                 {pieData8 && pieData8.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="350" />
+                                    <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1835,10 +1835,10 @@ const fetchPieData10 = async () => {
                                         series={pieData9.series}
                                         type="pie"
                                         // width="auto"
-                                        height="350"
+                                        height="250"
                                     />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}
@@ -1854,10 +1854,10 @@ const fetchPieData10 = async () => {
                                         series={pieData10.series}
                                         type="pie"
                                         // width="100"
-                                        height="350"
+                                        height="250"
                                     />
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '350px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
                                     </p>
                                 )}

@@ -114,30 +114,6 @@ function Taxi() {
         }
     };
 
-    // const handleAcceptBooking = () => {
-    //     // Make API call to accept booking
-    //     // Example using fetch API
-    //     fetch('your-api-endpoint', {
-    //         method: 'POST',
-    //         body: JSON.stringify({
-    //             // Include any data needed for the booking acceptance
-    //         }),
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //         },
-    //     })
-    //         .then((response) => {
-    //             if (response.ok) {
-    //                 setShowSuccessModal(true);
-    //             } else {
-    //                 setShowErrorModal(true);
-    //             }
-    //         })
-    //         .catch((error) => {
-    //             console.error('Error accepting booking:', error);
-    //             setShowErrorModal(true);
-    //         });
-    // };
 
     //UNASSIGNED
     useEffect(() => {
@@ -195,7 +171,9 @@ function Taxi() {
     }, [page, pageSize, unassignedRecords]);
 
     useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = unassignedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUnassignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -271,7 +249,9 @@ function Taxi() {
     }, [page, pageSize, assignedRecords]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = assignedRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -350,7 +330,9 @@ function Taxi() {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = cancelledRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -368,19 +350,12 @@ function Taxi() {
         setCancelledRecordsData(sortedData3.slice(0, pageSize));
         setPage(1);
     }, [sortStatus]);
-    // const generateData = () => {
-    //     const data = window.alert('Data Sorted');
-    // };
+    
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_1/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
     };
-    // const [fromdate ,setFormDate] = use
-    // const Download =()=>{
-    //     var form_date = document.getElementById('fromdate')
-    //     console.log(form_date);
-    // }
-  
+   
 
 
 
@@ -523,7 +498,9 @@ function Taxi() {
     }, [page, pageSize, cancelledRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = cancelledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -602,7 +579,9 @@ function Taxi() {
     }, [page, pageSize, spocapproRecords]);
 
     useEffect(() => {
-        const filteredData = spocapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = spocapproRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setSpocapproRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -682,7 +661,9 @@ function Taxi() {
     }, [page, pageSize, adminapproRecords]);
 
     useEffect(() => {
-        const filteredData = adminapproRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = adminapproRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setAdminapproRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -761,7 +742,9 @@ function Taxi() {
     }, [page, pageSize, unbilledRecords]);
 
     useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = unbilledRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setUnbilledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -840,7 +823,9 @@ function Taxi() {
     }, [page, pageSize, pendingRecords]);
 
     useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = pendingRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setPendingRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -918,7 +903,9 @@ function Taxi() {
     }, [page, pageSize, billunpaidRecords]);
 
     useEffect(() => {
-        const filteredData = billunpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = billunpaidRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setBillunpaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -997,7 +984,9 @@ function Taxi() {
     }, [page, pageSize, billpaidRecords]);
 
     useEffect(() => {
-        const filteredData = billpaidRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = billpaidRecords.filter((item) =>{
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setBillpaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);

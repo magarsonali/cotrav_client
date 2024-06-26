@@ -180,7 +180,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = assignedRecords.filter((item) =>Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())) );
+    const filteredData = assignedRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setAssignedRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -261,7 +263,9 @@ useEffect(() => {
 }, [page, pageSize, unassignedRecords]);
 
 useEffect(() => {
-    const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = unassignedRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setUnassignedRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -348,7 +352,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = archivedRecords.filter((item) =>Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())) );
+    const filteredData = archivedRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setArchivedRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -515,7 +521,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+    const filteredData = cancelledRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setCancelledRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -599,9 +607,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = spocapproRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = spocapproRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setSpocapproRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -682,9 +690,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = adminapproRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = adminapproRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setAdminapproRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -765,9 +773,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = unbilledRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = unbilledRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setUnbilledRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -848,9 +856,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = pendingRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = pendingRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setPendingRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -930,9 +938,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = billunpaidRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = billunpaidRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setBillunpaidRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
@@ -1013,9 +1021,9 @@ useEffect(() => {
 useEffect(() => {
     
 
-    const filteredData = billpaidRecords.filter((item) =>
-        Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-    );
+    const filteredData = billpaidRecords.filter((item) =>{
+        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      });
     setBillpaidRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
 }, [search]);
