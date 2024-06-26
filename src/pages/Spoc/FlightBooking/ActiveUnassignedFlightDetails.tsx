@@ -161,28 +161,34 @@ const ActveUnassignFlighttDetail = () => {
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
                                 <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Employee Id:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Name:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Contact Number:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Govt. ID Type | Number	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
-                                    </tr>
-                                    
-                                </tbody>
+                                                {passengerData.map((passenger, index) => (
+                                                    <React.Fragment key={index}>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Employee Id</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Name</td>
+                                                            <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Contact Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {passenger.id_proof_type}|{passenger.id_proof_no}
+                                                            </td>
+                                                        </tr>
+                                                       
+                                                    </React.Fragment>
+                                                ))}
+                                            </tbody>
                             </table>
                         </div>
 

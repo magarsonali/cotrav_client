@@ -2,6 +2,7 @@ import { right } from '@popperjs/core';
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
+import Swal from 'sweetalert2';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -109,6 +110,16 @@ const handlecomment=(e:any) =>{
                 formData.append('comment', Comment.toString());
                 formData.append('issue_type', isuueType.toString());
 
+                const confirmation = await Swal.fire({
+                    title: 'Confirm To Submit',
+                    text: 'Are you sure you want to submit the feedback form',
+                   
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!'
+                });
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
                     method: 'POST',
                     headers: {
@@ -123,11 +134,29 @@ const handlecomment=(e:any) =>{
 
                 const responseData = await response.json();
 
-                // if (Array.isArray(bookings)) {
-                //     setPassengerData(bookings[0]?.People || []);
-                // } else {
-                //     console.error('Error: Response data is not an array');
-                // }
+                if (responseData.ok) {
+                    // If the API call is successful, display the success message
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Added',
+                        text: 'The booking has been successfully Added.',
+                        icon: 'success',
+
+                    
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+
+                
             }
         } catch (error) {
             console.error('Error fetching data:', error);
