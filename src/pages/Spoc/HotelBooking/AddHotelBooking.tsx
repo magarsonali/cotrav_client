@@ -290,6 +290,7 @@ const AddHotelBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
                     if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
@@ -305,8 +306,9 @@ const AddHotelBookings = () => {
                         // If the API call is successful, display the success message
                         Swal.fire({
                             title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
+                            customClass:'sweet-alerts',
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Hotel');
@@ -370,6 +372,7 @@ const AddHotelBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
                     if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
@@ -385,8 +388,9 @@ const AddHotelBookings = () => {
                         // If the API call is successful, display the success message
                         Swal.fire({
                             title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
+                            customClass:'sweet-alerts',
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Hotel');
@@ -428,8 +432,7 @@ const AddHotelBookings = () => {
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
-
-                    // console.log(inputValues.pickupDateTime);
+                    
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are you sure you want to Add this booking?',
@@ -438,7 +441,11 @@ const AddHotelBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
+
+                    // console.log(inputValues.pickupDateTime);
+                  
                     if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                         method: 'POST',

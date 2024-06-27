@@ -118,9 +118,9 @@ body.swal2-toast-shown .swal2-container.toast {
 }
 
 .sweet-alerts .swal2-icon:not(.swal2-error):not(.swal2-success) {
-    width: 2em !important;
+    width: 100px !important;
     line-height: 119px !important;
-    height: 2em !important;
+    height: 100px !important;
     margin: 0.25em auto 0.875em !important;
 }
 

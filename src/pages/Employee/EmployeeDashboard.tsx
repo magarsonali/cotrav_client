@@ -357,137 +357,141 @@ const fetchData1 = async () => {
         <div className="p-6 panel">
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">PENDING FOR APPROVAL</h5>
         <div className="grid grid lg:grid-cols-6 w-auto  h ">
+        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card1}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
             <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                        <div className="cards cards-1 line-height">
-                    {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                    <span className='text-lg justify-center flex line-height'>{card}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height"> Taxi</h6>
-                    </div>
-                    </div>
-                    
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    {/* <FontAwesomeIcon icon={faBusSimple} style={{width:'15px'}}/> */}
-                     <span className='text-lg justify-center flex line-height'>{card1}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex  justify-center">Bus</h6>
-                    </div>
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    {/* <FontAwesomeIcon icon={faTrainSubway} style={{width:'15px'}}/> */}
-                    <span className='text-lg justify-center flex line-height'>{card3}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Train</h6>
-                    </div>
-            </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    {/* <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'20px'}}/> */}
-                    <span className='text-lg justify-center flex line-height'>{card4}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Flight</h6>
-                    </div>
-                    </div>
-                </div>  
-            </div>
-           
-            <div className="flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                <div className="flex justify-between mb-5">
-                <div className="cards cards-1 line-height">
-                     {/* <FontAwesomeIcon icon={faHotel} style={{width:'15px'}}/> */}
-                     <span className='text-lg justify-center flex line-height'>{card5}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Hotel</h6>
-                   </div> 
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    {/* <FontAwesomeIcon icon={faUsers} style={{width:'20px'}}/> */}
-                    <span className='text-lg justify-center flex line-height'>{card6}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total </h6>
-                    </div> 
-                </div>  
-                </div>
-            </div>
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card3}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card4}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card5}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
             </div>
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TOMMOROW</h5>
             <div className="grid grid lg:grid-cols-6 h">
-            <div className=" flex items-center justify-center width-adjustment cards-1 ">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{taxi}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Taxi </h6>
-                    </div> 
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{bus}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bus </h6>
-                    </div> 
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{train}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Train </h6>
-                    </div> 
-                </div>  
-                </div>
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{flight}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Flight </h6>
-                    </div> 
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{hotel}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Hotel </h6>
-                    </div> 
-                    </div>
-                </div>  
-            </div>
-            <div className=" flex items-center justify-center width-adjustment cards-1">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6 cards">
-                    <div className="flex justify-between mb-5">
-                    <div className="cards cards-1 line-height">
-                    <span className='text-lg justify-center flex line-height'>{total}</span>
-                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total </h6>
-                    </div> 
-                    </div>
-                </div>  
-            </div>
+            <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{taxi}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{bus}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{train}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card4}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card5}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                                <div className="flex justify-between mb-5 ">
+                                    <div className="cards cards-1 line-height ">
+                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
+                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
             </div>
             <div className="grid grid lg:grid-cols-2 ">
             <div className=" flex items-center justify-center width-adjustment p-6">
@@ -512,7 +516,7 @@ const fetchData1 = async () => {
                                         // series={chartData.series}
                                         type="bar"
                                         // width="auto"
-                                        height="270"
+                                        height="250"
                                     />
                                 )}
                             </div>
@@ -523,7 +527,7 @@ const fetchData1 = async () => {
                                 <h5 className="font-bold mt-2 text-sm text-center">PENDING INVOICE </h5>
                                 {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                  {pieData && pieData.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="300" />
+                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found

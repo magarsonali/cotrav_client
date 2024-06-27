@@ -1028,7 +1028,8 @@ function Taxi() {
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, cancel it!'
+                    confirmButtonText: 'Yes, cancel it!',
+                    customClass:'sweet-alerts',
                 });
     
                 if (confirmation.isConfirmed) {
@@ -1048,6 +1049,7 @@ function Taxi() {
                             title: 'Booking Cancelled',
                             text: 'The booking has been successfully cancelled.',
                             icon: 'success',
+                            customClass:'sweet-alerts',
                         });
     
                         // Update UI to reflect cancellation
@@ -1092,14 +1094,15 @@ function Taxi() {
              text: 'Are you sure you want to accept this booking?',
              icon: 'warning',
              showCancelButton: true,
-             confirmButtonColor: '#3085d6',
+             confirmButtonColor: '#228B22',
              cancelButtonColor: '#d33',
              confirmButtonText: 'Yes, accept it!',
+             customClass:'sweet-alerts',
            });
      
            if (confirmation.isConfirmed) {
              // Immediately show "Accepted"
-             setAcceptIds((prevIds) => [...prevIds, id]);
+          setAcceptIds((prevIds) => [...prevIds, id]);
      
              // Proceed with acceptance
              const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthoneBooking`, {

@@ -268,7 +268,11 @@ label{
     background-color: #dff0d8;
     border-color: #d6e9c6;
 }
-
+.alert-danger {
+    color: red;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
 .fade-out {
     opacity: 0;
 }

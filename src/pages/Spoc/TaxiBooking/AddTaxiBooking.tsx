@@ -317,6 +317,7 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
                     console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
@@ -337,15 +338,12 @@ const AddTaxiBookings = () => {
                 
                            
                             navigate('/Spoc/Taxi', { state: { message } });
-                    } else {
+                    }else {
+                        const message2 = data.error;
+                        console.log(message2);
+            
                        
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        navigate('/Spoc/Taxi', { state: { message2 } });
                     }
                 }
             }
@@ -384,6 +382,7 @@ const AddTaxiBookings = () => {
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
+                    customClass:'sweet-alerts',
                 });
                 if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -402,15 +401,10 @@ const AddTaxiBookings = () => {
                    
                     navigate('/Spoc/Taxi', { state: { message } });
                 } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+                    const message2 = data.error;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message2 } });
                 }
             }
         }
@@ -463,6 +457,7 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     // console.log('Form Data:', formData.toString());
@@ -485,15 +480,10 @@ const AddTaxiBookings = () => {
                        
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+            
+                       
+                        navigate('/Spoc/Taxi', { state: { message2 } });
                     }
                 }
             }
@@ -535,6 +525,8 @@ const AddTaxiBookings = () => {
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
+                    customClass:'sweet-alerts ',
+                    
                 });
                 if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -553,16 +545,12 @@ const AddTaxiBookings = () => {
                    
                     navigate('/Spoc/Taxi', { state: { message } });
                 } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+                    const message2 = data.error;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message2 } });
                 }
+                
 
                 // console.log(data);
             }
@@ -644,7 +632,7 @@ const AddTaxiBookings = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
                 const data2 = data.response.Cities;
                 // console.log(data2);
                 setCities(data2); // Set the fetched cities to state
@@ -789,7 +777,7 @@ const AddTaxiBookings = () => {
                 const data2 = data.response.TaxiTypes;
 
                 // console.log(data2);
-                setTaxiType(data2); // Set the fetched cities to state
+                setTaxiType(data2); 
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
@@ -803,7 +791,7 @@ const AddTaxiBookings = () => {
         if (type === 1) {
             await Swal.fire({
                 // icon: 'success',
-                title: 'Corporate.taxivaxi.com says',
+                title: 'demo.taxivaxi.com says',
                 text: 'No Package of this city found. Please select another',
                 padding: '2em',
                 customClass: 'sweet-alerts',

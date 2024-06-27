@@ -66,6 +66,7 @@ const OrderSorting = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const location = useLocation();
     const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
 
     useEffect(() => {
@@ -79,6 +80,29 @@ const OrderSorting = () => {
                 // Remove the message from the state after fade-out animation
                 const removeMessageTimer = setTimeout(() => {
                     setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
                     setFadeOut(false);
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000); // Delay to allow fade-out animation to complete
@@ -930,9 +954,14 @@ const OrderSorting = () => {
                 </div>
             ) : (
                 <div className="panel">
-                    {message &&  (
+                     {message &&  (
                 <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
                     {message}
+                </div>
+            )}
+            {message2 &&  (
+                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message2}
                 </div>
             )}
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}

@@ -80,6 +80,7 @@ const OrderSorting = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const location = useLocation();
     const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
 
     useEffect(() => {
@@ -93,6 +94,29 @@ const OrderSorting = () => {
                 // Remove the message from the state after fade-out animation
                 const removeMessageTimer = setTimeout(() => {
                     setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message2);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
                     setFadeOut(false);
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000); // Delay to allow fade-out animation to complete
@@ -1040,7 +1064,9 @@ const handleCancel = async (rowData: RowData) => {
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, cancel it!'
+                confirmButtonText: 'Yes, cancel it!',
+                customClass:'sweet-alerts',
+                
             });
 
             if (confirmation.isConfirmed) {
@@ -1060,6 +1086,7 @@ const handleCancel = async (rowData: RowData) => {
                         title: 'Booking Cancelled',
                         text: 'The booking has been successfully cancelled.',
                         icon: 'success',
+                        customClass:'sweet-alerts',
                     });
 
                     // Update UI to reflect cancellation
@@ -1070,6 +1097,7 @@ const handleCancel = async (rowData: RowData) => {
                         title: 'Error',
                         text: 'Failed to cancel booking. Please try again later.',
                         icon: 'error',
+                        customClass:'sweet-alerts',
                     });
                 }
             }
@@ -1081,6 +1109,7 @@ const handleCancel = async (rowData: RowData) => {
             title: 'Error',
             text: 'An error occurred while processing your request. Please try again later.',
             icon: 'error',
+            customClass:'sweet-alerts',
         });
     }
 };
@@ -1117,6 +1146,11 @@ const renderCancelButton = (rowData: RowData) => {
                      {message &&  (
                 <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
                     {message}
+                </div>
+            )}
+            {message2 &&  (
+                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message2}
                 </div>
             )}
             {/* The rest of your component */}

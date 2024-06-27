@@ -230,7 +230,8 @@ const AddBusBookings: React.FC = ()=> {
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!'
+                        confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     console.log('Form Data:', formData.toString());
@@ -245,22 +246,18 @@ const AddBusBookings: React.FC = ()=> {
                     
                   
                     const data = await response.json();
+                    // const message = data.response.Message;
                     if (response.ok && data.success === "1") {
                            
-                            const message = data.response.Message;
-                
-                           
-                            navigate('/Spoc/Bus', { state: { message } });
-                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message = data.response.Message;
+                        // console.log(message);
+            
+                       
+                        navigate('/Spoc/Bus', { state: { message } });
+                    } 
+                    else {
+                        const message2 = data.error;
+                         navigate('/Spoc/Bus', { state: { message2 } });
                     }
                 }
                     //   console.log(data);
@@ -299,7 +296,8 @@ const AddBusBookings: React.FC = ()=> {
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!'
+                        confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     console.log('Form Data:', formData.toString());
@@ -313,23 +311,18 @@ const AddBusBookings: React.FC = ()=> {
                     });
                     
                   
+                   
                     const data = await response.json();
                     if (response.ok && data.success === "1") {
                            
-                            const message = data.response.Message;
-                
-                           
-                            navigate('/Spoc/Bus', { state: { message } });
-                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Bus', { state: { message } });
+                    } 
+                    else {
+                        const message2 = data.error;
+                         navigate('/Spoc/Bus', { state: { message2 } });
                     }
                 }
                     //   console.log(data);

@@ -5,6 +5,8 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
+import { useForm, SubmitHandler } from 'react-hook-form';
+
 interface InputState {
     spoc_comment: string;
     bookingReason: string;
@@ -55,6 +57,11 @@ const AddTaxiBookings = () => {
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     // const [city, setCity] = useState<string>('');
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm();
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
         console.log('Selected place:', place);
@@ -114,20 +121,20 @@ const AddTaxiBookings = () => {
         Trip_Type: '',
     });
 
-    const [errors, setErrors] = useState({
-        spoc_comment: '',
-        to_city: '',
-        Preferred: '',
-        bookingReason: '',
-        numberOfEmployees: '',
-        employee: '',
-        from_city: '',
-        numberOfDays: '',
-        departure_date: '',
-        class: '',
-        assessment_city: '',
-        assessment_code: '',
-    });
+    // const [errors, setErrors] = useState({
+    //     spoc_comment: '',
+    //     to_city: '',
+    //     Preferred: '',
+    //     bookingReason: '',
+    //     numberOfEmployees: '',
+    //     employee: '',
+    //     from_city: '',
+    //     numberOfDays: '',
+    //     departure_date: '',
+    //     class: '',
+    //     assessment_city: '',
+    //     assessment_code: '',
+    // });
     const [Return, setReturn] = useState(false);
     const [selectClass, setSelectClass] = useState('');
     // Function to handle input field change
@@ -146,19 +153,19 @@ const AddTaxiBookings = () => {
     };
 
     // Function to handle input field blur
-    const handleInputBlur = (fieldName: keyof InputState) => {
-        if (!inputValues[fieldName].trim()) {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: 'Please Put Something Here',
-            }));
-        } else {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '', // Clear error message if field is not empty
-            }));
-        }
-    };
+    // const handleInputBlur = (fieldName: keyof InputState) => {
+    //     if (!inputValues[fieldName].trim()) {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: 'Please Put Something Here',
+    //         }));
+    //     } else {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: '', // Clear error message if field is not empty
+    //         }));
+    //     }
+    // };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -222,8 +229,8 @@ const AddTaxiBookings = () => {
         }
     };
 
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+    const OnSubmit = async () => {
+        // e.preventDefault();
 
         try {
             if (hasSingleEmployee === 0) {
@@ -272,6 +279,7 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     if (confirmation.isConfirmed) {
@@ -294,15 +302,8 @@ const AddTaxiBookings = () => {
                        
                         navigate('/Spoc/Flight', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                         navigate('/Spoc/Flight', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -361,15 +362,8 @@ const AddTaxiBookings = () => {
                         navigate('/Spoc/Flight', { state: { message } });
                     
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                         navigate('/Spoc/Flight', { state: { message2 } });
                     }
                 }//   console.log(data);
                 }
@@ -435,7 +429,7 @@ const AddTaxiBookings = () => {
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
 
-            <form className="space-y-2 p-5 center ">
+            <form className="space-y-2 p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -446,10 +440,10 @@ const AddTaxiBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('Trip_Type', e.target.value)}
-                                onBlur={() => handleInputBlur('Trip_Type')}
+                                // onBlur={() => handleInputBlur('Trip_Type')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 <option>One Way</option>
                                 <option>Round Trip</option>
                             </select>
@@ -466,7 +460,8 @@ const AddTaxiBookings = () => {
                                 className="form-input"
                                 value={inputValues.spoc_comment}
                                 onChange={(e) => handleInputChange('spoc_comment', e.target.value)}
-                                onBlur={() => handleInputBlur('spoc_comment')}
+                                // onBlur={() => handleInputBlur('spoc_comment')}
+                                required
                             />
                         </div>
                     </div>
@@ -476,8 +471,8 @@ const AddTaxiBookings = () => {
                             Select Class<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleSelectClass(e.target.value)} onBlur={() => handleInputBlur('class')} required>
-                                <option>--Select--</option>
+                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleSelectClass(e.target.value)} required>
+                                <option value=''>--Select--</option>
                                 <option value="Economy">Economy</option>
                                 <option value="Premiun Economy">Premiun Economy</option>
                                 <option value="Business">Business</option>
@@ -492,13 +487,14 @@ const AddTaxiBookings = () => {
                             <input
                                 id="Preferred"
                                 type="text"
-                                placeholder="Preferred Bus"
+                                placeholder="Preferred Flight"
                                 className="form-textarea"
                                 value={inputValues.Preferred}
                                 onChange={(e) => handleInputChange('Preferred', e.target.value)}
-                                onBlur={() => handleInputBlur('Preferred')}
+                                required
+                                // onBlur={() => handleInputBlur('Preferred')}
                             />
-                            <div className="error test2 text-danger">{errors.Preferred}</div>
+                            {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
                 </div>
@@ -520,7 +516,7 @@ const AddTaxiBookings = () => {
                                 }}
                                 required
                             />
-                            <div className="error test2 text-danger">{errors.from_city}</div>
+                            {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -532,10 +528,10 @@ const AddTaxiBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('assessment_code', e.target.value)}
-                                onBlur={() => handleInputBlur('assessment_code')}
+                                // onBlur={() => handleInputBlur('assessment_code')}
                                 required
                             >
-                                <option value="">--Select--</option>
+                                <option value=''>--Select--</option>
                                 {code.length > 0 &&
                                     code.map((Assessment) => (
                                         <option key={Assessment.id} value={Assessment.assessment_code}>
@@ -564,7 +560,7 @@ const AddTaxiBookings = () => {
                                 }}
                                 required
                             />
-                            <div className="error test2 text-danger">{errors.to_city}</div>
+                            {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -576,10 +572,10 @@ const AddTaxiBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                onBlur={() => handleInputBlur('assessment_city')}
+                                // onBlur={() => handleInputBlur('assessment_city')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 {asseCity.length > 0 &&
                                     asseCity.map((Assessment_city) => (
                                         <option key={Assessment_city.id} value={Assessment_city.name}>
@@ -602,7 +598,8 @@ const AddTaxiBookings = () => {
                                 className="form-input"
                                 value={inputValues.departure_date}
                                 onChange={(e) => handleInputChange('departure_date', e.target.value)}
-                                onBlur={() => handleInputBlur('departure_date')}
+                                // onBlur={() => handleInputBlur('departure_date')}
+                                required
                             />
                         </div>
                     </div>
@@ -618,9 +615,10 @@ const AddTaxiBookings = () => {
                                 className="form-textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                onBlur={() => handleInputBlur('bookingReason')}
+                                required
+                                // onBlur={() => handleInputBlur('bookingReason')}
                             />
-                            <div className="error test2 text-danger">{errors.bookingReason}</div>
+                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
                 </div>
@@ -637,7 +635,8 @@ const AddTaxiBookings = () => {
                                     className="form-input"
                                     value={inputValues.Return_DateTime}
                                     onChange={(e) => handleInputChange('Return_DateTime', e.target.value)}
-                                    onBlur={() => handleInputBlur('Return_DateTime')}
+                                    // onBlur={() => handleInputBlur('Return_DateTime')}
+                                    required
                                 />
                             </div>
                         </div>
@@ -649,7 +648,7 @@ const AddTaxiBookings = () => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
-                                    <option value="">--Select--</option>
+                                    <option value=''>--Select--</option>
                                     {[...Array(9).keys()].map((i) => (
                                         <option key={i + 1} value={i + 1}>
                                             {i + 1}
@@ -760,7 +759,7 @@ const AddTaxiBookings = () => {
 
                 <div className="flex justify-center mb-5 gap-20 mt-6">
                     <div>
-                        <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                        <button type="submit" className="btn btn-primary mr-2">
                             Apply For Approval And Book
                         </button>
                     </div>
