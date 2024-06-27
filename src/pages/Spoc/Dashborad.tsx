@@ -9,6 +9,7 @@ import { IRootState } from '../../store';
 import IconUser from '../../components/Icon/IconUser';
 import { bottom } from '@popperjs/core';
 import IconLoader from '../../components/Icon/IconLoader';
+import { API_BASE_URL } from '../API';
 
 interface ChartData {
     series: number[];
@@ -142,7 +143,7 @@ const Dashboard = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/spocDashboard', {
+                const response = await fetch(`${API_BASE_URL}/spocDashboard`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
