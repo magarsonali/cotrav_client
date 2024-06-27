@@ -1189,7 +1189,7 @@ function Flight() {
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
                                                 { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1214,24 +1214,7 @@ function Flight() {
                                                     accessor: 'actions',
                                                     title: 'Accept Booking',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => {
-                                                        const id = rowData.id;
-                                                        const isAccepted = acceptIds.includes(id);
-                                                
-                                                        return (
-                                                            isAccepted ? (
-                                                                <p style={{color:'green'}}>
-                                                                    Accepted
-                                                                </p>
-                                                                
-                                                            ) : (
-                                                                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                                                                    Accept
-                                                                </button>
-                                                            )
-                                                        );
-                                                        
-                                                    }
+                                                    // render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 },
                                                 {
                                                     accessor: 'actions',
@@ -1309,7 +1292,7 @@ function Flight() {
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
                                                 { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
                                                
                                                 {
                                                     accessor: 'details',
@@ -1364,7 +1347,7 @@ function Flight() {
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
                                                 { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1438,7 +1421,7 @@ function Flight() {
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
                                                 { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',

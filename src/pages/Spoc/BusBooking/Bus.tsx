@@ -96,7 +96,7 @@ const Bus = () => {
     
     useEffect(() => {
         if (location.state && location.state.message2) {
-            setMessage2(location.state.message);
+            setMessage2(location.state.message2);
 
             // Start the fade-out effect after 5 seconds
             const fadeTimer = setTimeout(() => {
