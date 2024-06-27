@@ -108,59 +108,59 @@ const PendingSpocApprovalFlightDetail = () => {
                                   <tbody>
                                   <tr>
                                       <td className="mb-5 mr-5">Booking ID:</td>
-                                      <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Booking Date | Time	:</td>
-                                      <td className="mb-5 mr-5">{formatDate(rowData.booking_datetime)}</td>
+                                      <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Approval Date | Time	</td>
-                                      <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
+                                      <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Usage Type</td>
-                                      <td className="mb-5 mr-5">{rowData.usage_type}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">From</td>
-                                      <td className="mb-5 mr-5">{rowData.from_city}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">To</td>
-                                      <td className="mb-5 mr-5">{rowData.to_city}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Flight Type</td>
-                                      <td className="mb-5 mr-5">{rowData.flight_type}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Trip Type</td>
-                                      <td className="mb-5 mr-5">{rowData.trip_type}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Seat Type	</td>
-                                      <td className="mb-5 mr-5">{rowData.seat_type}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Preferred Flight</td>
-                                      <td className="mb-5 mr-5">{rowData.preferred_flight}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Departure Date</td>
-                                      <td className="mb-5 mr-5">{formatDate(rowData.departure_date)}</td>
+                                      <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Booking Status</td>
-                                      <td className="mb-5 mr-5">{rowData.status}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Assessment Code:</td>
-                                      <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                   </tr>
                                   <tr>
                                       <td className="mb-5 mr-5">Booking Reason</td>
-                                      <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                      <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                   </tr>
                                   </tbody>
                               </table>
@@ -180,15 +180,15 @@ const PendingSpocApprovalFlightDetail = () => {
                                       <tbody>
                                           <tr>
                                               <td className="mb-5 mr-5">Spoc Name </td>
-                                              <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Spoc Contact Email</td>
-                                              <td className="mb-5 mr-5">{Data.user_email}</td>
+                                              <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Spoc Contact Number</td>
-                                              <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                           </tr>
                                       </tbody>
                                   </table>
@@ -206,27 +206,27 @@ const PendingSpocApprovalFlightDetail = () => {
                                       <tbody>
                                           <tr>
                                               <td className="mb-5 mr-5">Assign Date | Time</td>
-                                              <td className="mb-5 mr-5">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Flight Name</td>
-                                              <td className="mb-5 mr-5">{rowData.flight_name}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.flight_name}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Flight Number</td>
-                                              <td className="mb-5 mr-5">{rowData.flight_number}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Ticket Number</td>
-                                              <td className="mb-5 mr-5">{rowData.ticket_number}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">PRN Number</td>
-                                              <td className="mb-5 mr-5">{rowData.pnr_number}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Boarding Time</td>
-                                              <td className="mb-5 mr-5">{rowData.departure_datetime_taxivaxi}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime_taxivaxi}</td>
                                           </tr>
                                           
                                       </tbody>
@@ -246,11 +246,11 @@ const PendingSpocApprovalFlightDetail = () => {
                                       <tbody>
                                           <tr>
                                               <td className="mb-5 mr-5">Company Comment</td>
-                                              <td className="mb-5 mr-5">{rowData.comment_client}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">TaxiVaxi Reply</td>
-                                              <td className="mb-5 mr-5">{rowData.taxivaxi_comment}</td>
+                                              <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                           </tr>
                                       </tbody>
                                   </table>
@@ -273,23 +273,23 @@ const PendingSpocApprovalFlightDetail = () => {
                                               <React.Fragment key={index}>
                                                   <tr>
                                                       <td className="mb-5 mr-5">Employee Id</td>
-                                                      <td className="mb-5 mr-5">{passenger.people_cid}</td>
+                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                   </tr>
                                                   <tr>
                                                       <td className="mb-5 mr-5">Name</td>
-                                                      <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                   </tr>
                                                   <tr>
                                                       <td className="mb-5 mr-5">Email</td>
-                                                      <td className="mb-5 mr-5">{passenger.people_email}</td>
+                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                   </tr>
                                                   <tr>
                                                       <td className="mb-5 mr-5">Contact Number</td>
-                                                      <td className="mb-5 mr-5">{passenger.people_contact}</td>
+                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                   </tr>
                                                   <tr>
                                                       <td className="mb-5 mr-5">Govt. ID Type | Number</td>
-                                                      <td className="mb-5 mr-5">
+                                                      <td className="mb-5 mr-5 table-cell">
                                                           {passenger.id_proof_type} | {passenger.id_proof_no}
                                                       </td>
                                                   </tr>
@@ -312,11 +312,11 @@ const PendingSpocApprovalFlightDetail = () => {
                                       
                                           <tr>
                                               <td className="mb-5 mr-5">Invoice Date | Time</td>
-                                              <td className="mb-5 mr-5">{formatDate(rowData.created)}</td>
+                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Ticket Price</td>
-                                              <td className="mb-5 mr-5">{Data.total}</td>
+                                              <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                           </tr>
                                           {/* <tr>
                                               <td className="mb-5 mr-5">Management Fees</td>
@@ -325,11 +325,11 @@ const PendingSpocApprovalFlightDetail = () => {
                                          
                                           <tr>
                                               <td className="mb-5 mr-5">Ticket</td>
-                                              <td className="mb-5 mr-5"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
+                                              <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
                                           </tr>
                                           <tr>
                                               <td className="mb-5 mr-5">Invoice Status</td>
-                                              <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                              <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                           </tr>
                                                   
                                          
