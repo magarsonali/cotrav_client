@@ -115,51 +115,51 @@ const ClearForBillingBusDetail = () => {
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Booking ID:</td>
-                                                    <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Booking Date | Time :</td>
-                                                    <td className="mb-5 mr-5">{formatDate(rowData.booking_datetime)}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                    <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Bus Prority Requested</td>
-                                                    <td className="mb-5 mr-5">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_}<br/>{rowData.bus_type_priority_1}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Pickup City</td>
-                                                    <td className="mb-5 mr-5">{rowData.pickup_city}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Drop City</td>
-                                                    <td className="mb-5 mr-5">{rowData.drop_city}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                    <td className="mb-5 mr-5">{rowData.boarding_point}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Pickup Time Range</td>
-                                                    <td className="mb-5 mr-5">{rowData.time_range}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.time_range}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                                    <td className="mb-5 mr-5">{rowData.pickup_datetime_taxivaxi}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Booking Status </td>
-                                                    <td className="mb-5 mr-5">{Data.booking_status}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assessment Code:</td>
-                                                    <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Booking Reason</td>
-                                                    <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -179,15 +179,15 @@ const ClearForBillingBusDetail = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Name </td>
-                                                        <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Contact Email</td>
-                                                        <td className="mb-5 mr-5">{Data.user_email}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Contact Number</td>
-                                                        <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -204,39 +204,39 @@ const ClearForBillingBusDetail = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                        <td className="mb-5 mr-5">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Type</td>
-                                                        <td className="mb-5 mr-5">{rowData.bus_type_allocated}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Operator Name</td>
-                                                        <td className="mb-5 mr-5">{rowData.operator_name}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Seat Number</td>
-                                                        <td className="mb-5 mr-5">{rowData.seat_number}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket Number</td>
-                                                        <td className="mb-5 mr-5">{rowData.ticket_number}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">PRN Number</td>
-                                                        <td className="mb-5 mr-5">{rowData.pnr_number}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Operator Contact</td>
-                                                        <td className="mb-5 mr-5">{rowData.operator_contact}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Boarding Point</td>
-                                                        <td className="mb-5 mr-5">{rowData.boarding_point_taxivaxi}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Boarding Date </td>
-                                                        <td className="mb-5 mr-5">{rowData.pickup_datetime_taxivaxi}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -254,11 +254,11 @@ const ClearForBillingBusDetail = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Company Comment</td>
-                                                        <td className="mb-5 mr-5">{rowData.comment_client}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">TaxiVaxi Reply</td>
-                                                        <td className="mb-5 mr-5">{rowData.comment_taxivaxi}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -280,23 +280,23 @@ const ClearForBillingBusDetail = () => {
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Employee Id</td>
-                                                                <td className="mb-5 mr-5">{passenger.people_cid}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Name</td>
-                                                                <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Email</td>
-                                                                <td className="mb-5 mr-5">{passenger.people_email}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Contact Number</td>
-                                                                <td className="mb-5 mr-5">{passenger.people_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Govt. ID Type | Number</td>
-                                                                <td className="mb-5 mr-5">
+                                                                <td className="mb-5 mr-5 table-cell">
                                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
                                                                 </td>
                                                             </tr>
@@ -319,11 +319,11 @@ const ClearForBillingBusDetail = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Invoice Date | Time</td>
-                                                        <td className="mb-5 mr-5">{formatDate(rowData.created)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket Price</td>
-                                                        <td className="mb-5 mr-5">{invoice.total}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
                                                     </tr>
                                                     {/* <tr>
                                               <td className="mb-5 mr-5">Management Fees</td>
@@ -332,7 +332,7 @@ const ClearForBillingBusDetail = () => {
 
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket</td>
-                                                        <td className="mb-5 mr-5">
+                                                        <td className="mb-5 mr-5 table-cell">
                                                             <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
                                                                 {' '}
                                                                 Click To Open
@@ -341,7 +341,7 @@ const ClearForBillingBusDetail = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Invoice Status</td>
-                                                        <td className="mb-5 mr-5">{invoice.invoice_status_str}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
                                                     </tr>
                                                 </tbody>
                                                 </React.Fragment>

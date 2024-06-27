@@ -142,7 +142,7 @@ const dashboard = () => {
         try {
             if (access_token) {
                 // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
@@ -238,7 +238,7 @@ const dashboard = () => {
         try {
             if (access_token) {
                 // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
@@ -335,7 +335,7 @@ const dashboard = () => {
         try {
             if (access_token) {
                 // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
