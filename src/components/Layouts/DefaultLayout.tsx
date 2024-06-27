@@ -90,7 +90,7 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
 
                         {/* BEGIN CONTENT AREA */}
                         <Suspense>
-                            <div className={`${themeConfig.animation} animate__animated`}>{children}</div>
+                            <div className={`${themeConfig.animation} `}>{children}</div>
                         </Suspense>
                         {/* END CONTENT AREA */}
 

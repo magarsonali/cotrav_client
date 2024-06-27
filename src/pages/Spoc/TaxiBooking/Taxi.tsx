@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import { API_BASE_URL } from '../../API';
 import IconLoader from '../../../components/Icon/IconLoader';
@@ -78,6 +78,33 @@ const OrderSorting = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state && location.state.message) {
+            setMessage(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    
     useEffect(() => {
         loderData();
     }, []);
@@ -1086,6 +1113,14 @@ const renderCancelButton = (rowData: RowData) => {
                 </div>
             ) : (
                 <div className="panel">
+                     <div>
+                     {message &&  (
+                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message}
+                </div>
+            )}
+            {/* The rest of your component */}
+        </div>
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}

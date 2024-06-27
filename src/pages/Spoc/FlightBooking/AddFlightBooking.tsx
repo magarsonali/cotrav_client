@@ -274,6 +274,8 @@ const AddTaxiBookings = () => {
                         confirmButtonText: 'Yes!',
                     });
 
+                    if (confirmation.isConfirmed) {
+
                     // console.log(inputValues.pickupDateTime);
                     const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
                         method: 'POST',
@@ -285,18 +287,12 @@ const AddTaxiBookings = () => {
 
                     const data = await response.json();
                     console.log(data);
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Flight');
-                            }
-                        });
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Flight', { state: { message } });
                     } else {
                         // Handle other response status codes if needed
                         // For example, display an error message
@@ -311,6 +307,7 @@ const AddTaxiBookings = () => {
                     //   console.log(data);
                 }
             }
+        }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // console.log(access_token);
@@ -319,6 +316,7 @@ const AddTaxiBookings = () => {
                     // const user_type  ='userRole';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
+                    formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -332,6 +330,18 @@ const AddTaxiBookings = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
 
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to Add this booking?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!',
+                    });
+
+                    if (confirmation.isConfirmed) {
+
                     // console.log(inputValues.pickupDateTime);
                     const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
                         method: 'POST',
@@ -342,18 +352,14 @@ const AddTaxiBookings = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.reload();
-                            }
-                        });
+                    console.log(data);
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Flight', { state: { message } });
+                    
                     } else {
                         // Handle other response status codes if needed
                         // For example, display an error message
@@ -365,7 +371,7 @@ const AddTaxiBookings = () => {
                             customClass: 'sweet-alerts',
                         });
                     }
-                    //   console.log(data);
+                }//   console.log(data);
                 }
             }
         } catch (error) {
@@ -727,11 +733,11 @@ const AddTaxiBookings = () => {
                                                 value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
                                                 onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
                                             >
-                                                 <option value="">ID Proof Type</option>
-                                                <option value="Male">Adhar Card</option>
-                                                <option value="Female">Pan Card</option>
-                                                <option value="Other">Voter ID</option>
-                                                <option value="Other">Driving License</option>
+                                                 <option value="ID Proof Type">ID Proof Type</option>
+                                                <option value="Adhar Card">Adhar Card</option>
+                                                <option value="Pan Card">Pan Card</option>
+                                                <option value="Voter ID">Voter ID</option>
+                                                <option value="Driving License">Driving License</option>
                                             </select>
                                         </div>
                                         <div className="flex sm:flex-row flex-col center w-full">

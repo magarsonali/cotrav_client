@@ -164,31 +164,36 @@ const ActveUnassignHotelDetail = () => {
                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
                                     <tbody>
-                                        {passengerData.map((passenger, index) => (
-                                            <React.Fragment key={index}>
-                                               
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Employee Id</td>
-                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Name</td>
-                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Email</td>
-                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Contact Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Govt. ID Type | Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
-                                                </tr>
-                                            </React.Fragment>
-                                        ))}
+                                    {passengerData.map((passenger, index) => (
+                                                    <React.Fragment key={index}>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Employee Id</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Name</td>
+                                                            <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Contact Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {passenger.id_proof_type}|{passenger.id_proof_no}
+                                                            </td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className="mb-5 mr-5">Seat Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
+                                                        </tr> */}
+                                                    </React.Fragment>
+                                                ))}
                                     </tbody>
                                 </table>
                             </div>

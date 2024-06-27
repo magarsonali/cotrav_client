@@ -234,7 +234,7 @@ const AddBusBookings: React.FC = ()=> {
                     });
 
                     console.log('Form Data:', formData.toString());
-
+                    if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
                         headers: {
@@ -243,22 +243,15 @@ const AddBusBookings: React.FC = ()=> {
                         body: formData.toString(),
                     });
                     
-
+                  
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        // Display success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
-                            icon: 'success',
-    
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Bus');
-                            }
-                        });
-                    } else {
+                    if (response.ok && data.success === "1") {
+                           
+                            const message = data.response.Message;
+                
+                           
+                            navigate('/Spoc/Bus', { state: { message } });
+                     } else {
                         // Handle other response status codes if needed
                         // For example, display an error message
                         Swal.fire({
@@ -269,6 +262,7 @@ const AddBusBookings: React.FC = ()=> {
                             customClass: 'sweet-alerts',
                         });
                     }
+                }
                     //   console.log(data);
                 }
             }
@@ -276,6 +270,7 @@ const AddBusBookings: React.FC = ()=> {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
+                    formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -307,6 +302,8 @@ const AddBusBookings: React.FC = ()=> {
                         confirmButtonText: 'Yes!'
                     });
 
+                    console.log('Form Data:', formData.toString());
+                    if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
                         headers: {
@@ -314,23 +311,18 @@ const AddBusBookings: React.FC = ()=> {
                         },
                         body: formData.toString(),
                     });
-
-                   
+                    
+                  
                     const data = await response.json();
-                    if (response.ok) {
-                        
-                        Swal.fire({
-                            title: 'Booking Cancelled',
-                            text: 'The booking has been successfully cancelled.',
-                            icon: 'success',
-    
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/SPOC/BUS');
-                            }
-                        });
-                    } else {
-                       
+                    if (response.ok && data.success === "1") {
+                           
+                            const message = data.response.Message;
+                
+                           
+                            navigate('/Spoc/Bus', { state: { message } });
+                     } else {
+                        // Handle other response status codes if needed
+                        // For example, display an error message
                         Swal.fire({
                             icon: 'error',
                             title: 'Oops...',
@@ -339,6 +331,7 @@ const AddBusBookings: React.FC = ()=> {
                             customClass: 'sweet-alerts',
                         });
                     }
+                }
                     //   console.log(data);
                 }
                 
@@ -689,7 +682,7 @@ const AddBusBookings: React.FC = ()=> {
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
-                                    <option value=''>--select--</option>
+                                    
                                     <option value="1">1</option>
                                     <option value="2">2</option>
                                     <option value="3">3</option>
@@ -776,11 +769,11 @@ const AddBusBookings: React.FC = ()=> {
                                                 value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
                                                 onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
                                             >
-                                                 <option value="">ID Proof Type</option>
-                                                <option value="Male">Adhar Card</option>
-                                                <option value="Female">Pan Card</option>
-                                                <option value="Other">Voter ID</option>
-                                                <option value="Other">Driving License</option>
+                                                 <option value="ID Proof Type">ID Proof Type</option>
+                                                <option value="Adhar Card">Adhar Card</option>
+                                                <option value="Pan Card">Pan Card</option>
+                                                <option value="Voter ID">Voter ID</option>
+                                                <option value="Driving License">Driving License</option>
                                             </select>
                                         </div>
                                         <div className="flex sm:flex-row flex-col center w-full">
