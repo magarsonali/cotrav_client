@@ -320,6 +320,7 @@ const AddTaxiBookings = () => {
                         customClass:'sweet-alerts',
                     });
                     console.log('Form Data:', formData.toString());
+                    if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
                         headers: {
@@ -329,38 +330,31 @@ const AddTaxiBookings = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            html: '<span style="color:green">The booking has been successfully Added.</span>',
-                            icon: 'success',
-                            customClass:'sweet-alerts ',
-                            
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Taxi');
-                            }
-                        });
-                    } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                   
+                       
+                        if (response.ok && data.success === "1") {
+                           
+                            const message = data.response.Message;
+                
+                           
+                            navigate('/Spoc/Taxi', { state: { message } });
+                    }else {
+                        const message2 = data.error;
+                        console.log(message2);
+            
+                       
+                        navigate('/Spoc/Taxi', { state: { message2 } });
                     }
                 }
+            }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const tour_type = '1';
 
                 // const user_type  ='userRole';
-
+                const hasSingleEmployee='1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                formData.append('has_single_employee', hasSingleEmployee);
                 formData.append('admin_id', admin_id);
                 formData.append('user_type', user_type);
                 formData.append('group_id', group_id);
@@ -390,7 +384,7 @@ const AddTaxiBookings = () => {
                     confirmButtonText: 'Yes!',
                     customClass:'sweet-alerts',
                 });
-
+                if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                     method: 'POST',
                     headers: {
@@ -400,30 +394,20 @@ const AddTaxiBookings = () => {
                 });
 
                 const data = await response.json();
-                if (response.ok) {
-                    // If the API call is successful, display the success message
-                    Swal.fire({
-                        title: 'Booking Added',
-                        html: '<span style="color:green">The booking has been successfully Added.</span>',
-                        icon: 'success',
-                        customClass:'sweet-alerts ',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            navigate('/Spoc/Taxi');
-                        }
-                    });
+                if (response.ok && data.success === "1") {
+                           
+                    const message = data.response.Message;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message } });
                 } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+                    const message2 = data.error;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message2 } });
                 }
             }
+        }
         } catch (error) {
             console.error('Error adding booking:', error);
         }
@@ -475,7 +459,9 @@ const AddTaxiBookings = () => {
                         confirmButtonText: 'Yes!',
                         customClass:'sweet-alerts',
                     });
-                    console.log('Form Data:', formData.toString());
+
+                    // console.log('Form Data:', formData.toString());
+                    if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
                         headers: {
@@ -485,37 +471,30 @@ const AddTaxiBookings = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            html: '<span style="color:green">The booking has been successfully Added.</span>',
-                            icon: 'success',
-                            customClass:'sweet-alerts ',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Taxi');
-                            }
-                        });
+                    
+                    console.log(data);
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Taxi', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+            
+                       
+                        navigate('/Spoc/Taxi', { state: { message2 } });
                     }
                 }
+            }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
-
+                const hasSingleEmployee ='1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                formData.append('has_single_employee', hasSingleEmployee);
                 formData.append('admin_id', admin_id);
                 formData.append('user_type', user_type);
 
@@ -549,6 +528,7 @@ const AddTaxiBookings = () => {
                     customClass:'sweet-alerts ',
                     
                 });
+                if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                     method: 'POST',
                     headers: {
@@ -558,32 +538,23 @@ const AddTaxiBookings = () => {
                 });
 
                 const data = await response.json();
-                if (response.ok) {
-                    // If the API call is successful, display the success message
-                    Swal.fire({
-                        title: 'Booking Added',
-                        html: '<span style="color:green">The booking has been successfully Added.</span>',
-                        icon: 'success',
-                        customClass:'sweet-alerts ',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            navigate('/Spoc/Taxi');
-                        }
-                    });
+                if (response.ok && data.success === "1") {
+                           
+                    const message = data.response.Message;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message } });
                 } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+                    const message2 = data.error;
+        
+                   
+                    navigate('/Spoc/Taxi', { state: { message2 } });
                 }
+                
 
                 // console.log(data);
             }
+        }
         } catch (error) {
             console.error('Error adding booking:', error);
         }
@@ -623,20 +594,20 @@ const AddTaxiBookings = () => {
     };
 
     const handleChange2 = (index: number, field: string, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
+        setEmployeeDetails2((prevDetails) => {
+            const updatedDetails2 = [...prevDetails];
+            updatedDetails2[index] = {
+                ...updatedDetails2[index],
                 [field]: value,
             };
-            return updatedDetails;
+            return updatedDetails2;
         });
     };
-    const handleEvent2 = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+    const handleEvent2 = (employeeIndex2: number, people_name: string) => {
+        const selectedEmployee2 = employee.find((emp) => emp.people_name === people_name) || {};
         setEmployeeDetails2((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
+            updatedDetails[employeeIndex2] = selectedEmployee2;
             return updatedDetails;
         });
     };
@@ -661,7 +632,7 @@ const AddTaxiBookings = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
                 const data2 = data.response.Cities;
                 // console.log(data2);
                 setCities(data2); // Set the fetched cities to state
@@ -806,7 +777,7 @@ const AddTaxiBookings = () => {
                 const data2 = data.response.TaxiTypes;
 
                 // console.log(data2);
-                setTaxiType(data2); // Set the fetched cities to state
+                setTaxiType(data2); 
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
@@ -820,7 +791,7 @@ const AddTaxiBookings = () => {
         if (type === 1) {
             await Swal.fire({
                 // icon: 'success',
-                title: 'Corporate.taxivaxi.com says',
+                title: 'demo.taxivaxi.com says',
                 text: 'No Package of this city found. Please select another',
                 padding: '2em',
                 customClass: 'sweet-alerts',
@@ -1232,7 +1203,7 @@ const AddTaxiBookings = () => {
                                             />
                                         </div>
                                     </div>
-                                    {hasSingleEmployee === 0 && inputValues.taxiType && (
+                                    {hasSingleEmployee === 0  && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                                 Number Of Employee<span>*</span>
@@ -1544,7 +1515,7 @@ const AddTaxiBookings = () => {
                                         </div>
                                     </div>
                                 </div>
-                                {hasSingleEmployee === 0 && inputValues.taxiType2 && (
+                                {hasSingleEmployee === 0 && (
                                     <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                         <div className="flex sm:flex-row flex-col center">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1587,7 +1558,7 @@ const AddTaxiBookings = () => {
                                                     {/* <div className='input-width'> */}
                                                     <div className="grid lg:grid-cols-2 w-full">
                                                         <select
-                                                            id={`employee${index + 1}`}
+                                                            id={`employee2${index + 1}`}
                                                             className="form-select text-white-dark"
                                                             value={(employeeDetails2[index] as Employee)?.people_name || ''}
                                                             onChange={(e) => handleEvent2(index, e.target.value)}
@@ -1603,7 +1574,7 @@ const AddTaxiBookings = () => {
                                                         </select>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <input
-                                                                id={`contact_number${index + 1}`}
+                                                                id={`contact_number2${index + 1}`}
                                                                 type="text"
                                                                 placeholder="Contact Number"
                                                                 className="form-input"

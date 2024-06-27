@@ -1320,8 +1320,26 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,},
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true},
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Accept Booking',
@@ -1407,7 +1425,7 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'taxi_type_name', title: 'Car | Driver Details', sortable: true },
+                                                        // { accessor: 'taxi_type_name', title: 'Car | Driver Details', sortable: true },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1451,9 +1469,40 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
-                                                        { accessor: 'taxi_type_name', title: 'Car | Driver Details', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'taxi_type_name',
+                                                            title: 'Car | Driver Details',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => {
+                                                                return (
+                                                                    <div>
+                                                                        <p> {rowData.taxi_type_name}</p>
+                                                                        <p> {rowData.driver_name}</p>
+                                                                        <p> {rowData.driver_contact}</p>
+                                                                    </div>
+                                                                );
+                                                            }
+                                                        },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1509,8 +1558,26 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

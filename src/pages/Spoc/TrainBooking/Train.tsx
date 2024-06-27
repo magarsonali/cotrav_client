@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
+import Swal from 'sweetalert2';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -839,7 +840,90 @@ useEffect(() => {
     //     // Navigate to home page with data
     //     navigate(`/admin/bus-bookings/archived/view/${rowData.id}`, { state: { rowData } });
     // };
-
+    const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+    // Function to handle cancellation request
+ const handleCancel = async (rowData: RowData) => {
+     try {
+        
+         if (access_token) {
+             const id = rowData.id;
+             const formData = new URLSearchParams();
+             formData.append('access_token', access_token);
+             formData.append('booking_id', id);
+ 
+             // Show confirmation dialog
+             const confirmation = await Swal.fire({
+                 title: 'Confirm Cancellation',
+                 text: 'Are you sure you want to cancel this booking?',
+                 icon: 'warning',
+                 showCancelButton: true,
+                 confirmButtonColor: '#d33',
+                 cancelButtonColor: '#3085d6',
+                 confirmButtonText: 'Yes, cancel it!'
+             });
+ 
+             if (confirmation.isConfirmed) {
+                 // Proceed with cancellation
+                 const response = await fetch(`${API_BASE_URL}/train/rejectSpocTrainBooking`, {
+                     method: 'POST',
+                     headers: {
+                         'Content-Type': 'application/x-www-form-urlencoded',
+                     },
+                     body: formData.toString(),
+                 });
+ 
+                 const data = await response.json();
+                 if (response.ok) {
+                     // Display success message
+                     Swal.fire({
+                         title: 'Booking Cancelled',
+                         text: 'The booking has been successfully cancelled.',
+                         icon: 'success',
+                     });
+ 
+                     // Update UI to reflect cancellation
+                     setCancelledIds(prevIds => [...prevIds, id]);
+                 } else {
+                     // Handle error or display error message
+                     Swal.fire({
+                         title: 'Error',
+                         text: 'Failed to cancel booking. Please try again later.',
+                         icon: 'error',
+                     });
+                 }
+             }
+         }
+     } catch (error) {
+         console.error('Error cancelling booking:', error);
+         // Handle error, e.g., display a generic error message
+         Swal.fire({
+             title: 'Error',
+             text: 'An error occurred while processing your request. Please try again later.',
+             icon: 'error',
+         });
+     }
+ };
+ 
+ // Function to render cancel button with proper status
+ const renderCancelButton = (rowData: RowData) => {
+     const id = rowData.id;
+ 
+     // Check if the booking is already cancelled or if cancellation request is successful
+     const isCancelled = cancelledIds.includes(id);
+ 
+     return (
+         <>
+             {isCancelled ? (
+                 <p style={{ color: 'red' }}>Cancelled</p>
+             ) : (
+                 <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                     Cancel Booking
+                 </button>
+             )}
+         </>
+     );
+ };
+ 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Spoc/Train/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
@@ -1007,7 +1091,29 @@ useEffect(() => {
                                                     { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
                                                     { accessor: 'booking_status', title: 'Booking Status', sortable: true },
                                                     { accessor: 'taxivaxi_agent_contact', title: 'Taxivaxi Contact Person', sortable: true },
-                                                    { accessor: 'status_taxivaxi', title: 'Canncel Booking', sortable: true },
+                                                    {
+                                                        accessor: 'actions',
+                                                        title: 'Cancel Booking',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => {
+                                                            const id = rowData.id;
+                                                            const isCancelled = cancelledIds.includes(id);
+                                                    
+                                                            return (
+                                                                isCancelled ? (
+                                                                    <p style={{color:'red'}}>
+                                                                        Cancelled
+                                                                    </p>
+                                                                    
+                                                                ) : (
+                                                                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                                                                        Cancel
+                                                                    </button>
+                                                                )
+                                                            );
+                                                            
+                                                        }
+                                                    },
                                                     {
                                                         accessor: 'actions',
                                                         title: 'Details',

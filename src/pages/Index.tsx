@@ -35,16 +35,16 @@ const LoginWithOTP = () => {
                 loginURL = 'https://demo.taxivaxi.com/mapi/v2_1/employeeLogin';
                 break;
             case 'admin':
-                loginURL = 'https://demo.taxivaxi.com/reactapi/login';
+                loginURL = 'https://demo.taxivaxi.com/api/login';
                 break;
             case 'spoc':
-                loginURL = 'https://demo.taxivaxi.com/reactapi/spoclogin';
+                loginURL = 'https://demo.taxivaxi.com/api/spoclogin';
                 break;
             case 'approver1':
-                loginURL = 'https://demo.taxivaxi.com/reactapi/authonelogin';
+                loginURL = 'https://demo.taxivaxi.com/api/authonelogin';
                 break;
             case 'approver2':
-                loginURL = 'https://demo.taxivaxi.com/reactapi/approver2/login';
+                loginURL = 'https://demo.taxivaxi.com/api/approver2/login';
                 break;
             default:
                 console.error(`Unknown user role: ${userRole}`); // Handle invalid roles

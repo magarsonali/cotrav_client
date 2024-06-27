@@ -1284,9 +1284,27 @@ function Hotel() {
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Accept Booking',
@@ -1351,9 +1369,8 @@ function Hotel() {
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                       
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1407,9 +1424,27 @@ function Hotel() {
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1463,9 +1498,27 @@ function Hotel() {
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date|Time	', sortable: true },
-                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                        { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

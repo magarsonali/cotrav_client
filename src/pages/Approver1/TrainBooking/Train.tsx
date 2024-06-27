@@ -1362,8 +1362,26 @@ const handleActionClick9 = (rowData: RowData) => {
                                                           { accessor: 'to_city', title: 'To City', sortable: true },
                                                           { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true },
                                                           { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true },
-                                                          { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                          { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                          {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                           {
                                                             accessor: 'actions',
                                                             title: 'Accept Booking',
@@ -1478,8 +1496,26 @@ const handleActionClick9 = (rowData: RowData) => {
                                                           { accessor: 'to_city', title: 'To City', sortable: true },
                                                           { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true },
                                                           { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true },
-                                                          { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                          { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                          {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                           {
                                                               accessor: 'details',
                                                               title: 'Details',
@@ -1523,8 +1559,26 @@ const handleActionClick9 = (rowData: RowData) => {
                                                           { accessor: 'to_city', title: 'To City', sortable: true },
                                                           { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true },
                                                           { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true },
-                                                          { accessor: 'status_company', title: 'Client Approval Status', sortable: true },
-                                                          { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
+                                                          {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_company_color }}>
+                                                                    {rowData.status_company}
+                                                                </span>
+                                                            ),
+                                                        },
+                                                        {
+                                                            accessor: 'status_taxivaxi',
+                                                            title: 'Taxivaxi Status',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                    {rowData.status_taxivaxi}
+                                                                </span>
+                                                            ),
+                                                        },
                                                           {
                                                               accessor: 'details',
                                                               title: 'Details',
