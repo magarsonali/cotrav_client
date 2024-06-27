@@ -85,7 +85,7 @@ const Detail = () => {
 
         <div className="panel">
         <div className="flex flex-wrap justify-center ">
-        
+        <div className='grid lg:grid-cols-3'>
         <div className="md:py-6 md:px-8  ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -219,7 +219,7 @@ const Detail = () => {
                 </div>
             </div>
             </div>
-            
+            </div>
         </div>
     </div>
     );

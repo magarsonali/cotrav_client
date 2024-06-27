@@ -1013,7 +1013,9 @@ const handleCancel = async (rowData: RowData) => {
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, cancel it!'
+                confirmButtonText: 'Yes, cancel it!',
+                customClass:'sweet-alerts',
+                
             });
 
             if (confirmation.isConfirmed) {
@@ -1033,6 +1035,7 @@ const handleCancel = async (rowData: RowData) => {
                         title: 'Booking Cancelled',
                         text: 'The booking has been successfully cancelled.',
                         icon: 'success',
+                        customClass:'sweet-alerts',
                     });
 
                     // Update UI to reflect cancellation
@@ -1043,6 +1046,7 @@ const handleCancel = async (rowData: RowData) => {
                         title: 'Error',
                         text: 'Failed to cancel booking. Please try again later.',
                         icon: 'error',
+                        customClass:'sweet-alerts',
                     });
                 }
             }
@@ -1054,6 +1058,7 @@ const handleCancel = async (rowData: RowData) => {
             title: 'Error',
             text: 'An error occurred while processing your request. Please try again later.',
             icon: 'error',
+            customClass:'sweet-alerts',
         });
     }
 };

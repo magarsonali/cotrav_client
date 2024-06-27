@@ -317,6 +317,7 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
                     console.log('Form Data:', formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -332,8 +333,10 @@ const AddTaxiBookings = () => {
                         // If the API call is successful, display the success message
                         Swal.fire({
                             title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
+                            customClass:'sweet-alerts ',
+                            
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Taxi');
@@ -385,6 +388,7 @@ const AddTaxiBookings = () => {
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
+                    customClass:'sweet-alerts',
                 });
 
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -400,8 +404,9 @@ const AddTaxiBookings = () => {
                     // If the API call is successful, display the success message
                     Swal.fire({
                         title: 'Booking Added',
-                        text: 'The booking has been successfully Added.',
+                        html: '<span style="color:green">The booking has been successfully Added.</span>',
                         icon: 'success',
+                        customClass:'sweet-alerts ',
                     }).then((result) => {
                         if (result.isConfirmed) {
                             navigate('/Spoc/Taxi');
@@ -468,6 +473,7 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
                     console.log('Form Data:', formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -483,8 +489,9 @@ const AddTaxiBookings = () => {
                         // If the API call is successful, display the success message
                         Swal.fire({
                             title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
+                            customClass:'sweet-alerts ',
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Taxi');
@@ -539,6 +546,8 @@ const AddTaxiBookings = () => {
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
+                    customClass:'sweet-alerts ',
+                    
                 });
                 const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                     method: 'POST',
@@ -553,8 +562,9 @@ const AddTaxiBookings = () => {
                     // If the API call is successful, display the success message
                     Swal.fire({
                         title: 'Booking Added',
-                        text: 'The booking has been successfully Added.',
+                        html: '<span style="color:green">The booking has been successfully Added.</span>',
                         icon: 'success',
+                        customClass:'sweet-alerts ',
                     }).then((result) => {
                         if (result.isConfirmed) {
                             navigate('/Spoc/Taxi');

@@ -230,7 +230,8 @@ const AddBusBookings: React.FC = ()=> {
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!'
+                        confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     console.log('Form Data:', formData.toString());
@@ -250,9 +251,9 @@ const AddBusBookings: React.FC = ()=> {
                         // Display success message
                         Swal.fire({
                             title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
-    
+                            customClass:'sweet-alerts',
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 navigate('/Spoc/Bus');
@@ -304,7 +305,8 @@ const AddBusBookings: React.FC = ()=> {
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!'
+                        confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
@@ -320,9 +322,10 @@ const AddBusBookings: React.FC = ()=> {
                     if (response.ok) {
                         
                         Swal.fire({
-                            title: 'Booking Cancelled',
-                            text: 'The booking has been successfully cancelled.',
+                            title: 'Booking Added',
+                            html: '<span style="color:green">The booking has been successfully Added.</span>',
                             icon: 'success',
+                            customClass:'sweet-alerts',
     
                         }).then((result) => {
                             if (result.isConfirmed) {

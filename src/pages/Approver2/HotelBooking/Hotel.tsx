@@ -963,6 +963,7 @@ function Hotel() {
                             title: 'Booking Cancelled',
                             text: 'The booking has been successfully cancelled.',
                             icon: 'success',
+                            customClass:'sweet-alerts',
                         });
     
                         // Update UI to reflect cancellation
@@ -973,6 +974,7 @@ function Hotel() {
                             title: 'Error',
                             text: 'Failed to cancel booking. Please try again later.',
                             icon: 'error',
+                            customClass:'sweet-alerts',
                         });
                     }
                 }
@@ -984,6 +986,7 @@ function Hotel() {
                 title: 'Error',
                 text: 'An error occurred while processing your request. Please try again later.',
                 icon: 'error',
+                customClass:'sweet-alerts',
             });
         }
     };
@@ -1010,6 +1013,7 @@ function Hotel() {
               confirmButtonColor: '#3085d6',
               cancelButtonColor: '#d33',
               confirmButtonText: 'Yes, accept it!',
+              customClass:'sweet-alerts',
             });
       
             if (confirmation.isConfirmed) {
@@ -1044,6 +1048,7 @@ function Hotel() {
                   title: 'Error',
                   text: 'Failed to accept booking. Please try again later.',
                   icon: 'error',
+                  customClass:'sweet-alerts',
                 });
               }
             }

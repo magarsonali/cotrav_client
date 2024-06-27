@@ -384,7 +384,7 @@ const Header: React.FC = () => {
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Flight" className="nav-link">
                                         <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faPlane} style={{ width: '13px' }} className=" nav-icon-color shrink-0" />
+                                            <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className=" nav-icon-color shrink-0" />
 
                                             <span className="px-1 test nav-color">{t('Flight')}</span>
                                         </div>
@@ -547,15 +547,7 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
                   
-                    <li className="menu nav-item relative">
-                    <NavLink to="/Employee/Flight" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
-                            <span className="px-1 nav-color">{t('Flight')}</span>
-                        </div>
-                    </NavLink>
-                </li>   
-                 
+    
                      <li className="menu nav-item relative">
                     <NavLink to="/Employee/Hotel" className="nav-link">
                         <div className="flex items-center">
@@ -564,6 +556,15 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
+                <li className="menu nav-item relative">
+                    <NavLink to="/Employee/Flight" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
+                            <span className="px-1 nav-color">{t('Flight')}</span>
+                        </div>
+                    </NavLink>
+                </li>   
+                 
                     </ul>
                         </div>
                 )}

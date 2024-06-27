@@ -1023,7 +1023,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, cancel it!'
+                confirmButtonText: 'Yes, cancel it!',
+                customClass:'sweet-alerts',
             });
 
             if (confirmation.isConfirmed) {
@@ -1043,6 +1044,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                         title: 'Booking Cancelled',
                         text: 'The booking has been successfully cancelled.',
                         icon: 'success',
+                        customClass:'sweet-alerts',
                     });
 
                     // Update UI to reflect cancellation
@@ -1053,6 +1055,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                         title: 'Error',
                         text: 'Failed to cancel booking. Please try again later.',
                         icon: 'error',
+                        customClass:'sweet-alerts',
                     });
                 }
             }
@@ -1064,6 +1067,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
             title: 'Error',
             text: 'An error occurred while processing your request. Please try again later.',
             icon: 'error',
+            customClass:'sweet-alerts',
         });
     }
 };
@@ -1087,9 +1091,10 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
          text: 'Are you sure you want to accept this booking?',
          icon: 'warning',
          showCancelButton: true,
-         confirmButtonColor: '#3085d6',
+         confirmButtonColor: '#228B22',
          cancelButtonColor: '#d33',
          confirmButtonText: 'Yes, accept it!',
+         customClass:'sweet-alerts',
        });
  
        if (confirmation.isConfirmed) {
