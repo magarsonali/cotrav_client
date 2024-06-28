@@ -107,7 +107,7 @@ const Detail = () => {
     // Render details using rowData...
     return (
         <div className="panel">
-            <div className="flex flex-wrap center">
+            <div className="flex  item-center center mb-5 pl">
                 <div className="grid  lg:grid-cols-2">
                     {Data && (
                         <div className="grid-rows-7">

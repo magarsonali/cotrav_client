@@ -108,9 +108,23 @@ const Detail = () => {
     };
     // Render details using rowData...
     return (
-        <div className="panel">
-            <div className="flex flex-wrap center ">
-                <div className="grid  lg:grid-cols-2">
+        <div className="panel ">
+            
+                <div >
+                <div className="flex item-center justify-center ">
+                                        <div>
+                                            <button type="submit" className="btn btn-success mr-2">
+                                         Approve
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <button type="submit" className="btn btn-danger">
+                                         Reject
+                                            </button>
+                                        </div>
+                                    </div>
+                <div className="flex  item-center center mb-5  pl ">
+                <div className="  grid  lg:grid-cols-2 ">
                     {Data && (
                         <div className=" grid-rows-7">
                             <div className="md:py-6 md:px-8  ">
@@ -457,7 +471,7 @@ const Detail = () => {
                 </div>
                 </div>
                 {/* </div> */}
-                
+                </div>
             </div>
         </div>
     );

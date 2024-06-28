@@ -110,8 +110,9 @@ const AdminTaxiDetail = () => {
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
-            <div className="grid  lg:grid-cols-2">
+           
                     {Data && (
+                         <div className="grid  lg:grid-cols-2">
                         <div className="grid-rows-7  " style={{width: '80%'}}>
                              <div className="md:py-6 md:px-8  ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -449,7 +450,7 @@ const AdminTaxiDetail = () => {
                                 </div>
                             </div>
                         </div>
-                    )}
+                
                     {/* <div className="grid grid-rows-1"> */}
                 <div className=" md:py-6 md:px-8 flex width-adjustments  newWidthAdj Height-adjustments" style={{ flexBasis: '30%' }}>
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -458,8 +459,8 @@ const AdminTaxiDetail = () => {
                 </div>
                 </div>
                 </div>
-                {/* </div> */}
-                
+               
+            )}
             </div>
         </div>
     );
