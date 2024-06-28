@@ -1672,8 +1672,18 @@ const OrderSorting = () => {
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
-                                                        { accessor: 'sub_total', title: 'Approve', sortable: true },
-                                                        { accessor: 'sub_total', title: 'comment', sortable: true },
+                                                        { accessor: 'status_company', title: 'Approve', sortable: true },
+                                                        {
+                                                            accessor: 'actions',
+                                                            title: 'Comments',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
+                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                </div>
+                                                            ),
+                                                        },
 
                                                         {
                                                             accessor: 'actions',

@@ -307,10 +307,10 @@ const AddHotelBookings = () => {
                         const message = data.response.Message;
             
                        
-                        navigate('/Spoc/Flight', { state: { message } });
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
+                         navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 
@@ -439,10 +439,10 @@ const AddHotelBookings = () => {
                         const message = data.response.Message;
             
                        
-                        navigate('/Spoc/Flight', { state: { message } });
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
+                         navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -507,7 +507,7 @@ const AddHotelBookings = () => {
             return updatedDetails;
         });
     };
-
+    
     function getCurrentDateTimeWithOneSecondForward() {
         const currentDate = new Date();
         currentDate.setSeconds(currentDate.getSeconds() + 1);

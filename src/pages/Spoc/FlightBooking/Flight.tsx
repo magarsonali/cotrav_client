@@ -1448,7 +1448,17 @@ const OrderSorting = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
                                                         { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                        { accessor: 'comment_client', title: 'Comment', sortable: true },
+                                                        {
+                                                            accessor: 'actions',
+                                                            title: 'Comments',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
+                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                </div>
+                                                            ),
+                                                        },
                                                         // { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
 
                                                         {

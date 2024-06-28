@@ -273,7 +273,7 @@ const AddTrainBookings = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
-                    formData.append('has_single_employee', hasSingleEmployee.toString());
+                    
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);

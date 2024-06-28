@@ -86,7 +86,7 @@ const Spoc_ArchivedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ArchiveTa
 const Spoc_CancelTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/CancelTaxiDetails'));
 const Spoc_adminApproverTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PendingAdminTaxiDetails'));
 const Spoc_SpocApproverTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PendingSpocTaxiDetails'));
-const Spoc_UndercorrelationTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnderCorrelationTaxiDetails'));
+const Spoc_UndercorrelationTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnderCorreationTaxiDetails'));
 const Spoc_ClearedForBillingTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ClearedForBillingTaxiDetails'));
 const Spoc_UnpaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnpaidTaxiDetails'));
 const Spoc_PaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PaidTaxiDetails'));
@@ -99,7 +99,7 @@ const Spoc_ArchivedBus = lazy(() => import('../pages/Spoc/BusBooking/ArchiveBusD
 const Spoc_CancelBus = lazy(() => import('../pages/Spoc/BusBooking/CancelBusDetails'));
 const Spoc_adminApproverBus = lazy(() => import('../pages/Spoc/BusBooking/PendingAdminBusDetails'));
 const Spoc_SpocApproverBus = lazy(() => import('../pages/Spoc/BusBooking/PendingSpocBusDetails'));
-const Spoc_UndercorrelationBus = lazy(() => import('../pages/Spoc/BusBooking/UnderCorrelationBusDetails'));
+const Spoc_UndercorrelationBus = lazy(() => import('../pages/Spoc/BusBooking/UnderCorreationBusDetails'));
 const Spoc_ClearedForBillingBus = lazy(() => import('../pages/Spoc/BusBooking/ClearedForBiilingBusDetails'));
 const Spoc_UnpaidBus = lazy(() => import('../pages/Spoc/BusBooking/UnpaidBusDetails'));
 const Spoc_PaidBus = lazy(() => import('../pages/Spoc/BusBooking/PaidBusDetails'));
@@ -112,7 +112,7 @@ const Spoc_ArchivedHotel = lazy(() => import('../pages/Spoc/HotelBooking/Archive
 const Spoc_CancelHotel = lazy(() => import('../pages/Spoc/HotelBooking/CancelHotelDetails'));
 const Spoc_adminApproverHotel = lazy(() => import('../pages/Spoc/HotelBooking/PendingAdminHotelDetails'));
 const Spoc_SpocApproverHotel = lazy(() => import('../pages/Spoc/HotelBooking/PendingSpocHotelDetails'));
-const Spoc_UndercorrelationHotel = lazy(() => import('../pages/Spoc/HotelBooking/UnderCorrelationHotelDetaails'));
+const Spoc_UndercorrelationHotel = lazy(() => import('../pages/Spoc/HotelBooking/UnderCorreationHotelDetaails'));
 const Spoc_ClearedForBillingHotel = lazy(() => import('../pages/Spoc/HotelBooking/ClearedForBillingHotelDetails'));
 const Spoc_UnpaidHotel = lazy(() => import('../pages/Spoc/HotelBooking/UnpaidHotelDetails'));
 const Spoc_PaidHotel = lazy(() => import('../pages/Spoc/HotelBooking/PaidHotelDetails'));
@@ -125,7 +125,7 @@ const Spoc_ArchivedTrain = lazy(() => import('../pages/Spoc/TrainBooking/Archive
 const Spoc_CancelTrain = lazy(() => import('../pages/Spoc/TrainBooking/CancelTrainDetails'));
 const Spoc_adminApproverTrain = lazy(() => import('../pages/Spoc/TrainBooking/PendingAdminTrainDetails'));
 const Spoc_SpocApproverTrain = lazy(() => import('../pages/Spoc/TrainBooking/PendingSpocTrainDetails'));
-const Spoc_UndercorrelationTrain = lazy(() => import('../pages/Spoc/TrainBooking/UnderCorrelationTrainDetails'));
+const Spoc_UndercorrelationTrain = lazy(() => import('../pages/Spoc/TrainBooking/UnderCorreationTrainDetails'));
 const Spoc_ClearedForBillingTrain = lazy(() => import('../pages/Spoc/TrainBooking/ClearedForBillingTrainDetails'));
 const Spoc_UnpaidTrain = lazy(() => import('../pages/Spoc/TrainBooking/UnpaidTrainDetails'));
 const Spoc_PaidTrain = lazy(() => import('../pages/Spoc/TrainBooking/PaidTrainDetails'));
@@ -138,7 +138,7 @@ const Spoc_ArchivedFlight = lazy(() => import('../pages/Spoc/FlightBooking/Archi
 const Spoc_CancelFlight = lazy(() => import('../pages/Spoc/FlightBooking/CancelFlightDeatils'));
 const Spoc_adminApproverFlight = lazy(() => import('../pages/Spoc/FlightBooking/PendingAdminFlightDetails'));
 const Spoc_SpocApproverFlight = lazy(() => import('../pages/Spoc/FlightBooking/PendingSpocFlightDetails'));
-const Spoc_UndercorrelationFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnderCorrelaationFlightDetails'));
+const Spoc_UndercorrelationFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnderCorreationFlightDetails'));
 const Spoc_ClearedForBillingFlight = lazy(() => import('../pages/Spoc/FlightBooking/ClearedForBillingFlightDetails'));
 const Spoc_UnpaidFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnpaidFlightDetails'));
 const Spoc_PaidFlight = lazy(() => import('../pages/Spoc/FlightBooking/PaidFlightDetails'));
@@ -154,7 +154,7 @@ const Approver1_ArchivedTaxi = lazy(() => import('../pages/Approver1/TaxiBooking
 const Approver1_CancelTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/CancelTaxiDetails'));
 const Approver1_adminApproverTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/AdminApproveTaxiDetails'));
 const Approver1_SpocApproverTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/PendingSpocApproverTaxiDetails'));
-const Approver1_UndercorrelationTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/UnderCorrelationTaxi'));
+const Approver1_UndercorrelationTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/UnderCorreationTaxi'));
 const Approver1_ClearedForBillingTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/ClearedForBillingTaxiDetails'));
 const Approver1_UnpaidTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/UnpaidTaxi'));
 const Approver1_PaidTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/PaidTaxiDetails'));
@@ -166,7 +166,7 @@ const Approver1_ArchivedBus = lazy(() => import('../pages/Approver1/BusBooking/A
 const Approver1_CancelBus = lazy(() => import('../pages/Approver1/BusBooking/CancelBusDetails'));
 const Approver1_adminApproverBus = lazy(() => import('../pages/Approver1/BusBooking/AdminApproverBusDetails'));
 const Approver1_SpocApproverBus = lazy(() => import('../pages/Approver1/BusBooking/PendingSpocBusDetails'));
-const Approver1_UndercorrelationBus = lazy(() => import('../pages/Approver1/BusBooking/UnderCorrelationBusDetails'));
+const Approver1_UndercorrelationBus = lazy(() => import('../pages/Approver1/BusBooking/UnderCorreationBusDetails'));
 const Approver1_ClearedForBillingBus = lazy(() => import('../pages/Approver1/BusBooking/ClearedForrBillingBusDetails'));
 const Approver1_UnpaidBus = lazy(() => import('../pages/Approver1/BusBooking/UnpaidBusDetails'));
 const Approver1_PaidBus = lazy(() => import('../pages/Approver1/BusBooking/PaidBusDetails'));
@@ -178,7 +178,7 @@ const Approver1_ArchivedHotel = lazy(() => import('../pages/Approver1/HotelBooki
 const Approver1_CancelHotel = lazy(() => import('../pages/Approver1/HotelBooking/CancelHotelDetails'));
 const Approver1_adminApproverHotel = lazy(() => import('../pages/Approver1/HotelBooking/AdminApprovalHotelDetails'));
 const Approver1_SpocApproverHotel = lazy(() => import('../pages/Approver1/HotelBooking/PendingSpocHotelDetails'));
-const Approver1_UndercorrelationHotel = lazy(() => import('../pages/Approver1/HotelBooking/UnderCorrelationHotelDetails'));
+const Approver1_UndercorrelationHotel = lazy(() => import('../pages/Approver1/HotelBooking/UnderCorreationHotelDetails'));
 const Approver1_ClearedForBillingHotel = lazy(() => import('../pages/Approver1/HotelBooking/ClearedForBillingHotelDetails'));
 const Approver1_UnpaidHotel = lazy(() => import('../pages/Approver1/HotelBooking/UnpaidHotelDetails'));
 const Approver1_PaidHotel = lazy(() => import('../pages/Approver1/HotelBooking/PaidHotelDetails'));
@@ -190,7 +190,7 @@ const Approver1_ArchivedTrain = lazy(() => import('../pages/Approver1/TrainBooki
 const Approver1_CancelTrain = lazy(() => import('../pages/Approver1/TrainBooking/CancelTrainDetails'));
 const Approver1_adminApproverTrain = lazy(() => import('../pages/Approver1/TrainBooking/AdminApproverTrainDetails'));
 const Approver1_SpocApproverTrain = lazy(() => import('../pages/Approver1/TrainBooking/PendingSpocTrainDetails'));
-const Approver1_UndercorrelationTrain = lazy(() => import('../pages/Approver1/TrainBooking/UnderCorrelationTrainDetails'));
+const Approver1_UndercorrelationTrain = lazy(() => import('../pages/Approver1/TrainBooking/UnderCorreationTrainDetails'));
 const Approver1_ClearedForBillingTrain = lazy(() => import('../pages/Approver1/TrainBooking/ClearedForBillingTrain'));
 const Approver1_UnpaidTrain = lazy(() => import('../pages/Approver1/TrainBooking/UnpaidTrainDetails'));
 const Approver1_PaidTrain = lazy(() => import('../pages/Approver1/TrainBooking/PaidTrainDetaails'));
@@ -202,7 +202,7 @@ const Approver1_ArchivedFlight = lazy(() => import('../pages/Approver1/FlightBoo
 const Approver1_CancelFlight = lazy(() => import('../pages/Approver1/FlightBooking/CancelFlightDetails'));
 const Approver1_adminApproverFlight = lazy(() => import('../pages/Approver1/FlightBooking/AdminApprovedFlightDetails'));
 const Approver1_SpocApproverFlight = lazy(() => import('../pages/Approver1/FlightBooking/PendingSpocApproverFlightDetails'));
-const Approver1_UndercorrelationFlight = lazy(() => import('../pages/Approver1/FlightBooking/undercorrelationFlightDetails'));
+const Approver1_UndercorrelationFlight = lazy(() => import('../pages/Approver1/FlightBooking/UndercorreationFlightDetails'));
 const Approver1_ClearedForBillingFlight = lazy(() => import('../pages/Approver1/FlightBooking/ClearedForBillingFlightDetails'));
 const Approver1_UnpaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/UnpaidFlightDetails'));
 const Approver1_PaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/PaidFlightDetails'));
