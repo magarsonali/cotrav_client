@@ -5,6 +5,8 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
+import { useForm, SubmitHandler } from 'react-hook-form';
+
 interface InputState {
     from_station: string;
     to_station: string;
@@ -57,7 +59,11 @@ const AddTrainBookings = () => {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [station, setStations] = useState<Stations[]>([]);
     // console.log(group_id);
-
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm();
     const handleSelect = (place: any) => {};
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
@@ -87,20 +93,20 @@ const AddTrainBookings = () => {
         numberOfEmployees: '',
     });
 
-    const [errors, setErrors] = useState({
-        from_station: '',
-        to_station: '',
-        Preferred: '',
-        bookingReason: '',
-        pickup_time_from: '',
-        pickup_time_to: '',
-        coach_priority_1: '',
-        coach_priority_2: '',
-        coach_priority_3: '',
-        boarding: '',
-        assessment_city: '',
-        assessment_code: '',
-    });
+    // const [errors, setErrors] = useState({
+    //     from_station: '',
+    //     to_station: '',
+    //     Preferred: '',
+    //     bookingReason: '',
+    //     pickup_time_from: '',
+    //     pickup_time_to: '',
+    //     coach_priority_1: '',
+    //     coach_priority_2: '',
+    //     coach_priority_3: '',
+    //     boarding: '',
+    //     assessment_city: '',
+    //     assessment_code: '',
+    // });
 
     // Function to handle input field change
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
@@ -111,19 +117,19 @@ const AddTrainBookings = () => {
     };
 
     // Function to handle input field blur
-    const handleInputBlur = (fieldName: keyof InputState) => {
-        if (!inputValues[fieldName].trim()) {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: 'Please Put Something Here',
-            }));
-        } else {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '', // Clear error message if field is not empty
-            }));
-        }
-    };
+    // const handleInputBlur = (fieldName: keyof InputState) => {
+    //     if (!inputValues[fieldName].trim()) {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: 'Please Put Something Here',
+    //         }));
+    //     } else {
+    //         setErrors((prevErrors) => ({
+    //             ...prevErrors,
+    //             [fieldName]: '', // Clear error message if field is not empty
+    //         }));
+    //     }
+    // };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -183,8 +189,8 @@ const AddTrainBookings = () => {
         }
     };
 
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+    const OnSubmit = async () => {
+        // e.preventDefault();
 
         try {
             if (hasSingleEmployee === 0) {
@@ -417,7 +423,7 @@ const AddTrainBookings = () => {
             <div className="text-center">
                 <h5 className="text-xs font-semibold dark:text-white-light text-center">ADD TRAIN BOOKINGS</h5>
             </div>
-            <form className="space-y-2 p-0.5 center ">
+            <form className="space-y-2 p-0.5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -428,10 +434,10 @@ const AddTrainBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('from_station', e.target.value)}
-                                onBlur={() => handleInputBlur('from_station')}
+                                // onBlur={() => handleInputBlur('from_station')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 {station.length > 0 &&
                                     station.map((Stations) => (
                                         <option key={Stations.id} value={Stations.station_name}>
@@ -440,7 +446,7 @@ const AddTrainBookings = () => {
                                     ))}
                             </select>
 
-                            <div className="error test2 text-danger">{errors.from_station}</div>
+                            {/* <div className="error test2 text-danger">{errors.from_station}</div> */}
                         </div>
                     </div>
 
@@ -453,10 +459,10 @@ const AddTrainBookings = () => {
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handleInputChange('to_station', e.target.value)}
-                                onBlur={() => handleInputBlur('to_station')}
+                                // onBlur={() => handleInputBlur('to_station')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 {station.length > 0 &&
                                     station.map((Stations) => (
                                         <option key={Stations.id} value={Stations.station_name}>
@@ -464,7 +470,7 @@ const AddTrainBookings = () => {
                                         </option>
                                     ))}
                             </select>
-                            <div className="error test2 text-danger">{errors.to_station}</div>
+                            {/* <div className="error test2 text-danger">{errors.to_station}</div> */}
                         </div>
                     </div>
                 </div>
@@ -481,9 +487,10 @@ const AddTrainBookings = () => {
                                 className="form-input"
                                 value={inputValues.pickup_time_from}
                                 onChange={(e) => handleInputChange('pickup_time_from', e.target.value)}
-                                onBlur={() => handleInputBlur('pickup_time_from')}
+                                // onBlur={() => handleInputBlur('pickup_time_from')}
+                                required
                             />
-                            <div className="error test2 text-danger">{errors.pickup_time_from}</div>
+                            {/* <div className="error test2 text-danger">{errors.pickup_time_from}</div> */}
                         </div>
                     </div>
 
@@ -499,9 +506,10 @@ const AddTrainBookings = () => {
                                 className="form-input"
                                 value={inputValues.pickup_time_to}
                                 onChange={(e) => handleInputChange('pickup_time_to', e.target.value)}
-                                onBlur={() => handleInputBlur('pickup_time_to')}
+                                // onBlur={() => handleInputBlur('pickup_time_to')}
+                                required
                             />
-                            <div className="error test2 text-danger">{errors.pickup_time_to}</div>
+                            {/* <div className="error test2 text-danger">{errors.pickup_time_to}</div> */}
                         </div>
                     </div>
                 </div>
@@ -516,10 +524,11 @@ const AddTrainBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_1}
                                 onChange={(e) => handleInputChange('coach_priority_1', e.target.value)}
-                                onBlur={() => handleInputBlur('coach_priority_1')}
+                                // onBlur={() => handleInputBlur('coach_priority_1')}
                                 required
                             >
-                                <option>First AC (1A)</option>
+                                <option value=''>--Select--</option>
+                                <option selected>First AC (1A)</option>
                                 <option>Executive Class(EC)</option>
                                 <option>First Class (FC)</option>
                                 <option>Third AC (3A)</option>
@@ -541,9 +550,10 @@ const AddTrainBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_2}
                                 onChange={(e) => handleInputChange('coach_priority_2', e.target.value)}
-                                onBlur={() => handleInputBlur('coach_priority_2')}
+                                // onBlur={() => handleInputBlur('coach_priority_2')}
                                 required
                             >
+                                <option value=''>--Select--</option>
                                 <option>First AC (1A)</option>
                                 <option>Executive Class(EC)</option>
                                 <option>First Class (FC)</option>
@@ -568,9 +578,10 @@ const AddTrainBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_3}
                                 onChange={(e) => handleInputChange('coach_priority_3', e.target.value)}
-                                onBlur={() => handleInputBlur('coach_priority_3')}
+                                // onBlur={() => handleInputBlur('coach_priority_3')}
                                 required
                             >
+                                <option value=''>--Select--</option>
                                 <option>First AC (1A)</option>
                                 <option>Executive Class(EC)</option>
                                 <option>First Class (FC)</option>
@@ -596,9 +607,10 @@ const AddTrainBookings = () => {
                                 className="form-input"
                                 value={inputValues.Preferred}
                                 onChange={(e) => handleInputChange('Preferred', e.target.value)}
-                                onBlur={() => handleInputBlur('Preferred')}
+                                // onBlur={() => handleInputBlur('Preferred')}
+                                required
                             />
-                            <div className="error test2 text-danger">{errors.Preferred}</div>
+                            {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
                 </div>
@@ -615,9 +627,10 @@ const AddTrainBookings = () => {
                                 className="form-input"
                                 value={inputValues.boarding}
                                 onChange={(e) => handleInputChange('boarding', e.target.value)}
-                                onBlur={() => handleInputBlur('boarding')}
+                                // onBlur={() => handleInputBlur('boarding')}
+                                required
                             />
-                            <div className="error test2 text-danger">{errors.boarding}</div>
+                            {/* <div className="error test2 text-danger">{errors.boarding}</div> */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -630,7 +643,7 @@ const AddTrainBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.assessment_code}
                                 onChange={(e) => handleInputChange('assessment_code', e.target.value)}
-                                onBlur={() => handleInputBlur('assessment_code')}
+                                // onBlur={() => handleInputBlur('assessment_code')}
                                 required
                             >
                                 <option value="">--Select--</option>
@@ -655,10 +668,10 @@ const AddTrainBookings = () => {
                                 className="form-select text-white-dark"
                                 value={inputValues.assessment_city}
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                onBlur={() => handleInputBlur('assessment_city')}
+                                // onBlur={() => handleInputBlur('assessment_city')}
                                 required
                             >
-                                <option>--Select--</option>
+                                <option value=''>--Select--</option>
                                 {asseCity.length > 0 &&
                                     asseCity.map((Assessment_city) => (
                                         <option key={Assessment_city.id} value={Assessment_city.name}>
@@ -681,9 +694,9 @@ const AddTrainBookings = () => {
                                 className="form-textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                onBlur={() => handleInputBlur('bookingReason')}
+                                // onBlur={() => handleInputBlur('bookingReason')}
                             />
-                            <div className="error test2 text-danger">{errors.bookingReason}</div>
+                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
                 </div>
@@ -702,7 +715,7 @@ const AddTrainBookings = () => {
                                     onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
-                                    <option>--select--</option>
+                                    <option value=''>--select--</option>
                                     <option value="1">1</option>
                                     <option value="2">2</option>
                                     <option value="3">3</option>
@@ -816,7 +829,7 @@ const AddTrainBookings = () => {
 
                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
                     <div className="ltr:ml-auto rtl:mr-auto">
-                        <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                        <button type="submit" className="btn btn-primary mr-2" >
                             Apply For Approval And Book
                         </button>
                     </div>

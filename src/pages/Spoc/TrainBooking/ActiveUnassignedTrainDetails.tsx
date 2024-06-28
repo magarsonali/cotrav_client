@@ -12,6 +12,8 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    requested_to_time:string;
+    requested_from_time:string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
@@ -59,7 +61,7 @@ const Detail = () => {
                 const responseData = await response.json();
                 const data =responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
-                // console.log('Passenger Data:', bookings); // Add this line to debug
+                console.log( bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
 
@@ -104,6 +106,7 @@ const Detail = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
+                                    {Data &&(
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking ID:</td>
@@ -120,7 +123,7 @@ const Detail = () => {
                                         <tr>
                                             <td className="mb-5 mr-5">Coach Priority Requested </td>
                                             <td className="mb-5 mr-5 table-cell">
-                                                {rowData.coach_type_priority_1}|{rowData.coach_type_priority_2}|{rowData.coach_type_priority_3}
+                                                {rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}
                                             </td>
                                         </tr>
 
@@ -144,7 +147,7 @@ const Detail = () => {
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">
-                                                {formatDate(rowData.requested_to_time)}To{formatDate(rowData.requested_from_time)}
+                                                {Data.requested_from_time}<br/>To <br/>{Data.requested_to_time}
                                             </td>
                                         </tr>
                                         <tr>
@@ -160,6 +163,7 @@ const Detail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
+                                    )}
                                 </table>
                             </div>
                         </div>
