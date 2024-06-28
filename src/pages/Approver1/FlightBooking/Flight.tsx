@@ -1309,7 +1309,7 @@ function Hotel() {
                                                             accessor: 'actions',
                                                             title: 'Accept Booking',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
+                                                            // render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         },
                                                         {
                                                             accessor: 'actions',

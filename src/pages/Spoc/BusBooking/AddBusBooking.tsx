@@ -208,7 +208,7 @@ const AddBusBookings: React.FC = ()=> {
                     const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
                     const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
 
-                    const time_range = `${formattedPickupTimeFrom}::${formattedPickupTimeTo}`;
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     formData.append('time_range', time_range);
 
                     employeeDetails.forEach((emp, index) => {
@@ -222,7 +222,7 @@ const AddBusBookings: React.FC = ()=> {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    
+                    console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are you sure you want to Add this booking?',
@@ -234,7 +234,7 @@ const AddBusBookings: React.FC = ()=> {
                         customClass:'sweet-alerts',
                     });
 
-                    console.log('Form Data:', formData.toString());
+                 
                     if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                         method: 'POST',
@@ -246,6 +246,7 @@ const AddBusBookings: React.FC = ()=> {
                     
                   
                     const data = await response.json();
+                    
                     // const message = data.response.Message;
                     if (response.ok && data.success === "1") {
                            

@@ -34,7 +34,7 @@ const dashboard = () => {
 
             if (access_token) {
                 // If access_token exists, proceed with making the API call
-                const access_token = '0db0cc83b9f5e681cf886c7988af1cb2';
+                // const access_token = '0db0cc83b9f5e681cf886c7988af1cb2';
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -61,7 +61,7 @@ const dashboard = () => {
         try {
             if (access_token) {
                 // If access_token exists, proceed with making the API call
-                 const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                //  const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
