@@ -300,31 +300,20 @@ const AddHotelBookings = () => {
                         },
                         body: formData.toString(),
                     });
-
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            html: '<span style="color:green">The booking has been successfully Added.</span>',
-                            icon: 'success',
-                            customClass:'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Hotel');
-                            }
-                        });
+
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Flight', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                         navigate('/Spoc/Flight', { state: { message2 } });
                     }
+                    //   console.log(data);
+                
                 }//   console.log(data);
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // const admin_id_1= '1';
@@ -384,29 +373,18 @@ const AddHotelBookings = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            html: '<span style="color:green">The booking has been successfully Added.</span>',
-                            icon: 'success',
-                            customClass:'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Hotel');
-                            }
-                        });
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                         navigate('/Spoc/Hotel', { state: { message2 } });
                     }
+                    //   console.log(data);
+                
                   }  //   console.log(data);
                 }
             } else if (hasSingleEmployee === 1) {
@@ -456,29 +434,18 @@ const AddHotelBookings = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Booking Added',
-                            text: 'The booking has been successfully Added.',
-                            icon: 'success',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                navigate('/Spoc/Hotel');
-                            }
-                        });
+                    if (response.ok && data.success === "1") {
+                           
+                        const message = data.response.Message;
+            
+                       
+                        navigate('/Spoc/Flight', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                         navigate('/Spoc/Flight', { state: { message2 } });
                     }
-                    }
+                    //   console.log(data);
+                }
                     //   console.log(data);
                 }
             }

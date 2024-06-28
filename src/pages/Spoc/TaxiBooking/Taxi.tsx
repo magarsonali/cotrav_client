@@ -65,13 +65,12 @@ const OrderSorting = () => {
     const [CorreactionRecordsData, setCorreactionRecordsData] = useState<RowData[]>([]);
     const [unpaidRecordsData, setUnpaidRecordsData] = useState<RowData[]>([]);
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
-    const [Downloadunbilled , setDownloadUnbilled] = useState([]);
-    const [Downloadadminapproval , setDownloadAdminApproval] = useState([]);
-    const [Downloadclearforbilling , setDownloadClearForBilling] = useState([]);
-    const [Downloadcorreaction , setDownloadCorreaction] = useState([]);
-    const [Downloadunpaid , setDownloadUnpaid] = useState([]);
-    const [Downloadpaid , setDownloadPaid] = useState([]);
-
+    const [Downloadunbilled, setDownloadUnbilled] = useState([]);
+    const [Downloadadminapproval, setDownloadAdminApproval] = useState([]);
+    const [Downloadclearforbilling, setDownloadClearForBilling] = useState([]);
+    const [Downloadcorreaction, setDownloadCorreaction] = useState([]);
+    const [Downloadunpaid, setDownloadUnpaid] = useState([]);
+    const [Downloadpaid, setDownloadPaid] = useState([]);
 
     const access_token = localStorage.getItem('access_token');
 
@@ -105,7 +104,7 @@ const OrderSorting = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-    
+
     useEffect(() => {
         if (location.state && location.state.message2) {
             setMessage2(location.state.message2);
@@ -128,7 +127,7 @@ const OrderSorting = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-    
+
     useEffect(() => {
         loderData();
     }, []);
@@ -139,16 +138,10 @@ const OrderSorting = () => {
             if (access_token) {
                 // If access_token exists, proceed with making the API call
                 // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                const year = '2023';
-                const month = '5';
-                const from_date = '01/05/2023';
-                const to_date = '30/05/2023';
+               
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('month', month);
-                formData.append('year', year);
-                formData.append('from_date', from_date);
-                formData.append('to_date', to_date);
+                
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
                     method: 'POST',
@@ -159,9 +152,8 @@ const OrderSorting = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-                const bookings = data.Bookings.filter((booking:any)=>booking);
+                const bookings = data.Bookings.filter((booking: any) => booking);
                 setOne(bookings);
-
 
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
@@ -372,7 +364,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-                setDownloadUnbilled(unbilledBookings)
+                setDownloadUnbilled(unbilledBookings);
                 // console.log(unbilledBookings);
                 if (Array.isArray(unbilledBookings)) {
                     setUnbilledRecords(unbilledBookings);
@@ -385,7 +377,7 @@ const OrderSorting = () => {
             console.error('Error fetching data');
         }
     };
-    
+
     //pending admin approval
 
     useEffect(() => {
@@ -417,7 +409,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                setDownloadAdminApproval(pendingBookings)
+                setDownloadAdminApproval(pendingBookings);
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
@@ -461,7 +453,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-                setDownloadClearForBilling(clearBookings)
+                setDownloadClearForBilling(clearBookings);
                 // console.log(clearBookings);
                 if (Array.isArray(clearBookings)) {
                     setClearedRecords(clearBookings);
@@ -505,7 +497,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const correactionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
-                setDownloadCorreaction(correactionBookings)
+                setDownloadCorreaction(correactionBookings);
                 // console.log(Bookings);
                 if (Array.isArray(correactionBookings)) {
                     setCorreactionRecords(correactionBookings);
@@ -549,7 +541,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'bills');
-                setDownloadUnpaid(unpaidBookings)
+                setDownloadUnpaid(unpaidBookings);
                 console.log(unpaidBookings);
                 if (Array.isArray(unpaidBookings)) {
                     setUnpaidRecords(unpaidBookings);
@@ -593,7 +585,7 @@ const OrderSorting = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-                setDownloadPaid(paidBookings)
+                setDownloadPaid(paidBookings);
                 console.log(paidBookings);
                 if (Array.isArray(paidBookings)) {
                     setPaidRecords(paidBookings);
@@ -621,7 +613,7 @@ const OrderSorting = () => {
     useEffect(() => {
         const filteredData = unassignedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setUnAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -648,9 +640,9 @@ const OrderSorting = () => {
     }, [page, pageSize, assignedRecords]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) =>{
+        const filteredData = assignedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -677,9 +669,9 @@ const OrderSorting = () => {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) =>{
+        const filteredData = archivedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -708,7 +700,7 @@ const OrderSorting = () => {
     useEffect(() => {
         const filteredData = rejectedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setRejectedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -735,9 +727,9 @@ const OrderSorting = () => {
     }, [page, pageSize, rejectedRecords]);
 
     useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) =>{
+        const filteredData = unbilledRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setUnbilledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -765,7 +757,7 @@ const OrderSorting = () => {
     useEffect(() => {
         const filteredData = pendingRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setPendingRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -792,9 +784,9 @@ const OrderSorting = () => {
     }, [page, pageSize, rejectedRecords]);
 
     useEffect(() => {
-        const filteredData = clearedRecords.filter((item) =>{
+        const filteredData = clearedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setClearedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -823,7 +815,7 @@ const OrderSorting = () => {
     useEffect(() => {
         const filteredData = correactionRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setCorreactionRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -850,9 +842,9 @@ const OrderSorting = () => {
     }, [page, pageSize, rejectedRecords]);
 
     useEffect(() => {
-        const filteredData = unpaidRecords.filter((item) =>{
+        const filteredData = unpaidRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setUnpaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -881,7 +873,7 @@ const OrderSorting = () => {
     useEffect(() => {
         const filteredData = paidRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setPaidRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -914,90 +906,80 @@ const OrderSorting = () => {
         return formattedDate;
     };
 
-//DOWNLOAD BOOKING DATA
-const [fromDate, setFromDate] = useState([]);
-const [toDate, setToDate] = useState([]);
-const [selectedBookingType, setSelectedBookingType] = useState([]);
-const [one, setOne] = useState([]);
-const [InputValues, setInputValues] = useState({
-    fromdate: '',
-    todate: '',
-    bookingtype: '',
-});
-const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-    setInputValues((prevValues) => ({
-        ...prevValues,
-        [fieldName]: value,
-    }));
+    //DOWNLOAD BOOKING DATA
+    const [fromDate, setFromDate] = useState([]);
+    const [toDate, setToDate] = useState([]);
+    const [selectedBookingType, setSelectedBookingType] = useState([]);
+    const [one, setOne] = useState([]);
+    const [InputValues, setInputValues] = useState({
+        fromdate: '',
+        todate: '',
+        bookingtype: '',
+    });
+    const handleInputChange = async (fieldName: keyof InputState, value: any) => {
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            [fieldName]: value,
+        }));
+    };
+    const handleSelectChange = (event: { target: { value: any } }) => {
+        const value = event.target.value;
+        setSelectedBookingType(value);
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            bookingtype: value,
+        }));
+    };
+    const [DownloadData, setDownloadData] = useState([]);
+    const [error, setError] = useState('');
+    const Download = () => {
+        //    console.log(one);
+        let bookingData: any = [];
 
+        if (InputValues.bookingtype === 'BookingDate') {
+            let fromDate = new Date(InputValues.fromdate);
+            let toDate = new Date(InputValues.todate);
+            if (fromDate >= toDate) {
+                setError('SELECT THE DATES PROPERLY');
+                // console.log(error);
+            } else {
+                setError('');
+                // console.log(InputValues.bookingtype);
+                let filteredBookings = one.filter((booking: { booking_date: string }) => {
+                    let bookingDate = new Date(booking.booking_date);
+                    return bookingDate >= fromDate && bookingDate <= toDate;
+                });
 
-};
-const handleSelectChange = (event: { target: { value: any; }; }) => {
-    const value = event.target.value;
-    setSelectedBookingType(value);
-    setInputValues((prevValues) => ({
-        ...prevValues,
-        bookingtype: value,
-    }));
-};
-const [DownloadData, setDownloadData] = useState([]);
-const [error, setError] = useState('');
-const Download = () => {
-//    console.log(one);
-    let bookingData:any = [];
-    
-
-    if( InputValues.bookingtype === 'BookingDate'){
-        let fromDate = new Date(InputValues.fromdate);
-        let toDate = new Date(InputValues.todate);
-        if(fromDate >= toDate){
-            setError('SELECT THE DATES PROPERLY');
-            // console.log(error);
+                filteredBookings.forEach((booking) => {
+                    // console.log(booking);
+                    bookingData.push(booking);
+                    //  console.log(bookingData);
+                });
+                setDownloadData(bookingData);
+            }
         }
-        else{
-            setError('');
-    // console.log(InputValues.bookingtype);
-        let filteredBookings = one.filter((booking: { booking_date: string }) => {
-            let bookingDate = new Date(booking.booking_date);
-            return bookingDate >= fromDate && bookingDate <= toDate;
-        });
+        if (InputValues.bookingtype === 'ServiceDate') {
+            let fromDate = new Date(InputValues.fromdate);
+            let toDate = new Date(InputValues.todate);
+            console.log(InputValues.bookingtype);
+            if (fromDate >= toDate) {
+                setError('SELECT THE DATES PROPERLY');
+            } else {
+                let filteredBookings = one.filter((booking: { pickup_datetime: string }) => {
+                    let serviceDate = new Date(booking.pickup_datetime);
+                    return serviceDate >= fromDate && serviceDate <= toDate;
+                });
 
-        filteredBookings.forEach(booking => {
-            // console.log(booking);
-             bookingData.push(booking);
-            //  console.log(bookingData);
-            });
-            setDownloadData(bookingData);
+                filteredBookings.forEach((booking) => {
+                    console.log(booking);
+                    bookingData.push(booking);
+                    // setArchivedData(booking);
+                });
+                setDownloadData(bookingData);
+            }
         }
-    }
-     if(InputValues.bookingtype === 'ServiceDate'){
-        let fromDate = new Date(InputValues.fromdate);
-        let toDate = new Date(InputValues.todate);
-    console.log(InputValues.bookingtype);
-    if(fromDate >= toDate){
-        setError('SELECT THE DATES PROPERLY')
-    }
-    else{
-        let filteredBookings = one.filter((booking: { pickup_datetime: string }) => {
-            let serviceDate = new Date(booking.pickup_datetime);
-            return serviceDate >= fromDate && serviceDate <= toDate;
-        });
-
-        filteredBookings.forEach(booking => {
-            console.log(booking);
-            bookingData.push(booking);
-            // setArchivedData(booking);
-        });
-        setDownloadData(bookingData);
-
-    }
-}
-    // console.log(DownloadData);
-   
-   
-};
-
-
+        // console.log(DownloadData);
+    };
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1046,93 +1028,91 @@ const Download = () => {
 
     //canncel Booking
     const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-   // Function to handle cancellation request
-const handleCancel = async (rowData: RowData) => {
-    try {
-       
-        if (access_token) {
-            const id = rowData.id;
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('booking_id', id);
+    // Function to handle cancellation request
+    const handleCancel = async (rowData: RowData) => {
+        try {
+            if (access_token) {
+                const id = rowData.id;
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', id);
 
-            // Show confirmation dialog
-            const confirmation = await Swal.fire({
-                title: 'Confirm Cancellation',
-                text: 'Are you sure you want to cancel this booking?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, cancel it!',
-                customClass:'sweet-alerts',
-                
-            });
-
-            if (confirmation.isConfirmed) {
-                // Proceed with cancellation
-                const response = await fetch(`${API_BASE_URL}/taxis/rejectSpocBooking`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Cancellation',
+                    text: 'Are you sure you want to cancel this booking?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, cancel it!',
+                    customClass: 'sweet-alerts',
                 });
 
-                const data = await response.json();
-                if (response.ok) {
-                    // Display success message
-                    Swal.fire({
-                        title: 'Booking Cancelled',
-                        text: 'The booking has been successfully cancelled.',
-                        icon: 'success',
-                        customClass:'sweet-alerts',
+                if (confirmation.isConfirmed) {
+                    // Proceed with cancellation
+                    const response = await fetch(`${API_BASE_URL}/taxis/rejectSpocBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
                     });
 
-                    // Update UI to reflect cancellation
-                    setCancelledIds(prevIds => [...prevIds, id]);
-                } else {
-                    // Handle error or display error message
-                    Swal.fire({
-                        title: 'Error',
-                        text: 'Failed to cancel booking. Please try again later.',
-                        icon: 'error',
-                        customClass:'sweet-alerts',
-                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        // Display success message
+                        Swal.fire({
+                            title: 'Booking Cancelled',
+                            text: 'The booking has been successfully cancelled.',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        // Update UI to reflect cancellation
+                        setCancelledIds((prevIds) => [...prevIds, id]);
+                    } else {
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Error',
+                            text: 'Failed to cancel booking. Please try again later.',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
                 }
             }
+        } catch (error) {
+            console.error('Error cancelling booking:', error);
+            // Handle error, e.g., display a generic error message
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
         }
-    } catch (error) {
-        console.error('Error cancelling booking:', error);
-        // Handle error, e.g., display a generic error message
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while processing your request. Please try again later.',
-            icon: 'error',
-            customClass:'sweet-alerts',
-        });
-    }
-};
+    };
 
-// Function to render cancel button with proper status
-const renderCancelButton = (rowData: RowData) => {
-    const id = rowData.id;
+    // Function to render cancel button with proper status
+    const renderCancelButton = (rowData: RowData) => {
+        const id = rowData.id;
 
-    // Check if the booking is already cancelled or if cancellation request is successful
-    const isCancelled = cancelledIds.includes(id);
+        // Check if the booking is already cancelled or if cancellation request is successful
+        const isCancelled = cancelledIds.includes(id);
 
-    return (
-        <>
-            {isCancelled ? (
-                <p style={{ color: 'red' }}>Cancelled</p>
-            ) : (
-                <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                    Cancel Booking
-                </button>
-            )}
-        </>
-    );
-};
+        return (
+            <>
+                {isCancelled ? (
+                    <p style={{ color: 'red' }}>Cancelled</p>
+                ) : (
+                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                        Cancel Booking
+                    </button>
+                )}
+            </>
+        );
+    };
 
     return (
         <div>
@@ -1142,19 +1122,19 @@ const renderCancelButton = (rowData: RowData) => {
                 </div>
             ) : (
                 <div className="panel">
-                     <div>
-                     {message &&  (
-                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                    {message}
-                </div>
-            )}
-            {message2 &&  (
-                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                    {message2}
-                </div>
-            )}
-            {/* The rest of your component */}
-        </div>
+                    <div>
+                        {message && (
+                            <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                                {message}
+                            </div>
+                        )}
+                        {message2 && (
+                            <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                                {message2}
+                            </div>
+                        )}
+                        {/* The rest of your component */}
+                    </div>
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}
@@ -1190,57 +1170,53 @@ const renderCancelButton = (rowData: RowData) => {
                             </Tab>
                         </Tab.List>
                         <Tab.Panels>
-                        <Tab.Panel>
-                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto display">
-                                                    <form className="display">
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="fromdate"
-                                                            value={InputValues.fromdate}
-                                                            onChange={(e) => handleInputChange('fromdate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="toDate"
-                                                            value={InputValues.todate}
-                                                            onChange={(e) => handleInputChange('todate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <select
-                                                            className="form-select text-white-dark"
-                                                            id="bookingType"
-                                                            required
-                                                            value={selectedBookingType}
-                                                            onChange={handleSelectChange}
-                                                               
-                                                            
-                                                            onBlur={Download}
-                                                        >
-                                                            <option>--By--</option>
-                                                            <option value={'BookingDate'}>BookingDate</option>
-                                                            <option value={'ServiceDate'}>ServiceDate</option>
-                                                        </select>&nbsp;&nbsp;
-                                                            <button className='btn btn-success' disabled={!!error}>
-                                                                {error ? (
-                                                                    'DownloadReport'
-                                                                ) : (
-                                                                    <CSVLink data={DownloadData} filename="TaxiBookingReport" className='btn btn-success'> DownloadReport
-                                                                    </CSVLink>
-                                                                )}
-                                                            </button>
-                                                        </form>
-                                                </div>
-                                            </div>
-                                            {error && <p className=" ltr:ml-auto rtl:mr-auto error display" style={{ color: 'red' }}>{error}</p>}
-                           
+                            <Tab.Panel>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
+                                    <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto display">
+                                        <form className="display">
+                                            <input
+                                                type="date"
+                                                className="form-input w-full"
+                                                id="fromdate"
+                                                value={InputValues.fromdate}
+                                                onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                            />
+                                            &nbsp;&nbsp;
+                                            <input type="date" className="form-input w-full" id="toDate" value={InputValues.todate} onChange={(e) => handleInputChange('todate', e.target.value)} />
+                                            &nbsp;&nbsp;
+                                            <select className="form-select text-white-dark" id="bookingType" required value={selectedBookingType} onChange={handleSelectChange} onBlur={Download}>
+                                                <option>--By--</option>
+                                                <option value={'BookingDate'}>BookingDate</option>
+                                                <option value={'ServiceDate'}>ServiceDate</option>
+                                            </select>
+                                            &nbsp;&nbsp;
+                                            <button className="btn btn-success" disabled={!!error}>
+                                                {error ? (
+                                                    'DownloadReport'
+                                                ) : (
+                                                    <CSVLink data={DownloadData} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        DownloadReport
+                                                    </CSVLink>
+                                                )}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                {error && (
+                                    <p className=" ltr:ml-auto rtl:mr-auto error display" style={{ color: 'red' }}>
+                                        {error}
+                                    </p>
+                                )}
+
                                 <Tab.Group>
                                     <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: UnAssigned
@@ -1250,7 +1226,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: Assigned
@@ -1259,10 +1237,12 @@ const renderCancelButton = (rowData: RowData) => {
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
-                                                 <button
-                                                 className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                <button
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1270,7 +1250,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Cancelled / Rejected Bookings
@@ -1280,7 +1262,7 @@ const renderCancelButton = (rowData: RowData) => {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
+                                            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
                                             <div className='grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2' >
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
@@ -1292,11 +1274,11 @@ const renderCancelButton = (rowData: RowData) => {
                                              <button className='btn btn-success'>Download Booking Reports</button> 
                                         </div>
                                         </div> */}
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <div className="ltr:ml-auto rtl:mr-auto ">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto ">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
                                             </div>
-                                        </div>
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1315,21 +1297,13 @@ const renderCancelButton = (rowData: RowData) => {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_company_color }}>
-                                                                    {rowData.status_company}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Taxivaxi Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                    {rowData.status_taxivaxi}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         {
                                                             accessor: 'actions',
@@ -1338,21 +1312,15 @@ const renderCancelButton = (rowData: RowData) => {
                                                             render: (rowData: RowData) => {
                                                                 const id = rowData.id;
                                                                 const isCancelled = cancelledIds.includes(id);
-                                                        
-                                                                return (
-                                                                    isCancelled ? (
-                                                                        <p style={{color:'red'}}>
-                                                                            Cancelled
-                                                                        </p>
-                                                                        
-                                                                    ) : (
-                                                                        <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                            Cancel
-                                                                        </button>
-                                                                    )
+
+                                                                return isCancelled ? (
+                                                                    <p style={{ color: 'red' }}>Cancelled</p>
+                                                                ) : (
+                                                                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                                                                        Cancel
+                                                                    </button>
                                                                 );
-                                                                
-                                                            }
+                                                            },
                                                         },
 
                                                         {
@@ -1380,7 +1348,7 @@ const renderCancelButton = (rowData: RowData) => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
+                                            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
                                             <div className='grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2' >
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
@@ -1392,11 +1360,11 @@ const renderCancelButton = (rowData: RowData) => {
                                              <button className='btn btn-success'>Download Booking Reports</button> 
                                         </div>
                                         </div> */}
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <div className="ltr:ml-auto rtl:mr-auto ">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto ">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
                                             </div>
-                                        </div>
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1450,7 +1418,7 @@ const renderCancelButton = (rowData: RowData) => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
+                                            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
                                             <div className='grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2' >
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
@@ -1462,11 +1430,11 @@ const renderCancelButton = (rowData: RowData) => {
                                              <button className='btn btn-success'>Download Booking Reports</button> 
                                         </div>
                                         </div> */}
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <div className="ltr:ml-auto rtl:mr-auto ">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto ">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
                                             </div>
-                                        </div>
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1484,21 +1452,13 @@ const renderCancelButton = (rowData: RowData) => {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_company_color }}>
-                                                                    {rowData.status_company}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Taxivaxi Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                    {rowData.status_taxivaxi}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         // { accessor: 'taxi_type_name', title: 'Car|Driver Details', sortable: true },
                                                         {
@@ -1541,7 +1501,7 @@ const renderCancelButton = (rowData: RowData) => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
+                                            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 " >
                                             <div className='grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2' >
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
                                             <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
@@ -1553,11 +1513,11 @@ const renderCancelButton = (rowData: RowData) => {
                                              <button className='btn btn-success'>Download Booking Reports</button> 
                                         </div>
                                         </div> */}
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <div className="ltr:ml-auto rtl:mr-auto ">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto ">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
                                             </div>
-                                        </div>
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1571,25 +1531,17 @@ const renderCancelButton = (rowData: RowData) => {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                          {
+                                                        {
                                                             accessor: 'status_company',
                                                             title: 'Client  Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_company_color }}>
-                                                                    {rowData.status_company}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Taxivaxi Status',
                                                             sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                    {rowData.status_taxivaxi}
-                                                                </span>
-                                                            ),
+                                                            render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         {
                                                             accessor: 'actions',
@@ -1624,7 +1576,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -1634,7 +1588,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -1644,7 +1600,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -1654,7 +1612,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Pending | Under Correaction / Comments
@@ -1664,7 +1624,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Billed|Unpaid
@@ -1674,7 +1636,9 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Billed|Paid
@@ -1686,7 +1650,11 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadunbilled} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
+                                                    <CSVLink data={Downloadunbilled} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
                                                     <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
@@ -1732,10 +1700,14 @@ const renderCancelButton = (rowData: RowData) => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadadminapproval} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <CSVLink data={Downloadadminapproval} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1783,10 +1755,14 @@ const renderCancelButton = (rowData: RowData) => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                          <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadclearforbilling} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <CSVLink data={Downloadclearforbilling} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1834,8 +1810,12 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadcorreaction} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <CSVLink data={Downloadcorreaction} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1884,8 +1864,12 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadunpaid} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <CSVLink data={Downloadunpaid} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1930,8 +1914,12 @@ const renderCancelButton = (rowData: RowData) => {
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                                <CSVLink data={Downloadpaid} filename="TaxiBookingReport" className='btn btn-success'> Download Report </CSVLink><br/>
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <CSVLink data={Downloadpaid} filename="TaxiBookingReport" className="btn btn-success">
+                                                        {' '}
+                                                        Download Report{' '}
+                                                    </CSVLink>
+                                                    <br />
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
