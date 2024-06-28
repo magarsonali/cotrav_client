@@ -10,7 +10,8 @@
 }
 .btn-danger{
     height: 30px;
-        font-size: 8px;
+    font-size: 8px;
+    
 }
 
 .swal2-popup{
@@ -47,7 +48,10 @@
 .text-font{
     font-size: 20px!important;
 }
-
+.pl{
+    padding-left: 50px !important;
+    padding-right:50px !important;
+}
 .width-adjustment
 {
     width: 100% !important;
@@ -276,3 +280,4 @@ label{
 .fade-out {
     opacity: 0;
 }
+

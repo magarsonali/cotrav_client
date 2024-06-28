@@ -38,6 +38,8 @@ interface PackageData {
   sub_total: string;
   taxi_model_name_o: string;
   user_email: string;
+  tour_type_name: string;
+  city:string;
 }
 interface Invoice{
     invoice_status_str:string;
@@ -64,7 +66,7 @@ const PaidTaxi = () => {
                   formData.append('access_token', access_token);
                   formData.append('booking_id', booking_id);
 
-                  const response = await fetch(`${API_BASE_URL}/viewBookingTaxivaxi`, {
+                  const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',
@@ -121,6 +123,7 @@ const PaidTaxi = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                             <div className="whitespace-nowrap table-bordered table-striped">
                                 <table className="table-striped">
+                                
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking ID:</td>
@@ -136,11 +139,11 @@ const PaidTaxi = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Usage Type</td>
-                                            <td className="mb-5 mr-5">{rowData.tour_type_name} </td>
+                                            <td className="mb-5 mr-5">{Data.tour_type_name} </td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Package</td>
-                                            <td className="mb-5 mr-5">{rowData.rate_name} </td>
+                                            <td className="mb-5 mr-5">{Data.rate_name} </td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Taxi Type</td>
@@ -148,7 +151,7 @@ const PaidTaxi = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5"> City</td>
-                                            <td className="mb-5 mr-5">{rowData.city}</td>
+                                            <td className="mb-5 mr-5">{Data.city}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Location</td>
@@ -175,6 +178,7 @@ const PaidTaxi = () => {
                                             <td className="mb-5 mr-5">{rowData.reason_booking}</td>
                                         </tr>
                                     </tbody>
+                                 
                                 </table>
                             </div>
                         </div>
@@ -221,7 +225,7 @@ const PaidTaxi = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Model Type</td>
-                                                <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
                                             </tr>
                                            
                                             <tr>
@@ -275,8 +279,7 @@ const PaidTaxi = () => {
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                 <div className="whitespace-nowrap table-bordered table-striped">
                                     <table className="table-striped">
-                                    {InvoiceData.map((invoice, index) => (
-                                                <React.Fragment key={index}>
+                                   
                                         <tbody>
                                         <tr>
                                                         <td className="mb-5 mr-5">Invoice Date</td>
@@ -326,7 +329,7 @@ const PaidTaxi = () => {
                                                     <tr>
                                                         <td className="mb-5 mr-5">Duty Slip</td>
                                                         <td className="mb-5 mr-5">
-                                                            <a href={rowData.duty_slip} target="blank">
+                                                            <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                 {' '}
                                                                 Click To Open
                                                             </a>
@@ -337,8 +340,7 @@ const PaidTaxi = () => {
                                                         <td className="mb-5 mr-5">{rowData.invoice_status}</td>
                                                     </tr>
                                         </tbody>
-                                        </React.Fragment>
-                                            ))}
+                                       
                                     </table>
                                 </div>
                             </div>

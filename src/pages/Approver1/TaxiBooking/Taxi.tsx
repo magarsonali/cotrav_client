@@ -539,7 +539,7 @@ function Taxi() {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
               
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneInvoices`, {
+                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
