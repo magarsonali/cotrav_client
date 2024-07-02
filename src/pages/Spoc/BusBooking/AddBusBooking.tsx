@@ -439,14 +439,14 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 className="form-input"
                                 id="pickup"
                                 value={inputValues.pickupLocation}
-                                {...register('pickupLocation', { required: '  required' })}
+                                // {...register('pickupLocation', { required: '  required' })}
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation', e.target.value)}
                                 country="country:in|country:ca" // Limit to India and Canada (optional)
                                 onPlaceSelected={createHandleSelect('pickupLocation')}
                                 required
                             />
 
-                            {errors.pickupLocation && <p>{String(errors.pickupLocation.message)}</p>}
+                            {/* {errors.pickupLocation && <p>{String(errors.pickupLocation.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
