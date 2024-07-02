@@ -100,7 +100,7 @@ const ActveUnassignFlighttDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>

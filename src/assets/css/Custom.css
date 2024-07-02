@@ -258,6 +258,7 @@ label{
 }
 .error{
     font-size: 10px !important;
+    color: red !important;
 }
 .alert {
     padding: 15px;

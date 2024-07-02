@@ -560,7 +560,7 @@ const AddTrainBookings = () => {
                             <input
                                 id="pickup_time_from"
                                 type="datetime-local"
-                                placeholder="Preferred Bus (If Any)"
+                                placeholder="pickup_time_from"
                                 className="form-input"
                                 value={inputValues.pickup_time_from}
                                 onChange={(e) => handleInputChange('pickup_time_from', e.target.value)}
@@ -696,7 +696,7 @@ const AddTrainBookings = () => {
                             <input
                                 id="Preferred"
                                 type="text"
-                                placeholder="Preferred Bus"
+                                placeholder="Preferred Train"
                                 className="form-input"
                                 value={inputValues.Preferred}
                                 onChange={(e) => handleInputChange('Preferred', e.target.value)}

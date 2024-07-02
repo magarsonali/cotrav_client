@@ -108,7 +108,7 @@ const AddTaxiBookings = () => {
     // const [city, setCity] = useState<string>('');
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
-        console.log('Selected place:', place);
+        // console.log('Selected place:', place);
         let city = '';
         const addressComponents = place.address_components;
 
@@ -1438,7 +1438,7 @@ const AddTaxiBookings = () => {
                                                 className="form-select text-white-dark"
                                                 value={inputValues.assessment_code2}
                                                 onChange={(e) => handleInputChange('assessment_code2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('assessment_code2')}
+                                                // onBlur={() => handleInputBlur('assessment_code')}
                                                 required
                                             >
                                                 <option value="">--Select--</option>
@@ -1472,7 +1472,7 @@ const AddTaxiBookings = () => {
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime2}</div> */}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Assessment City<span>*</span>
                                         </label>

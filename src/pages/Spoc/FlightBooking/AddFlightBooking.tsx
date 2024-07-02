@@ -423,19 +423,52 @@ const AddTaxiBookings = () => {
             return updatedDetails;
         });
     };
-    const formatDate = (date: Date) => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    };
-    const getCurrentDateTime = () => {
-        const date = new Date();
-        return formatDate(date);
-    };
-    const currentDateTime = getCurrentDateTime();
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
+  const formatDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+};
+const getCurrentDateTime = () => {
+    const date = new Date();
+    return formatDate(date);
+         }
+const currentDateTime = getCurrentDateTime();
     return (
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
@@ -455,8 +488,8 @@ const AddTaxiBookings = () => {
                                 required
                             >
                                 <option value="">--Select--</option>
-                                <option>One Way</option>
-                                <option>Round Trip</option>
+                                <option value="One Way">One Way</option>
+                                <option value="Round Trip">Round Trip</option>
                             </select>
                         </div>
                     </div>
@@ -660,12 +693,17 @@ const AddTaxiBookings = () => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
-                                    <option value="">--Select--</option>
-                                    {[...Array(9).keys()].map((i) => (
-                                        <option key={i + 1} value={i + 1}>
-                                            {i + 1}
-                                        </option>
-                                    ))}
+                                    
+                                     
+                                <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
                                 </select>
                             </div>
                         </div>
@@ -708,9 +746,12 @@ const AddTaxiBookings = () => {
                                                 placeholder="Contact Number"
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                    handleContact(e) }}
+                                                onKeyPress={handleKeypress} 
                                                 required
                                             />
+                                            {emperror && <div className='error'>{emperror}</div>}
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
