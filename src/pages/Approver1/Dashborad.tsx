@@ -58,7 +58,7 @@ const dashboard = () => {
                 //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                console.log(access_token);
+                // console.log(access_token);
 
                 const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
@@ -73,7 +73,7 @@ const dashboard = () => {
                 }
 
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
                 const total = data.response.TotalBookings;
                 // console.log(total);
                 // console.log(data.response.TotalBookings);
@@ -176,7 +176,7 @@ const dashboard = () => {
                             height: 300, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -272,7 +272,7 @@ const dashboard = () => {
                             height: 250, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -369,7 +369,7 @@ const dashboard = () => {
                             height: 250, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -475,7 +475,7 @@ const dashboard = () => {
                         </div>
                     </div>
                     <div className="py-3">
-                    <div className="grid lg:grid-cols-3 w-auto  h ">
+                    <div className="grid lg:grid-cols-3 w-auto">
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>

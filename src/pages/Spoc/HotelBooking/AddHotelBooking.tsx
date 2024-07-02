@@ -116,9 +116,86 @@ const AddHotelBookings = () => {
         }));
     };
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
+    const [hotelTime, setHotelTime] = useState<InputState>({
+        Location: '',
+        From_city: '',
+        Room_type1: '',
+        Room_type2: '',
+        pickupLocation: '',
+        pickupDateTime: '',
+        taxiType: '',
+        bookingReason: '',
+        numberOfEmployees: '',
+        employee: '',
+        nearby_location: '',
+        numberOfDays: '',
+        check_in: '',
+        check_out: '',
+        pickupTo: '',
+        Preferred: '',
+        room_occupancy: '',
+        boarding: '',
+        assessment_code: '',
+        assessment_city: '',
+        card: '',
+        // Initialize other properties here...
+    });
+
+    const formatDate = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+    const getCurrentDateTime = () => {
+        const date = new Date();
+        return formatDate(date);
+    };
+    useEffect(() => {
+        // Create a new date object for check-in and set the time to 11:45
+        const checkInDate = new Date();
+        checkInDate.setHours(11);
+        checkInDate.setMinutes(45);
+
+        // Create a new date object for check-out and set the time to 12:45
+        const checkOutDate = new Date();
+        checkOutDate.setHours(12);
+        checkOutDate.setMinutes(45);
+
+        const formattedCheckInDate = formatDate(checkInDate);
+        const formattedCheckOutDate = formatDate(checkOutDate);
+
+        // Set the default values for check_in and check_out along with other properties
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            check_in: formattedCheckInDate,
+            check_out: formattedCheckOutDate
+        }));
+
+        // Also set hotelTime to the same initial values
+        setHotelTime((prevValues) => ({
+            ...prevValues,
+            check_in: formattedCheckInDate,
+            check_out: formattedCheckOutDate
+        }));
+    }, []);
+
     // Function to handle input field change
-    const handleInputChange = (fieldName: string, value: string) => {
-        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    const handleInputChange = (fieldName: keyof InputState, value: string) => {
+        let newInputValues = { ...inputValues, [fieldName]: value };
+
+        // If check_in is changed, update check_out to be one hour later
+        if (fieldName === 'check_in') {
+            const newCheckInDate = new Date(value);
+            const newCheckOutDate = new Date(newCheckInDate);
+            newCheckOutDate.setHours(newCheckOutDate.getHours() + 1);
+            newInputValues.check_out = formatDate(newCheckOutDate);
+        }
+
+        setInputValues(newInputValues);
+        setHotelTime(newInputValues);
 
         if (fieldName === 'room_occupancy') {
             if (value === '1') {
@@ -128,6 +205,8 @@ const AddHotelBookings = () => {
             }
         }
     };
+    const currentDateTime = getCurrentDateTime();
+
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
         // console.log('Selected place:', place);
@@ -442,7 +521,7 @@ const AddHotelBookings = () => {
                         navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Hotel', { state: { message2 } });
+                         navigate('/Spoc/', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -507,12 +586,14 @@ const AddHotelBookings = () => {
             return updatedDetails;
         });
     };
+    const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        const charCode = e.charCode || e.keyCode;
+        // Allow only numeric input (0-9)
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault();
+        }
+    };
     
-    function getCurrentDateTimeWithOneSecondForward() {
-        const currentDate = new Date();
-        currentDate.setSeconds(currentDate.getSeconds() + 1);
-        return currentDate.toISOString().slice(0, 16); // Format as 'YYYY-MM-DDTHH:mm'
-    }
 
     return (
         <div className="panel" id="justify_pills">
@@ -578,6 +659,7 @@ const AddHotelBookings = () => {
                                 value={inputValues.check_in}
                                 onChange={(e) => handleInputChange('check_in', e.target.value)}
                                 // onBlur={() => handleInputBlur('check_in')}
+                                min={currentDateTime}
                                 required
                             />
                         </div>
@@ -619,6 +701,7 @@ const AddHotelBookings = () => {
                                 value={inputValues.check_out}
                                 onChange={(e) => handleInputChange('check_out', e.target.value)}
                                 // onBlur={() => handleInputBlur('check_out')}
+                                min={currentDateTime}
                                 required
                             />
                         </div>
@@ -810,7 +893,10 @@ const AddHotelBookings = () => {
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                                 onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                onKeyPress={handleKeyPress}
+                                                maxLength={10} // Prevent more than 10 digits
                                                 required
+                                                
                                             />
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">

@@ -208,10 +208,12 @@ const Detail = () => {
                                         <td className="mb-5 mr-5">Spoc Mobile Number:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                     </tr>
+                                    {Data &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Spoc Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_email}</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                     </tr>
+                                    )}
                                 </tbody>
                             </table>
                         </div>

@@ -387,7 +387,21 @@ const AddBusBookings: React.FC = ()=> {
         });
     };
 
-    
+    const formatDate = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+    const getCurrentDateTime = () => {
+        const date = new Date();
+        return formatDate(date);
+             }
+    const currentDateTime = getCurrentDateTime();
+
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -500,6 +514,7 @@ const AddBusBookings: React.FC = ()=> {
                                 value={inputValues.pickup_time_from}
                                 // {...register('pickuptimefrom', { required: '  required' })}
                                 onChange={(e) => handleInputChange('pickup_time_from', e.target.value)}
+                                min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_from')}
                                 required
                             />
@@ -543,6 +558,7 @@ const AddBusBookings: React.FC = ()=> {
                                 value={inputValues.pickup_time_to}
                                 // {...register('pickup_date_to', { required: '  required' })}
                                 onChange={(e) => handleInputChange('pickup_time_to', e.target.value)}
+                                min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_to')}
                                 required
                             />
@@ -789,13 +805,24 @@ const AddBusBookings: React.FC = ()=> {
                 )}
                 </div>
 
-                <div className="flex justify-center">
-                    <div>
-                        <button type="submit" className="btn btn-primary mr-2 " >
-                            Apply For Approval And Book
-                        </button>
-                    </div>
-                </div>
+                {has_auth_level && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
             </form>
         </div>
     );

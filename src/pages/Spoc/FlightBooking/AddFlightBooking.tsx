@@ -56,6 +56,8 @@ const AddTaxiBookings = () => {
     // console.log(group_id);
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // const [city, setCity] = useState<string>('');
     const {
         register,
@@ -279,36 +281,33 @@ const AddTaxiBookings = () => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
-                        customClass:'sweet-alerts',
+                        customClass: 'sweet-alerts',
                     });
 
                     if (confirmation.isConfirmed) {
+                        // console.log(inputValues.pickupDateTime);
+                        const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
 
-                    // console.log(inputValues.pickupDateTime);
-                    const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                        const data = await response.json();
+                        // console.log(data);
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
 
-                    const data = await response.json();
-                    // console.log(data);
-                    if (response.ok && data.success === "1") {
-                           
-                        const message = data.response.Message;
-            
-                       
-                        navigate('/Spoc/Flight', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
+                            navigate('/Spoc/Flight', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            navigate('/Spoc/Flight', { state: { message2 } });
+                        }
+                        //   console.log(data);
                     }
-                    //   console.log(data);
                 }
             }
-        }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // console.log(access_token);
@@ -342,30 +341,26 @@ const AddTaxiBookings = () => {
                     });
 
                     if (confirmation.isConfirmed) {
+                        // console.log(inputValues.pickupDateTime);
+                        const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
 
-                    // console.log(inputValues.pickupDateTime);
-                    const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                        const data = await response.json();
+                        console.log(data);
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
 
-                    const data = await response.json();
-                    console.log(data);
-                    if (response.ok && data.success === "1") {
-                           
-                        const message = data.response.Message;
-            
-                       
-                        navigate('/Spoc/Flight', { state: { message } });
-                    
-                    } else {
-                        const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
-                    }
-                }//   console.log(data);
+                            navigate('/Spoc/Flight', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            navigate('/Spoc/Flight', { state: { message2 } });
+                        }
+                    } //   console.log(data);
                 }
             }
         } catch (error) {
@@ -425,6 +420,19 @@ const AddTaxiBookings = () => {
             return updatedDetails;
         });
     };
+    const formatDate = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+    const getCurrentDateTime = () => {
+        const date = new Date();
+        return formatDate(date);
+    };
+    const currentDateTime = getCurrentDateTime();
     return (
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
@@ -443,7 +451,7 @@ const AddTaxiBookings = () => {
                                 // onBlur={() => handleInputBlur('Trip_Type')}
                                 required
                             >
-                                <option value=''>--Select--</option>
+                                <option value="">--Select--</option>
                                 <option>One Way</option>
                                 <option>Round Trip</option>
                             </select>
@@ -472,7 +480,7 @@ const AddTaxiBookings = () => {
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleSelectClass(e.target.value)} required>
-                                <option value=''>--Select--</option>
+                                <option value="">--Select--</option>
                                 <option value="Economy">Economy</option>
                                 <option value="Premiun Economy">Premiun Economy</option>
                                 <option value="Business">Business</option>
@@ -531,7 +539,7 @@ const AddTaxiBookings = () => {
                                 // onBlur={() => handleInputBlur('assessment_code')}
                                 required
                             >
-                                <option value=''>--Select--</option>
+                                <option value="">--Select--</option>
                                 {code.length > 0 &&
                                     code.map((Assessment) => (
                                         <option key={Assessment.id} value={Assessment.assessment_code}>
@@ -575,7 +583,7 @@ const AddTaxiBookings = () => {
                                 // onBlur={() => handleInputBlur('assessment_city')}
                                 required
                             >
-                                <option value=''>--Select--</option>
+                                <option value="">--Select--</option>
                                 {asseCity.length > 0 &&
                                     asseCity.map((Assessment_city) => (
                                         <option key={Assessment_city.id} value={Assessment_city.name}>
@@ -598,6 +606,7 @@ const AddTaxiBookings = () => {
                                 className="form-input"
                                 value={inputValues.departure_date}
                                 onChange={(e) => handleInputChange('departure_date', e.target.value)}
+                                min={currentDateTime}
                                 // onBlur={() => handleInputBlur('departure_date')}
                                 required
                             />
@@ -648,7 +657,7 @@ const AddTaxiBookings = () => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
-                                    <option value=''>--Select--</option>
+                                    <option value="">--Select--</option>
                                     {[...Array(9).keys()].map((i) => (
                                         <option key={i + 1} value={i + 1}>
                                             {i + 1}
@@ -667,7 +676,7 @@ const AddTaxiBookings = () => {
                             <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
                         </div>
                         <br />
-                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 " >
+                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                             {[...Array(numberOfEmployees)].map((_, index) => (
                                 <div key={index} className="flex sm:flex-row flex-col center">
                                     <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
@@ -727,12 +736,12 @@ const AddTaxiBookings = () => {
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
                                                 id={`idProofType${index + 1}`}
-                                            //    / placeholder="ID Proof Type"
+                                                //    / placeholder="ID Proof Type"
                                                 className="form-select text-white-dark"
                                                 value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
                                                 onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
                                             >
-                                                 <option value="ID Proof Type">ID Proof Type</option>
+                                                <option value="ID Proof Type">ID Proof Type</option>
                                                 <option value="Adhar Card">Adhar Card</option>
                                                 <option value="Pan Card">Pan Card</option>
                                                 <option value="Voter ID">Voter ID</option>
@@ -757,13 +766,24 @@ const AddTaxiBookings = () => {
                     </>
                 )}
 
-                <div className="flex justify-center mb-5 gap-20 mt-6">
-                    <div>
-                        <button type="submit" className="btn btn-primary mr-2">
-                            Apply For Approval And Book
-                        </button>
+                {has_auth_level && (
+                    <div className="flex justify-center">
+                        <div>
+                            <button type="submit" className="btn btn-primary mr-2">
+                                Apply For Approval And Book
+                            </button>
+                        </div>
                     </div>
-                </div>
+                )}
+                {has_auth_level2 && (
+                    <div className="flex justify-center">
+                        <div>
+                            <button type="submit" className="btn btn-primary mr-2">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                )}
             </form>
         </div>
     );

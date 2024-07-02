@@ -297,7 +297,7 @@ const Dashboard = () => {
                 };
                 // console.log(Flight);
                 const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
-                const categories = ['Bucket 0', 'Bucket 1', 'Bucket 2', 'Bucket 3', 'Bucket 4'];
+                const categories = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];;
                 const pieData = {
                     options: {
                         chart: {
@@ -330,7 +330,7 @@ const Dashboard = () => {
 
                 const seriesData = [
                     {
-                        name: 'Hotel Bookings',
+                        name: 'Bookings',
                         data: Object.values(HotelBooking).map((value: any) => parseInt(value)),
                         color: '#E56958',
                     },
@@ -466,8 +466,8 @@ const Dashboard = () => {
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-sm text-center">Invoice - Pending Approval</h6>
                                 <div className="mb-5">
-                                    {chartData && chartData.series.length > 0 ? (
-                                        <ReactApexChart options={{ ...chartData.options, chart: { ...chartData.options.chart, type: 'pie' } }} series={chartData.series} type="pie" height="250" />
+                                {pieData && pieData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data found
@@ -477,13 +477,13 @@ const Dashboard = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="grid lg:grid-cols-2">
+                    {/* <div className="grid lg:grid-cols-2">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
                                 <div className="mb-5">
-                                    {pieData && pieData.series.length > 0 ? (
-                                        <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
+                                {chartData && chartData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...chartData.options, chart: { ...chartData.options.chart, type: 'pie' } }} series={chartData.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data found
@@ -515,7 +515,7 @@ const Dashboard = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             )}
         </div>
