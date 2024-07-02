@@ -7,6 +7,8 @@ import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import * as Yup from 'yup';
+import { Field, Form, Formik } from 'formik';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -50,6 +52,10 @@ interface Employee {
 interface PlaceResult {
     formatted_address?: string;
 }
+interface FormikTouched<T> {
+    [key: string]: boolean | undefined;
+    pickup: boolean | undefined; // Add this property to the type
+  }
 
 const AddBusBookings: React.FC = ()=> {
     const navigate = useNavigate();
@@ -420,15 +426,15 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     setContactNumber(value);
   };
       
-    
+  
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
                 <h5 className="text-xs font-semibold dark:text-white-light text-center">ADD BUS BOOKINGS</h5>
             </div>
-            <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(onSubmit)}>
+           <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(onSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
+                <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Pickup City<span>*</span>
                         </label>
@@ -439,16 +445,16 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 className="form-input"
                                 id="pickup"
                                 value={inputValues.pickupLocation}
-                                // {...register('pickupLocation', { required: '  required' })}
+                                // {...register('pickup', { required: '  required' })}
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation', e.target.value)}
                                 country="country:in|country:ca" // Limit to India and Canada (optional)
                                 onPlaceSelected={createHandleSelect('pickupLocation')}
                                 required
                             />
 
-                            {/* {errors.pickupLocation && <p>{String(errors.pickupLocation.message)}</p>} */}
+                            {errors.pickupLocation && <p>{String(errors.pickupLocation.message)}</p>}
                         </div>
-                    </div>
+                        </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Bus Type Priority 1<span>*</span>
@@ -493,7 +499,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 required
                             />
 
-                            {errors.dropLocation && <p>{String(errors.dropLocation.message)}</p>}
+                            {/* {errors.dropLocation && <p>{String(errors.dropLocation.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -536,7 +542,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 // onBlur={() => handleInputBlur('pickup_time_from')}
                                 required
                             />
-                           {errors.pickup_time_from && <p>{String(errors.pickup_time_from.message)}</p>}
+                           {/* {errors.pickup_time_from && <p>{String(errors.pickup_time_from.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -579,7 +585,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 // onBlur={() => handleInputBlur('pickup_time_to')}
                                 required
                             />
-                             {errors.pickup_time_to && <p>{String(errors.pickup_time_to.message)}</p>}
+                             {/* {errors.pickup_time_to && <p>{String(errors.pickup_time_to.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -598,7 +604,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 // onBlur={() => handleInputBlur('Preferred')}
                                 required
                             />
-                             {errors.Preferred && <p>{String(errors.Preferred.message)}</p>}
+                             {/* {errors.Preferred && <p>{String(errors.Preferred.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -625,7 +631,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                         </option>
                                     ))}
                             </select>
-                            {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>}
+                            {/* {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -644,7 +650,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 // onBlur={() => handleInputBlur('boarding')}
                                 required
                             />
-                             {errors.boarding && <p>{String(errors.boarding.message)}</p>}
+                             {/* {errors.boarding && <p>{String(errors.boarding.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -690,7 +696,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 // onBlur={() => handleInputBlur('bookingReason')}
                                 required
                             />
-                             {errors.bookingReason && <p>{String(errors.bookingReason.message)}</p>}
+                             {/* {errors.bookingReason && <p>{String(errors.bookingReason.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -827,12 +833,13 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
                 <div className="flex justify-center">
                     <div>
-                        <button type="submit" className="btn btn-primary mr-2 " >
+                        <button type="submit"   className="btn btn-primary !mt-6">
                             Apply For Approval And Book
                         </button>
                     </div>
                 </div>
             </form>
+            
         </div>
     );
 };
