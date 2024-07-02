@@ -132,7 +132,7 @@ const ActveUnassignFlighttDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Departure Date</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status</td>

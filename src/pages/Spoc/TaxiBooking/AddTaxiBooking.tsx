@@ -561,11 +561,15 @@ const AddTaxiBookings = () => {
     };
 
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value: any) => {
+    const handleNumberOfEmployeesChange = (value :any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
-        setEmployeeDetails(new Array(num).fill({}));
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            return updatedDetails;
+        });
     };
+
 
     const handleChange = (index: number, field: string, value: string) => {
         setEmployeeDetails((prevDetails) => {
@@ -587,11 +591,15 @@ const AddTaxiBookings = () => {
     };
 
     const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange2 = (value: any) => {
+    const handleNumberOfEmployeesChange2 = (value :any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees2(num);
-        setEmployeeDetails2(new Array(num).fill({}));
+        setEmployeeDetails2((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            return updatedDetails;
+        });
     };
+
 
     const handleChange2 = (index: number, field: string, value: string) => {
         setEmployeeDetails2((prevDetails) => {
@@ -804,6 +812,7 @@ const AddTaxiBookings = () => {
         // console.log(`Updating ${name} to ${value}`); // Debugging log
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
         if (fieldName === 'taxiType') {
+            setEmployeeDetails([1]);
             if (value === '2') {
                 setEmployeeOptions([1, 2, 3, 4, 5, 6]);
             } else {
@@ -1006,8 +1015,27 @@ const AddTaxiBookings = () => {
                                             {errors.pickupCity && <p>{String(errors.pickupCity.message)}</p>}
                                         </div>
                                     </div>
-
                                     <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Expected Hours Usage<span>*</span>
+                                        </label>
+
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="expectedHoursUsage"
+                                                type="number"
+                                                // placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={inputValues.expectedHoursUsage}
+                                                onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
+                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                            />
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
@@ -1026,9 +1054,25 @@ const AddTaxiBookings = () => {
                                             {/* <div className="error test2 text-danger">{errors.pickupLocation}</div> */}
                                         </div>
                                     </div>
+                                    <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Expected kms Usage<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="expectedKmsUsage"
+                                                type="number"
+                                                // placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={inputValues.expectedKmsUsage}
+                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
+                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup DateTime<span>*</span>
                                         </label>
@@ -1048,6 +1092,27 @@ const AddTaxiBookings = () => {
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Suggested Package<span>*</span>
+                                        </label>
+
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="suggestedPackage"
+                                                type="text"
+                                                // placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={packages.length > 0 ? packages[0].package_name : ''}
+                                                onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
+                                                // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                required
+                                            />
+                                            {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Taxi Type<span>*</span>
                                         </label>
@@ -1069,62 +1134,6 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Expected Hours Usage<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedHoursUsage"
-                                                type="number"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedHoursUsage}
-                                                onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Expected kms Usage<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedKmsUsage"
-                                                type="number"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedKmsUsage}
-                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Suggested Package<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="suggestedPackage"
-                                                type="text"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={packages.length > 0 ? packages[0].package_name : ''}
-                                                onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('suggestedPackage')}
-                                                required
-                                            />
-                                            {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1173,8 +1182,28 @@ const AddTaxiBookings = () => {
                                             </select>
                                         </div>
                                     </div>
-
                                     <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Booking Reason/ Comment<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <textarea
+                                                id="bookingReason"
+                                                // type="text"
+                                                placeholder="Reason/Comment For Booking"
+                                                className="form-textarea"
+                                                value={inputValues.bookingReason}
+                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+
+                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Assessment City<span>*</span>
                                         </label>
@@ -1197,26 +1226,6 @@ const AddTaxiBookings = () => {
                                             </select>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
-                                                value={inputValues.bookingReason}
-                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
-                                                required
-                                            />
-                                        </div>
-                                    </div>
                                     {hasSingleEmployee === 0  && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1231,7 +1240,7 @@ const AddTaxiBookings = () => {
                                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                                     required
                                                 >
-                                                    <option value="">--select--</option>
+                                                    {/* <option value="">--select--</option> */}
                                                     {employeeOptions.map((option) => (
                                                         <option key={option} value={option}>
                                                             {option}
@@ -1338,7 +1347,27 @@ const AddTaxiBookings = () => {
                                         </div>
                                     </div>
 
-                                    <div className="flex sm:flex-row flex-col center">
+                                   <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Number Of Days<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="numberOfDays"
+                                                type="number"
+                                                placeholder="No Of Days"
+                                                className="form-input"
+                                                value={inputValues.numberOfDays2}
+                                                onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
+                                                // onBlur={() => handleInputBlur('numberOfDays2')}
+                                                required
+                                            />
+                                            {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
@@ -1357,91 +1386,6 @@ const AddTaxiBookings = () => {
                                             {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
                                         </div>
                                     </div>
-                                </div>
-                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Drop Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                // value={inputValues.dropLocation}
-                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('dropLocation', e.target.value)}
-                                                // country="country:in|country:ca"
-                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
-                                                required
-                                            />
-                                            {/* <div className="error test2 text-danger">{errors.dropLocation}</div> */}
-                                        </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="pickupDateTime"
-                                                type="datetime-local"
-                                                // placeholder="Pickup DateTime"
-                                                className="form-input"
-                                                value={inputValues.pickupDateTime2}
-                                                onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
-                                                min={currentDateTime}
-                                                // onBlur={() => handleInputBlur('pickupDateTime2')}
-                                                required
-                                            />
-                                            {/* <div className="error test2 text-danger">{errors.pickupDateTime2}</div> */}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Number Of Days<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="numberOfDays"
-                                                type="number"
-                                                placeholder="No Of Days"
-                                                className="form-input"
-                                                value={inputValues.numberOfDays2}
-                                                onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('numberOfDays2')}
-                                                required
-                                            />
-                                            {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
-                                        </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Taxi Type<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.taxiType2}
-                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('taxiType2')}
-                                                onInput={(e) => handle}
-                                                required
-                                            >
-                                                <option value="">--Select--</option>
-                                                {taxiType.length > 0 &&
-                                                    taxiType.map((Taxi) => (
-                                                        <option key={Taxi.id} value={Taxi.id}>
-                                                            {Taxi.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Selected Package<span>*</span>
@@ -1462,6 +1406,26 @@ const AddTaxiBookings = () => {
                                                     </option>
                                                 ))}
                                             </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Drop Location<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                // value={inputValues.dropLocation}
+                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('dropLocation', e.target.value)}
+                                                // country="country:in|country:ca"
+                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
+                                                required
+                                            />
+                                            {/* <div className="error test2 text-danger">{errors.dropLocation}</div> */}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1489,6 +1453,25 @@ const AddTaxiBookings = () => {
                                     </div>
                                 </div>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup DateTime<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="pickupDateTime"
+                                                type="datetime-local"
+                                                // placeholder="Pickup DateTime"
+                                                className="form-input"
+                                                value={inputValues.pickupDateTime2}
+                                                onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
+                                                min={currentDateTime}
+                                                // onBlur={() => handleInputBlur('pickupDateTime2')}
+                                                required
+                                            />
+                                            {/* <div className="error test2 text-danger">{errors.pickupDateTime2}</div> */}
+                                        </div>
+                                    </div>
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Assessment City<span>*</span>
@@ -1507,6 +1490,32 @@ const AddTaxiBookings = () => {
                                                     asseCity.map((Assessment_city) => (
                                                         <option key={Assessment_city.id} value={Assessment_city.name}>
                                                             {Assessment_city.name}
+                                                        </option>
+                                                    ))}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Taxi Type<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select
+                                                id="ctnSelect1"
+                                                className="form-select text-white-dark"
+                                                value={inputValues.taxiType2}
+                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
+                                                // onBlur={() => handleInputBlur('taxiType2')}
+                                                onInput={(e) => handle}
+                                                required
+                                            >
+                                                <option value="">--Select--</option>
+                                                {taxiType.length > 0 &&
+                                                    taxiType.map((Taxi) => (
+                                                        <option key={Taxi.id} value={Taxi.id}>
+                                                            {Taxi.name}
                                                         </option>
                                                     ))}
                                             </select>
@@ -1544,7 +1553,7 @@ const AddTaxiBookings = () => {
                                                     onChange={(e) => handleNumberOfEmployeesChange2(e.target.value)}
                                                     required
                                                 >
-                                                    <option value="">--select--</option>
+                                                    {/* <option value="">--select--</option> */}
                                                     {employeeOptions2.map((option) => (
                                                         <option key={option} value={option}>
                                                             {option}

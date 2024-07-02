@@ -395,10 +395,13 @@ const AddTrainBookings = () => {
 
    
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value: any) => {
+    const handleNumberOfEmployeesChange = (value :any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
-        setEmployeeDetails(new Array(num).fill({}));
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            return updatedDetails;
+        });
     };
     const handleEvent = (employeeIndex: number, people_name: string) => {
         const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};

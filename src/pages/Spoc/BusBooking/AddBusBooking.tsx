@@ -362,21 +362,25 @@ const AddBusBookings: React.FC = ()=> {
         }
     };
      const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value: any) => {
+   const handleNumberOfEmployeesChange = (value :any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
-        setEmployeeDetails(new Array(num).fill({}));
-    };
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
         setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
             return updatedDetails;
         });
     };
 
-    const handleChange = (index: number, field: string, value: string) => {
+    const handleEvent = (employeeIndex:number, people_name:string) => {
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            return updatedDetails;
+        });
+    };
+
+    const handleChange = (index:number, field : string, value : string) => {
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             updatedDetails[index] = {
@@ -386,6 +390,7 @@ const AddBusBookings: React.FC = ()=> {
             return updatedDetails;
         });
     };
+
 
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
