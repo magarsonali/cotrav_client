@@ -90,11 +90,7 @@ const AddTaxiBookings = () => {
     const subgroup_id = localStorage.getItem('subgroup_id');
     const group_id = localStorage.getItem('group_id');
     const user_type = localStorage.getItem('userRole');
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm();
+    const {register,handleSubmit,formState: { errors },} = useForm();
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // const has_single_employee = localStorage.getItem('has_single_employee') == '0';
@@ -931,7 +927,40 @@ const AddTaxiBookings = () => {
             console.error('Error fetching:', error);
         }
     };
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
 
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
+      
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -976,7 +1005,7 @@ const AddTaxiBookings = () => {
                                                 id="pickupCity"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.pickupCity}
-                                                //  {...register('pickupCity', { required: '  required' })}
+                                                 {...register('pickupCity', { required: 'select the pickupcity' })}
                                                 onChange={(e) => handle('pickupCity', e.target.value)}
                                                 // onBlur={() => handleInputBlur('pickupCity')}
                                                 // onChange={(e)=> handle}
@@ -990,7 +1019,7 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
-                                            {errors.pickupCity && <p>{String(errors.pickupCity.message)}</p>}
+                                            {errors.pickupCity && <p className="error test2 text-danger">{String(errors.pickupCity.message)}</p>}
                                         </div>
                                     </div>
 
@@ -1266,9 +1295,12 @@ const AddTaxiBookings = () => {
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                                    handleContact(e) }}
+                                                                onKeyPress={handleKeypress} 
                                                                 required
                                                             />
+                                                            {emperror && <div className='error'>{emperror}</div>}
                                                         </div>
                                                         {/* <div className="error test2 text-danger">{errors.employee}</div> */}
                                                     </div>
@@ -1579,9 +1611,12 @@ const AddTaxiBookings = () => {
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails2[index] as Employee)?.people_contact || ''}
-                                                                onChange={(e) => handleChange2(index, 'people_contact', e.target.value)}
+                                                                onChange={(e) => { handleChange2(index, 'people_contact', e.target.value);
+                                                                    handleContact(e) }}
+                                                                onKeyPress={handleKeypress} 
                                                                 required
                                                             />
+                                                            {emperror && <div className='error'>{emperror}</div>}
                                                         </div>
                                                         {/* <div className="error test2 text-danger">{errors.employee}</div> */}
                                                     </div>

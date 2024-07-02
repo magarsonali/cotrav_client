@@ -58,7 +58,7 @@ const dashboard = () => {
                 //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                console.log(access_token);
+                // console.log(access_token);
 
                 const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
@@ -73,7 +73,7 @@ const dashboard = () => {
                 }
 
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);/
                 const total = data.response.TotalBookings;
                 // console.log(total);
                 // console.log(data.response.TotalBookings);
@@ -99,9 +99,16 @@ const dashboard = () => {
                 // console.log(pending_hotel);
                 setCard5(pending_hotel);
                 //pendingtotal
-                const pending_total = total.total_invoice_amount;
-                // console.log(pending_total);
-                setCard6(pending_total);
+                let pendingTotal = total.total_invoice_amount;
+
+        // Convert to number if it's a string and format to 2 decimal places
+        if (typeof pendingTotal === 'string') {
+          pendingTotal = parseFloat(pendingTotal);
+        }
+        const formattedPendingTotal = pendingTotal.toFixed(2);
+
+        setCard6(formattedPendingTotal);
+     
             }
         } catch (error) {
             console.error('Error fetching data:', error);

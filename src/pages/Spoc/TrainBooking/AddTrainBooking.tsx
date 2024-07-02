@@ -5,7 +5,8 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm, SubmitHandler, FieldError } from 'react-hook-form';
+import { KeyboardEvent } from 'react';
 
 interface InputState {
     from_station: string;
@@ -407,7 +408,9 @@ const AddTrainBookings = () => {
         });
     };
 
+   
     const handleChange = (index: number, field: string, value: string) => {
+       
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             updatedDetails[index] = {
@@ -417,7 +420,42 @@ const AddTrainBookings = () => {
             return updatedDetails;
         });
     };
-    
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
+      
+
+  
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -528,7 +566,7 @@ const AddTrainBookings = () => {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option selected>First AC (1A)</option>
+                                <option >First AC (1A)</option>
                                 <option>Executive Class(EC)</option>
                                 <option>First Class (FC)</option>
                                 <option>Third AC (3A)</option>
@@ -765,10 +803,14 @@ const AddTrainBookings = () => {
                                                 placeholder="Contact Number"
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
                                                 required
+                                                pattern="[0-9]{10}" 
+                                             onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                    handleContact(e) }}
+                                                onKeyPress={handleKeypress} 
                                             />
-                                        </div>
+                                           {emperror && <div className='error'>{emperror}</div>}
+                                    </div>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
                                                 id={`Age${index + 1}`}
@@ -827,13 +869,13 @@ const AddTrainBookings = () => {
                 )}
                 </div>
 
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                    <div className="ltr:ml-auto rtl:mr-auto">
+               
+                    <div className="flex justify-center">
                         <button type="submit" className="btn btn-primary mr-2" >
                             Apply For Approval And Book
                         </button>
                     </div>
-                </div>
+                
             </form>
         </div>
     );
