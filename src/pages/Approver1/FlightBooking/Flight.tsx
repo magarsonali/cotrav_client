@@ -1055,13 +1055,14 @@ function Hotel() {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
-
-        if (isHidden) {
-            return null; // Render nothing if ID is in hiddenIds
+        const isApproved = rowData.status_company === 'Approved';
+    
+        if (isHidden || isApproved) {
+            return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
 
         return isAccepted ? (
-            <p style={{ color: 'green' }}>Approved</p>
+            <p style={{ color: 'blue' }}>Approved</p>
         ) : (
             <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
                 Approve

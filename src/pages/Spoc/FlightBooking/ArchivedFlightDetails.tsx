@@ -11,11 +11,15 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
+interface PassengerDetails {
+    user_email: string;
+}
 
 const Detail = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
+    const [Data, setData] = useState<PassengerDetails[]>([]);
     const access_token = localStorage.getItem('access_token');
 
     useEffect(() => {
@@ -42,11 +46,11 @@ const Detail = () => {
                 }
 
                 const responseData = await response.json();
-                const bookings = responseData.response.BookingDetail.People;
-                console.log('Passenger Data:', bookings); // Add this line to debug
-
-                setPassengerData(bookings);
-
+                    const data = responseData.response.BookingDetail;
+                    const bookings = responseData.response.BookingDetail.People;
+                    // console.log('Passenger Data:', bookings); // Add this line to debug
+                    setData(data);
+                    setPassengerData(bookings);
                 // if (Array.isArray(bookings)) {
                 //     setPassengerData(bookings[0]?.People || []);
                 // } else {
@@ -203,10 +207,12 @@ const Detail = () => {
                                         <td className="mb-5 mr-5">Spoc Mobile Number:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                     </tr>
+                                    {Data &&( 
                                     <tr>
                                         <td className="mb-5 mr-5">Spoc Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_email}</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                     </tr>
+                                    )}
                                 </tbody>
                             </table>
                         </div>

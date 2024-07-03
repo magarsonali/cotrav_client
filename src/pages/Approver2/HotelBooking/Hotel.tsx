@@ -1069,12 +1069,14 @@ function Hotel() {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
-      
-        if (isHidden) {
-          return null; // Render nothing if ID is in hiddenIds
+        const isApproved = rowData.status_company === 'Approved';
+    
+        if (isHidden || isApproved) {
+            return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
-      
+    
         return (
+<<<<<<< HEAD
           isAccepted ? (
             <p style={{ color: 'green' }}>Approved</p>
           ) : (
@@ -1082,8 +1084,17 @@ function Hotel() {
               Approve
             </button>
           )
+=======
+            isAccepted ? (
+                <p style={{ color: 'blue' }}>Accepted</p>
+            ) : (
+                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                    Accept
+                </button>
+            )
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
         );
-      };
+    };
       useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
         const storedHiddenIds = localStorage.getItem('hiddenIds');

@@ -11,12 +11,16 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
+interface PassengerDetails {
+    user_email: string;
+}
 
 const ActveAssignFlightDetail = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const [Data, setData] = useState<PassengerDetails[]>([]);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -42,9 +46,10 @@ const ActveAssignFlightDetail = () => {
                 }
 
                 const responseData = await response.json();
+                const data = responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
-                console.log('Passenger Data:', bookings); // Add this line to debug
-
+                // console.log('Passenger Data:', bookings); // Add this line to debug
+                setData(data);
                 setPassengerData(bookings);
 
                 // if (Array.isArray(bookings)) {
@@ -203,10 +208,12 @@ const ActveAssignFlightDetail = () => {
                                         <td className="mb-5 mr-5">Spoc Mobile Number:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                     </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Spoc Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_email}</td>
-                                    </tr>
+                                    {Data && (
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Spoc Email:</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                    </tr>
+                                                )}
                                 </tbody>
                             </table>
                         </div>

@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
@@ -23,7 +23,13 @@ interface RowData {
     status_tv: string;
     booking_type: string;
 }
+interface Comments {
+    [key: string]: string;
+}
 
+interface VisibleButtons {
+    [key: string]: boolean;
+}
 const Hotel = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -66,6 +72,56 @@ const Hotel = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state && location.state.message) {
+            setMessage(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message2);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     useEffect(() => {
         loderData();
     }, []);
@@ -581,7 +637,65 @@ const Hotel = () => {
             </>
         );
     };
-    
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
+
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+
+        if (!comment) return; // Ensure a comment is entered
+
+        try {
+            if (access_token) {
+                const rejected_by = 'Spoc';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+                formData.append('rejected_by', rejected_by);
+
+                // Show confirmation dialog
+                // console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/hotels/spocCommentHotelInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    // console.log(data);
+                    if (response.ok) {
+                        handleRejectClick(referenceNo);
+                    } else {
+                        console.error('Failed to submit comment:', data.message);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
     useEffect(() => {
         // Fetch data from API
         paid();
@@ -983,6 +1097,16 @@ const Hotel = () => {
                 </div>
             ) : (
                 <div className="panel">
+                     {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}
@@ -1496,15 +1620,33 @@ const Hotel = () => {
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
-                                                        { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         {
-                                                            accessor: 'actions',
-                                                            title: 'Comments',
+                                                            accessor: 'status_company',
+                                                            title: 'Approve',
                                                             sortable: true,
+                                                            render: (rowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
+                                                        },
+                                                        {
+                                                            accessor: 'comments',
+                                                            title: 'Comments',
+                                                            sortable: false,
                                                             render: (rowData: RowData) => (
                                                                 <div>
-                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
-                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                    {!visibleButtons[rowData.reference_no] ? (
+                                                                        <div>
+                                                                            <textarea
+                                                                                className="form-textarea-sm mb-2"
+                                                                                value={comments[rowData.reference_no] || ''}
+                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                placeholder="Enter comment"
+                                                                            ></textarea>
+                                                                            <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
+                                                                                Reject
+                                                                            </button>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div>{rowData.comment_client}</div>
+                                                                    )}
                                                                 </div>
                                                             ),
                                                         },

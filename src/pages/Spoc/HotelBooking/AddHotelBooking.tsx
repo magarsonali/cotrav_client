@@ -116,18 +116,102 @@ const AddHotelBookings = () => {
         }));
     };
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
-    // Function to handle input field change
-    const handleInputChange = (fieldName: string, value: string) => {
-        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    const [hotelTime, setHotelTime] = useState<InputState>({
+        Location: '',
+        From_city: '',
+        Room_type1: '',
+        Room_type2: '',
+        pickupLocation: '',
+        pickupDateTime: '',
+        taxiType: '',
+        bookingReason: '',
+        numberOfEmployees: '',
+        employee: '',
+        nearby_location: '',
+        numberOfDays: '',
+        check_in: '',
+        check_out: '',
+        pickupTo: '',
+        Preferred: '',
+        room_occupancy: '',
+        boarding: '',
+        assessment_code: '',
+        assessment_city: '',
+        card: '',
+        // Initialize other properties here...
+    });
 
+    const formatDate = (date:Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+
+    const getCurrentDateTime = () => {
+        const date = new Date();
+        return formatDate(date);
+    };
+
+    const roundToNearest15Minutes = (date : Date) => {
+        const minutes = date.getMinutes();
+        const roundedMinutes = Math.ceil(minutes / 15) * 15;
+        date.setMinutes(roundedMinutes);
+        return date;
+    };
+
+    useEffect(() => {
+        // Get current time and round to the nearest 15 minutes
+        const now = new Date();
+        const checkInDate = roundToNearest15Minutes(now);
+
+        // Set check-out time to check-in time + 1 hour
+        const checkOutDate = new Date(checkInDate);
+        checkOutDate.setHours(checkOutDate.getHours() + 1);
+
+        const formattedCheckInDate = formatDate(checkInDate);
+        const formattedCheckOutDate = formatDate(checkOutDate);
+
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            check_in: formattedCheckInDate,
+            check_out: formattedCheckOutDate
+        }));
+
+        // Also set hotelTime to the same initial values
+        setHotelTime((prevValues) => ({
+            ...prevValues,
+            check_in: formattedCheckInDate,
+            check_out: formattedCheckOutDate
+        }));
+    }, []);
+
+    const handleInputChange = (fieldName : string, value: string | Date) => {
+        let newInputValues = { ...inputValues, [fieldName]: value };
+
+        // If check_in is changed, update check_out to be one hour later
+        if (fieldName === 'check_in') {
+            const newCheckInDate = new Date(value);
+            const newCheckOutDate = new Date(newCheckInDate);
+            newCheckOutDate.setHours(newCheckOutDate.getHours() + 1);
+            newInputValues.check_out = formatDate(newCheckOutDate);
+        }
+
+        setInputValues(newInputValues);
+        setHotelTime(newInputValues);
+    
         if (fieldName === 'room_occupancy') {
-            if (value === '1') {
+            if (value === 'Single') {
                 setEmployeeOptions([1]);
             } else {
                 setEmployeeOptions([1, 2]);
             }
         }
     };
+    const currentDateTime = getCurrentDateTime();
+
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
         // console.log('Selected place:', place);
@@ -267,13 +351,14 @@ const AddHotelBookings = () => {
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
+                    formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
-                            formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
+                            formData.append(`contact_${index + 1}`, (emp as Employee).people_contact);
                             formData.append(`age_${index + 1}`, (emp as Employee).age);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
@@ -307,10 +392,10 @@ const AddHotelBookings = () => {
                         const message = data.response.Message;
             
                        
-                        navigate('/Spoc/Flight', { state: { message } });
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
+                         navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 
@@ -338,13 +423,14 @@ const AddHotelBookings = () => {
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
+                    formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
-                            formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
+                            formData.append(`contact_${index + 1}`, (emp as Employee).people_contact);
                             formData.append(`age_${index + 1}`, (emp as Employee).age);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
@@ -404,6 +490,7 @@ const AddHotelBookings = () => {
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
                     formData.append('to_city', inputValues.Location);
+                    formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('employee_id_1', '');
                     formData.append('contact_1"', '');
                     formData.append('age_1', '');
@@ -439,10 +526,10 @@ const AddHotelBookings = () => {
                         const message = data.response.Message;
             
                        
-                        navigate('/Spoc/Flight', { state: { message } });
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Flight', { state: { message2 } });
+                         navigate('/Spoc/', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -486,13 +573,17 @@ const AddHotelBookings = () => {
     const handleNumberOfEmployeesChange = (value: any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
-        setEmployeeDetails(new Array(num).fill({}));
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            return updatedDetails;
+        });
     };
+
     const handleEvent = (employeeIndex: number, people_name: string) => {
         const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
             return updatedDetails;
         });
     };
@@ -504,15 +595,11 @@ const AddHotelBookings = () => {
                 ...updatedDetails[index],
                 [field]: value,
             };
+            console.log(`Updated employeeDetails at index ${index}:`, updatedDetails[index]);
             return updatedDetails;
         });
     };
 
-    function getCurrentDateTimeWithOneSecondForward() {
-        const currentDate = new Date();
-        currentDate.setSeconds(currentDate.getSeconds() + 1);
-        return currentDate.toISOString().slice(0, 16); // Format as 'YYYY-MM-DDTHH:mm'
-    }
     const [contactNumber, setContactNumber] = useState('');
     const [emperror, setError] = useState('')
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -546,7 +633,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     setContactNumber(value);
   };
-      
+
     return (
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
@@ -591,8 +678,8 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 required
                             >
                                 <option value="">--select--</option>
-                                <option value="1">Single</option>
-                                <option value="2">Double</option>
+                                <option value="Single">Single</option>
+                                <option value="Double">Double</option>
                             </select>
                         </div>
                     </div>
@@ -611,6 +698,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 value={inputValues.check_in}
                                 onChange={(e) => handleInputChange('check_in', e.target.value)}
                                 // onBlur={() => handleInputBlur('check_in')}
+                                min={currentDateTime}
                                 required
                             />
                         </div>
@@ -645,13 +733,14 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <input
-                                id="preferredBus"
+                                id="Check-Out"
                                 type="datetime-local"
-                                placeholder="Preferred Bus (If Any)"
+                                placeholder="Check-Out"
                                 className="form-input"
                                 value={inputValues.check_out}
                                 onChange={(e) => handleInputChange('check_out', e.target.value)}
                                 // onBlur={() => handleInputBlur('check_out')}
+                                min={currentDateTime}
                                 required
                             />
                         </div>
@@ -690,12 +779,12 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                             />
                         </div>
                     </div>
-
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Booking Reason/ Comment<span>*</span>
+                        Preferred Hotel<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
+<<<<<<< HEAD
                             <textarea
                                 id="bookingReason"
                                 // type="text"
@@ -704,10 +793,23 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
+=======
+                            <input
+                                id="Preferred"
+                                type="text"
+                                placeholder="Preferred Hotel"
+                                className="form-input"
+                                value={inputValues.Preferred}
+                                // {...register('Preferred', { required: '  required' })}
+                                onChange={(e) => handleInputChange('Preferred', e.target.value)}
+                                // onBlur={() => handleInputBlur('Preferred')}
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                 required
                             />
+                             {errors.Preferred && <p>{String(errors.Preferred.message)}</p>}
                         </div>
                     </div>
+                    
                 </div>
                 {admin_id_1 && (
                     <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
@@ -770,7 +872,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
-                                    <option value="">--select--</option>
+                                    {/* /<option value="">--select--</option> */}
                                     {employeeOptions.map((option) => (
                                         <option key={option} value={option}>
                                             {option}
@@ -795,12 +897,29 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                     required
                                 >
                                     <option value="">--select--</option>
-                                    <option value="1">Bucket 0</option>
-                                    <option value="2">Bucket 1</option>
+                                    <option value="Bucket 0">Bucket 0</option>
+                                    <option value="Bucket 1">Bucket 1</option>
                                 </select>
                             </div>
                         </div>
                     )}
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Booking Reason/ Comment<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <textarea
+                                id="bookingReason"
+                                // type="text"
+                                placeholder="Reason/Comment For Booking"
+                                className="form-textarea"
+                                value={inputValues.bookingReason}
+                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                // onBlur={() => handleInputBlur('bookingReason')}
+                                required
+                            />
+                        </div>
+                    </div>
                 </div>
 
                 <hr></hr>
@@ -808,103 +927,101 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
                 <div>
                 {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
-                    <>
-                        <div>
-                            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
-                        </div>
-                        <br />
-                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 " >
-                            {[...Array(numberOfEmployees)].map((_, index) => (
-                                <div key={index} className="flex sm:flex-row flex-col center">
-                                    <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                        Employee {index + 1}
-                                        <span>*</span>
-                                    </label>
-                                    <div className="grid lg:grid-cols-6 w-full">
+                <>
+                    <div>
+                        <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                    </div>
+                    <br />
+                    <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
+                        {[...Array(numberOfEmployees)].map((_, index) => (
+                            <div key={index} className="flex sm:flex-row flex-col center">
+                                <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                    Employee {index + 1}
+                                    <span>*</span>
+                                </label>
+                                <div className="grid lg:grid-cols-6 w-full">
+                                    <select
+                                        id={`employee${index + 1}`}
+                                        className="form-select text-white-dark"
+                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                        onChange={(e) => handleEvent(index, e.target.value)}
+                                        required
+                                    >
+                                        <option value="">--Select--</option>
+                                        {employee.map((emp) => (
+                                            <option key={emp.people_cid} value={emp.people_name}>
+                                                {emp.people_name} | {emp.people_cid}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`contact_number${index + 1}`}
+                                            type="text"
+                                            placeholder="Contact Number"
+                                            className="form-input"
+                                            value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                handleContact(e) }}
+                                            onKeyPress={handleKeypress}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`Age${index + 1}`}
+                                            type="text"
+                                            placeholder="Age Of Passenger"
+                                            className="form-input"
+                                            value={(employeeDetails[index] as Employee)?.age || ''}
+                                            onChange={(e) => handleChange(index, 'age', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="sm:flex-row flex-col center w-full">
                                         <select
-                                            id={`employee${index + 1}`}
+                                            id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
-                                            value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                            onChange={(e) => handleEvent(index, e.target.value)}
+                                            value={(employeeDetails[index] as Employee)?.gender || ''}
+                                            onChange={(e) => handleChange(index, 'gender', e.target.value)}
                                             required
                                         >
-                                            <option value="">--Select--</option>
-                                            {employee.map((emp) => (
-                                                <option key={emp.people_cid} value={emp.people_name}>
-                                                    {emp.people_name} | {emp.people_cid}
-                                                </option>
-                                            ))}
+                                            <option value="">Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
                                         </select>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id={`contact_number${index + 1}`}
-                                                type="text"
-                                                placeholder="Contact Number"
-                                                className="form-input"
-                                                value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
-                                                    handleContact(e) }}
-                                                onKeyPress={handleKeypress} 
-                                                required
-                                            />
-                                            {emperror && <div className='error'>{emperror}</div>}
-                                        </div>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id={`Age${index + 1}`}
-                                                type="text"
-                                                placeholder="Age Of Passenger"
-                                                className="form-input"
-                                                value={(employeeDetails[index] as Employee)?.age || ''}
-                                                onChange={(e) => handleChange(index, 'age', e.target.value)}
-                                            />
-                                        </div>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id={`gender${index + 1}`}
-                                                className="form-select text-white-dark"
-                                                value={(employeeDetails[index] as Employee)?.gender || ''}
-                                                onChange={(e) => handleChange(index, 'gender', e.target.value)}
-                                                required
-                                            >
-                                                <option value="">Gender</option>
-                                                <option value="Male">Male</option>
-                                                <option value="Female">Female</option>
-                                                <option value="Other">Other</option>
-                                            </select>
-                                        </div>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id={`idProofType${index + 1}`}
-                                            //    / placeholder="ID Proof Type"
-                                                className="form-select text-white-dark"
-                                                value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
-                                            >
-                                                 <option value="ID Proof Type">ID Proof Type</option>
-                                                <option value="Adhar Card">Adhar Card</option>
-                                                <option value="Pan Card">Pan Card</option>
-                                                <option value="Voter ID">Voter ID</option>
-                                                <option value="Driving License">Driving License</option>
-                                            </select>
-                                        </div>
-                                        <div className="flex sm:flex-row flex-col center w-full">
-                                            <input
-                                                id={`idCardNumber${index + 1}`}
-                                                type="text"
-                                                placeholder="ID Card Number"
-                                                className="form-textarea"
-                                                value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
-                                            />
-                                        </div>
+                                    </div>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <select
+                                            id={`idProofType${index + 1}`}
+                                            className="form-select text-white-dark"
+                                            value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
+                                            onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
+                                        >
+                                            <option value="ID Proof Type">ID Proof Type</option>
+                                            <option value="Adhar Card">Adhar Card</option>
+                                            <option value="Pan Card">Pan Card</option>
+                                            <option value="Voter ID">Voter ID</option>
+                                            <option value="Driving License">Driving License</option>
+                                        </select>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col center w-full">
+                                        <input
+                                            id={`idCardNumber${index + 1}`}
+                                            type="text"
+                                            placeholder="ID Card Number"
+                                            className="form-textarea"
+                                            value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
+                                            onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
+                                        />
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                    </>
-                )}
+                            </div>
+                        ))}
+                    </div>
+                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                </>
+            )}
                 </div>
                 {has_auth_level && (
                     <div className="flex justify-center mb-5 gap-20 mt-6">

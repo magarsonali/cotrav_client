@@ -128,18 +128,7 @@ const UnbilledHotelDetail = () => {
                                                 <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Travel Request/BTA Code</td>
-                                                <td className="mb-5 mr-5 table-cell"></td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Booking Email</td>
-                                                <td className="mb-5 mr-5 table-cell">Email Not Attached</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Checkout Acknowledge EMail</td>
-                                                <td className="mb-5 mr-5 table-cell">Email Not Attached</td>
-                                            </tr>
+                                            
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -158,8 +147,8 @@ const UnbilledHotelDetail = () => {
                                             </tr>
                                             
                                             <tr>
-                                                <td className="mb-5 mr-5">Preferred Hotel</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                <td className="mb-5 mr-5">Nearby Location</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Check-IN Date | Time</td>
@@ -169,23 +158,23 @@ const UnbilledHotelDetail = () => {
                                                 <td className="mb-5 mr-5">Check-OUT Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                             </tr>
-
+                                            <tr>
+                                                <td className="mb-5 mr-5">No Of Nights</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
+                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Assessment/Project Code</td>
+                                                <td className="mb-5 mr-5">Assessment Code</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Reason for Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Checkout Email Status</td>
-                                                <td className="mb-5 mr-5 table-cell">Email Not Send</td>
-                                            </tr>
+                                            
                                         </tbody>
                                     </table>
                                 </div>
@@ -302,7 +291,7 @@ const UnbilledHotelDetail = () => {
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Vochar</td>
+                                                    <td className="mb-5 mr-5">Vouchar</td>
                                                     <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{color:'blue'}}>
                                                                 {' '}
                                                                 Click To Open

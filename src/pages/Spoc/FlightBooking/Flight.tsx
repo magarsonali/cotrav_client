@@ -448,6 +448,7 @@ const OrderSorting = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
+
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
                 // console.log(clearBookings);
@@ -1227,7 +1228,11 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
+<<<<<<< HEAD
                                                             title: 'Cotrav Status',
+=======
+                                                            title: 'Taxivaxi Status',
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1302,7 +1307,11 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
+<<<<<<< HEAD
                                                             title: 'Cotrav Status',
+=======
+                                                            title: 'Taxivaxi Status',
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1484,7 +1493,17 @@ const OrderSorting = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
                                                         { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                        { accessor: 'comment_client', title: 'Comment', sortable: true },
+                                                        {
+                                                            accessor: 'actions',
+                                                            title: 'Comments',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
+                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                </div>
+                                                            ),
+                                                        },
                                                         // { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
 
                                                         {
@@ -1536,11 +1555,11 @@ const OrderSorting = () => {
                                                             sortable: true,
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
-                                                        { accessor: 'departure_date', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
-                                                        { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
+                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.departure_datetime_taxivaxi) },
+                                                      
+                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created)  },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.admin_accept_time)  },
 
                                                         {
                                                             accessor: 'actions',

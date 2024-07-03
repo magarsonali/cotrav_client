@@ -367,21 +367,25 @@ const AddBusBookings: React.FC = ()=> {
         }
     };
      const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value: any) => {
+   const handleNumberOfEmployeesChange = (value :any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
-        setEmployeeDetails(new Array(num).fill({}));
-    };
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
         setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
             return updatedDetails;
         });
     };
 
-    const handleChange = (index: number, field: string, value: string) => {
+    const handleEvent = (employeeIndex:number, people_name:string) => {
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            return updatedDetails;
+        });
+    };
+
+    const handleChange = (index:number, field : string, value : string) => {
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             updatedDetails[index] = {
@@ -424,9 +428,26 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     setContactNumber(value);
   };
+<<<<<<< HEAD
       
  
   
+=======
+  const formatDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+};
+const getCurrentDateTime = () => {
+    const date = new Date();
+    return formatDate(date);
+         }
+const currentDateTime = getCurrentDateTime();
+    
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -472,10 +493,10 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                                 
                             </select>
                             
@@ -519,10 +540,10 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                             </select>
                         </div>
                     </div>
@@ -541,6 +562,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 value={inputValues.pickup_time_from}
                                 // {...register('pickuptimefrom', { required: '  required' })}
                                 onChange={(e) => handleInputChange('pickup_time_from', e.target.value)}
+                                min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_from')}
                                 required
                             />
@@ -563,10 +585,10 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                             
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                             </select>
                         </div>
                     </div>
@@ -585,6 +607,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 value={inputValues.pickup_time_to}
                                 // {...register('pickup_date_to', { required: '  required' })}
                                 onChange={(e) => handleInputChange('pickup_time_to', e.target.value)}
+                                min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_to')}
                                 required
                             />
@@ -770,12 +793,12 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 placeholder="Contact Number"
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                // onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
                                                 onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
                                                     handleContact(e) }}
-                                                onKeyPress={handleKeypress} 
+                                                onKeyPress={handleKeypress}
                                                 required
                                             />
-                                            {emperror && <div className='error'>{emperror}</div>}
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
@@ -835,13 +858,24 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                 )}
                 </div>
 
-                <div className="flex justify-center">
-                    <div>
-                        <button type="submit"   className="btn btn-primary !mt-6">
-                            Apply For Approval And Book
-                        </button>
-                    </div>
-                </div>
+                {has_auth_level && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
             </form>
             
         </div>

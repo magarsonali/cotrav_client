@@ -1146,6 +1146,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
  
  // Function to render accept button with proper status
  const renderAcceptButton = (rowData: RowData) => {
+<<<<<<< HEAD
    const id = rowData.id;
    const isAccepted = acceptIds.includes(id);
    const isHidden = hiddenIds.includes(id);
@@ -1164,6 +1165,27 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
      )
    );
  };
+=======
+    const id = rowData.id;
+    const isAccepted = acceptIds.includes(id);
+    const isHidden = hiddenIds.includes(id);
+    const isApproved = rowData.status_company === 'Approved';
+
+    if (isHidden || isApproved) {
+        return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
+    }
+
+    return (
+        isAccepted ? (
+            <p style={{ color: 'blue' }}>Accepted</p>
+        ) : (
+            <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                Accept
+            </button>
+        )
+    );
+};
+>>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
  useEffect(() => {
    // Retrieve hidden IDs from local storage on initial load
    const storedHiddenIds = localStorage.getItem('hiddenIds');

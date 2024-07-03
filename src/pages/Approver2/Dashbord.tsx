@@ -141,6 +141,31 @@ const dashboard = () => {
         series: [],
     });
 
+    const [chartData5, setChartData5] = useState<{
+        options: {
+            chart: {
+                type: string;
+            };
+            xaxis: {
+                categories: string[];
+            };
+        };
+        series: {
+            name: string;
+            data: number[];
+            color?: string;
+        }[];
+    }>({
+        options: {
+            chart: {
+                type: 'bar',
+            },
+            xaxis: {
+                categories: [],
+            },
+        },
+        series: [],
+    });
     useEffect(() => {
         fetchPieData();
     }, []);
@@ -188,7 +213,7 @@ const dashboard = () => {
                             height: 300, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -211,6 +236,7 @@ const dashboard = () => {
                 };
 
                 setPieData(pieData);
+                
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -284,7 +310,7 @@ const dashboard = () => {
                             height: 300, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -381,7 +407,7 @@ const dashboard = () => {
                             height: 300, // Add the height property
                             type: 'pie',
                         },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                        labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
                         colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
                         responsive: [
                             {
@@ -409,16 +435,153 @@ const dashboard = () => {
             console.error('Error fetching data:', error);
         }
     };
+
+    const [HotelData, setHotelData] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+    const [HotelchartData5, setHotelChartData5] = useState<{
+        options: {
+            chart: {
+                type: string;
+            };
+            xaxis: {
+                categories: string[];
+            };
+        };
+        series: {
+            name: string;
+            data: number[];
+            color?: string;
+        }[];
+    }>({
+        options: {
+            chart: {
+                type: 'bar',
+            },
+            xaxis: {
+                categories: [],
+            },
+        },
+        series: [],
+    });
+    useEffect(() => {
+        fetchHotel();
+    }, []);
+
+    const fetchHotel = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
+                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data1 = responseData.response.TotalBookings;
+                const HotelBooking = {
+                    taxi: data1.bucket_0_count,
+                    Bus: data1.bucket_1_count,
+                    Train: data1.bucket_2_count,
+                    Hotel: data1.bucket_3_count,
+                    Flight: data1.bucket_4_count,
+                };
+                console.log(HotelBooking);
+                const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
+                const categories = ['Bucket 0', ' Bucket 1', 'Bucket 2', 'Bucket 3', 'Bucket 4'];;
+                const pieData_hotel = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: categories,
+                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
+                                    },
+                                },
+                            },
+                        ],
+                        stroke: {
+                            show: false,
+                        },
+                        legend: {
+                            // position: bottom, // Hide the legend
+                        },
+                    },
+                    series: valuespie,
+                };
+
+                setHotelData(pieData_hotel);
+
+                const seriesData = [
+                    {
+                        name: 'Assigned',
+                        data: Object.values(HotelBooking).map((value: any) => parseInt(value)),
+                        color: '#E56958',
+                    },
+                ];
+
+                const chartData6 = {
+                    options: {
+                        chart: {
+                            type: 'bar',
+                        },
+                        xaxis: {
+                            categories: categories,
+                        },
+                    },
+                    series: seriesData,
+                };
+
+                setHotelChartData5(chartData6);
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+
     return (
         <div>
-            {loading ? ( // Display loader if loading state is true
+           {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-                <div className="panel">
-                    
-                    <div className="grid grid lg:grid-cols-6 ">
+            <div className="panel">
+              <div className="grid grid lg:grid-cols-6 ">
                         <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">
@@ -488,7 +651,7 @@ const dashboard = () => {
                         </div>
                     </div>
                     
-                    <div className="grid grid lg:grid-cols-3 w-auto  h ">
+                    <div className="grid grid lg:grid-cols-3 w-auto ">
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>
@@ -534,7 +697,48 @@ const dashboard = () => {
                                 </div>
                             </div>
                         </div>
+                       
                     </div>
+                     <div className="grid lg:grid-cols-2">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
+                                <div className="mb-5">
+                                {HotelData && HotelData.series.length > 0 ? (
+                                        <ReactApexChart options={{ ...HotelData.options, chart: { ...HotelData.options.chart, type: 'pie' } }} series={HotelData.series} type="pie" height="250" />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data found
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
+                                <div className="mb-5">
+                                    {HotelchartData5 && (
+                                        <ReactApexChart
+                                            options={{
+                                                chart: {
+                                                    type: 'bar', // Set the chart type to 'bar'
+                                                },
+                                                xaxis: {
+                                                    categories: HotelchartData5.options.xaxis.categories,
+                                                },
+                                            }}
+                                            series={HotelchartData5.series}
+                                            type="bar"
+                                            // width="auto"
+                                            height="250"
+                                        />
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             )}
         </div>
