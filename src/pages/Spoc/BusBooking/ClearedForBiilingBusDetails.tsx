@@ -130,7 +130,7 @@ const Detail = () => {
                                                         <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
                                                     </tr>
                                                     
-                                                    <tr>
+                                                    {/* <tr>
                                                         <td className="mb-5 mr-5">Management Fee</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
                                                     </tr>
@@ -151,7 +151,7 @@ const Detail = () => {
                                                                 Click To Open
                                                             </a>
                                                         </td>
-                                                    </tr>
+                                                    </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Invoice Status</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.invoice_status}</td>
@@ -165,62 +165,54 @@ const Detail = () => {
                                 </div>
                             </div>
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
-                                                <tbody>
-                                                {passengerData.map((passenger, index) => (
-                                                        <React.Fragment key={index}>
-                                                <tr>
-                                                        <td className="mb-5 mr-5">Passenger Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                    </tr>
-                                                    </React.Fragment>
-                                                    ))}
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Bus Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Operator Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Seat Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Ticket Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">PRN Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Operator Contact</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Boarding Point </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Boarding Date |Time </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-7 px-6 cards-top-border">
+                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                <table className="w-full table-auto table-striped">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Bus Type</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Operator Name</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Seat Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Ticket Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">PNR Number</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Operator Contact</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Boarding Point</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Boarding Date | Time </td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                             <div className="md:py-6 md:px-8  ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
@@ -256,14 +248,30 @@ const Detail = () => {
                                                         <td className="mb-5 mr-5">Drop City</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                                     </tr>
-                                                    {passengerData.map((passenger, index) => (
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Preferred Bus</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_bus}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Preferred Boarding Point</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Pickup Time Range</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.time_range}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                    </tr>
+                                                    {/* {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
                                                 <tr>
                                                         <td className="mb-5 mr-5">Passenger Name</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                     </tr>
                                                     </React.Fragment>
-                                                    ))}
+                                                    ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
@@ -311,6 +319,12 @@ const Detail = () => {
                                                                 <td className="mb-5 mr-5">Govt. ID Type | Number</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                                </td>
+                                                            </tr>
+                                                           <tr>
+                                                                <td className="mb-5 mr-5">Seat Number</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                   {rowData.seat_number}
                                                                 </td>
                                                             </tr>
                                                         </React.Fragment>

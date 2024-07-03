@@ -24,6 +24,13 @@ interface RowData {
     status_tv: string;
     booking_type: string;
 }
+interface Comments {
+    [key: string]: string;
+}
+
+interface VisibleButtons {
+    [key: string]: boolean;
+}
 interface InputState {
     fromdate: string;
     todate: string;
@@ -1113,7 +1120,65 @@ const OrderSorting = () => {
             </>
         );
     };
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
 
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+
+        if (!comment) return; // Ensure a comment is entered
+
+        try {
+            if (access_token) {
+                const rejected_by = 'Spoc';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+                formData.append('rejected_by', rejected_by);
+
+                // Show confirmation dialog
+                console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/taxis/spocCommentInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    // console.log(data);
+                    if (response.ok) {
+                        handleRejectClick(referenceNo);
+                    } else {
+                        console.error('Failed to submit comment:', data.message);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
     return (
         <div>
             {loading ? ( // Display loader if loading state is true
@@ -1672,19 +1737,36 @@ const OrderSorting = () => {
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
-                                                        { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         {
-                                                            accessor: 'actions',
-                                                            title: 'Comments',
+                                                            accessor: 'status_company',
+                                                            title: 'Approve',
                                                             sortable: true,
+                                                            render: (rowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
+                                                        },
+                                                        {
+                                                            accessor: 'comments',
+                                                            title: 'Comments',
+                                                            sortable: false,
                                                             render: (rowData: RowData) => (
                                                                 <div>
-                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
-                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                    {!visibleButtons[rowData.reference_no] ? (
+                                                                        <div>
+                                                                            <textarea
+                                                                                className="form-textarea-sm mb-2"
+                                                                                value={comments[rowData.reference_no] || ''}
+                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                placeholder="Enter comment"
+                                                                            ></textarea>
+                                                                            <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
+                                                                                Reject
+                                                                            </button>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div>{rowData.comment_client}</div>
+                                                                    )}
                                                                 </div>
                                                             ),
                                                         },
-
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',

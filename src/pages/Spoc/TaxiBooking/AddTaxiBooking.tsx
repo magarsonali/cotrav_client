@@ -1,6 +1,7 @@
 import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
 // import { GoogleComponent } from 'react-google-autocomplete';
+import { Field, Form, Formik } from 'formik';
 import { Tab } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
@@ -954,6 +955,39 @@ const AddTaxiBookings = () => {
         return formatDate(date);
              }
     const currentDateTime = getCurrentDateTime();
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -1289,7 +1323,9 @@ const AddTaxiBookings = () => {
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                                    handleContact(e) }}
+                                                                onKeyPress={handleKeypress}
                                                                 required
                                                             />
                                                         </div>
@@ -1603,7 +1639,9 @@ const AddTaxiBookings = () => {
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails2[index] as Employee)?.people_contact || ''}
-                                                                onChange={(e) => handleChange2(index, 'people_contact', e.target.value)}
+                                                                onChange={(e) => { handleChange2(index, 'people_contact', e.target.value);
+                                                                    handleContact(e) }}
+                                                                onKeyPress={handleKeypress}
                                                                 required
                                                             />
                                                         </div>

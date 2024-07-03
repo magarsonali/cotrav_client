@@ -162,7 +162,11 @@ const Detail = () => {
                                             <td className="mb-5 mr-5">{rowData.status}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5">Assessment Code:</td>
+                                            <td className="mb-5 mr-5">Assessment Code</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment City</td>
                                             <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
@@ -222,6 +226,10 @@ const Detail = () => {
                                                     <td className="mb-5 mr-5">{rowData.flight_number}</td>
                                                 </tr>
                                                 <tr>
+                                                    <td className="mb-5 mr-5">Departure Date | Time</td>
+                                                    <td className="mb-5 mr-5">{formatDate(rowData.departure_datetime_taxivaxi)}</td>
+                                                </tr>
+                                                <tr>
                                                     <td className="mb-5 mr-5">Ticket Number</td>
                                                     <td className="mb-5 mr-5">{rowData.ticket_no}</td>
                                                 </tr>
@@ -229,10 +237,7 @@ const Detail = () => {
                                                     <td className="mb-5 mr-5">PRN Number</td>
                                                     <td className="mb-5 mr-5">{rowData.pnr_number}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Boarding Time</td>
-                                                    <td className="mb-5 mr-5">{formatDate(rowData.departure_datetime)}</td>
-                                                </tr>
+                                               
                                                 
                                             </tbody>
                                         </table>
@@ -277,28 +282,8 @@ const Detail = () => {
                                                     <td className="mb-5 mr-5">Invoice Date | Time</td>
                                                     <td className="mb-5 mr-5">{formatDate(rowData.created)}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Ticket Price</td>
-                                                    <td className="mb-5 mr-5">{Data.total}</td>
-                                                </tr>
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5">Management Fees</td>
-                                                    <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
-                                                </tr> */}
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Management Fees</td>
-                                                    <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">GST</td>
-                                                    <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Sub Total</td>
-                                                    <td className="mb-5 mr-5">{Data.sub_total}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Vochar</td>
+                                               <tr>
+                                                    <td className="mb-5 mr-5">Ticket</td>
                                                     <td className="mb-5 mr-5"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
                                                 </tr>
                                                 <tr>

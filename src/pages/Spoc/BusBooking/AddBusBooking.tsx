@@ -7,6 +7,8 @@ import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import * as Yup from 'yup';
+import { Field, Form, Formik } from 'formik';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -50,6 +52,10 @@ interface Employee {
 interface PlaceResult {
     formatted_address?: string;
 }
+interface FormikTouched<T> {
+    [key: string]: boolean | undefined;
+    pickup: boolean | undefined; // Add this property to the type
+  }
 
 const AddBusBookings: React.FC = ()=> {
     const navigate = useNavigate();
@@ -390,31 +396,61 @@ const AddBusBookings: React.FC = ()=> {
             return updatedDetails;
         });
     };
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
 
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
 
-    const formatDate = (date: Date) => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    };
-    const getCurrentDateTime = () => {
-        const date = new Date();
-        return formatDate(date);
-             }
-    const currentDateTime = getCurrentDateTime();
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
 
-
+    setContactNumber(value);
+  };
+  const formatDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+};
+const getCurrentDateTime = () => {
+    const date = new Date();
+    return formatDate(date);
+         }
+const currentDateTime = getCurrentDateTime();
+    
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
                 <h5 className="text-xs font-semibold dark:text-white-light text-center">ADD BUS BOOKINGS</h5>
             </div>
-            <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(onSubmit)}>
+           <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(onSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
+                <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Pickup City<span>*</span>
                         </label>
@@ -434,7 +470,7 @@ const AddBusBookings: React.FC = ()=> {
 
                             {errors.pickupLocation && <p>{String(errors.pickupLocation.message)}</p>}
                         </div>
-                    </div>
+                        </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Bus Type Priority 1<span>*</span>
@@ -450,10 +486,10 @@ const AddBusBookings: React.FC = ()=> {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                                 
                             </select>
                             
@@ -479,7 +515,7 @@ const AddBusBookings: React.FC = ()=> {
                                 required
                             />
 
-                            {errors.dropLocation && <p>{String(errors.dropLocation.message)}</p>}
+                            {/* {errors.dropLocation && <p>{String(errors.dropLocation.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -497,10 +533,10 @@ const AddBusBookings: React.FC = ()=> {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                             </select>
                         </div>
                     </div>
@@ -523,7 +559,7 @@ const AddBusBookings: React.FC = ()=> {
                                 // onBlur={() => handleInputBlur('pickup_time_from')}
                                 required
                             />
-                           {errors.pickup_time_from && <p>{String(errors.pickup_time_from.message)}</p>}
+                           {/* {errors.pickup_time_from && <p>{String(errors.pickup_time_from.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -541,10 +577,10 @@ const AddBusBookings: React.FC = ()=> {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option>AC Seater</option>
-                                <option>AC Sleeper</option>
-                                <option>NON AC Seater</option>
-                                <option>NON AC Sleeper</option>
+                                <option value='AC Seater'>AC Seater</option>
+                                <option value='AC Sleeper'>AC Sleeper</option>
+                                <option value='NON AC Seater'>NON AC Seater</option>
+                                <option value='NON AC Sleeper'>NON AC Sleeper</option>
                             </select>
                         </div>
                     </div>
@@ -567,7 +603,7 @@ const AddBusBookings: React.FC = ()=> {
                                 // onBlur={() => handleInputBlur('pickup_time_to')}
                                 required
                             />
-                             {errors.pickup_time_to && <p>{String(errors.pickup_time_to.message)}</p>}
+                             {/* {errors.pickup_time_to && <p>{String(errors.pickup_time_to.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -586,7 +622,7 @@ const AddBusBookings: React.FC = ()=> {
                                 // onBlur={() => handleInputBlur('Preferred')}
                                 required
                             />
-                             {errors.Preferred && <p>{String(errors.Preferred.message)}</p>}
+                             {/* {errors.Preferred && <p>{String(errors.Preferred.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -613,7 +649,7 @@ const AddBusBookings: React.FC = ()=> {
                                         </option>
                                     ))}
                             </select>
-                            {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>}
+                            {/* {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>} */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -632,7 +668,7 @@ const AddBusBookings: React.FC = ()=> {
                                 // onBlur={() => handleInputBlur('boarding')}
                                 required
                             />
-                             {errors.boarding && <p>{String(errors.boarding.message)}</p>}
+                             {/* {errors.boarding && <p>{String(errors.boarding.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -678,7 +714,7 @@ const AddBusBookings: React.FC = ()=> {
                                 // onBlur={() => handleInputBlur('bookingReason')}
                                 required
                             />
-                             {errors.bookingReason && <p>{String(errors.bookingReason.message)}</p>}
+                             {/* {errors.bookingReason && <p>{String(errors.bookingReason.message)}</p>} */}
                         </div>
                     </div>
                 </div>
@@ -748,7 +784,10 @@ const AddBusBookings: React.FC = ()=> {
                                                 placeholder="Contact Number"
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                // onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                    handleContact(e) }}
+                                                onKeyPress={handleKeypress}
                                                 required
                                             />
                                         </div>
@@ -829,6 +868,7 @@ const AddBusBookings: React.FC = ()=> {
                                     </div>
                                 )}
             </form>
+            
         </div>
     );
 };

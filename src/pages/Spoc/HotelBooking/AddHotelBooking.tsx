@@ -600,14 +600,39 @@ const AddHotelBookings = () => {
         });
     };
 
-    const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        const charCode = e.charCode || e.keyCode;
-        // Allow only numeric input (0-9)
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
         if (charCode < 48 || charCode > 57) {
-            e.preventDefault();
+          e.preventDefault();
+          return;
         }
-    };
-    
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
 
     return (
         <div className="panel" id="justify_pills">
@@ -925,7 +950,9 @@ const AddHotelBookings = () => {
                                             placeholder="Contact Number"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                handleContact(e) }}
+                                            onKeyPress={handleKeypress}
                                             required
                                         />
                                     </div>

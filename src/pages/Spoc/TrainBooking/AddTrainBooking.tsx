@@ -35,6 +35,7 @@ interface Assessment_city {
 interface Stations {
     id: number;
     station_name: string;
+    station_code:string;
 }
 interface Employee {
     id:string;
@@ -190,6 +191,7 @@ const AddTrainBookings = () => {
             console.error('Error fetching :', error);
         }
     };
+
 
     const OnSubmit = async () => {
         // e.preventDefault();
@@ -381,9 +383,10 @@ const AddTrainBookings = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
+                // console.log(data);
                 const data2 = data.response.Stations;
                 //  console.log(data);
-                // console.log(data2);
+                console.log(data2);
                 setStations(data2);
             }
         } catch (error) {
@@ -436,6 +439,39 @@ const AddTrainBookings = () => {
         return formatDate(date);
              }
     const currentDateTime = getCurrentDateTime();
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    if (value.length < 10) {
+      setError('Contact number should be  10 digits');
+    } else {
+      setError('');
+    }
+
+    setContactNumber(value);
+  };
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -458,8 +494,8 @@ const AddTrainBookings = () => {
                                 <option value=''>--Select--</option>
                                 {station.length > 0 &&
                                     station.map((Stations) => (
-                                        <option key={Stations.id} value={Stations.station_name}>
-                                            {Stations.station_name}
+                                        <option key={Stations.id} value={`${Stations.station_name} (${Stations.station_code})`}>
+                                            {Stations.station_name} ({Stations.station_code})
                                         </option>
                                     ))}
                             </select>
@@ -480,16 +516,16 @@ const AddTrainBookings = () => {
                                 // onBlur={() => handleInputBlur('coach_priority_1')}
                                 required
                             >
-                                <option value=''>--Select--</option>
-                                <option selected>First AC (1A)</option>
-                                <option>Executive Class(EC)</option>
-                                <option>First Class (FC)</option>
-                                <option>Third AC (3A)</option>
-                                <option>Third AC Economy(3E)</option>
-                                <option>Second AC (2A)</option>
-                                <option>Sleeper (SL)</option>
-                                <option>Chair Car (CC)</option>
-                                <option>Second Sitting(2S)</option>
+                               <option value=''>--Select--</option>
+                                <option value='First AC (1A)'>First AC (1A)</option>
+                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='First Class (FC)'>First Class (FC)</option>
+                                <option value='Third AC (3A)'>Third AC (3A)</option>
+                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Second AC (2A)'>Second AC (2A)</option>
+                                <option value='Sleeper (SL)'>Sleeper (SL)</option>
+                                <option value='Chair Car (CC)'>Chair Car (CC)</option>
+                                <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
                         </div>
                     </div>
@@ -512,8 +548,8 @@ const AddTrainBookings = () => {
                                 <option value=''>--Select--</option>
                                 {station.length > 0 &&
                                     station.map((Stations) => (
-                                        <option key={Stations.id} value={Stations.station_name}>
-                                            {Stations.station_name}
+                                        <option key={Stations.id} value={`${Stations.station_name} (${Stations.station_code})`}>
+                                             {Stations.station_name} ({Stations.station_code})
                                         </option>
                                     ))}
                             </select>
@@ -535,15 +571,15 @@ const AddTrainBookings = () => {
                                 required
                             >
                                 <option value=''>--Select--</option>
-                                <option>First AC (1A)</option>
-                                <option>Executive Class(EC)</option>
-                                <option>First Class (FC)</option>
-                                <option>Third AC (3A)</option>
-                                <option>Third AC Economy(3E)</option>
-                                <option>Second AC (2A)</option>
-                                <option>Sleeper (SL)</option>
-                                <option>Chair Car (CC)</option>
-                                <option>Second Sitting(2S)</option>
+                                <option value='First AC (1A)'>First AC (1A)</option>
+                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='First Class (FC)'>First Class (FC)</option>
+                                <option value='Third AC (3A)'>Third AC (3A)</option>
+                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Second AC (2A)'>Second AC (2A)</option>
+                                <option value='Sleeper (SL)'>Sleeper (SL)</option>
+                                <option value='Chair Car (CC)'>Chair Car (CC)</option>
+                                <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
                         </div>
                     </div>
@@ -584,16 +620,17 @@ const AddTrainBookings = () => {
                                 // onBlur={() => handleInputBlur('coach_priority_3')}
                                 required
                             >
+                              
                                 <option value=''>--Select--</option>
-                                <option>First AC (1A)</option>
-                                <option>Executive Class(EC)</option>
-                                <option>First Class (FC)</option>
-                                <option>Third AC (3A)</option>
-                                <option>Third AC Economy(3E)</option>
-                                <option>Second AC (2A)</option>
-                                <option>Sleeper (SL)</option>
-                                <option>Chair Car (CC)</option>
-                                <option>Second Sitting(2S)</option>
+                                <option value='First AC (1A)'>First AC (1A)</option>
+                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='First Class (FC)'>First Class (FC)</option>
+                                <option value='Third AC (3A)'>Third AC (3A)</option>
+                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Second AC (2A)'>Second AC (2A)</option>
+                                <option value='Sleeper (SL)'>Sleeper (SL)</option>
+                                <option value='Chair Car (CC)'>Chair Car (CC)</option>
+                                <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
                         </div>
                     </div>
@@ -740,7 +777,7 @@ const AddTrainBookings = () => {
                                     onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
                                     required
                                 >
-                                    <option value=''>--select--</option>
+                                   
                                     <option value="1">1</option>
                                     <option value="2">2</option>
                                     <option value="3">3</option>
@@ -790,7 +827,9 @@ const AddTrainBookings = () => {
                                                 placeholder="Contact Number"
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                onChange={(e) => handleChange(index, 'people_contact', e.target.value)}
+                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                    handleContact(e) }}
+                                                onKeyPress={handleKeypress}
                                                 required
                                             />
                                         </div>

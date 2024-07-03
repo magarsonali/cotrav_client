@@ -10,6 +10,7 @@ import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
+import { access } from 'fs';
 
 interface RowData {
     [key: string]: string;
@@ -23,6 +24,13 @@ interface RowData {
     status_company: string;
     status_tv: string;
     booking_type: string;
+}
+interface Comments {
+    [key: string]: string;
+}
+
+interface VisibleButtons {
+    [key: string]: boolean;
 }
 
 const OrderSorting = () => {
@@ -63,7 +71,6 @@ const OrderSorting = () => {
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const access_token = localStorage.getItem('access_token');
-    
 
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -345,7 +352,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
 
-                // console.log(unbilledBookings);
+                console.log(unbilledBookings);
                 if (Array.isArray(unbilledBookings)) {
                     setUnbilledRecords(unbilledBookings);
                     setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
@@ -433,7 +440,7 @@ const OrderSorting = () => {
                 const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-                console.log(clearBookings);
+                // console.log(clearBookings);
                 if (Array.isArray(clearBookings)) {
                     setClearedRecords(clearBookings);
                     setClearedRecordsData(clearBookings.slice(0, pageSize));
@@ -972,6 +979,64 @@ const OrderSorting = () => {
                 )}
             </>
         );
+    };
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
+
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+
+        if (!comment) return; // Ensure a comment is entered
+
+        try {
+            if (access_token) {
+                const rejected_by = 'Spoc';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/trains/spocCommentTrainInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    // console.log(data);
+                    if (response.ok) {
+                        handleRejectClick(referenceNo);
+                    } else {
+                        console.error('Failed to submit comment:', data.message);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
     };
 
     const handleClick = (rowData: RowData) => {
@@ -1520,8 +1585,7 @@ const OrderSorting = () => {
                                                     records={unbilledRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
-                                                        { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
+                                                        { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         {
@@ -1532,23 +1596,38 @@ const OrderSorting = () => {
                                                         },
                                                         { accessor: 'date_of_journey', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
-                                                        { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         {
-                                                            accessor: 'actions',
-                                                            title: 'Comments',
+                                                            accessor: 'status_company',
+                                                            title: 'Approve',
                                                             sortable: true,
+                                                            render: (rowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
+                                                        },
+                                                        {
+                                                            accessor: 'comments',
+                                                            title: 'Comments',
+                                                            sortable: false,
                                                             render: (rowData: RowData) => (
                                                                 <div>
-                                                                    <textarea className="form-textarea-sm mb-2"
-                                                                    ></textarea>
-                                                                    <button className="btn btn-danger mr-2">Reject</button>
+                                                                    {!visibleButtons[rowData.reference_no] ? (
+                                                                        <div>
+                                                                            <textarea
+                                                                                className="form-textarea-sm mb-2"
+                                                                                value={comments[rowData.reference_no] || ''}
+                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                placeholder="Enter comment"
+                                                                            ></textarea>
+                                                                            <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
+                                                                                Reject
+                                                                            </button>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div>{rowData.comment_client}</div>
+                                                                    )}
                                                                 </div>
                                                             ),
                                                         },
-                                                        // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1558,11 +1637,11 @@ const OrderSorting = () => {
                                                             ),
                                                         },
                                                     ]}
-                                                    totalRecords={unbilledRecords.length}
+                                                    totalRecords={unbilledRecordsData.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
-                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                    recordsPerPageOptions={[10, 20, 50]}
                                                     onRecordsPerPageChange={setPageSize}
                                                     sortStatus={sortStatus}
                                                     onSortStatusChange={setSortStatus}
