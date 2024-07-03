@@ -1114,7 +1114,7 @@ const Hotel = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1125,7 +1125,7 @@ const Hotel = () => {
                                                         // { accessor: '', title: 'Employee(s)', sortable: true },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Canncel Booking',
+                                                            title: 'Cancel Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {
                                                                 const id = rowData.id;
@@ -1286,7 +1286,7 @@ const Hotel = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1369,7 +1369,7 @@ const Hotel = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>

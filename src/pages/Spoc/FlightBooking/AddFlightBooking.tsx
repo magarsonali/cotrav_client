@@ -491,7 +491,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                             <textarea
                                 id="comment"
                                 placeholder="Any Comment Regarding To Flight Time"
-                                className="form-input"
+                                className="textarea"
                                 value={inputValues.spoc_comment}
                                 onChange={(e) => handleInputChange('spoc_comment', e.target.value)}
                                 // onBlur={() => handleInputBlur('spoc_comment')}
@@ -522,7 +522,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 id="Preferred"
                                 type="text"
                                 placeholder="Preferred Flight"
-                                className="form-textarea"
+                                className="textarea"
                                 value={inputValues.Preferred}
                                 onChange={(e) => handleInputChange('Preferred', e.target.value)}
                                 required
@@ -646,7 +646,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 id="bookingReason"
                                 // type="text"
                                 placeholder="Reason/Comment For Booking"
-                                className="form-textarea"
+                                className="textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 required
@@ -781,7 +781,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 id={`idCardNumber${index + 1}`}
                                                 type="text"
                                                 placeholder="ID Card Number"
-                                                className="form-textarea"
+                                                className="textarea"
                                                 value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
                                                 onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
                                             />

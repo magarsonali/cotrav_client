@@ -1085,10 +1085,10 @@ const loderData = async () => {
   
     return (
       isAccepted ? (
-        <p style={{ color: 'green' }}>Accepted</p>
+        <p style={{ color: 'green' }}>Approved</p>
       ) : (
         <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-          Accept
+          Approve
         </button>
       )
     );
@@ -1162,9 +1162,9 @@ const loderData = async () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                             >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1175,7 +1175,7 @@ const loderData = async () => {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1223,7 +1223,7 @@ const loderData = async () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1233,7 +1233,7 @@ const loderData = async () => {
                                                 },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Accept Booking',
+                                                    title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
@@ -1249,12 +1249,12 @@ const loderData = async () => {
                                                         return (
                                                             isCancelled ? (
                                                                 <p style={{color:'red'}}>
-                                                                    Cancelled
+                                                                    Rejected
                                                                 </p>
                                                                 
                                                             ) : (
                                                                 <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                    Cancel
+                                                                    Reject
                                                                 </button>
                                                             )
                                                         );
@@ -1381,7 +1381,7 @@ const loderData = async () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1455,7 +1455,7 @@ const loderData = async () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>

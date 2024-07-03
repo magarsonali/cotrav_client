@@ -489,7 +489,7 @@ const Flight = () => {
                                                 { accessor: 'departure_date', title: 'Pickup Date', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                                { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
                                                     title: 'Action',
@@ -535,7 +535,7 @@ const Flight = () => {
                                                 { accessor: 'departure_date', title: 'Pickup Date', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                                { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
                                                     title: 'Action',
@@ -581,7 +581,7 @@ const Flight = () => {
                                                 { accessor: 'departure_date', title: 'Pickup Date', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                                { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
                                                     title: 'Action',
@@ -627,7 +627,7 @@ const Flight = () => {
                                                 { accessor: 'departure_date', title: 'Pickup Date', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                                { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
                                                     title: 'Action',

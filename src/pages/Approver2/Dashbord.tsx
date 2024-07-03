@@ -104,9 +104,16 @@ const dashboard = () => {
                 // console.log(pending_hotel);
                 setCard5(pending_hotel);
                 //pendingtotal
-                const pending_total = total.total_invoice_amount;
-                // console.log(pending_total);
-                setCard6(pending_total);
+                let pendingTotal = total.total_invoice_amount;
+
+        // Convert to number if it's a string and format to 2 decimal places
+        if (typeof pendingTotal === 'string') {
+          pendingTotal = parseFloat(pendingTotal);
+        }
+        const formattedPendingTotal = pendingTotal.toFixed(2);
+
+        setCard6(formattedPendingTotal);
+     
             }
         } catch (error) {
             console.error('Error fetching data:', error);

@@ -1225,7 +1225,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 id="bookingReason"
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
+                                                className="textarea"
                                                 value={inputValues.bookingReason}
                                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason')}
@@ -1539,7 +1539,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 id="bookingReason"
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
+                                                className="textarea"
                                                 value={inputValues.bookingReason2}
                                                 onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}

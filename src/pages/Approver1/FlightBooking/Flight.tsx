@@ -64,7 +64,19 @@ function Hotel() {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('access_token');
-
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     //LOADER
     useEffect(() => {
         loderData();
@@ -1049,10 +1061,10 @@ function Hotel() {
         }
 
         return isAccepted ? (
-            <p style={{ color: 'green' }}>Accepted</p>
+            <p style={{ color: 'green' }}>Approved</p>
         ) : (
             <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                Accept
+                Approve
             </button>
         );
     };
@@ -1236,10 +1248,9 @@ function Hotel() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
-                                                    Archived Bookings
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            >    Archived Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1249,7 +1260,7 @@ function Hotel() {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1283,8 +1294,8 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date) },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1297,7 +1308,7 @@ function Hotel() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1307,9 +1318,9 @@ function Hotel() {
                                                         },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Accept Booking',
+                                                            title: 'Approve Booking',
                                                             sortable: false,
-                                                            // render: (rowData: RowData) => renderAcceptButton(rowData),
+                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         },
                                                         {
                                                             accessor: 'actions',
@@ -1320,10 +1331,10 @@ function Hotel() {
                                                                 const isCancelled = cancelledIds.includes(id);
 
                                                                 return isCancelled ? (
-                                                                    <p style={{ color: 'red' }}>Cancelled</p>
+                                                                    <p style={{ color: 'red' }}>Rejected</p>
                                                                 ) : (
                                                                     <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                        Cancel
+                                                                        Reject
                                                                     </button>
                                                                 );
                                                             },
@@ -1368,8 +1379,8 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                        
                                                         {
                                                             accessor: 'details',
@@ -1423,8 +1434,8 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1437,7 +1448,7 @@ function Hotel() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1497,8 +1508,8 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1511,7 +1522,7 @@ function Hotel() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1632,9 +1643,9 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                         {
                                                             accessor: 'details',
@@ -1681,11 +1692,11 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date) },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                         { accessor: 'invoice_date', title: 'Approve', sortable: true },
                                                         { accessor: 'spoc_comment', title: 'Comment', sortable: true },
                                                         {
@@ -1733,12 +1744,12 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1784,9 +1795,9 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
@@ -1841,8 +1852,8 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC ID|Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                         {
                                                             accessor: 'details',
@@ -1895,10 +1906,10 @@ function Hotel() {
                                                         { accessor: 'user_name', title: 'SPOC   Name', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop location', sortable: true },
-                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
+                                                        { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                        { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

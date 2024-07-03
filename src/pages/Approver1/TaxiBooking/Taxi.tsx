@@ -1159,10 +1159,10 @@ function Taxi() {
      
        return (
          isAccepted ? (
-           <p style={{ color: 'green' }}>Accepted</p>
+           <p style={{ color: 'green' }}>Approved</p>
          ) : (
            <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-             Accept
+             Approve
            </button>
          )
        );
@@ -1281,9 +1281,9 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                             >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1294,7 +1294,7 @@ function Taxi() {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1318,8 +1318,8 @@ function Taxi() {
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
-                                                        { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,},
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true},
+                                                        { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                        { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime)},
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1332,7 +1332,7 @@ function Taxi() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1342,7 +1342,7 @@ function Taxi() {
                                                         },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Accept Booking',
+                                                            title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         
@@ -1358,12 +1358,12 @@ function Taxi() {
                                                                 return (
                                                                     isCancelled ? (
                                                                         <p style={{color:'red'}}>
-                                                                            Cancelled
+                                                                            Rejected
                                                                         </p>
                                                                         
                                                                     ) : (
                                                                         <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                            Cancel
+                                                                            Reject
                                                                         </button>
                                                                     )
                                                                 );
@@ -1481,7 +1481,7 @@ function Taxi() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1570,7 +1570,7 @@ function Taxi() {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1694,7 +1694,7 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1743,8 +1743,8 @@ function Taxi() {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1792,9 +1792,9 @@ function Taxi() {
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1842,7 +1842,7 @@ function Taxi() {
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
                                                         {
@@ -1893,7 +1893,7 @@ function Taxi() {
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -1942,7 +1942,7 @@ function Taxi() {
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

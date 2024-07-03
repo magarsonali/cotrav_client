@@ -7,8 +7,7 @@ import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
-import { Field, Form, Formik } from 'formik';
+
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -426,6 +425,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     setContactNumber(value);
   };
       
+ 
   
     return (
         <div className="panel" id="justify_pills">
@@ -434,7 +434,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
             </div>
            <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(onSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                <div className="flex sm:flex-row flex-col center">
+                   <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Pickup City<span>*</span>
                         </label>
@@ -449,6 +449,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation', e.target.value)}
                                 country="country:in|country:ca" // Limit to India and Canada (optional)
                                 onPlaceSelected={createHandleSelect('pickupLocation')}
+                                isSearchable={true}
                                 required
                             />
 
@@ -468,6 +469,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 onChange={(e) => handleInputChange('busPriority_1', e.target.value)}
                                 // onBlur={() => handleInputBlur('busPriority_1')}
                                 required
+                                
                             >
                                 <option value=''>--Select--</option>
                                 <option>AC Seater</option>
@@ -558,6 +560,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 onChange={(e) => handleInputChange('busPriority_3', e.target.value)}
                                 // onBlur={() => handleInputBlur('busPriority_3')}
                                 required
+                            
                             >
                                 <option value=''>--Select--</option>
                                 <option>AC Seater</option>
@@ -622,6 +625,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_city')}
                                 required
+                        
                             >
                                 <option value=''>--Select--</option>
                                 {asseCity.length > 0 &&
@@ -689,7 +693,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 id="bookingReason"
                                 // type="text"
                                 placeholder="Reason/Comment For Booking"
-                                className="form-textarea"
+                                className="textarea"
                                 value={inputValues.bookingReason}
                                 // {...register('bookingReason', { required: ' is required' })}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}

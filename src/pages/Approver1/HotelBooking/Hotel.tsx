@@ -64,7 +64,19 @@ function Hotel() {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('access_token');
-
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     //LOADER
     useEffect(() => {
         loderData();
@@ -1080,10 +1092,10 @@ function Hotel() {
       
         return (
           isAccepted ? (
-            <p style={{ color: 'green' }}>Accepted</p>
+            <p style={{ color: 'green' }}>Approved</p>
           ) : (
             <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-              Accept
+              Approve
             </button>
           )
         );
@@ -1285,9 +1297,9 @@ const Download = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1298,7 +1310,7 @@ const Download = () => {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1320,9 +1332,9 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true },
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`, },
                                                 {
@@ -1337,7 +1349,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1347,7 +1359,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Accept Booking',
+                                                    title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
@@ -1363,12 +1375,12 @@ const Download = () => {
                                                         return (
                                                             isCancelled ? (
                                                                 <p style={{color:'red'}}>
-                                                                    Cancelled
+                                                                    Rejected
                                                                 </p>
                                                                 
                                                             ) : (
                                                                 <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                    Cancel
+                                                                    Reject
                                                                 </button>
                                                             )
                                                         );
@@ -1415,9 +1427,9 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true },
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true },
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true },
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`, },
                                                 {
@@ -1471,9 +1483,9 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}` },
                                                 {
@@ -1488,7 +1500,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1536,9 +1548,9 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true },
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
                                                 {
@@ -1553,7 +1565,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1673,12 +1685,12 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC ID|Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	',sortable: true},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true },
+                                                { accessor: 'booking_date', title: 'Booking date | Time	',sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}` },
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1723,13 +1735,13 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true },
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date) },
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 {accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
-                                                { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true },
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true },
+                                                { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
+                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_clearance)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1774,14 +1786,14 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true },
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 {accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
-                                                { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true },
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true },
-                                                { accessor: 'admin_clearance', title: 'Admin Clearance Date | Time', sortable: true },
+                                                { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_clearance) },
+                                                { accessor: 'admin_clearance', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_clearance)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1826,12 +1838,12 @@ const Download = () => {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC ID|Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	'},
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	',sortable:true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                 { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                 { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
                                                 {
@@ -1879,9 +1891,9 @@ const Download = () => {
                                                 { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}` },
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true },
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 {accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
                                                 {
@@ -1929,12 +1941,12 @@ const Download = () => {
                                                 { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}` },
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true },
-                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true},
-                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_date)},
+                                                { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
+                                                { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)},
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 { accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
-                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',

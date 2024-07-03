@@ -1090,10 +1090,10 @@ const loderData = async () => {
   
     return (
       isAccepted ? (
-        <p style={{ color: 'green' }}>Accepted</p>
+        <p style={{ color: 'green' }}>Approvedd</p>
       ) : (
         <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-          Accept 
+          Approve
         </button>
       )
     );
@@ -1296,8 +1296,8 @@ const Download = () => {
                                             {({ selected }) => (
                                                  <button
                                                  className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                 dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1308,7 +1308,7 @@ const Download = () => {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1331,8 +1331,8 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'From City', sortable: true },
                                                 { accessor: 'drop_city', title: 'To City', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking Date |Time 	', sortable: true},
-                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date |Time 	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.date_of_journey)},
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1345,7 +1345,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1355,7 +1355,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Accept Booking',
+                                                    title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
@@ -1371,12 +1371,12 @@ const Download = () => {
                                                         return (
                                                             isCancelled ? (
                                                                 <p style={{color:'red'}}>
-                                                                    Cancelled
+                                                                    Rejected
                                                                 </p>
                                                                 
                                                             ) : (
                                                                 <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                    Cancel
+                                                                    Reject
                                                                 </button>
                                                             )
                                                         );
@@ -1424,8 +1424,8 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'From City', sortable: true },
                                                 { accessor: 'drop_city', title: 'To City', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true},
-                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.date_of_journey)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1467,8 +1467,8 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'From City', sortable: true },
                                                 { accessor: 'drop_city', title: 'To City', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true },
-                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true , render: (rowData: RowData) => formatDate(rowData.date_of_journey)},
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1481,7 +1481,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1530,8 +1530,8 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'From City', sortable: true },
                                                 { accessor: 'drop_city', title: 'To City', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true},
-                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'date_of_journey', title: 'Journey date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey)},
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1544,7 +1544,7 @@ const Download = () => {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1665,9 +1665,9 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'drop_city', title: 'Drop Location', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 {
                                                     accessor: 'details',
@@ -1714,11 +1714,11 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'drop_city', title: 'Drop Location', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true },
+                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1764,12 +1764,12 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'drop_city', title: 'Drop Location', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true },
-                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true },
+                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.admin_accept_time) },
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -1815,9 +1815,9 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'drop_city', title: 'Drop Location', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 { accessor: 'admin_comment', title: 'Admin Comment', sortable: true },
                                                 { accessor: 'correction_request', title: 'Correction Requested By', sortable: true },
@@ -1867,7 +1867,7 @@ const Download = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                 { accessor: 'drop_city', title: 'Drop Location', sortable: true },
-                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking date | Time	', sortable: true,},
                                                 { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 {

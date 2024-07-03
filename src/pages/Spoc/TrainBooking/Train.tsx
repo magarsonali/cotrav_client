@@ -1163,7 +1163,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
@@ -1321,7 +1321,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
@@ -1397,7 +1397,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },

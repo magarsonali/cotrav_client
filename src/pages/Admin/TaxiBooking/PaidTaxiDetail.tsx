@@ -439,7 +439,7 @@ const PaidTaxiDetail = () => {
                                                         <td className="mb-5 mr-5">{rowData.comment_client}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">TaxiVaxi Reply</td>
+                                                        <td className="mb-5 mr-5">Cotrav Reply</td>
                                                         <td className="mb-5 mr-5">{rowData.taxivaxi_comment}</td>
                                                     </tr>
                                                 </tbody>

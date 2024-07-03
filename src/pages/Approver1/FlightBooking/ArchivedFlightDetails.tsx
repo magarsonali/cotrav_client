@@ -83,7 +83,7 @@ const ArchivedFlightDetail = () => {
 
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
-            
+            <div className='grid lg:grid-cols-3'>
             <div className="py-5 px-6">
                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
                     <div className="py-7 px-6 cards-top-border">
@@ -154,35 +154,8 @@ const ArchivedFlightDetail = () => {
                         </div>
                     </div>
                 </div>
+                
                 <div>
-                <div className="py-5 px-6">
-                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
-                    <div className="py-7 px-6 cards-top-border">
-
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                        <div className="whitespace-nowrap table-bordered table-striped">
-                        <table className="table-striped">
-                          {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Name </td>
-                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                    )}
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div className="py-5 px-6">
                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
                     <div className="py-7 px-6 cards-top-border">
@@ -219,7 +192,37 @@ const ArchivedFlightDetail = () => {
                         </div>
                     </div>
                 </div>
-               
+                <div>
+                <div className="py-5 px-6">
+                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
+                    <div className="py-7 px-6 cards-top-border">
+
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                        <div className="whitespace-nowrap table-bordered table-striped">
+                        <table className="table-striped">
+                          {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Name </td>
+                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                            <td className="mb-5 mr-5">{rowData.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                    )}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                </div>
             </div>
         </div>
     );

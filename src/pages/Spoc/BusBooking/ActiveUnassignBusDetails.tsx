@@ -180,7 +180,7 @@ const ActveUnassignBustDetail = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">TaxiVaxi Reply</td>
+                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
                                                 </tr>
                                             </tbody>

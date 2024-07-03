@@ -1301,7 +1301,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
@@ -1456,7 +1456,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
@@ -1533,13 +1533,13 @@ const OrderSorting = () => {
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         {
                                                             accessor: 'status_company',
-                                                            title: 'Client  Status',
+                                                            title: 'Client Approval Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Taxivaxi Status',
+                                                            title: 'Cotrav Status',
                                                             sortable: true,
                                                             render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },

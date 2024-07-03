@@ -1045,7 +1045,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'status_taxivaxi',
-                                                        title: 'Taxivaxi Status',
+                                                        title: 'Cotrav Status',
                                                         sortable: true,
                                                         render: (rowData: RowData) => (
                                                             <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1180,7 +1180,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'status_taxivaxi',
-                                                        title: 'Taxivaxi Status',
+                                                        title: 'Cotrav Status',
                                                         sortable: true,
                                                         render: (rowData: RowData) => (
                                                             <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1258,7 +1258,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'status_taxivaxi',
-                                                        title: 'Taxivaxi Status',
+                                                        title: 'Cotrav Status',
                                                         sortable: true,
                                                         render: (rowData: RowData) => (
                                                             <span style={{ color: rowData.status_taxivaxi_color }}>

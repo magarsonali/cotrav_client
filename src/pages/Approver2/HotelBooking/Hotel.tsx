@@ -1076,10 +1076,10 @@ function Hotel() {
       
         return (
           isAccepted ? (
-            <p style={{ color: 'green' }}>Accepted</p>
+            <p style={{ color: 'green' }}>Approved</p>
           ) : (
             <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-              Accept
+              Approve
             </button>
           )
         );
@@ -1152,9 +1152,9 @@ function Hotel() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-whitetext-xs`}
-                                                >
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                             >
                                                     Archived Bookings
                                                 </button>
                                             )}
@@ -1165,7 +1165,7 @@ function Hotel() {
                                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Canncelled / Rejected Bookings
+                                                    Cancelled / Rejected Bookings
                                                 </button>
                                             )}
                                         </Tab>
@@ -1216,7 +1216,7 @@ function Hotel() {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1226,7 +1226,7 @@ function Hotel() {
                                                 },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Accept Booking',
+                                                    title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
@@ -1242,12 +1242,12 @@ function Hotel() {
                                                         return (
                                                             isCancelled ? (
                                                                 <p style={{color:'red'}}>
-                                                                    Cancelled
+                                                                    Rejected
                                                                 </p>
                                                                 
                                                             ) : (
                                                                 <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                    Cancel
+                                                                    Reject
                                                                 </button>
                                                             )
                                                         );
@@ -1378,7 +1378,7 @@ function Hotel() {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1454,7 +1454,7 @@ function Hotel() {
                                                 },
                                                 {
                                                     accessor: 'status_taxivaxi',
-                                                    title: 'Taxivaxi Status',
+                                                    title: 'Cotrav Status',
                                                     sortable: true,
                                                     render: (rowData: RowData) => (
                                                         <span style={{ color: rowData.status_taxivaxi_color }}>

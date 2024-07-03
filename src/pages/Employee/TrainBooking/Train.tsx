@@ -488,7 +488,7 @@ const Train = () => {
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
                                             { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                             {
                                                 accessor: 'actions',
                                                 title: 'Action',
@@ -533,7 +533,7 @@ const Train = () => {
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
                                             { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                             {
                                                 accessor: 'actions',
                                                 title: 'Action',
@@ -578,7 +578,7 @@ const Train = () => {
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
                                             { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                             {
                                                 accessor: 'actions',
                                                 title: 'Action',
@@ -623,7 +623,7 @@ const Train = () => {
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
                                             { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Taxivaxi Status', sortable: true },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                             {
                                                 accessor: 'actions',
                                                 title: 'Action',

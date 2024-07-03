@@ -700,7 +700,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 id="bookingReason"
                                 // type="text"
                                 placeholder="Reason/Comment For Booking"
-                                className="form-textarea"
+                                className="textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
