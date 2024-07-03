@@ -1228,11 +1228,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-<<<<<<< HEAD
                                                             title: 'Cotrav Status',
-=======
-                                                            title: 'Taxivaxi Status',
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>
@@ -1307,11 +1303,7 @@ const OrderSorting = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-<<<<<<< HEAD
                                                             title: 'Cotrav Status',
-=======
-                                                            title: 'Taxivaxi Status',
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
                                                                 <span style={{ color: rowData.status_taxivaxi_color }}>

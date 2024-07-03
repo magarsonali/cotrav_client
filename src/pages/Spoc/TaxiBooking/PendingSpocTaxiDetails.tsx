@@ -476,7 +476,6 @@ const handlecomment=(e:any) =>{
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
-<<<<<<< HEAD
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Company Comment</td>
@@ -489,7 +488,16 @@ const handlecomment=(e:any) =>{
                                                 </tbody>
                                             </table>
                                         </div>
-=======
+                                        </div>
+                                        </div>
+                                        </div>
+                                    
+                                        <div className="md:py-6 md:px-8  ">
+                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Rating</td>
@@ -531,7 +539,6 @@ const handlecomment=(e:any) =>{
                                                 </div>
                                             </tbody>
                                         </table>
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                     </div>
                                 </div>
                             </div>

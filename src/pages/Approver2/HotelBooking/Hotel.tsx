@@ -1076,23 +1076,13 @@ function Hotel() {
         }
     
         return (
-<<<<<<< HEAD
           isAccepted ? (
-            <p style={{ color: 'green' }}>Approved</p>
+            <p style={{ color: 'blue' }}>Approved</p>
           ) : (
             <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
               Approve
             </button>
           )
-=======
-            isAccepted ? (
-                <p style={{ color: 'blue' }}>Accepted</p>
-            ) : (
-                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-                    Accept
-                </button>
-            )
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
         );
     };
       useEffect(() => {

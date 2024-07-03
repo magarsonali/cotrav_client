@@ -428,11 +428,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     setContactNumber(value);
   };
-<<<<<<< HEAD
-      
- 
-  
-=======
   const formatDate = (date: Date) => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -447,7 +442,6 @@ const getCurrentDateTime = () => {
          }
 const currentDateTime = getCurrentDateTime();
     
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">

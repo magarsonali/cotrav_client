@@ -1172,7 +1172,7 @@ const handleActionClick9 = (rowData: RowData) => {
   
     return (
       isAccepted ? (
-        <p style={{ color: 'green' }}>Approved</p>
+        <p style={{ color: 'blue' }}>Approved</p>
       ) : (
         <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
           Approve

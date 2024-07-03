@@ -784,7 +784,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                         Preferred Hotel<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-<<<<<<< HEAD
                             <textarea
                                 id="bookingReason"
                                 // type="text"
@@ -793,17 +792,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
-=======
-                            <input
-                                id="Preferred"
-                                type="text"
-                                placeholder="Preferred Hotel"
-                                className="form-input"
-                                value={inputValues.Preferred}
-                                // {...register('Preferred', { required: '  required' })}
-                                onChange={(e) => handleInputChange('Preferred', e.target.value)}
-                                // onBlur={() => handleInputBlur('Preferred')}
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                 required
                             />
                              {errors.Preferred && <p>{String(errors.Preferred.message)}</p>}

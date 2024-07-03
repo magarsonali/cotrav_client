@@ -1260,7 +1260,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             </select>
                                         </div>
                                     </div>
-<<<<<<< HEAD
                                 </div>
 
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
@@ -1281,8 +1280,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             />
                                         </div>
                                     </div>
-=======
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                                     {hasSingleEmployee === 0  && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
