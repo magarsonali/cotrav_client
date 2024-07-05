@@ -120,11 +120,11 @@ const PendingSpocApprovalHotelDetail = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.booking_date}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Approval Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Room Type Requested</td>
@@ -142,11 +142,11 @@ const PendingSpocApprovalHotelDetail = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Check In-date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.arrival_datetime}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Check Out-date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.dep_datetime}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">No. of Nights</td>

@@ -7,7 +7,8 @@ import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-
+import Autocomplete from 'react-autocomplete';
+import Select2 from 'select2';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -182,7 +183,10 @@ const AddBusBookings: React.FC = ()=> {
             console.error('Error fetching :', error);
         }
     };
+    
    
+
+    //FOrmsubmit 
     const onSubmit =  async () => {
        
 
@@ -395,6 +399,11 @@ const AddBusBookings: React.FC = ()=> {
             return updatedDetails;
         });
     };
+      
+
+    
+
+    // validation for contact number
     const [contactNumber, setContactNumber] = useState('');
     const [emperror, setError] = useState('')
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -441,7 +450,41 @@ const getCurrentDateTime = () => {
     return formatDate(date);
          }
 const currentDateTime = getCurrentDateTime();
-    
+
+const [idCardNumberError, setIdCardNumberError] = useState('');
+const idProofTypeValidation = (idProofType: string, idCardNumber: string) => {
+  switch (idProofType) {
+    case 'Adhar Card':
+      // Adhar Card number validation (12 digits)
+      return /^[0-9]{12}$/.test(idCardNumber);
+    case 'Pan Card':
+      // Pan Card number validation (10 characters, alphanumeric)
+      return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber);
+    case 'Voter ID':
+      // Voter ID number validation (10 digits)
+      return /^[0-9]{10}$/.test(idCardNumber);
+    case 'Driving License':
+      // Driving License number validation (15-20 characters, alphanumeric)
+      return /^[A-Z]{2}[0-9]{13}[A-Z]{1}$/.test(idCardNumber);
+    default:
+      return true; // no validation for other ID proof types
+  }
+};
+
+const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+  const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  const idCardNumber = e.target.value;
+  const isValid = idProofTypeValidation(idProofType, idCardNumber);
+
+  if (!isValid) {
+    // show error message or alert
+    setIdCardNumberError(`Invalid ID Card Number for ${idProofType}`);
+  } else {
+    setIdCardNumberError('');
+    // update employeeDetails state
+    handleChange(index, 'id_proof_no', idCardNumber);
+  }
+};
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -635,6 +678,7 @@ const currentDateTime = getCurrentDateTime();
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select
+                            // type='text'
                                 id="assessment_city"
                                 className={`form-select text-white-dark ${errors.assessment_city ? 'border-red-500' : ''}`}
                                 value={inputValues.assessment_city}
@@ -642,8 +686,10 @@ const currentDateTime = getCurrentDateTime();
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_city')}
                                 required
-                        
+                                // list='assessment-city-list'
+                                
                             >
+                                
                                 <option value=''>--Select--</option>
                                 {asseCity.length > 0 &&
                                     asseCity.map((Assessment_city) => (
@@ -651,7 +697,15 @@ const currentDateTime = getCurrentDateTime();
                                             {Assessment_city.name}
                                         </option>
                                     ))}
-                            </select>
+                                    {/* <datalist id="assessment-city-list">
+                                    {asseCity.length > 0 &&
+                                        asseCity.map((Assessment_city) => (
+                                        <option key={Assessment_city.id} value={Assessment_city.name}>
+                                            {Assessment_city.name}
+                                        </option>
+                                        ))}
+                                    </datalist> */}
+                            </select>    
                             {/* {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>} */}
                         </div>
                     </div>
@@ -689,6 +743,8 @@ const currentDateTime = getCurrentDateTime();
                                 onChange={(e) => handleInputChange('assessment_code', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_code')}
                                 required
+                                autoComplete='on'
+                                
                             >
                                 <option value="">--Select--</option>
                                 {code.length > 0 &&
@@ -780,6 +836,7 @@ const currentDateTime = getCurrentDateTime();
                                                 </option>
                                             ))}
                                         </select>
+                                        
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
                                                 id={`contact_number${index + 1}`}
@@ -802,6 +859,7 @@ const currentDateTime = getCurrentDateTime();
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.age || ''}
                                                 onChange={(e) => handleChange(index, 'age', e.target.value)}
+                                                
                                             />
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -840,9 +898,14 @@ const currentDateTime = getCurrentDateTime();
                                                 placeholder="ID Card Number"
                                                 className="form-textarea"
                                                 value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
+                                                onChange={(e) => {handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(index, e)}}
                                             />
+                                            
+                                            {idCardNumberError && (
+                                                <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
+                                            )}
                                         </div>
+                                        
                                     </div>
                                 </div>
                             ))}

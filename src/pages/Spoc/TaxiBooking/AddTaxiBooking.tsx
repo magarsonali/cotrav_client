@@ -988,6 +988,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     setContactNumber(value);
   };
+  
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">

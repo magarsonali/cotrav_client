@@ -634,6 +634,42 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     setContactNumber(value);
   };
 
+  //Validation for Id proof
+  const [idCardNumberError, setIdCardNumberError] = useState('');
+const idProofTypeValidation = (idProofType: string, idCardNumber: string) => {
+  switch (idProofType) {
+    case 'Adhar Card':
+      // Adhar Card number validation (12 digits)
+      return /^[0-9]{12}$/.test(idCardNumber);
+    case 'Pan Card':
+      // Pan Card number validation (10 characters, alphanumeric)
+      return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber);
+    case 'Voter ID':
+      // Voter ID number validation (10 digits)
+      return /^[0-9]{10}$/.test(idCardNumber);
+    case 'Driving License':
+      // Driving License number validation (15-20 characters, alphanumeric)
+      return /^[A-Z]{2}[0-9]{13}[A-Z]{1}$/.test(idCardNumber);
+    default:
+      return true; // no validation for other ID proof types
+  }
+};
+
+const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+  const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  const idCardNumber = e.target.value;
+  const isValid = idProofTypeValidation(idProofType, idCardNumber);
+
+  if (!isValid) {
+    // show error message or alert
+    setIdCardNumberError(`Invalid ID Card Number for ${idProofType}`);
+  } else {
+    setIdCardNumberError('');
+    // update employeeDetails state
+    handleChange(index, 'id_proof_no', idCardNumber);
+  }
+};
+
     return (
         <div className="panel" id="justify_pills">
             <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
@@ -1000,8 +1036,11 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             placeholder="ID Card Number"
                                             className="form-textarea"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                            onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
+                                            onChange={(e) => {handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(index, e)}}
                                         />
+                                        {idCardNumberError && (
+                                            <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
+                                        )}
                                     </div>
                                 </div>
                             </div>

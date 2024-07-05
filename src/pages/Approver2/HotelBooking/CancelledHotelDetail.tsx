@@ -78,10 +78,24 @@ const CancelledHotelDetail = () => {
             fetchData();
         }
     }, [rowData]);
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     // Render details using rowData...
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
+                <div className='grid lg:grid-cols-3'>
             <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -95,11 +109,11 @@ const CancelledHotelDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.booking_date}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.auth_accept_time}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Room Type Requested</td>
@@ -117,11 +131,11 @@ const CancelledHotelDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Check In-date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.arrival_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.arrival_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Check Out-date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.dep_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.dep_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">No. of Nights</td>
@@ -145,34 +159,8 @@ const CancelledHotelDetail = () => {
                         </div>
                     </div>
                 </div>
+               
                 <div>
-                <div className="py-4 px-6 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                            <div className="whitespace-nowrap table-bordered table-striped">
-                                <table className="table-striped">
-                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Name </td>
-                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -211,6 +199,36 @@ const CancelledHotelDetail = () => {
                             </div>
                         </div>
                     </div>
+                </div>
+                </div>
+                <div>
+                <div className="py-4 px-6 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                            <div className="whitespace-nowrap table-bordered table-striped">
+                                <table className="table-striped">
+                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Name </td>
+                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                            <td className="mb-5 mr-5">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 </div>
                 </div>
             </div>
