@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../../API';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -31,7 +32,7 @@ const ActiveUnassignedFlightDetail = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
 
-                const response = await fetch('https://demo.taxivaxi.com/api/flights/viewFlightBooking', {
+                const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -212,7 +213,7 @@ const ActiveUnassignedFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_email}</td>
+                                            <td className="mb-5 mr-5">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
                                     )}

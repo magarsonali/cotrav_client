@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import IconEdit from '../../components/Icon/IconEdit';
 import IconPencil from '../../components/Icon/IconPencil';
@@ -293,37 +293,44 @@ const OrderSorting = () => {
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
                 // console.log('Request Body:', formData.toString());
-                const response = await fetch(`${API_BASE_URL}/addSpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData,
+                
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to Add this booking?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass:'sweet-alerts',
                 });
-                const responseData = await response.json();
-                if (response.ok) {
-                    // If the API call is successful, display the success message
-                    Swal.fire({
-                        title: 'Coporate.taxivaxi.com Says ',
-                        text: 'You have successfully submitted the form!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            window.location.reload();
-                        }
+
+             
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/addSpoc`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData,
                     });
-                } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+              
+                const data = await response.json();
+                
+                // const message = data.response.Message;
+                if (response.ok && data.success === "1") {
+                       
+                    const message = data.response.Message;
+                    // console.log(message);
+        
+                   
+                    navigate('/Admin/Spoc', { state: { message } });
+                } 
+                else {
+                    const message2 = data.error;
+                     navigate('/Admin/Spoc', { state: { message2 } });
                 }
+            }
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -391,6 +398,56 @@ const OrderSorting = () => {
             setLoading(false);
         }
     };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state && location.state.message) {
+            setMessage(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message2);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
 
     return (
         <div>
@@ -570,8 +627,8 @@ const OrderSorting = () => {
                                                                         required
                                                                     >
                                                                         <option>--Select--</option>
-                                                                        <option>Activate</option>
-                                                                        <option>Deactivate</option>
+                                                                        <option value='Activate'>Activate</option>
+                                                                        <option value ='Deactivate'>Deactivate</option>
                                                                     </select>
                                                                 </div>
                                                                 <div className="Row">
@@ -887,7 +944,18 @@ const OrderSorting = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
+
                 <div className="panel mt-6">
+                      {message &&  (
+                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message}
+                </div>
+            )}
+            {message2 &&  (
+                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message2}
+                </div>
+            )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light">SPOC</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -917,9 +985,15 @@ const OrderSorting = () => {
                                     title: 'Status',
                                     sortable: true,
                                     render: (rowData: RowData) => {
-                                        return rowData.status === '1' ? 'Active' : <span style={{ color: 'green' }}>Active</span>;
+                                        if (rowData.status === '1') {
+                                            return <span style={{ color: 'green' }}>Active</span>;
+                                        } else if (rowData.status === '0') {
+                                            return <span style={{ color: 'orange' }}>DeActive</span>;
+                                        }
+                                        return null; // Return null or a default value if the status is not 0 or 1
                                     },
                                 },
+                                
                                 {
                                     accessor: '',
                                     title: 'Edit',

@@ -1236,6 +1236,8 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                    
                                 </div>
 
+                               
+
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                 <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1258,26 +1260,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                         </option>
                                                     ))}
                                             </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="textarea"
-                                                value={inputValues.bookingReason}
-                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
-                                                required
-                                            />
                                         </div>
                                     </div>
                                     {hasSingleEmployee === 0  && (

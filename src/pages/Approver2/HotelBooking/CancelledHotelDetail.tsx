@@ -79,6 +79,19 @@ const CancelledHotelDetail = () => {
         }
     }, [rowData]);
     // Render details using rowData...
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
@@ -95,11 +108,11 @@ const CancelledHotelDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.booking_date}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.auth_accept_time}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Room Type Requested</td>
@@ -117,11 +130,11 @@ const CancelledHotelDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Check In-date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.arrival_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.arrival_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Check Out-date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.dep_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.dep_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">No. of Nights</td>

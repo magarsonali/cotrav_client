@@ -138,11 +138,11 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code:</td>
-                                            <td className="mb-5 mr-5">{rowData.ass_code}</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
-                                            <td className="mb-5 mr-5">{rowData.reason_booking}</td>
+                                            <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>

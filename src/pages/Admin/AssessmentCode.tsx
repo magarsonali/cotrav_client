@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import IconPencil from '../../components/Icon/IconPencil';
 import IconPlus from '../../components/Icon/IconPlus';
@@ -23,7 +23,14 @@ interface RowData {
     from_date: string;
     to_date: string;
 }
-
+interface InputState {
+    Assessment_Code: string;
+    Service_To: string;
+    Service_From: string;
+    Code_Desc: string;
+    From_Date: string;
+    To_Date: string;
+}
 const Assessment = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -45,12 +52,28 @@ const Assessment = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const [assessment_code, setAssessment] = useState('');
-    const [code_desc, setCodeDesc] = useState('');
-    const [message, setMessage] = useState('');
+    const admin_id = localStorage.getItem('admin_id');
+    const user_type = localStorage.getItem('userRole');
+
+   
     const access_token = localStorage.getItem('access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+   
+    const [inputValues, setInputValues] = useState<InputState>({
+        Assessment_Code: '',
+        Service_To: '',
+        Service_From: '',
+        Code_Desc: '',
+        From_Date: '',
+        To_Date: '',
+
+     });
+     const handleInputChange = async (fieldName: keyof InputState, value: string) => {
+     
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+     }
+
     useEffect(() => {
         loderData();
     }, []);
@@ -101,10 +124,14 @@ const Assessment = () => {
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('assessment_code', assessment_code);
-                formData.append('code_desc', code_desc);
+                formData.append('assessment_code', inputValues.Assessment_Code);
+                formData.append('code_desc', inputValues.Code_Desc);
+                formData.append('from_date', inputValues.From_Date);
+                formData.append('to_date', inputValues.To_Date);
+                formData.append('service_from_date', inputValues.Service_From);
+                formData.append('service_to_date', inputValues.Service_To);
                 
-
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addAssessmentCode`, {
                     method: 'POST',
                     headers: {
@@ -112,9 +139,25 @@ const Assessment = () => {
                     },
                     body: formData.toString(),
                 });
-                const responseData = await response.json();
+                const data = await response.json();
+                console.log(data);
+                if (response.ok && data.success === "1") {
+                           
+                    const message = data.response.Message;
+        
+                    setModal2(false);
+                    navigate('/Admin/AssessmentCode', { state: { message } });
+            }else {
+                const message2 = data.error;
+                // console.log(message2);
+    
+                setModal2(false);
+                navigate('/Admin/AssessmentCode', { state: { message2 } });
+            }
+                // console.log(responseData);
                
             }
+           
         } catch (error) {
             console.log(error);
         }
@@ -123,17 +166,15 @@ const Assessment = () => {
     
     const fetchData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-                const user_type = 'cadmin';
-                const show_all_assessment_codes = '1';
+            if (access_token && admin_id && user_type) {
+               
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user_type', user_type);
-                formData.append('show_all_assessment_codes', show_all_assessment_codes);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
+                formData.append('admin_id', admin_id);
+                // formData.append('show_all_assessment_codes',show_all_assessment_codes);
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/getAllCodesByServiceDate`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -211,6 +252,57 @@ const Assessment = () => {
         // Navigate to home page with data
         navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
     };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state && location.state.message) {
+            setMessage(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 2000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message2);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 2000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
 
     return (
         <div>
@@ -256,8 +348,8 @@ const Assessment = () => {
                                                         id="horizontalCode_desc"
                                                         type="text"
                                                         placeholder="Assessment Description"
-                                                        value={code_desc}
-                                                        onChange={(e) => setCodeDesc(e.target.value)}
+                                                        value={inputValues.Code_Desc}
+                                                        onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
                                                         className="form-input"
                                                     />
                                                 </div>
@@ -269,8 +361,8 @@ const Assessment = () => {
                                                         id="horizontalCode_desc"
                                                         type="text"
                                                         placeholder="Assessment Code"
-                                                        value={assessment_code}
-                                                        onChange={(e) => setAssessment(e.target.value)}
+                                                        value={inputValues.Assessment_Code}
+                                                        onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
                                                         className="form-input"
                                                     />
                                                 </div>
@@ -278,25 +370,32 @@ const Assessment = () => {
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="date" className="form-input" />
+                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                     value={inputValues.From_Date}
+                                                     onChange={(e) => handleInputChange('From_Date', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         To Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="date" className="form-input" />
+                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                     value={inputValues.To_Date}
+                                                     onChange={(e) => handleInputChange('To_Date', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sevice From Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="date" className="form-input" />
+                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"  value={inputValues.Service_From}
+                                                onChange={(e) => handleInputChange('Service_From', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sevice To Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="date" className="form-input" />
+                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                     value={inputValues.Service_To}
+                                                     onChange={(e) => handleInputChange('Service_To', e.target.value)} />
                                                 </div>
                                             </form>
 
@@ -304,7 +403,7 @@ const Assessment = () => {
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onSubmit={handleSubmit}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Add Code
                                                 </button>
                                             </div>
@@ -492,6 +591,16 @@ const Assessment = () => {
                 </div>
             ) : (
                 <div className="panel mt-6">
+                      {message &&  (
+                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message}
+                </div>
+            )}
+            {message2 &&  (
+                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message2}
+                </div>
+            )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-lightt">Assessment Code </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">

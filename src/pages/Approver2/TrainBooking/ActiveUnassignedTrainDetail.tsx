@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { API_BASE_URL } from '../../API';
+import { formatDate } from '@fullcalendar/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -68,7 +69,7 @@ const ActiveUnassignedTrainDetail = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -84,6 +85,19 @@ const ActiveUnassignedTrainDetail = () => {
             fetchData();
         }
     }, [rowData]);
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     // Render details using rowData...
     return (
         <div className="panel">
@@ -101,11 +115,11 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.booking_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.auth_accept_time}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Coach Priority Requested</td>
@@ -126,7 +140,7 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5">{rowData.pickup_datetime_taxivaxi}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
@@ -134,11 +148,11 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code:</td>
-                                            <td className="mb-5 mr-5">{rowData.ass_code}</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
-                                            <td className="mb-5 mr-5">{rowData.reason_booking}</td>
+                                            <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>
