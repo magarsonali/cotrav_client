@@ -303,4 +303,22 @@ label{
     color: black;
 }
 
+.Select{
+    width: 70% !important;
+    height: 25px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    font-size: xx-small!important;
+    
+}
 
+.select__control ,.css-13cymwt-control{
+    min-height: 25px !important;
+    height: 25px !important;
+}
+.select__indicators, .css-4xgw5l-IndicatorsContainer2{
+    margin-top: -6px !important;
+}
+.select__value-container, .css-art2ul-ValueContainer2{
+    margin-top: -3px !important;
+}

@@ -12,6 +12,7 @@ interface Passenger {
 }
 interface PassengerDetails {
     user_email: string;
+    
 }
 const ActveUnassignFlighttDetail = () => {
     const location = useLocation();
