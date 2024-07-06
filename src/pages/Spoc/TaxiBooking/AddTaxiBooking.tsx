@@ -9,6 +9,8 @@ import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../API';
 import { useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler } from 'react-hook-form';
+import Select, { ActionMeta, SingleValue } from 'react-select';
+
 interface InputState {
     pickupLocation: string;
     pickupDateTime: string;
@@ -80,7 +82,18 @@ interface Prediction {
     description: string;
     place_id: string;
 }
-
+interface AssessmentOption {
+    value: string;
+    label: string;
+  }
+interface codeOption{
+    value:string;
+    label:string;
+}
+interface PickupCityOption{
+    value:string;
+    label:string;
+}
 const AddTaxiBookings = () => {
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
@@ -627,6 +640,7 @@ const AddTaxiBookings = () => {
     }, []);
 
     // Function to fetch cities
+    const [pickupoption, setPickupOption] = useState<PickupCityOption[]>([]);
     const fetchCities = async () => {
         try {
             if (access_token) {
@@ -643,19 +657,40 @@ const AddTaxiBookings = () => {
                 const data = await response.json();
                 // console.log(data);
                 const data2 = data.response.Cities;
+                const formatted :PickupCityOption[] =data.response.Cities.map((city: any) =>({
+                    key: city.id,
+                    value: city.id ,
+                    label: city.name ,
+                }));
+                setPickupOption(formatted);
                 // console.log(data2);
-                setCities(data2); // Set the fetched cities to state
+                // setCities(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
     };
-
+    const handlepickupChange1 = (selectedOption: SingleValue<PickupCityOption>, actionMeta: ActionMeta<PickupCityOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity: '' });
+          }
+    };
+    const handlepickupChange2 = (selectedOption: SingleValue<PickupCityOption>, actionMeta: ActionMeta<PickupCityOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity2: '' });
+          }
+    };
     useEffect(() => {
         fetchEmployee();
     }, []);
 
-    // Function to fetch cities
+    // Function to fetch employee
     const fetchEmployee = async () => {
         try {
             if (access_token) {
@@ -709,7 +744,8 @@ const AddTaxiBookings = () => {
         fetchCode();
     }, []);
 
-    // Function to fetch cities
+    // Function to fetch code
+    const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
     const fetchCode = async () => {
         try {
             if (access_token && admin_id && user_type) {
@@ -727,18 +763,41 @@ const AddTaxiBookings = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.AssCodes;
+                const formatted :codeOption[] =data.response.AssCodes.map((Assessment: any) =>({
+                    key: Assessment.id,
+                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                }));
+                setcodeOptions(formatted);
                 // console.log(data2);
-                setCode(data2); // Set the fetched cities to state
+                // setCode(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
         }
+    };
+    const handleCodeChange1 = (selectedOption: SingleValue<codeOption>, actionMeta: ActionMeta<codeOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code: '' });
+          }
+    };
+    const handleCodeChange2 = (selectedOption: SingleValue<codeOption>, actionMeta: ActionMeta<codeOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code2: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code2: '' });
+          }
     };
     useEffect(() => {
         fetchAssCities();
     }, []);
 
     // Function to fetch cities
+    const [options, setOptions] = useState<AssessmentOption[]>([])
     const fetchAssCities = async () => {
         try {
             if (access_token && admin_id) {
@@ -756,14 +815,35 @@ const AddTaxiBookings = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.Cities;
+                const formatted: AssessmentOption[]= data.response.Cities.map((Assessment_city:any)=> ({
+                    key: Assessment_city.id,
+                    value: Assessment_city.name,
+                    label: Assessment_city.name,
+                }));
+                setOptions(formatted)
                 // console.log(data2);
-                setAsseCity(data2); // Set the fetched cities to state
+                // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
         }
     };
-
+    const handleAssCityChange1 = (selectedOption: SingleValue<AssessmentOption>, actionMeta: ActionMeta<AssessmentOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city: '' });
+          }
+    };
+    const handleAssCityChange2 = (selectedOption: SingleValue<AssessmentOption>, actionMeta: ActionMeta<AssessmentOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city2: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city2: '' });
+          }
+    };
     useEffect(() => {
         fetchTaxiType();
     }, []);
@@ -1029,7 +1109,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="pickupCity"
+                                            className="Select input text-white-dark"
+                                            value={pickupoption.find(option => option.value === inputValues.pickupCity) }
+                                            onChange={handlepickupChange1}
+                                            options={pickupoption}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                                            // styles={customStyles}
+                                            />
+                                            {/* <select
                                                 id="pickupCity"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.pickupCity}
@@ -1046,7 +1138,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {city.name}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                             {errors.pickupCity && <p>{String(errors.pickupCity.message)}</p>}
                                         </div>
                                     </div>
@@ -1199,7 +1291,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Assessmet Code<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="assessment_code"
+                                            className="Select input text-white-dark"
+                                            value={codeoptions.find(option => option.value === inputValues.assessment_code) }
+                                            onChange={handleCodeChange1}
+                                            options={codeoptions}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                                            // styles={customStyles}
+                                            />
+                                            {/* <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.assessment_code}
@@ -1214,7 +1318,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {Assessment.assessment_code} {Assessment.code_desc}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1243,7 +1347,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Assessment City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="assessment_city1"
+                                            className="Select input text-white-dark"
+                                            value={options.find(option => option.value === inputValues.assessment_city) }
+                                            onChange={handleAssCityChange1}
+                                            options={options}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                                            
+                                            />
+                                            {/* <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.assessment_city}
@@ -1258,29 +1374,13 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {Assessment_city.name}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="textarea"
-                                                value={inputValues.bookingReason}
-                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
-                                                required
-                                            />
-                                        </div>
-                                    </div>
+                                    
                                     {hasSingleEmployee === 0  && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1385,7 +1485,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="pickupCity2"
+                                            className="Select input text-white-dark"
+                                            value={pickupoption.find(option => option.value === inputValues.pickupCity2) }
+                                            onChange={handlepickupChange2}
+                                            options={pickupoption}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                                            // styles={customStyles}
+                                            />
+                                            {/* <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.pickupCity2}
@@ -1400,7 +1512,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {city.name}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                         </div>
                                     </div>
 
@@ -1490,7 +1602,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Assessmet Code<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="assessment_code2"
+                                            className="Select input text-white-dark"
+                                            value={codeoptions.find(option => option.value === inputValues.assessment_code2) }
+                                            onChange={handleCodeChange2}
+                                            options={codeoptions}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                            // styles={customStyles}
+                                         />
+                                            {/* <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.assessment_code2}
@@ -1505,7 +1629,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {Assessment.assessment_code} {Assessment.code_desc}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                         </div>
                                     </div>
                                 </div>
@@ -1534,7 +1658,19 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             Assessment City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
+                                        <Select
+                                            id="assessment_city"
+                                            className="Select input text-white-dark"
+                                            value={options.find(option => option.value === inputValues.assessment_city2) }
+                                            onChange={handleAssCityChange2}
+                                            options={options}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            required
+                                            
+                                            />
+                                        {/* <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
                                                 value={inputValues.assessment_city2}
@@ -1549,7 +1685,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             {Assessment_city.name}
                                                         </option>
                                                     ))}
-                                            </select>
+                                            </select> */}
                                         </div>
                                     </div>
                                 </div>

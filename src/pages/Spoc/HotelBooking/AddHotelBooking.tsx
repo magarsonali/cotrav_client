@@ -313,7 +313,7 @@ const AddHotelBookings = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.Cities;
-                const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
+                const formatted: CityOption[]= data.response.Cities.map((city:any)=> ({
                     key: city.id,
                     value:city.name,
                     label:city.name,
@@ -364,7 +364,7 @@ const AddHotelBookings = () => {
                 }));
                 setOptions(formatted)
                 // console.log(data2);
-                setAsseCity(data2); // Set the fetched cities to state
+                // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
