@@ -120,7 +120,6 @@ const ArchivedTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
                                     </tr>
 
-<<<<<<< HEAD
                                         <tr>
                                             <td className="mb-5 mr-5">Drop City</td>
                                             <td className="mb-5 mr-5">{rowData.to_city}</td>
@@ -148,34 +147,6 @@ const ArchivedTrainDetail = () => {
                                     </tbody>
                                 </table>
                             </div>
-=======
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Drop City</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
->>>>>>> d8d43d2c3527ce046cb0e18f62c6402b324e5c40
                         </div>
                     </div>
                 </div>
@@ -253,7 +224,7 @@ const ArchivedTrainDetail = () => {
             </div>
             </div>
         </div>
-    </div>
+    
     );
 };
 

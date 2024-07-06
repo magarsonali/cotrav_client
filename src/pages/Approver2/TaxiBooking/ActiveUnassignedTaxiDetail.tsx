@@ -94,19 +94,7 @@ const ActiveUnassignedTaxiDetail = () => {
         return formattedDate;
     };
     // Render details using rowData...
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
-    };
+    
     return (
 
         <div className="panel">
@@ -245,11 +233,7 @@ const ActiveUnassignedTaxiDetail = () => {
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Assign Date|Time	</td>
-<<<<<<< HEAD
                                             <td className="mb-5 mr-5">{rowData.assign_date}</td>
-=======
-                                            <td className="mb-5 mr-5">{formatDate(rowData.assign_date)}</td>
->>>>>>> d8d43d2c3527ce046cb0e18f62c6402b324e5c40
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Model Type</td>

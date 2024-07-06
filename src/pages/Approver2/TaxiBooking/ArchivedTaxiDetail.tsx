@@ -80,19 +80,7 @@ const ArchivedTaxiDetail = () => {
             fetchData();
         }
     }, [rowData]);
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
-    };
+   
     // Render details using rowData...
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);

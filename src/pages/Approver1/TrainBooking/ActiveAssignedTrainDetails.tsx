@@ -138,21 +138,12 @@ const ActiveAssignedTrainDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                         </tr>
                                         <tr>
-<<<<<<< HEAD
                                             <td className="mb-5 mr-5">Assessment Code:</td>
                                             <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
                                             <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
-=======
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
->>>>>>> d8d43d2c3527ce046cb0e18f62c6402b324e5c40
                                         </tr>
                                     </tbody>
                                 </table>

@@ -92,7 +92,7 @@ const CancelledTrainDetail = () => {
         return formattedDate;
     };
     // Render details using rowData...
-    const formatDate = (dateString: string) => {
+    const formatDateTime = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
           day: '2-digit',
@@ -147,11 +147,7 @@ const CancelledTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date|Time</td>
-<<<<<<< HEAD
                                             <td className="mb-5 mr-5">{formatDate(rowData.date_of_journey)}</td>
-=======
-                                            <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
->>>>>>> d8d43d2c3527ce046cb0e18f62c6402b324e5c40
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
