@@ -22,6 +22,9 @@ interface RowData {
     code_desc: string;
     from_date: string;
     to_date: string;
+    id:string;
+    is_active:string;
+   
 }
 interface InputState {
     Assessment_Code: string;
@@ -30,6 +33,8 @@ interface InputState {
     Code_Desc: string;
     From_Date: string;
     To_Date: string;
+    assessment_id:string;
+    status:string;
 }
 const Assessment = () => {
     const dispatch = useDispatch();
@@ -62,13 +67,29 @@ const Assessment = () => {
    
     const [inputValues, setInputValues] = useState<InputState>({
         Assessment_Code: '',
+        assessment_id:'',
         Service_To: '',
         Service_From: '',
         Code_Desc: '',
         From_Date: '',
         To_Date: '',
+        status:'',
 
      });
+     const handleEditClick = (rowData: any) => {
+        setInputValues({
+            Assessment_Code: rowData.assessment_code,
+            assessment_id:rowData.id,
+            Service_To: rowData.service_to ,
+            Service_From: rowData.service_from ,
+            Code_Desc: rowData.code_desc,
+            From_Date: rowData.from_date,
+            To_Date: rowData.to_date,
+            status:rowData.is_active,
+           
+        });
+        setModal1(true);
+    }
      const handleInputChange = async (fieldName: keyof InputState, value: string) => {
      
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
@@ -112,16 +133,11 @@ const Assessment = () => {
         // Fetch data from API
         fetchData();
     }, []);
-    // useEffect(() => {
-    //     // Fetch data from API
-    //     handleSubmit();
-    // }, []);
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+  
+    const handleSubmit = async (event: any) => {
+        event.preventDefault(); 
         try {
             if (access_token) {
-                // const access_token = '33ebf68a8b294b1f2b63c4e0e3bcd03a';
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('assessment_code', inputValues.Assessment_Code);
@@ -130,7 +146,7 @@ const Assessment = () => {
                 formData.append('to_date', inputValues.To_Date);
                 formData.append('service_from_date', inputValues.Service_From);
                 formData.append('service_to_date', inputValues.Service_To);
-                
+
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addAssessmentCode`, {
                     method: 'POST',
@@ -140,41 +156,101 @@ const Assessment = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                console.log(data);
-                if (response.ok && data.success === "1") {
-                           
-                    const message = data.response.Message;
-        
-                    setModal2(false);
-                    navigate('/Admin/AssessmentCode', { state: { message } });
-            }else {
-                const message2 = data.error;
-                // console.log(message2);
-    
-                setModal2(false);
-                navigate('/Admin/AssessmentCode', { state: { message2 } });
+               console.log('Response:', response);
+               console.log('Data:', data);
+
+               if (response.ok && data.success === "1") {
+                   const message = data.response.message; // Corrected access to the success message
+                   console.log('Success Message:', message);
+                   setModal2(false);
+                   navigate('/Admin/AssessmentCode', { state: { message } });
+               } else {
+                   const message2 = data.error;
+                   console.log('Error Message:', message2);
+                   setModal2(false);
+                   navigate('/Admin/AssessmentCode', { state: { message2 } });
+               }
             }
-                // console.log(responseData);
-               
-            }
-           
         } catch (error) {
             console.log(error);
         }
     };
 
+    const handleEditAssessment = async(e:any)=>{
+        e.preventDefault(); 
+
+        try{
+            if(access_token){
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('assessment_id', inputValues.assessment_id);
+                formData.append('assessment_code', inputValues.Assessment_Code);
+                formData.append('code_desc', inputValues.Code_Desc);
+                formData.append('from_date', inputValues.From_Date);
+                formData.append('to_date', inputValues.To_Date);
+                formData.append('service_from_date', inputValues.Service_From);
+                formData.append('service_to_date', inputValues.Service_To);
+                formData.append('is_active', inputValues.status);
+                console.log('Request Body:', formData.toString());
+
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to Add this booking?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData,
+                    });
+
+                    const data = await response.json();
+                    console.log('Response:', response);
+                    console.log('Data:', data);
+
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        console.log('Success Message:', message);
+                        setModal2(false);
+                        navigate('/Admin/AssessmentCode', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        setModal2(false);
+                        navigate('/Admin/AssessmentCode', { state: { message2 } });
+                    }
+                }
+
+            }
+
+        }catch{
+
+        }
+
+
+    }
     
     const fetchData = async () => {
         try {
-            if (access_token && admin_id && user_type) {
+            if (access_token) {
+                const user_type = 'cadmin';
+                const show_all_assessment_codes ='1';
                
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user_type', user_type);
-                formData.append('admin_id', admin_id);
+                formData.append('show_all_assessment_codes', show_all_assessment_codes);
                 // formData.append('show_all_assessment_codes',show_all_assessment_codes);
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/getAllCodesByServiceDate`, {
+                const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -258,47 +334,33 @@ const Assessment = () => {
     const [fadeOut, setFadeOut] = useState(false);
 
     useEffect(() => {
-        if (location.state && location.state.message) {
+        if (location.state?.message) {
             setMessage(location.state.message);
-
-            // Start the fade-out effect after 5 seconds
             const fadeTimer = setTimeout(() => {
                 setFadeOut(true);
-
-                // Remove the message from the state after fade-out animation
                 const removeMessageTimer = setTimeout(() => {
                     setMessage('');
                     setFadeOut(false);
                     navigate(location.pathname, { replace: true, state: {} });
-                }, 2000); // Delay to allow fade-out animation to complete
-
+                }, 1000);
                 return () => clearTimeout(removeMessageTimer);
             }, 5000);
-
-            // Cleanup the timers on component unmount
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-    
-    useEffect(() => {
-        if (location.state && location.state.message2) {
-            setMessage2(location.state.message2);
 
-            // Start the fade-out effect after 5 seconds
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
             const fadeTimer = setTimeout(() => {
                 setFadeOut(true);
-
-                // Remove the message from the state after fade-out animation
                 const removeMessageTimer = setTimeout(() => {
                     setMessage2('');
                     setFadeOut(false);
                     navigate(location.pathname, { replace: true, state: {} });
-                }, 2000); // Delay to allow fade-out animation to complete
-
+                }, 1000);
                 return () => clearTimeout(removeMessageTimer);
             }, 5000);
-
-            // Cleanup the timers on component unmount
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
@@ -370,7 +432,7 @@ const Assessment = () => {
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                    <input id="horizontalCode_desc" type="date" className="form-input"
                                                      value={inputValues.From_Date}
                                                      onChange={(e) => handleInputChange('From_Date', e.target.value)} />
                                                 </div>
@@ -378,7 +440,7 @@ const Assessment = () => {
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         To Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                    <input id="horizontalCode_desc" type="date" className="form-input"
                                                      value={inputValues.To_Date}
                                                      onChange={(e) => handleInputChange('To_Date', e.target.value)} />
                                                 </div>
@@ -386,14 +448,14 @@ const Assessment = () => {
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sevice From Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"  value={inputValues.Service_From}
+                                                    <input id="horizontalCode_desc" type="date" className="form-input"  value={inputValues.Service_From}
                                                 onChange={(e) => handleInputChange('Service_From', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sevice To Date<span>*</span>
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="datetime-local" className="form-input"
+                                                    <input id="horizontalCode_desc" type="date" className="form-input"
                                                      value={inputValues.Service_To}
                                                      onChange={(e) => handleInputChange('Service_To', e.target.value)} />
                                                 </div>
@@ -456,7 +518,8 @@ const Assessment = () => {
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="text"
-                                                        
+                                                        value={inputValues.Assessment_Code}
+                                                        onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
                                                         className="form-input"
                                                     />
                                                 </div>
@@ -464,27 +527,32 @@ const Assessment = () => {
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Code Description
                                                     </label>
-                                                    <input id="horizontalCode_desc" type="text"  className="form-input" />
+                                                    <input id="horizontalCode_desc" type="text"  className="form-input"
+                                                    value={inputValues.Code_Desc}
+                                                    onChange={(e) => handleInputChange('Code_Desc', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Valid Form
                                                     </label>
-                                                    <input id="horizontalvalid" type="date" className="form-input" />
+                                                    <input id="horizontalvalid" type="date" className="form-input"  value={inputValues.From_Date}
+                                                    onChange={(e) => handleInputChange('From_Date', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Valid till
                                                     </label>
-                                                    <input id="horizontalvalidtill" type="date" className="form-input" />
+                                                    <input id="horizontalvalidtill" type="date" className="form-input" value={inputValues.To_Date}
+                                                    onChange={(e) => handleInputChange('To_Date', e.target.value)}/>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
                                                     </label>
-                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                        <option>Yes</option>
-                                                        <option>No</option>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" value={inputValues.status}
+                                                        onChange={(e) => handleInputChange('status', e.target.value)}  required>
+                                                        <option value='1'>Yes</option>
+                                                        <option value='0'>No</option>
                                                     </select>
                                                 </div>
                                             </form>
@@ -492,7 +560,7 @@ const Assessment = () => {
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                     cancel
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleEditAssessment}>
                                                     Save
                                                 </button>
                                             </div>
@@ -591,16 +659,16 @@ const Assessment = () => {
                 </div>
             ) : (
                 <div className="panel mt-6">
-                      {message &&  (
-                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                    {message}
-                </div>
-            )}
-            {message2 &&  (
-                <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                    {message2}
-                </div>
-            )}
+                       {message && (
+                    <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                        {message}
+                    </div>
+                )}
+                {message2 && (
+                    <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                        {message2}
+                    </div>
+                )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-lightt">Assessment Code </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -626,8 +694,13 @@ const Assessment = () => {
                                     accessor: 'is_active',
                                     title: 'Status',
                                     sortable: true,
-                                    render: (rowData: RowData) => {
-                                        return rowData.is_active === '1' ? 'Active' : <span style={{ color: 'green' }}>Active</span>;
+                                     render: (rowData: RowData) => {
+                                        if (rowData.is_active === '1') {
+                                            return <span style={{ color: 'green' }}>Active</span>;
+                                        } else if (rowData.is_active === '0') {
+                                            return <span style={{ color: 'orange' }}>DeActive</span>;
+                                        }
+                                        return null; // Return null or a default value if the status is not 0 or 1
                                     },
                                 },
                                 {
@@ -648,16 +721,14 @@ const Assessment = () => {
                                     },
                                 },
                                 {
-                                    accessor: '',
+                                    accessor: 'edit',
                                     title: 'Edit',
-                                    sortable: true,
-                                    render: (rowData: RowData) => {
-                                        return (
-                                            <div onClick={() => setModal1(true)}>
-                                                {''} <IconPencil />{' '}
-                                            </div>
-                                        );
-                                    },
+                                    sortable: false,
+                                    render: (rowData) => (
+                                        <div onClick={() => handleEditClick(rowData)}>
+                                            <IconPencil />
+                                        </div>
+                                    ),
                                 },
                             ]}
                             totalRecords={initialRecords.length}

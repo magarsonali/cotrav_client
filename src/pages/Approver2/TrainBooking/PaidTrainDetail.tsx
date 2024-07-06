@@ -99,6 +99,36 @@ const PaidTrainDetail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const formatDateTime = (dateTimeStr:string) => {
+        // Split the date and time parts
+        const parts = dateTimeStr.split('::');
+    
+        if (parts.length < 2) {
+            return ''; // Handle case where format is incorrect
+        }
+    
+        // Process each part
+        const formattedParts = parts.map(part => {
+            // Split the part into date and time
+            const [datePart, timePart] = part.trim().split(' ');
+    
+            // Parse the date
+            const date = new Date(datePart);
+    
+            // Format the date
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+    
+            // Return formatted date and time
+            return `${formattedDate} | ${timePart}`;
+        });
+    
+        // Join the formatted parts with the original delimiter
+        return formattedParts.join(' To ');
+    };
     // Render details using rowData...
     return (
         <div className="panel">
@@ -143,11 +173,11 @@ const PaidTrainDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup Time Range</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.time_range}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status </td>
@@ -232,7 +262,7 @@ const PaidTrainDetail = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Boarding Date </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                                 </tr>
                                             </tbody>
                                         </table>

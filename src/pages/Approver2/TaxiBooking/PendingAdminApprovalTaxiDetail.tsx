@@ -164,7 +164,7 @@ const AdminAppro = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5">{rowData.pickup_datetime}</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status </td>
@@ -306,13 +306,13 @@ const AdminAppro = () => {
                                                     <tr>
                                                         <td className="mb-5 mr-5">Pickup Time</td>
                                                         <td className="mb-5 mr-5">
-                                                            {Data.pickup_date}|{Data.pickup_time}
+                                                            {formatDate(Data.pickup_date)}|{formatDate(Data.pickup_time)}
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Drop Time</td>
                                                         <td className="mb-5 mr-5">
-                                                            {Data.drop_time}|{Data.drop_time}
+                                                            {formatDate(Data.drop_time)}|{formatDate(Data.drop_time)}
                                                         </td>
                                                     </tr>
 

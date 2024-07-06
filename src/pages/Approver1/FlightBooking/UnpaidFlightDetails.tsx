@@ -102,64 +102,64 @@ const UnpaidFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                 
                                     <tbody>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking ID:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking ID:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Date | Time	:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time	:</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Approval Date | Time	</td>
+                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Usage Type</td>
+                                        <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">From</td>
+                                        <td className="mb-5 mr-5 table-cell">From</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">To</td>
+                                        <td className="mb-5 mr-5 table-cell">To</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Flight Type</td>
+                                        <td className="mb-5 mr-5 table-cell">Flight Type</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Trip Type</td>
+                                        <td className="mb-5 mr-5 table-cell">Trip Type</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Seat Type	</td>
+                                        <td className="mb-5 mr-5 table-cell">Seat Type	</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Preferred Flight</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Flight</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Departure Date</td>
+                                        <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Reason</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                     </tr>
                                     </tbody>
@@ -175,19 +175,19 @@ const UnpaidFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className=" w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5">Spoc Name </td>
+                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Spoc Contact Email</td>
+                                                <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Spoc Contact Number</td>
+                                                <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                             </tr>
                                         </tbody>
@@ -201,31 +201,31 @@ const UnpaidFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED FLIGHT DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className=" w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Flight Name</td>
+                                                <td className="mb-5 mr-5 table-cell">Flight Name</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.flight_name}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Flight Number</td>
+                                                <td className="mb-5 mr-5 table-cell">Flight Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Ticket Number</td>
+                                                <td className="mb-5 mr-5 table-cell">Ticket Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">PRN Number</td>
+                                                <td className="mb-5 mr-5 table-cell">PRN Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Boarding Time</td>
+                                                <td className="mb-5 mr-5 table-cell">Boarding Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime_taxivaxi}</td>
                                             </tr>
                                             
@@ -241,15 +241,15 @@ const UnpaidFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5">Company Comment</td>
+                                                <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                             </tr>
                                         </tbody>
@@ -266,29 +266,29 @@ const UnpaidFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Employee Id</td>
+                                                        <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Name</td>
+                                                        <td className="mb-5 mr-5 table-cell">Name</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Email</td>
+                                                        <td className="mb-5 mr-5 table-cell">Email</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Contact Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">Contact Number</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                         <td className="mb-5 mr-5 table-cell">
                                                             {passenger.id_proof_type} | {passenger.id_proof_no}
                                                         </td>
@@ -306,16 +306,16 @@ const UnpaidFlightDetail = () => {
                       <div className="py-5 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                         
                                             <tr>
-                                                <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Ticket Price</td>
+                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                             </tr>
                                             {/* <tr>
@@ -324,11 +324,11 @@ const UnpaidFlightDetail = () => {
                                             </tr> */}
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5">Ticket</td>
+                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                 <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Invoice Status</td>
+                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                             </tr>
                                                     

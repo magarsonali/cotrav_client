@@ -71,6 +71,7 @@ const AddHotelBookings = () => {
     const [cities, setCities] = useState<City[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const Hotel = localStorage.getItem('is_hotel') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const {
@@ -570,24 +571,56 @@ const AddHotelBookings = () => {
         }
     };
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+      const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
+    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const handleNumberOfEmployeesChange = (value: any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            setPreviousSelections(new Array(num).fill(null));
             return updatedDetails;
         });
     };
 
     const handleEvent = (employeeIndex: number, people_name: string) => {
+        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+            setErrorMessage('Select another employee');
+            return;
+        } else {
+            setErrorMessage(null);
+        }
+
         const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
             return updatedDetails;
         });
+
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections[employeeIndex];
+
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+
+            const updatedSelections = [...previousSelections];
+            updatedSelections[employeeIndex] = people_name;
+            setPreviousSelections(updatedSelections);
+
+            return updatedSelected;
+        });
     };
 
+   
     const handleChange = (index: number, field: string, value: string) => {
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
@@ -595,7 +628,6 @@ const AddHotelBookings = () => {
                 ...updatedDetails[index],
                 [field]: value,
             };
-            console.log(`Updated employeeDetails at index ${index}:`, updatedDetails[index]);
             return updatedDetails;
         });
     };
@@ -633,6 +665,42 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     setContactNumber(value);
   };
+
+  //Validation for Id proof
+  const [idCardNumberError, setIdCardNumberError] = useState('');
+const idProofTypeValidation = (idProofType: string, idCardNumber: string) => {
+  switch (idProofType) {
+    case 'Adhar Card':
+      // Adhar Card number validation (12 digits)
+      return /^[0-9]{12}$/.test(idCardNumber);
+    case 'Pan Card':
+      // Pan Card number validation (10 characters, alphanumeric)
+      return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber);
+    case 'Voter ID':
+      // Voter ID number validation (10 digits)
+      return /^[0-9]{10}$/.test(idCardNumber);
+    case 'Driving License':
+      // Driving License number validation (15-20 characters, alphanumeric)
+      return /^[A-Z]{2}[0-9]{13}[A-Z]{1}$/.test(idCardNumber);
+    default:
+      return true; // no validation for other ID proof types
+  }
+};
+
+const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+  const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  const idCardNumber = e.target.value;
+  const isValid = idProofTypeValidation(idProofType, idCardNumber);
+
+  if (!isValid) {
+    // show error message or alert
+    setIdCardNumberError(`Invalid ID Card Number for ${idProofType}`);
+  } else {
+    setIdCardNumberError('');
+    // update employeeDetails state
+    handleChange(index, 'id_proof_no', idCardNumber);
+  }
+};
 
     return (
         <div className="panel" id="justify_pills">
@@ -919,6 +987,9 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                     <div>
                         <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
                     </div>
+                    {/* {errorMessage && (
+                        <div style={{ color: 'red', fontSize: '14px', textAlign: 'center' }}>{errorMessage}</div>
+                    )} */}
                     <br />
                     <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
                         {[...Array(numberOfEmployees)].map((_, index) => (
@@ -937,11 +1008,17 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                     >
                                         <option value="">--Select--</option>
                                         {employee.map((emp) => (
-                                            <option key={emp.people_cid} value={emp.people_name}>
+                                            <option
+                                                key={emp.people_cid}
+                                                value={emp.people_name}
+                                                className={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name ? 'option-faded' : 'option-dark'}
+                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
+                                            >
                                                 {emp.people_name} | {emp.people_cid}
                                             </option>
                                         ))}
                                     </select>
+
                                     <div className="sm:flex-row flex-col center w-full">
                                         <input
                                             id={`contact_number${index + 1}`}
@@ -949,8 +1026,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             placeholder="Contact Number"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
-                                                handleContact(e) }}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value); handleContact(e); }}
                                             onKeyPress={handleKeypress}
                                             required
                                         />
@@ -1000,8 +1076,12 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                             placeholder="ID Card Number"
                                             className="form-textarea"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                            onChange={(e) => handleChange(index, 'id_proof_no', e.target.value)}
+                                            onChange={(e) => { handleChange(index, 'id_proof_no', e.target.value); handleIdCardNumberChange(index, e); }}
                                         />
+                                        
+                                        {idCardNumberError && (
+                                            <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
@@ -1011,24 +1091,33 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                 </>
             )}
                 </div>
-                {has_auth_level && (
-                    <div className="flex justify-center mb-5 gap-20 mt-6">
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2">
-                                Apply For Approval And Book
-                            </button>
-                        </div>
-                    </div>
-                )}
-                {has_auth_level2 && (
-                    <div className="flex justify-center">
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2">
-                                Book Now
-                            </button>
-                        </div>
-                    </div>
-                )}
+
+                {Hotel ? (
+        <div className="text-center text-danger">
+          <p>You do not have access to add Hotel Booking..</p>
+        </div>
+      ) : (
+        <>
+          {has_auth_level && (
+            <div className="flex justify-center">
+              <div>
+                <button type="submit" className="btn btn-primary mr-2">
+                  Apply For Approval And Book
+                </button>
+              </div>
+            </div>
+          )}
+          {has_auth_level2 && (
+            <div className="flex justify-center">
+              <div>
+                <button type="submit" className="btn btn-primary mr-2">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
             </form>
         </div>
     );

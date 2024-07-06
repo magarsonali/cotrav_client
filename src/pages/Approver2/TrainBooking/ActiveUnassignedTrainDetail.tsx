@@ -102,6 +102,7 @@ const ActiveUnassignedTrainDetail = () => {
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
+                <div className='grid lg:grid-cols-3'>
             <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -140,7 +141,11 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date|Time</td>
+<<<<<<< HEAD
                                             <td className="mb-5 mr-5">{formatDate(rowData.date_of_journey)}</td>
+=======
+                                            <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+>>>>>>> d8d43d2c3527ce046cb0e18f62c6402b324e5c40
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
@@ -160,34 +165,8 @@ const ActiveUnassignedTrainDetail = () => {
                         </div>
                     </div>
                 </div>
+                
                 <div>
-                <div className="py-4 px-6 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                            <div className="whitespace-nowrap table-bordered table-striped">
-                                <table className="table-striped">
-                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Name </td>
-                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -226,6 +205,36 @@ const ActiveUnassignedTrainDetail = () => {
                             </div>
                         </div>
                     </div>
+                </div>
+                </div>
+                <div>
+                <div className="py-4 px-6 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                            <div className="whitespace-nowrap table-bordered table-striped">
+                                <table className="table-striped">
+                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Name </td>
+                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                            <td className="mb-5 mr-5">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 </div>
                 </div>
             </div>

@@ -295,5 +295,12 @@ label{
     border-radius: 0.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
+/* Add this CSS in your styles file */
+.option-faded {
+    color: gray;
+}
+.option-dark {
+    color: black;
+}
 
 
