@@ -348,7 +348,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
 
-                            {Bus && (
+                            {/* {Bus && ( */}
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Bus" className="nav-link">
                                         <div className="flex items-center">
@@ -357,9 +357,9 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
+                            {/* // )} */}
 
-                            {Train && (
+                            {/* {Train && ( */}
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Train" className="nav-link">
                                         <div className="flex items-center">
@@ -368,8 +368,8 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
-                            {Hotel && (
+                            {/* )} */}
+                            {/* {Hotel && ( */}
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Hotel" className="nav-link">
                                         <div className="flex items-center">
@@ -378,9 +378,9 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
+                            {/* // )} */}
 
-                            {Flight && (
+                            {/* {Flight && ( */}
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Flight" className="nav-link">
                                         <div className="flex items-center">
@@ -390,7 +390,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
+                            {/* )} */}
                            
                            
                         </ul>

@@ -295,24 +295,22 @@ label{
     border-radius: 0.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
-/* .assessment-city-list {
-    position:static;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    padding: 10px;
-    z-index: 1;
-    font-size: 10px;
-  }
+.Select{
+    width: 70% !important;
+    height: 25px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    font-size: xx-small!important;
+    
+}
 
-  .assessment-city-list option {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .assessment-city-list option:hover {
-    background-color: #f0f0f0;
-  } */
-
+.select__control ,.css-13cymwt-control{
+    min-height: 25px !important;
+    height: 25px !important;
+}
+.select__indicators, .css-4xgw5l-IndicatorsContainer2{
+    margin-top: -6px !important;
+}
+.select__value-container, .css-art2ul-ValueContainer2{
+    margin-top: -3px !important;
+}

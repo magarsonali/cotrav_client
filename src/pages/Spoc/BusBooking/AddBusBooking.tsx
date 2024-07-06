@@ -7,8 +7,7 @@ import Swal from 'sweetalert2';
 import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import Autocomplete from 'react-autocomplete';
-import Select2 from 'select2';
+import Select, { ActionMeta, SingleValue } from 'react-select';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -52,11 +51,18 @@ interface Employee {
 interface PlaceResult {
     formatted_address?: string;
 }
-interface FormikTouched<T> {
-    [key: string]: boolean | undefined;
-    pickup: boolean | undefined; // Add this property to the type
+interface AssessmentOption {
+    value: string;
+    label: string;
   }
-
+interface codeOption{
+    value:string;
+    label:string;
+}
+interface EmployeeOption{
+    value:string;
+    label:string;
+}
 const AddBusBookings: React.FC = ()=> {
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
@@ -125,7 +131,8 @@ const AddBusBookings: React.FC = ()=> {
         fetchCode();
     }, []);
 
-    // Function to fetch cities
+    // Function to fetch code
+    const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
     const fetchCode = async () => {
         try {
             if (access_token && admin_id && user_type) {
@@ -147,18 +154,31 @@ const AddBusBookings: React.FC = ()=> {
                 });
                 const data = await response.json();
                 const data2 = data.response.AssCodes;
-                // console.log(data2);
-                setCode(data2); // Set the fetched cities to state
+                const formatted: codeOption[]= data.response.AssCodes.map((Assessment:any)=> ({
+                    key: Assessment.id,
+                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                }));
+                setcodeOptions(formatted) // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
         }
+    };
+    const handleCodeChange = (selectedOption: SingleValue<codeOption>, actionMeta: ActionMeta<codeOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code: '' });
+          }
     };
     useEffect(() => {
         fetchAssCities();
     }, []);
 
     // Function to fetch cities
+    const [options, setOptions] = useState<AssessmentOption[]>([]);
     const fetchAssCities = async () => {
         try {
             if (access_token && admin_id) {
@@ -175,9 +195,17 @@ const AddBusBookings: React.FC = ()=> {
                     body: formData.toString(),
                 });
                 const data = await response.json();
+
                 const data2 = data.response.Cities;
                 // console.log(data2);
-                setAsseCity(data2); // Set the fetched cities to state
+                const formatted: AssessmentOption[]= data.response.Cities.map((Assessment_city:any)=> ({
+                    key: Assessment_city.id,
+                    value: Assessment_city.name,
+                    label: Assessment_city.name,
+                }));
+                setOptions(formatted)
+                // console.log(options);
+                // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
@@ -185,7 +213,15 @@ const AddBusBookings: React.FC = ()=> {
     };
     
    
-
+    const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, actionMeta: ActionMeta<AssessmentOption>) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city: '' });
+          }
+    };
+    
     //FOrmsubmit 
     const onSubmit =  async () => {
        
@@ -343,10 +379,11 @@ const AddBusBookings: React.FC = ()=> {
             console.error('Error adding booking:', error);
         }
     };
+    // employeeby spoc
     useEffect(() => {
         fetchEmployee();
     }, []);
-
+    const [Empoptions, setEmpOptions] = useState<EmployeeOption[]>([]);
     const fetchEmployee = async () => {
         try {
             if (access_token) {
@@ -362,14 +399,24 @@ const AddBusBookings: React.FC = ()=> {
                 });
                 const data = await response.json();
                 const data2 = data.response.People;
-                // const data3 = data2.people_cid();
-                // console.log(data);
-                setEmployee(data2); // Set the fetched cities to state
+                const formatted :EmployeeOption[] = data.response.People.map((emp: any)=>({
+                    key: emp.people_cid,
+                    value :`${emp.people_name} | ${emp.people_cid}`,
+                    label :`${emp.people_name} | ${emp.people_cid}`
+                })) ;
+                setEmpOptions(formatted);
+                console.log(Empoptions);
+                // setEmployee(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
         }
     };
+    const [selectedOption, setSelectedOption] = useState(null);
+    const handleSelectChange = (selectedEmployee:any,employeeIndex:any) => {
+        setSelectedOption(selectedOption);
+        handleEvent(employeeIndex, selectedEmployee.value);
+      };
      const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
    const handleNumberOfEmployeesChange = (value :any) => {
         const num = parseInt(value, 10);
@@ -485,6 +532,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
     handleChange(index, 'id_proof_no', idCardNumber);
   }
 };
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -658,26 +706,39 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                         <div className="sm:flex-row flex-col center w-full">
                             <input
                                 id="Preferred"
-                                type="text"
-                                placeholder="Preferred Bus"
-                                className="form-input"
-                                value={inputValues.Preferred}
-                                // {...register('Preferred', { required: '  required' })}
-                                onChange={(e) => handleInputChange('Preferred', e.target.value)}
-                                // onBlur={() => handleInputBlur('Preferred')}
-                                required
-                            />
-                             {/* {errors.Preferred && <p>{String(errors.Preferred.message)}</p>} */}
+                                    type="text"
+                                    placeholder="Preferred Bus"
+                                    className="form-input"
+                                    value={inputValues.Preferred}
+                                    // {...register('Preferred', { required: '  required' })}
+                                    onChange={(e) => handleInputChange('Preferred', e.target.value)}
+                                    // onBlur={() => handleInputBlur('Preferred')}
+                                    required
+                                />
+                                {/* {errors.Preferred && <p>{String(errors.Preferred.message)}</p>} */}
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div className="grid lg:grid-cols-2 gap-5 p-2 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="Assessment1" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Assessment City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <select
+                    <div className="grid lg:grid-cols-2 gap-5 p-2 Add_form">
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="Assessment1" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                Assessment City<span>*</span>
+                            </label>
+                            <div className="sm:flex-row flex-col center w-full ">
+                            <Select
+                            id="assessment_code"
+                            className="Select input text-white-dark"
+                         
+                            value={options.find(option => option.value === inputValues.assessment_city) }
+                            onChange={handleCityChange}
+                            options={options}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            required
+                            
+                            />
+                            {/* <select
                             // type='text'
                                 id="assessment_city"
                                 className={`form-select text-white-dark ${errors.assessment_city ? 'border-red-500' : ''}`}
@@ -686,7 +747,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 onChange={(e) => handleInputChange('assessment_city', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_city')}
                                 required
-                                // list='assessment-city-list'
+                             
                                 
                             >
                                 
@@ -697,15 +758,8 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                             {Assessment_city.name}
                                         </option>
                                     ))}
-                                    {/* <datalist id="assessment-city-list">
-                                    {asseCity.length > 0 &&
-                                        asseCity.map((Assessment_city) => (
-                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                            {Assessment_city.name}
-                                        </option>
-                                        ))}
-                                    </datalist> */}
-                            </select>    
+                                   
+                            </select>     */}
                             {/* {errors.assessment_city && <p>{String(errors.assessment_city.message)}</p>} */}
                         </div>
                     </div>
@@ -735,7 +789,20 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                             Assessment Code<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <select
+                        <Select
+                            id="assessment_code"
+                            className="Select input text-white-dark"
+                         
+                            value={options.find(option => option.value === inputValues.assessment_code) }
+                            onChange={handleCodeChange}
+                            options={codeoptions}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            required
+                            // styles={customStyles}
+                            />
+                            {/* <select
                                 id="assessment_code"
                                 className="form-select text-white-dark"
                                 value={inputValues.assessment_code}
@@ -743,7 +810,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 onChange={(e) => handleInputChange('assessment_code', e.target.value)}
                                 // onBlur={() => handleInputBlur('assessment_code')}
                                 required
-                                autoComplete='on'
+                               
                                 
                             >
                                 <option value="">--Select--</option>
@@ -753,7 +820,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                             {Assessment.assessment_code} {Assessment.code_desc}
                                         </option>
                                     ))}
-                            </select>
+                            </select> */}
                         </div>
                     </div>
 
@@ -822,7 +889,15 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                         <span>*</span>
                                     </label>
                                     <div className="grid lg:grid-cols-6 w-full">
-                                        <select
+                                    <Select 
+                                        id={`employee${index + 1}`}
+                                        className="Select text-white-dark"
+                                        value={selectedOption}
+                                        onChange={handleSelectChange}
+                                        options={Empoptions}
+                                        required
+                                    />
+                                        {/* <select
                                             id={`employee${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.people_name || ''}
@@ -835,7 +910,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                                     {emp.people_name} | {emp.people_cid}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </select> */}
                                         
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
