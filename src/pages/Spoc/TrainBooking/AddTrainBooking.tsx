@@ -241,10 +241,228 @@ const AddTrainBookings = () => {
             setInputValues({ ...inputValues, assessment_city: '' });
           }
     };
+
+    //Employee Details
+    useEffect(() => {
+        fetchEmployee();
+    }, []);
+
+    const fetchEmployee = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                const data2 = data.response.People;
+                // console.log(data2);
+                // const data3 = data2.people_cid();
+                // console.log(data);
+                setEmployee(data2); // Set the fetched cities to state
+            }
+        } catch (error) {
+            console.error('Error fetching :', error);
+        }
+    };
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+    const handleNumberOfEmployeesChange = (value: any) => {
+        const num = parseInt(value, 10);
+        setNumberOfEmployees(num);
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            return updatedDetails;
+        });
+    };
+
+    const handleEvent = (employeeIndex: number, people_name: string) => {
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            return updatedDetails;
+        });
+    };
+
+    const handleChange = (index: number, field: string, value: string) => {
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[index] = {
+                ...updatedDetails[index],
+                [field]: value,
+            };
+            console.log(`Updated employeeDetails at index ${index}:`, updatedDetails[index]);
+            return updatedDetails;
+        });
+    };
+//Contact Validation
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setempError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const validateContactNumber = (contact:string) => {
+    if (contact.length !== 10) {
+      setempError('Contact number should be exactly 10 digits');
+      return false;
+    } else if (!/^\d{10}$/.test(contact)) {
+      setempError('Contact number should only contain digits');
+      return false;
+    } else {
+      setempError('');
+      return true;
+    }
+  };
+
+ 
+
+//Validation for Id proof
+  const [idCardNumberError, setIdCardNumberError] = useState<string>('');
+  const [maxLength, setMaxLength] =useState(Infinity);
+  
+  const handleValidSubmit = () => {
+  //   event.preventDefault();
+    const isValid = employeeDetails.every((employee, index) => {
+      const idProofType =  (employeeDetails[index] as Employee)?.id_proof_type;
+      const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no;
+      let errorMessage = '';
+  
+      if (!idProofType) {
+        errorMessage = 'Please select an ID proof type';
+      } else if (!idCardNumber) {
+        errorMessage = 'Please enter an ID card number';
+      } else {
+        switch (idProofType) {
+          case 'Adhar Card':
+            if (idCardNumber.length!== 12) {
+              errorMessage = 'Adhar card number must be 12 digits';
+            }
+            else if(!/^[0-9]{12}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the ADHAR CARD no. in proper format. ';
+            }
+            setMaxLength(12);
+            break;
+          case 'Pan Card':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Pan card number must be 10 characters';
+            }
+            else if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the PAN CARD no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Voter ID':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Voter ID number must be 10 digits';
+            }
+            else if(!/^[A-Z]{3}[0-9]{7}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the VOTER ID no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Driving License':
+            if (idCardNumber.length < 6 || idCardNumber.length > 15) {
+              errorMessage = 'Driving license number must be between 6 and 15 characters';
+            }
+            else if( /^[A-Z]{2}[0-9]{2}[0-9]{11}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the DRIVING LICENSE no. in proper format. ';
+            }
+            setMaxLength(15);
+            break;
+          default:
+            errorMessage = 'Select ID proof type';
+        }
+      }
+  
+      if (errorMessage) {
+        setIdCardNumberError(errorMessage);
+        return false;
+      } else {
+          setIdCardNumberError(''); // Clear the error message
+          return true;
+        }
+  
+  
+    });
+  return isValid;
+  };
+  
+  
+  const handleIdCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const value = e.target.value;
+    const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  
+    // Update maxLength based on ID proof type
+    if (idProofType === 'Adhar Card') {
+      setMaxLength(12);
+    } else if (idProofType === 'Pan Card' || idProofType === 'Voter ID') {
+      setMaxLength(10);
+    } else if (idProofType === 'Driving License') {
+      setMaxLength(15);
+    } else {
+      setMaxLength(Infinity); // Default to no limit
+    }
+  
+    // Allow only valid characters based on ID proof type
+    let isValidChar = true;
+    switch (idProofType) {
+      case 'Adhar Card':
+        isValidChar = /^[0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Pan Card':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      case 'Voter ID':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Driving License':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      default:
+        isValidChar = true; // Allow anything for other ID proof types
+    }
+  
+    // Update the value only if it's within maxLength and contains valid characters
+    if (value.length <= maxLength && isValidChar) {
+      (employeeDetails[index] as Employee).id_proof_no = value;
+    }
+  };
+
+  const [errorMessage, setErrorMessage] = useState('');
+
     
     const OnSubmit = async () => {
         // e.preventDefault();
-
+        const isContactValid = validateContactNumber(contactNumber);
+        const isIdProofValid = handleValidSubmit();
+      
+        if (!isContactValid || !isIdProofValid) {
+          setErrorMessage('Please fix the errors before submitting the form.');
+          return;
+        }
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
@@ -384,34 +602,7 @@ const AddTrainBookings = () => {
             console.error('Error adding booking:', error);
         }
     };
-    useEffect(() => {
-        fetchEmployee();
-    }, []);
-
-    // Function to fetch employee
-    const fetchEmployee = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.People;
-                // console.log(data);
-                // console.log(data2);
-                setEmployee(data2); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
-        }
-    };
+    
 
     useEffect(() => {
         fetchStation();
@@ -469,34 +660,6 @@ const AddTrainBookings = () => {
 
 
    
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value :any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees(num);
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            return updatedDetails;
-        });
-    };
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
-            return updatedDetails;
-        });
-    };
-
-    const handleChange = (index: number, field: string, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            return updatedDetails;
-        });
-    };
     
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
@@ -511,75 +674,7 @@ const AddTrainBookings = () => {
         return formatDate(date);
              }
     const currentDateTime = getCurrentDateTime();
-    const [contactNumber, setContactNumber] = useState('');
-    const [emperror, setError] = useState('')
-    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-       
-        const charCode = e.charCode;
-
-        // Allow only digits (0-9)
-        if (charCode < 48 || charCode > 57) {
-          e.preventDefault();
-          return;
-        }
-      
-        const inputTarget = e.target as HTMLInputElement;
-        const value = inputTarget.value;
-      
-        // Limit input to 10 digits
-        if (value.length >= 10) {
-          e.preventDefault();
-          return;
-        }
-        
-};
-const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-
-    if (value.length < 10) {
-      setError('Contact number should be  10 digits');
-    } else {
-      setError('');
-    }
-
-    setContactNumber(value);
-  };
-  //Validation for Id proof
-
-  const [idCardNumberError, setIdCardNumberError] = useState('');
-const idProofTypeValidation = (idProofType: string, idCardNumber: string) => {
-  switch (idProofType) {
-    case 'Adhar Card':
-      // Adhar Card number validation (12 digits)
-      return /^[0-9]{12}$/.test(idCardNumber);
-    case 'Pan Card':
-      // Pan Card number validation (10 characters, alphanumeric)
-      return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber);
-    case 'Voter ID':
-      // Voter ID number validation (10 digits)
-      return /^[0-9]{10}$/.test(idCardNumber);
-    case 'Driving License':
-      // Driving License number validation (15-20 characters, alphanumeric)
-      return /^[A-Z]{2}[0-9]{13}[A-Z]{1}$/.test(idCardNumber);
-    default:
-      return true; // no validation for other ID proof types
-  }
-};
-
-const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
-  const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
-  const idCardNumber = e.target.value;
-  const isValid = idProofTypeValidation(idProofType, idCardNumber);
-
-  if (!isValid) {
-    // show error message or alert
-    setIdCardNumberError(`Invalid ID Card Number for ${idProofType}`);
-  } else {
-    setIdCardNumberError('');
-    // update employeeDetails state
-    handleChange(index, 'id_proof_no', idCardNumber);
-  }
-};
+    
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -989,10 +1084,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                                 onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
-                                                    handleContact(e) }}
+                                                    setContactNumber(e.target.value) }}
                                                 onKeyPress={handleKeypress}
                                                 required
                                             />
+                                             {emperror && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                        )}
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
@@ -1002,6 +1100,11 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                                 className="form-input"
                                                 value={(employeeDetails[index] as Employee)?.age || ''}
                                                 onChange={(e) => handleChange(index, 'age', e.target.value)}
+                                                onKeyDown={(e) => {
+                                                    if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= 2) {
+                                                      e.preventDefault();
+                                                    }
+                                                  }}
                                             />
                                         </div>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -1034,17 +1137,30 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                             </select>
                                         </div>
                                         <div className="flex sm:flex-row flex-col center w-full">
-                                            <input
-                                                id={`idCardNumber${index + 1}`}
-                                                type="text"
-                                                placeholder="ID Card Number"
-                                                className="form-textarea"
-                                                value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(index, e)}}
-                                            />
-                                            {idCardNumberError && (
-                                                <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
-                                            )}
+                                            <div className='grid sm:grid-rows-2'>
+                                        <input
+                                            id={`idCardNumber${index + 1}`}
+                                            type="text"
+                                            placeholder="ID Card Number"
+                                            className="form-textarea"
+                                            value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
+                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index)}}
+                                            
+                                            maxLength={maxLength}
+                                            onKeyDown={(e) => {
+                                              // Prevent entering extra digits after maxLength
+                                              if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= maxLength) {
+                                                e.preventDefault();
+                                              }
+                                            }}
+                                            
+                                        />
+                                        <div>
+                                        {idCardNumberError && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
+                                        )}
+                                        </div>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1058,7 +1174,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                 {has_auth_level && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2" >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>

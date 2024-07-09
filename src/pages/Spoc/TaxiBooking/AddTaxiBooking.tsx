@@ -286,10 +286,17 @@ const AddTaxiBookings = () => {
     const [packages2, setPackage2] = useState<Package[]>([]);
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([]);
-
+    const [errorMessage, setErrorMessage] = useState('');
     const onSubmit = async () => {
         // event.preventDefault();
         // console.log('hello');
+        const isContactValid = validateContactNumber(contactNumber);
+        const isIdProofValid = handleValidSubmit();
+      
+        if (!isContactValid || !isIdProofValid) {
+          setErrorMessage('Please fix the errors before submitting the form.');
+          return;
+        }
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
@@ -429,7 +436,13 @@ const AddTaxiBookings = () => {
 
     const onSubmit2 = async () => {
         // e.preventDefault();
-
+        const isContactValid = validateContactNumber(contactNumber);
+        const isIdProofValid = handleValidSubmit();
+      
+        if (!isContactValid || !isIdProofValid) {
+          setErrorMessage('Please fix the errors before submitting the form.');
+          return;
+        }
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
@@ -1036,7 +1049,7 @@ const AddTaxiBookings = () => {
              }
     const currentDateTime = getCurrentDateTime();
     const [contactNumber, setContactNumber] = useState('');
-    const [emperror, setError] = useState('')
+    const [emperror, setempError] = useState('')
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
        
         const charCode = e.charCode;
@@ -1057,18 +1070,133 @@ const AddTaxiBookings = () => {
         }
         
 };
-const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-
-    if (value.length < 10) {
-      setError('Contact number should be  10 digits');
+const validateContactNumber = (contact:string) => {
+    if (contact.length !== 10) {
+      setempError('Contact number should be exactly 10 digits');
+      return false;
+    } else if (!/^\d{10}$/.test(contact)) {
+      setempError('Contact number should only contain digits');
+      return false;
     } else {
-      setError('');
+      setempError('');
+      return true;
     }
+  };
 
-    setContactNumber(value);
+ 
+
+//Validation for Id proof
+  const [idCardNumberError, setIdCardNumberError] = useState<string>('');
+  const [maxLength, setMaxLength] =useState(Infinity);
+  
+  const handleValidSubmit = () => {
+  //   event.preventDefault();
+    const isValid = employeeDetails.every((employee, index) => {
+      const idProofType =  (employeeDetails[index] as Employee)?.id_proof_type;
+      const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no;
+      let errorMessage = '';
+  
+      if (!idProofType) {
+        errorMessage = 'Please select an ID proof type';
+      } else if (!idCardNumber) {
+        errorMessage = 'Please enter an ID card number';
+      } else {
+        switch (idProofType) {
+          case 'Adhar Card':
+            if (idCardNumber.length!== 12) {
+              errorMessage = 'Adhar card number must be 12 digits';
+            }
+            else if(!/^[0-9]{12}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the ADHAR CARD no. in proper format. ';
+            }
+            setMaxLength(12);
+            break;
+          case 'Pan Card':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Pan card number must be 10 characters';
+            }
+            else if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the PAN CARD no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Voter ID':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Voter ID number must be 10 digits';
+            }
+            else if(!/^[A-Z]{3}[0-9]{7}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the VOTER ID no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Driving License':
+            if (idCardNumber.length < 6 || idCardNumber.length > 15) {
+              errorMessage = 'Driving license number must be between 6 and 15 characters';
+            }
+            else if( /^[A-Z]{2}[0-9]{2}[0-9]{11}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the DRIVING LICENSE no. in proper format. ';
+            }
+            setMaxLength(15);
+            break;
+          default:
+            errorMessage = 'Select ID proof type';
+        }
+      }
+  
+      if (errorMessage) {
+        setIdCardNumberError(errorMessage);
+        return false;
+      } else {
+          setIdCardNumberError(''); // Clear the error message
+          return true;
+        }
+  
+  
+    });
+  return isValid;
   };
   
+  
+  const handleIdCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const value = e.target.value;
+    const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  
+    // Update maxLength based on ID proof type
+    if (idProofType === 'Adhar Card') {
+      setMaxLength(12);
+    } else if (idProofType === 'Pan Card' || idProofType === 'Voter ID') {
+      setMaxLength(10);
+    } else if (idProofType === 'Driving License') {
+      setMaxLength(15);
+    } else {
+      setMaxLength(Infinity); // Default to no limit
+    }
+  
+    // Allow only valid characters based on ID proof type
+    let isValidChar = true;
+    switch (idProofType) {
+      case 'Adhar Card':
+        isValidChar = /^[0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Pan Card':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      case 'Voter ID':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Driving License':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      default:
+        isValidChar = true; // Allow anything for other ID proof types
+    }
+  
+    // Update the value only if it's within maxLength and contains valid characters
+    if (value.length <= maxLength && isValidChar) {
+      (employeeDetails[index] as Employee).id_proof_no = value;
+    }
+  };
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -1330,7 +1458,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 id="bookingReason"
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
+                                                className="textarea"
                                                 value={inputValues.bookingReason}
                                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason')}
@@ -1445,10 +1573,13 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                                 className="form-input"
                                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                                                 onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
-                                                                    handleContact(e) }}
+                                                                    setContactNumber(e.target.value) }}
                                                                 onKeyPress={handleKeypress}
                                                                 required
                                                             />
+                                                              {emperror && (
+                                                                    <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                                                )}
                                                         </div>
                                                         {/* <div className="error test2 text-danger">{errors.employee}</div> */}
                                                     </div>
@@ -1797,10 +1928,13 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                                 className="form-input"
                                                                 value={(employeeDetails2[index] as Employee)?.people_contact || ''}
                                                                 onChange={(e) => { handleChange2(index, 'people_contact', e.target.value);
-                                                                    handleContact(e) }}
+                                                                    setContactNumber(e.target.value) }}
                                                                 onKeyPress={handleKeypress}
                                                                 required
                                                             />
+                                                              {emperror && (
+                                                                    <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                                                )}
                                                         </div>
                                                         {/* <div className="error test2 text-danger">{errors.employee}</div> */}
                                                     </div>

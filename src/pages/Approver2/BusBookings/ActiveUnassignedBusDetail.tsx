@@ -169,7 +169,7 @@ const ActiveUnassignedBusDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5">{rowData.status_company}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code:</td>

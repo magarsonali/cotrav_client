@@ -103,8 +103,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                 
                                     <tbody>
                                     <tr>
@@ -176,8 +176,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Spoc Name </td>
@@ -202,8 +202,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED FLIGHT DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-autotable-striped">
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Assign Date | Time</td>
@@ -242,8 +242,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Company Comment</td>
@@ -267,8 +267,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-7 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
@@ -307,8 +307,8 @@ const UnderCorreactionFlightDetail = () => {
                       <div className="py-5 px-6 cards-top-border">
   
                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                          <div className="whitespace-nowrap table-bordered table-striped">
-                          <table className="table-striped">
+                          <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
                                         <tbody>
                                         
                                             <tr>
@@ -346,7 +346,7 @@ const UnderCorreactionFlightDetail = () => {
             )}
         </div>
     </div>
-    );
+    )
 };
 
 export default UnderCorreactionFlightDetail;

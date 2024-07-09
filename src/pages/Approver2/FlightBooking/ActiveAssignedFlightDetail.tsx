@@ -90,64 +90,64 @@ const ActiveAssignedFlightDetail = () => {
                     <div className="py-7 px-6 cards-top-border">
 
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                        <div className="whitespace-nowrap table-bordered table-striped">
-                        <table className="table-striped">
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                        <table className="w-full table-auto table-striped">
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking ID:</td>
-                                            <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Date | Time	:</td>
-                                            <td className="mb-5 mr-5">{formatDate(rowData.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Approval Date | Time	</td>
-                                            <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Usage Type</td>
-                                            <td className="mb-5 mr-5">{rowData.usage_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">From</td>
-                                            <td className="mb-5 mr-5">{rowData.from_city}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">To</td>
-                                            <td className="mb-5 mr-5">{rowData.to_city}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Flight Type</td>
-                                            <td className="mb-5 mr-5">{rowData.flight_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Trip Type</td>
-                                            <td className="mb-5 mr-5">{rowData.trip_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Seat Type	</td>
-                                            <td className="mb-5 mr-5">{rowData.seat_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Preferred Flight</td>
-                                            <td className="mb-5 mr-5">{rowData.preferred_flight}</td>
+                                            <td className="mb-5 mr-5 mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Departure Date</td>
-                                            <td className="mb-5 mr-5">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5">{rowData.status}</td>
+                                            <td className="mb-5 mr-5 table-cell ">{rowData.status}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code:</td>
-                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                            <td className="mb-5 mr-5 table-cell ">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
-                                            <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -161,21 +161,21 @@ const ActiveAssignedFlightDetail = () => {
                     <div className="py-7 px-6 cards-top-border">
 
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                        <div className="whitespace-nowrap table-bordered table-striped">
-                        <table className="table-striped">
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                        <table className="w-full table-autotable-striped">
                           {Data &&(
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Spoc Name </td>
-                                            <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Spoc Mobile Number:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5">{rowData.user_email}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_email}</td>
                                         </tr>
                                     </tbody>
                                     )}
@@ -189,28 +189,28 @@ const ActiveAssignedFlightDetail = () => {
                     <div className="py-7 px-6 cards-top-border">
 
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                        <div className="whitespace-nowrap table-bordered table-striped">
-                        <table className="table-striped">
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                        <table className="w-full table-auto table-striped">
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Employee Id:</td>
-                                            <td className="mb-5 mr-5">{passengerData[0]?.people_cid}</td>
+                                            <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Name:</td>
-                                            <td className="mb-5 mr-5">{passengerData[0]?.people_name}</td>
+                                            <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Email:</td>
-                                            <td className="mb-5 mr-5">{passengerData[0]?.people_email}</td>
+                                            <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Contact Number:</td>
-                                            <td className="mb-5 mr-5">{passengerData[0]?.people_contact}</td>
+                                            <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Govt. ID Type | Number	:</td>
-                                            <td className="mb-5 mr-5">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
+                                            <td className="mb-5 mr-5 table-cell">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
                                         </tr>
                                         
                                     </tbody>
