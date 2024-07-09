@@ -8,6 +8,7 @@ import { RefObject } from '@fullcalendar/core/preact';
 import { useForm , SubmitHandler} from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import Select, { ActionMeta, SingleValue } from 'react-select';
+import * as yup from 'yup';
 interface InputState {
     pickupLocation: string;
     people_contact: string;
@@ -81,6 +82,7 @@ const AddBusBookings: React.FC = ()=> {
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // console.log(group_id);
+
     const { register, handleSubmit, formState: { errors } } = useForm();
     const createHandleSelect = (field: 'pickupLocation' | 'dropLocation') => (place: PlaceResult, ref: RefObject<HTMLInputElement>) => {
         setInputValues((prevValues) => ({
@@ -89,6 +91,11 @@ const AddBusBookings: React.FC = ()=> {
         }));
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+//requiredfielderror
+    const [cityError, setCityError] = useState('');
+    const [selectedCity, setSelectedCity] = useState(null);
+
+
 
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -121,14 +128,25 @@ const AddBusBookings: React.FC = ()=> {
         people_contact: '',
     });
     
-
-   
+    const [formErrors, setFormErrors] = useState<Partial<InputState>>({});
     const handleInputChange = (field: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
-            ...prevValues,
-            [field]: value,
+          ...prevValues,
+          [field]: value,
         }));
-    };
+      
+        setFormErrors((prevErrors) => ({
+          ...prevErrors,
+          [field]: value ? '' : `Please enter a value for ${field}`,
+        }));
+      };
+   
+    // const handleInputChange = (field: keyof InputState, value: string) => {
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         [field]: value,
+    //     }));
+    // };
 
    
     useEffect(() => {
@@ -216,6 +234,11 @@ const AddBusBookings: React.FC = ()=> {
         }
     };
     
+  const handleAssCityChange1 = (selectedOption:any) => {
+    setSelectedCity(selectedOption);
+    setCityError('');
+  };
+
    
     const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, actionMeta: ActionMeta<AssessmentOption>) => {
         if (selectedOption) {
@@ -408,10 +431,14 @@ const validateContactNumber = (contact:string) => {
     
     //FOrmsubmit 
     const onSubmit =  async () => {
-       
+        if (Object.values(formErrors).some(error => error)) {
+            return;
+          }
         const isContactValid = validateContactNumber(contactNumber);
         const isIdProofValid = handleValidSubmit();
-      
+        if (!selectedCity) {
+            setCityError('This field is required');
+          }
         if (!isContactValid || !isIdProofValid) {
           setErrorMessage('Please fix the errors before submitting the form.');
           return;
@@ -574,6 +601,7 @@ const validateContactNumber = (contact:string) => {
     const [selectedOption, setSelectedOption] = useState(null);
     const handleSelectChange = (selectedEmployee:any,employeeIndex:any) => {
         setSelectedOption(selectedOption);
+        
         handleEvent(employeeIndex, selectedEmployee.value);
       };
      const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
@@ -824,14 +852,15 @@ const currentDateTime = getCurrentDateTime();
                             className="Select input text-white-dark"
                          
                             value={options.find(option => option.value === inputValues.assessment_city) }
-                            onChange={handleCityChange}
+                            onChange={(e)=>{handleCityChange;handleAssCityChange1}}
                             options={options}
                             isClearable
                             placeholder="--Select--"
                             classNamePrefix="select"
-                            required
+                            
                             
                             />
+                             {cityError && <div style={{color:'red'}}>{cityError}</div>}
                             {/* <select
                             // type='text'
                                 id="assessment_city"
