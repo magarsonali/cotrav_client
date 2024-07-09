@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import IconPencil from '../../components/Icon/IconPencil';
 import { Dialog, Transition } from '@headlessui/react';
@@ -14,6 +14,7 @@ import withReactContent from 'sweetalert2-react-content';
 import Swal from 'sweetalert2';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import IconDownload from '../../components/Icon/IconDownload';
 interface Booking {
     budget: string;
     group_id: string;
@@ -61,9 +62,11 @@ const Group = () => {
     const [search, setSearch] = useState('');
     const [group_id, setGroupId] = useState('');
     const [subgroupName, setSubgroupName] = useState('');
-    const [budget, setBudget] = useState('');
+  
     const access_token = localStorage.getItem('access_token');
+    const budget = localStorage.getItem('budget');
     const Admin_id = localStorage.getItem('admin_id');
+    const navigate = useNavigate();
 
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -86,11 +89,9 @@ const Group = () => {
         is_local: false,
         is_outstation: false,
         is_hotel: false,
-
-        is_bus2: false,
         is_radio: false,
-        is_outstation2: false,
-        is_local2: false,
+        is_meal: false,
+        is_frro: false,
     });
     const handleInputChange = (fieldName: keyof Booking, value: string) => {
         setInputValues((prevValues) => ({
@@ -106,32 +107,8 @@ const Group = () => {
         }));
     };
 
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/getAllGroups`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
+   
+  
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -159,16 +136,14 @@ const Group = () => {
                 }
 
                 const responseData = await response.json();
+                setLoading(false);
+                console.log(responseData);
                 const data = responseData.response.Groups;
                 // console.log(data);
                 const bookings = data;
-                const groupIds = bookings.map((booking: Booking) => booking.group_id);
-                // console.log(groupIds); // For debugging
-                // const subgroupIds = bookings.map((booking: Booking) => booking.subgroup_name);
-                const budget = bookings.map((booking: Booking) => booking.budget);
-                setBudget(budget);
-                // console.log(budget); // For debugging
-                setGroupId(groupIds);
+                // const groupIds = bookings.map((booking: Booking) => booking.group_id);
+               
+                // setGroupId(groupIds);
 
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -228,39 +203,50 @@ const Group = () => {
 
     const handleSubmit = async () => {
         try {
-            if (access_token) {
+            if (access_token && budget) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                formData.append('budget', budget);
+    
+                formData.append('group_name', inputValues.group_name);
+                formData.append('auth_name', inputValues.auth_name);
+                formData.append('auth_cid', inputValues.approve_id);
+                formData.append('auth_password', inputValues.approve_password);
+                formData.append('auth_contact', inputValues.group_auth_contact);
+                formData.append('auth_email', inputValues.group_auth_email);
+                // formData.append('is_local', checkboxValues.is_local.toString());
+                // formData.append('is_outstation', checkboxValues.is_outstation.toString());
+                // formData.append('is_bus', checkboxValues.is_bus.toString());
+                // formData.append('is_train', checkboxValues.is_train.toString());
+                // formData.append('is_flight', checkboxValues.is_flight.toString());
+                // formData.append('is_hotel', checkboxValues.is_hotel.toString());
+    
+                console.log('Request Body:', formData.toString());
+                console.log('Group Name:', inputValues.group_name);
+console.log('Auth Name:', inputValues.auth_name);
+console.log('Approve ID:', inputValues.approve_id);
+console.log('Approve Password:', inputValues.approve_password);
+console.log('Auth Contact:', inputValues.group_auth_contact);
+console.log('Auth Email:', inputValues.group_auth_email);
+// console.log('Is Local:', checkboxValues.is_local);
+// console.log('Is Outstation:', checkboxValues.is_outstation);
+// console.log('Is Bus:', checkboxValues.is_bus);
+// console.log('Is Train:', checkboxValues.is_train);
+// console.log('Is Flight:', checkboxValues.is_flight);
+// console.log('Is Hotel:', checkboxValues.is_hotel);
 
-                if (parseInt(budget) === 0) {
-                    formData.append('group_name', inputValues.group_name);
-                    formData.append('auth_name', inputValues.auth_name);
-                    formData.append('auth_cid', inputValues.approve_id);
-                    formData.append('auth_password ', inputValues.approve_password);
-                    formData.append('auth_contact ', inputValues.group_auth_contact);
-                    formData.append('auth_email ', inputValues.group_auth_email);
-                    formData.append('is_outstation ', checkboxValues.is_outstation.toString());
-                    formData.append('is_bus', checkboxValues.is_bus.toString());
-                    formData.append('is_flight', checkboxValues.is_flight.toString());
-                    formData.append('is_hotel', checkboxValues.is_hotel.toString());
-                    formData.append('is_local', checkboxValues.is_local.toString());
-                    formData.append('is_train', checkboxValues.is_train.toString());
-                    // console.log(access_token);
-                    // console.log(Admin_id);
-                    // console.log(group_id);
-                    // console.log(subgroupName);
-                    // console.log(inputValues.auth_name);
-                    // console.log(inputValues.approve_id);
-                    // console.log(inputValues.approve_password);
-                    // console.log(inputValues.group_auth_contact);
-                    // console.log(inputValues.group_auth_email);
-                    // console.log(checkboxValues.is_local.toString());
-                    // console.log(checkboxValues.is_bus.toString());
-                    // console.log(checkboxValues.is_outstation.toString());
-                    // console.log(checkboxValues.is_flight.toString());
-                    // console.log(checkboxValues.is_train.toString());
-                    // console.log(checkboxValues.is_hotel.toString());
-                    console.log('Request Body:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Add this Form?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+    
+                if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/addGroup`, {
                         method: 'POST',
                         headers: {
@@ -268,29 +254,18 @@ const Group = () => {
                         },
                         body: formData,
                     });
-                    const responseData = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.reload();
-                            }
-                        });
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message;
+                        console.log('Success Message:', message);
+                        setModal2(false);
+                        window.location.reload();
+                        navigate('/Admin/Group', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                        setModal2(false);
+                        window.location.reload();
+                        navigate('/Admin/Group', { state: { message2 } });
                     }
                 }
             }
@@ -298,22 +273,23 @@ const Group = () => {
             console.error('Error fetching data:', error);
         }
     };
+    
     const handleEdit = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                if (parseInt(budget) === 0) {
+                // if (parseInt(budget) === 0) {
                     formData.append('group_name', inputValues.group_name2);
                     formData.append('auth_name', inputValues.auth_name2);
                     
                    
                     formData.append('auth_email ', inputValues.group_auth_email2);
-                    formData.append('is_outstation ', checkboxValues.is_outstation2.toString());
-                    formData.append('is_bus', checkboxValues.is_bus2.toString());
+                    formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                    formData.append('is_bus', checkboxValues.is_bus.toString());
                     formData.append('is_radio', checkboxValues.is_radio.toString());
-                    formData.append('is_local', checkboxValues.is_local2.toString());
+                    formData.append('is_local', checkboxValues.is_local.toString());
 
                     const response = await fetch(`${API_BASE_URL}/editGroup`, {
                         method: 'POST',
@@ -324,11 +300,47 @@ const Group = () => {
                     });
                     const responseData = await response.json();
                 }
-            }
+            // }
         } catch (error) {
             console.error('Error fetching data:', error);
         }
     };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     return (
         <div>
             <div className="mb-5">
@@ -421,7 +433,7 @@ const Group = () => {
                                                         <input
                                                             type="checkbox"
                                                             className="form-checkbox w-3 h-3"
-                                                            checked={checkboxValues.is_local2}
+                                                            checked={checkboxValues.is_local}
                                                             onChange={(e) => handleCheckboxChange('is_local2', e.target.checked)}
                                                         />
                                                         <span className="test2">Local</span>
@@ -431,7 +443,7 @@ const Group = () => {
                                                         <input
                                                             type="checkbox"
                                                             className="form-checkbox w-3 h-3"
-                                                            checked={checkboxValues.is_outstation2}
+                                                            checked={checkboxValues.is_outstation}
                                                             onChange={(e) => handleCheckboxChange('is_outstation2', e.target.checked)}
                                                         />
                                                         <span className="test2">Outstation</span>
@@ -440,7 +452,7 @@ const Group = () => {
                                                         <input
                                                             type="checkbox"
                                                             className="form-checkbox w-3 h-3"
-                                                            checked={checkboxValues.is_bus2}
+                                                            checked={checkboxValues.is_bus}
                                                             onChange={(e) => handleCheckboxChange('is_bus2', e.target.checked)}
                                                         />
                                                         <span className="test2">Bus</span>
@@ -662,9 +674,24 @@ const Group = () => {
                 </div>
             ) : (
                 <div className="panel mt-6">
+                    {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light">Group</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div>
+                                <button className="btn btn-success test2 mr-2 " >
+                                  Download&nbsp;Group&nbsp;List
+                                </button>
+                            </div>
                             <div>
                                 <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
                                     Add&nbsp;New&nbsp;Group
@@ -685,19 +712,19 @@ const Group = () => {
                                 { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
                                 { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
                                 { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
-                                {
-                                    accessor: '',
-                                    title: 'Edit',
-                                    sortable: true,
-                                    render: (rowData: RowData) => {
-                                        return (
-                                            <div onClick={() => setModal1(true)}>
-                                                {''}
-                                                <IconPencil />
-                                            </div>
-                                        );
-                                    },
-                                },
+                                // {
+                                //     accessor: '',
+                                //     title: 'Edit',
+                                //     sortable: true,
+                                //     render: (rowData: RowData) => {
+                                //         return (
+                                //             <div onClick={() => setModal1(true)}>
+                                //                 {''}
+                                //                 <IconPencil />
+                                //             </div>
+                                //         );
+                                //     },
+                                // },
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}

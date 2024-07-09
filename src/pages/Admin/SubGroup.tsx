@@ -5,13 +5,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../components/Icon/IconX';
 import IconLoader from '../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../API';
+import IconDownload from '../../components/Icon/IconDownload';
 
 interface Booking {
     budget: string;
@@ -32,7 +33,10 @@ interface RowData {
     subgroup_auth_email: string;
     subgroup_auth_contact: string;
 }
-
+interface Group{
+    group_name: string;
+    group_id: string;
+}
 const OrderSorting = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -51,7 +55,7 @@ const OrderSorting = () => {
     const [search, setSearch] = useState('');
     const [group_id, setGroupId] = useState('');
     const [subgroupName, setSubgroupName] = useState('');
-    const [budget, setBudget] = useState('');
+    const budget = localStorage.getItem('budget');
     const access_token = localStorage.getItem('access_token');
     const Admin_id = localStorage.getItem('admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -62,6 +66,8 @@ const OrderSorting = () => {
         approve_password: '',
         auth_name: '',
         approve_id: '',
+        group_id:'',
+        subgroup_name:'',
     });
     const [checkboxValues, setCheckboxValues] = useState({
         is_bus: false,
@@ -147,12 +153,11 @@ const OrderSorting = () => {
                 const bookings = data;
                 const groupIds = bookings.map((booking: Booking) => booking.group_id);
                 // console.log(groupIds); // For debugging
-                const subgroupIds = bookings.map((booking: Booking) => booking.subgroup_name);
-                const budget = bookings.map((booking: Booking) => booking.budget);
-                setBudget(budget);
+              
+              
                 // console.log(budget); // For debugging
                 setGroupId(groupIds);
-                setSubgroupName(subgroupIds);
+              
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
@@ -216,40 +221,39 @@ const OrderSorting = () => {
 
     const handleSubmit = async () => {
         try {
-            if (access_token && group_id && subgroupName && Admin_id) {
+            if (access_token && budget && Admin_id) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('admin_id', Admin_id);
-                formData.append('group_id', group_id);
-                formData.append('subgroup_name', subgroupName);
-                if (parseInt(budget) === 0) {
-                    formData.append('auth_name', inputValues.auth_name);
-                    formData.append('auth_cid', inputValues.approve_id);
-                    formData.append('auth_password ', inputValues.approve_password);
-                    formData.append('auth_contact ', inputValues.subgroup_auth_contact);
-                    formData.append('auth_email ', inputValues.subgroup_auth_email);
-                    formData.append('is_outstation ', checkboxValues.is_outstation.toString());
-                    formData.append('is_bus', checkboxValues.is_bus.toString());
-                    formData.append('is_flight', checkboxValues.is_flight.toString());
-                    formData.append('is_hotel', checkboxValues.is_hotel.toString());
-                    formData.append('is_local', checkboxValues.is_local.toString());
-                    formData.append('is_train', checkboxValues.is_train.toString());
-                    // console.log(access_token);
-                    // console.log(Admin_id);
-                    // console.log(group_id);
-                    // console.log(subgroupName);
-                    // console.log(inputValues.auth_name);
-                    // console.log(inputValues.approve_id);
-                    // console.log(inputValues.approve_password);
-                    // console.log(inputValues.subgroup_auth_contact);
-                    // console.log(inputValues.subgroup_auth_email);
-                    // console.log( checkboxValues.is_local.toString());
-                    // console.log(checkboxValues.is_bus.toString());
-                    // console.log( checkboxValues.is_outstation.toString());
-                    // console.log(checkboxValues.is_flight.toString());
-                    // console.log( checkboxValues.is_train.toString());
-                    // console.log(checkboxValues.is_hotel.toString());
-
+                formData.append('group_id', inputValues.group_id);
+                formData.append('subgroup_name', inputValues.subgroup_name);
+                formData.append('auth_name', inputValues.auth_name);
+                formData.append('auth_cid', inputValues.approve_id);
+                formData.append('auth_password', inputValues.approve_password); // Removed trailing space
+                formData.append('auth_contact', inputValues.subgroup_auth_contact); // Removed trailing space
+                formData.append('auth_email', inputValues.subgroup_auth_email); // Removed trailing space
+                // Uncomment and append checkbox values as needed
+                // formData.append('is_outstation', checkboxValues.is_outstation.toString());
+                // formData.append('is_bus', checkboxValues.is_bus.toString());
+                // formData.append('is_flight', checkboxValues.is_flight.toString());
+                // formData.append('is_hotel', checkboxValues.is_hotel.toString());
+                // formData.append('is_local', checkboxValues.is_local.toString());
+                // formData.append('is_train', checkboxValues.is_train.toString());
+                
+                console.log(formData.toString());
+    
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Add this Form?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+    
+                if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/addSubgroup`, {
                         method: 'POST',
                         headers: {
@@ -257,38 +261,99 @@ const OrderSorting = () => {
                         },
                         body: formData.toString(),
                     });
-                    const responseData = await response.json();
-                    if (response.ok) {
-                        // If the API call is successful, display the success message
-                        Swal.fire({
-                            title: 'Coporate.taxivaxi.com Says ',
-                            text: 'You have successfully submitted the form!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.reload();
-                            }
-                        });
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message;
+                        console.log('Success Message:', message);
+                        setModal1(false);
+                        window.location.reload();
+                        navigate('/Admin/SubGroup', { state: { message } });
                     } else {
-                        // Handle other response status codes if needed
-                        // For example, display an error message
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            padding: '2em',
-                            customClass: 'sweet-alerts',
-                        });
+                        const message2 = data.error;
+                        setModal1(false);
+                        window.location.reload();
+                        navigate('/Admin/SubGroup', { state: { message2 } });
                     }
-                    //   console.log(data);
-                    // console.log(responseData);
                 }
             }
         } catch (error) {
             console.error('Error fetching data:', error);
         }
     };
+    
+    const[group, SetGroup]=useState<Group[]>([]);
+     useEffect(() => {
+        // Fetch data from API
+        fetchGroup();
+    }, []);
+
+    const fetchGroup = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllGroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Groups;
+                SetGroup(data);
+                console.log(data);
+            
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     return (
         <div>
             <div className="mb-5">
@@ -329,7 +394,8 @@ const OrderSorting = () => {
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sub Group Name<span>*</span>
                                                     </label>
-                                                    <input id="horizontalName" type="text" placeholder="Sub Group Name " className="form-input" />
+                                                    <input id="horizontalName" type="text" placeholder="Sub Group Name " className="form-input"   value={inputValues.subgroup_name}
+                                                        onChange={(e) => handleInputChange('subgroup_name', e.target.value)} />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -361,9 +427,15 @@ const OrderSorting = () => {
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group
                                                     </label>
-                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                        <option>Select</option>
-                                                        <option>Demo SubGroup</option>
+                                                    <select id="ctnSelect1" className="form-select text-white-dark"
+                                                    value={inputValues.group_id}
+                                                    onChange={(e) => handleInputChange('group_id', e.target.value)} required>
+                                                    {group.length > 0 &&
+                                                                            group.map((Group) => (
+                                                                                <option key={Group.group_id} value={Group.group_id}>
+                                                                                    {Group.group_name}
+                                                                                </option>
+                                                                            ))}
                                                     </select>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
@@ -489,9 +561,24 @@ const OrderSorting = () => {
                 </div>
             ) : (
                 <div className="panel mt-6">
+                    {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light">Sub Group</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div>
+                                <button className="btn btn-success test2 mr-2 " >
+                                  Download&nbsp;SubGroup&nbsp;List
+                                </button>
+                            </div>
                             <div>
                                 <button className="btn btn-success btn-sm mr-2 " onClick={() => setModal1(true)}>
                                     Add&nbsp;New&nbsp;Sub&nbsp;Group

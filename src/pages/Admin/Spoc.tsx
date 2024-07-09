@@ -15,6 +15,7 @@ import IconHome from '../../components/Icon/IconHome';
 import IconLoader from '../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../pages/API';
+import IconDownload from '../../components/Icon/IconDownload';
 interface Booking {
     group_id: string;
     subgroup_id: string;
@@ -323,8 +324,8 @@ const OrderSorting = () => {
                 console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
-                    text: 'Are you sure you want to Add this booking?',
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Add this Form?',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -343,8 +344,8 @@ const OrderSorting = () => {
                     });
 
                     const data = await response.json();
-                    console.log('Response:', response);
-                    console.log('Data:', data);
+                    // console.log('Response:', response);
+                    // console.log('Data:', data);
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
@@ -390,8 +391,8 @@ const OrderSorting = () => {
                 formData.append('is_frro', checkboxValues.is_frro.toString());
                 // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
-                    text: 'Are you sure you want to Add this booking?',
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Updated THis Form?',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -611,7 +612,7 @@ const OrderSorting = () => {
                                                                         Sub Group<span>*</span>
                                                                     </label>
                                                                     <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Select</option>
+                                                                        
                                                                         {subgroup.length > 0 &&
                                                                             subgroup.map((SubGroup) => (
                                                                                 <option key={SubGroup.group_id} value={SubGroup.subgroup_name}>
@@ -1048,6 +1049,11 @@ const OrderSorting = () => {
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light">SPOC</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div>
+                                <button className="btn btn-success test2 mr-2 " >
+                                Download&nbsp;User&nbsp;List
+                                </button>
+                            </div>
                             <div>
                                 <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
                                     Add&nbsp;New&nbsp;User

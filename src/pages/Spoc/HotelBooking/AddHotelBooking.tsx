@@ -945,12 +945,12 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <textarea
-                                id="bookingReason"
+                                id="Preferred"
                                 // type="text"
-                                placeholder="Reason/Comment For Booking"
+                                placeholder="Preferred Hotel"
                                 className="textarea"
-                                value={inputValues.bookingReason}
-                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                value={inputValues.Preferred}
+                                onChange={(e) => handleInputChange('Preferred', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                                 required
                             />
@@ -1060,12 +1060,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 id="bookingReason"
                                 // type="text"
                                 placeholder="Reason/Comment For Booking"
-                                className="form-textarea"
+                                className="textarea"
                                 value={inputValues.bookingReason}
                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                                 required
                             />
+                             {errors.bookingReason && <p>{String(errors.bookingReason.message)}</p>}
                         </div>
                     </div>
                 </div>

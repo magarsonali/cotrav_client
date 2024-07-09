@@ -384,7 +384,6 @@ const AddBusBookings: React.FC = ()=> {
     useEffect(() => {
         fetchEmployee();
     }, []);
-    const [Empoptions, setEmpOptions] = useState<EmployeeOption[]>([]);
     const fetchEmployee = async () => {
         try {
             if (access_token) {
@@ -400,14 +399,9 @@ const AddBusBookings: React.FC = ()=> {
                 });
                 const data = await response.json();
                 const data2 = data.response.People;
-                const formatted :EmployeeOption[] = data.response.People.map((emp: any)=>({
-                    key: emp.people_cid,
-                    value :`${emp.people_name} | ${emp.people_cid}`,
-                    label :`${emp.people_name} | ${emp.people_cid}`
-                })) ;
-                setEmpOptions(formatted);
-                console.log(Empoptions);
-                // setEmployee(data2); // Set the fetched cities to state
+                // console.log(data);
+                // console.log(data2);
+                setEmployee(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
@@ -418,7 +412,7 @@ const AddBusBookings: React.FC = ()=> {
         setSelectedOption(selectedOption);
         handleEvent(employeeIndex, selectedEmployee.value);
       };
-     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+      const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
       const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -479,7 +473,6 @@ const AddBusBookings: React.FC = ()=> {
             return updatedDetails;
         });
     };
-
       
 
     
@@ -932,6 +925,8 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                         onChange={(e) => handleEvent(index, e.target.value)}
                                         required
                                     >
+                                        
+                                       
                                         <option value="">--Select--</option>
                                         {employee.map((emp) => (
                                             <option
