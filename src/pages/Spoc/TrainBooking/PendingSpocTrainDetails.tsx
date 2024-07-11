@@ -201,7 +201,6 @@ const Detail = () => {
                             </div>
                         </div>
                     </div>
-<<<<<<< HEAD
                     </div>
                 <div className=" grid-rows-2">
                     
@@ -332,8 +331,6 @@ const Detail = () => {
                         </div>
                     </div>
                     
-=======
->>>>>>> 50494378bc5646d2969e9a4f2d27852032668a5e
                     <div className="md:py-6 md:px-8  ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
