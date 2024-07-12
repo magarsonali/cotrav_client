@@ -5,7 +5,7 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { useForm, SubmitHandler, Controller } from 'react-hook-form';
+import { useForm, SubmitHandler, Controller, FieldErrors } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
 
 interface InputState {
@@ -416,48 +416,196 @@ const AddHotelBookings = () => {
         }
     };
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value: any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees(num);
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            
-            return updatedDetails;
-        });
-    };
+    const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
+  const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const handleNumberOfEmployeesChange = (value: any) => {
+      const num = parseInt(value, 10);
+      setNumberOfEmployees(num);
+      setEmployeeDetails((prevDetails) => {
+          const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+          setPreviousSelections(new Array(num).fill(null));
+          return updatedDetails;
+      });
+  };
 
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
-            return updatedDetails;
-        });
-        
-    };
-    const handleSelectChange = (index: number, value: string) => {
-        const selectedEmployee = employee.find(emp => emp.people_name === value);
-        const updatedDetails = [...employeeDetails];
-        updatedDetails[index] = selectedEmployee || {};
-        setEmployeeDetails(updatedDetails);
-        
-        handleEvent(index, value);
-      };
+  const handleEvent = (employeeIndex: number, people_name: string) => {
+      if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+          setErrorMessage('Select another employee');
+          return;
+      } else {
+          setErrorMessage(null);
+      }
 
-    const handleChange = (index: number, field: string, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            console.log(`Updated employeeDetails at index ${index}:`, updatedDetails[index]);
-            return updatedDetails;
-        });
-    };
-//Contact Validation
+      const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+
+      setEmployeeDetails((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+          return updatedDetails;
+      });
+
+      setSelectedEmployees((prevSelected) => {
+          const updatedSelected = new Set(prevSelected);
+          const previousSelection = previousSelections[employeeIndex];
+
+          if (previousSelection) {
+              updatedSelected.delete(previousSelection);
+          }
+
+          if (people_name) {
+              updatedSelected.add(people_name);
+          }
+
+          const updatedSelections = [...previousSelections];
+          updatedSelections[employeeIndex] = people_name;
+          setPreviousSelections(updatedSelections);
+
+          return updatedSelected;
+      });
+  };
+
+ 
+  const handleChange = (index: number, field: string, value: string) => {
+      setEmployeeDetails((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[index] = {
+              ...updatedDetails[index],
+              [field]: value,
+          };
+          return updatedDetails;
+      });
+  };
+    const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
+      const [maxLength, setMaxLength] =useState(Infinity);
+      const [contactErrors, setContactErrors] = useState<string[]>([]);
     const [contactNumber, setContactNumber] = useState('');
-    const [emperror, setempError] = useState('')
+        const [emperror, setempError] = useState('')
+    const handleValidSubmit = () => {
+        let isContactValid = true;
+        let isIdProofValid = true;
+        let idCardNumberErrorTemp: React.SetStateAction<string[]> = [];
+
+        employeeDetails.forEach((employee, index) => {
+          const idProofType = (employeeDetails[index] as Employee)?.id_proof_type || '';
+          const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no || '';
+      
+          let errorMessage = '';
+      
+          if (!idProofType) {
+            isIdProofValid = false;
+            errorMessage = `Please select an ID proof type for employee`;
+          } else if (!idCardNumber) {
+            isIdProofValid = false;
+            errorMessage = `Please enter an ID card number for employee `;
+          } else {
+            switch (idProofType) {
+              case 'Adhar Card':
+                if (idCardNumber.length!== 12) {
+                  isIdProofValid = false;
+                  errorMessage = `Adhar card number for employee  must be 12 digits`;
+                } else if (!/^[0-9]{12}$/.test(idCardNumber)) {
+                  isIdProofValid = false;
+                  errorMessage = `Please enter the ADHAR CARD no. in proper format for employee `;
+                }
+                break;
+              case 'Pan Card':
+                if (idCardNumber.length!== 10) {
+                  isIdProofValid = false;
+                  errorMessage = `Pan card number for employee  must be 10 characters`;
+                } else if (!/^[A-Z0-9]{10}$/.test(idCardNumber)) {
+                  isIdProofValid = false;
+                  errorMessage = `Please enter the PAN CARD no. in proper format for employee `;
+                }
+                break;
+              case 'Voter ID':
+                if (idCardNumber.length!== 10) {
+                  isIdProofValid = false;
+                  errorMessage = `Voter ID number for employee must be 10 digits`;
+                } else if (!/^[A-Z0-9]{10}$/.test(idCardNumber)) {
+                  isIdProofValid = false;
+                  errorMessage = `Please enter the VOTER ID no. in proper format for employee `;
+                }
+                break;
+              case 'Driving License':
+                if (idCardNumber.length < 6 || idCardNumber.length > 15) {
+                  isIdProofValid = false;
+                  errorMessage = `Driving license number for employee  must be between 6 and 15 characters`;
+                } else if (!/^[A-Z0-9]{6,15}$/.test(idCardNumber)) {
+                  isIdProofValid = false;
+                  errorMessage = `Please enter the DRIVING LICENSE no. in proper format for employee`;
+                }
+                break;
+              default:
+                isIdProofValid = false;
+                errorMessage = `Select ID proof type for employee ${index + 1}`;
+            }
+          }
+      
+          idCardNumberErrorTemp[index] = errorMessage;
+        
+      
+        
+    
+          
+    const contactNumber = (employeeDetails[index] as Employee)?.people_contact || '';
+          console.log(contactNumber);
+          if (contactNumber.length !== 10) {
+            isContactValid = false;
+            setContactErrors((prevErrors: any) => [...prevErrors, `Contact number  should be exactly 10 digits`]);
+          } else {
+            isContactValid=true;
+            setContactErrors((prevErrors: any) => [...prevErrors, '']);
+          }
+        });
+        setIdCardNumberError(idCardNumberErrorTemp);
+        return isContactValid && isIdProofValid;
+      };
+    //   const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    //     const value = e.target.value;
+    //     const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+      
+    //     // Update maxLength based on ID proof type
+    //     let maxLength = Infinity;
+    //     if (idProofType === 'Adhar Card') {
+    //       maxLength = 12;
+    //     } else if (idProofType === 'Pan Card' || idProofType === 'Voter ID') {
+    //       maxLength = 10;
+    //     } else if (idProofType === 'Driving License') {
+    //       maxLength = 15;
+    //     }
+      
+    //     // Allow only valid characters based on ID proof type
+    //     let isValidChar = true;
+    //     switch (idProofType) {
+    //       case 'Adhar Card':
+    //         isValidChar = /^[0-9]*$/.test(value); // Allow only digits
+    //         break;
+    //       case 'Pan Card':
+    //         isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+    //         break;
+    //       case 'Voter ID':
+    //         isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only digits
+    //         break;
+    //       case 'Driving License':
+    //         isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+    //         break;
+    //       default:
+    //         isValidChar = true; // Allow anything for other ID proof types
+    //     }
+      
+    //     // Update the value only if it's within maxLength and contains valid characters
+    //     if (value.length <= maxLength && isValidChar) {
+    //       setEmployeeDetails((prevDetails) => {
+    //         const updatedDetails = [...prevDetails];
+    //         updatedDetails[index] = { ...updatedDetails[index], id_proof_no: value };
+    //         return updatedDetails;
+    //       });
+    //     }
+    //   };
+//Contact Validation
+//     const [contactNumber, setContactNumber] = useState('');
+//     const [emperror, setempError] = useState('')
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
        
         const charCode = e.charCode;
@@ -478,102 +626,104 @@ const AddHotelBookings = () => {
         }
         
 };
-// const validateContactNumber = (contact:string) => {
-    
-//     if (contact.length !== 10) {
-//       setempError('Contact number should be exactly 10 digits');
-//       return false;
-//     } else if (!/^\d{10}$/.test(contact)) {
-//       setempError('Contact number should only contain digits');
-//       return false;
-//     } else {
-//       setempError('');
-//       return true;
+// const validateContactNumber = (value: any) => {
+//     for (let i = 0; i < employeeDetails.length; i++) {
+//       const employee = employeeDetails[i];
+//       if ('people_contact' in employee) {
+//         const contactNumber = employee.people_contact;
+//         if (contactNumber.length !== 10) {
+//           setempError('Contact number should be exactly 10 digits');
+//           return false;
+//         } else {
+//           setempError('');
+//           return true;
+//         }
+//       }
 //     }
 //   };
-const validateContactNumber = (value:any) => {
-    if (value.length !== 10) {
-      setempError('Contact number should be exactly 10 digits');
-      return false;
-    }else{
-        setempError('');
-        return true;
-    }
+// // const validateContactNumber = (value:any) => {
+// //     if (value.length !== 10) {
+// //       setempError('Contact number should be exactly 10 digits');
+// //       return false;
+// //     }else{
+// //         setempError('');
+// //         return true;
+// //     }
     
-  };
+// //   };
  
 
-//Validation for Id proof
-  const [idCardNumberError, setIdCardNumberError] = useState<string>('');
-  const [maxLength, setMaxLength] =useState(Infinity);
+// //Validation for Id proof
+//   const [idCardNumberError, setIdCardNumberError] = useState<string>('');
+//   const [maxLength, setMaxLength] =useState(Infinity);
   
-  const handleValidSubmit = () => {
-  //   event.preventDefault();
-    const isValid = employeeDetails.every((employee, index) => {
-      const idProofType =  (employeeDetails[index] as Employee)?.id_proof_type;
-      const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no;
-    //   console.log(idCardNumber);
-      let errorMessage = '';
+//   const handleValidSubmit = () => {
+//   //   event.preventDefault();
+//     const isValid = employeeDetails.every((employee, index) => {
+//       const idProofType =  (employeeDetails[index] as Employee)?.id_proof_type;
+//       const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no;
+//     //   console.log(idCardNumber);
+//       let errorMessage = '';
   
-      if (!idProofType) {
-        errorMessage = 'Please select an ID proof type';
-      } else if (!idCardNumber) {
-        errorMessage = 'Please enter an ID card number';
-      } else {
-        switch (idProofType) {
-          case 'Adhar Card':
-            if (idCardNumber.length!== 12) {
-              errorMessage = 'Adhar card number must be 12 digits';
-            }
-            else if(!/^[0-9]{12}$/.test(idCardNumber)){
-              errorMessage = 'Please enter the ADHAR CARD no. in proper format. ';
-            }
-            setMaxLength(12);
-            break;
-          case 'Pan Card':
-            if (idCardNumber.length!== 10) {
-              errorMessage = 'Pan card number must be 10 characters';
-            }
-            else if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber)){
-              errorMessage = 'Please enter the PAN CARD no. in proper format. ';
-            }
-            setMaxLength(10);
-            break;
-          case 'Voter ID':
-            if (idCardNumber.length!== 10) {
-              errorMessage = 'Voter ID number must be 10 digits';
-            }
-            else if(!/^[A-Z]{3}[0-9]{7}$/.test(idCardNumber)){
-              errorMessage = 'Please enter the VOTER ID no. in proper format. ';
-            }
-            setMaxLength(10);
-            break;
-          case 'Driving License':
-            if (idCardNumber.length < 6 || idCardNumber.length > 15) {
-              errorMessage = 'Driving license number must be between 6 and 15 characters';
-            }
-            else if( /^[A-Z]{2}[0-9]{2}[0-9]{11}$/.test(idCardNumber)){
-              errorMessage = 'Please enter the DRIVING LICENSE no. in proper format. ';
-            }
-            setMaxLength(15);
-            break;
-          default:
-            errorMessage = 'Select ID proof type';
-        }
-      }
+//       if (!idProofType) {
+//         errorMessage = 'Please select an ID proof type';
+//       } else if (!idCardNumber) {
+//         errorMessage = 'Please enter an ID card number';
+//       } else {
+//         switch (idProofType) {
+//           case 'Adhar Card':
+//             if (idCardNumber.length!== 12) {
+//               errorMessage = 'Adhar card number must be 12 digits';
+//             }
+//             else if(!/^[0-9]{12}$/.test(idCardNumber)){
+//               errorMessage = 'Please enter the ADHAR CARD no. in proper format. ';
+//             }
+//             setMaxLength(12);
+//             break;
+//           case 'Pan Card':
+//             if (idCardNumber.length!== 10) {
+//               errorMessage = 'Pan card number must be 10 characters';
+//             }
+//             else if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber)){
+//               errorMessage = 'Please enter the PAN CARD no. in proper format. ';
+//             }
+//             setMaxLength(10);
+//             break;
+//           case 'Voter ID':
+//             if (idCardNumber.length!== 10) {
+//               errorMessage = 'Voter ID number must be 10 digits';
+//             }
+//             else if(!/^[A-Z]{3}[0-9]{7}$/.test(idCardNumber)){
+//               errorMessage = 'Please enter the VOTER ID no. in proper format. ';
+//             }
+//             setMaxLength(10);
+//             break;
+//           case 'Driving License':
+//             if (idCardNumber.length < 6 || idCardNumber.length > 15) {
+//               errorMessage = 'Driving license number must be between 6 and 15 characters';
+//             }
+//             else if( /^[A-Z]{2}[0-9]{2}[0-9]{11}$/.test(idCardNumber)){
+//               errorMessage = 'Please enter the DRIVING LICENSE no. in proper format. ';
+//             }
+//             setMaxLength(15);
+//             break;
+//           default:
+//             errorMessage = 'Select ID proof type';
+//         }
+//       }
   
-      if (errorMessage) {
-        setIdCardNumberError(errorMessage);
-        return false;
-      } else {
-          setIdCardNumberError(''); // Clear the error message
-          return true;
-        }
+//       if (errorMessage) {
+//         setIdCardNumberError(errorMessage);
+//         return false;
+//       } else {
+//           setIdCardNumberError(''); // Clear the error message
+//           return true;
+//         }
   
   
-    });
-  return isValid;
-  };
+//     });
+//   return isValid;
+//   };
   
   
   const handleIdCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
@@ -616,15 +766,15 @@ const validateContactNumber = (value:any) => {
     }
   };
 
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorvalidMessage, setvalidErrorMessage] = useState('');
     //SubmitForm
     const OnSubmit = async (e:any) => {
         //  event.preventDefault();
-        const isContactValid = validateContactNumber(contactNumber);
+   
         const isIdProofValid = handleValidSubmit();
       
-        if (!isContactValid || !isIdProofValid) {
-          setErrorMessage('Please fix the errors before submitting the form.');
+        if ( !isIdProofValid) {
+          setvalidErrorMessage('Please fix the errors before submitting the form.');
           return;
         }
         try {
@@ -862,6 +1012,10 @@ const validateContactNumber = (value:any) => {
           color: 'black', // Change text color of selected option in input box
         }),
       };
+      const getErrorMessage = (index: number, field: keyof Employee) => {
+        const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
+        return fieldError ? (fieldError.message as string) : null;
+    };
  
     return (
         <div className="panel" id="justify_pills">
@@ -1254,48 +1408,60 @@ const validateContactNumber = (value:any) => {
                                 </label>
                                 <div className="grid lg:grid-cols-6 w-full">
                                     <div>
+                                    <Controller
+                                    name={`employeeDetails[${index}].people_name`}
+                                    control={control}
+                                    // defaultValue={(employeeDetails[index] || {}).people_name || ''}
+                                    rules={{ required: 'Select the Employee' }}
+                                    render={({ field }) => (
                                     <select
                                         id={`employee${index + 1}`}
                                         className="form-select text-white-dark"
                                         value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                        {...register(`people_name`, { required: 'Select the Employee' })}
-                                        onChange={(e) => {handleEvent(index, e.target.value);clearErrors(`people_name`)}}
+                                        // {...register(`employeeDetails[${index}].people_name`, { required: 'Select the Employee' })}
+                                        onChange={(e) => {handleEvent(index, e.target.value);clearErrors(`employeeDetails[${index}].people_name`);field.onChange(e)}}
                                         
                                     >
                                         <option value="">--Select--</option>
                                         {employee.map((emp) => (
-                                            <option key={emp.people_cid} value={emp.people_name}>
+                                            <option
+                                                key={emp.people_cid}
+                                                value={emp.people_name}
+                                                className={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name ? 'option-faded' : 'option-dark'}
+                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
+                                            >
                                                 {emp.people_name} | {emp.people_cid}
                                             </option>
                                         ))}
                                     </select>
+                                    )}
+                                    />
                                     {/* {(employeeDetails[index] as Employee)?.people_name === '' && errors.people_name && (
                                     <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
                                     )} */}
-                                     {errors.people_name && (
+                                      {getErrorMessage(index, 'people_name') && (
+                                <p style={{ color: 'red', fontSize: '10px' }}>{getErrorMessage(index, 'people_name')}</p>
+                            )}
+                                     {/* {errors.people_name && (
                                     <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
-                                    )}
+                                    )} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
+                                        
                                         <input
                                             id={`contact_number${index + 1}`}
                                             type="text"
                                             placeholder="Contact Number"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            {...register('people_contact', { required: 'Enter the Contact No.',validate:validateContactNumber })}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);setContactNumber(e.target.value);clearErrors('people_contact') }}
+                                            {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);setContactNumber(e.target.value);clearErrors(`employeeDetails[${index}].people_contact`) ;}}
                                             onKeyPress={handleKeypress}
                                             
                                         />
-                                         {/* {(employeeDetails[index] as Employee)?.people_contact === '' && emperror && (
-                                        <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
-                                        )} */}
-                                        {/* {(employeeDetails[index] as Employee)?.people_contact === '' && errors.people_contact && (
-                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_contact.message)}</p>
-                                        )} */}
-                                        {emperror && (
-                                            <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                      
+                                        {contactErrors[index] && (
+                                        <div style={{ color: 'red', fontSize: '10px' }}>{contactErrors[index]}</div>
                                         )}
                                            {errors.people_contact && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_contact.message)}</p>}
                                     </div>
@@ -1306,26 +1472,26 @@ const validateContactNumber = (value:any) => {
                                             placeholder="Age Of Passenger"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
-                                            {...register('age', { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors('age')}}
+                                            {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
+                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age`)}}
                                             onKeyDown={(e) => {
                                                 if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= 2) {
                                                   e.preventDefault();
                                                 }
                                               }}
                                         />
-                                         {/* {(employeeDetails[index] as Employee)?.age === '' && errors.age && (
+                                         {(employeeDetails[index] as Employee)?.age === '' && errors.age && (
                                             <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.age.message)}</p>
-                                            )} */}
-                                           {errors.age && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.age.message)}</p>}
+                                            )}
+                                           {/* {errors.age && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.age.message)}</p>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
                                             id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
-                                            {...register('gender', { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearErrors('gender')}}
+                                            {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
+                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearErrors(`employeeDetails[${index}].gender`)}}
                                         
                                         >
                                             <option value="">Gender</option>
@@ -1343,8 +1509,8 @@ const validateContactNumber = (value:any) => {
                                             id={`idProofType${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                            {...register('id_proof_type', { required: 'Select the Id Proof' })}
-                                            onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value),clearErrors('id_proof_type')}}
+                                            {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
+                                            onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value),clearErrors(`employeeDetails[${index}].id_proof_type`)}}
                                             
                                         >
                                             <option value="">ID Proof Type</option>
@@ -1356,7 +1522,7 @@ const validateContactNumber = (value:any) => {
                                         {/* {(employeeDetails[index] as Employee)?.id_proof_type === '' && errors.id_proof_type && (
                                             <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_type.message)}</p>
                                         )}   */}
-                                        {errors.id_proof_type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_type.message)}</p>}
+                                        {/* {errors.id_proof_type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_type.message)}</p>} */}
                                     </div>
                                     <div className="flex sm:flex-row flex-col center w-full">
                                             <div className='grid sm:grid-rows-2'>
@@ -1366,8 +1532,8 @@ const validateContactNumber = (value:any) => {
                                             placeholder="ID Card Number"
                                             className="form-textarea"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
-                                            {...register('id_proof_no', { required: 'Enter the Id No.' })}
-                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors('id_proof_no')}}
+                                            {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
+                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors(`employeeDetails[${index}].id_proof_no`)}}
                                             
                                             maxLength={maxLength}
                                             onKeyDown={(e) => {
@@ -1382,14 +1548,16 @@ const validateContactNumber = (value:any) => {
                                         {/* {(employeeDetails[index] as Employee)?.id_proof_no === '' && idCardNumberError && (
                                         <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
                                         )} */}
-                                        {idCardNumberError && (
-                                            <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
-                                        )}
+                                         {idCardNumberError[index] && (
+      <div style={{ color: 'red', fontSize: '12px' }}>
+        {idCardNumberError[index]}
+      </div>
+    )}
                                          {/* {(employeeDetails[index] as Employee)?.id_proof_no === '' && errors.id_proof_no && (
                                             <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_no.message)}</p>
                                         )} */}
                                         
-                                           {errors.id_proof_no && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_no.message)}</p>}
+                                           {/* {errors.id_proof_no && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_no.message)}</p>} */}
                                         </div>
                                         </div>
                                         </div>
@@ -1397,7 +1565,15 @@ const validateContactNumber = (value:any) => {
                             </div>
                         ))}
                     </div>
-                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                    < div className="grid lg:grid-cols-3 p-2 gap-5"> 
+                    {/* {emperror && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                        )} */}
+                        {/* {idCardNumberError && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
+                                        )} */}
+                                        </div>
+
                 </>
             )}
                 </div>

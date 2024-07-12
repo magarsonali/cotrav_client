@@ -433,7 +433,7 @@ const validateContactNumber = (value:any) => {
     const [packages2, setPackage2] = useState<Package[]>([]);
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([]);
-    const [errorMessage, setErrorMessage] = useState('');
+    const [errorvalidMessage, setvalidErrorMessage] = useState('');
     const onSubmit = async () => {
         // event.preventDefault();
         // console.log('hello');
@@ -735,16 +735,56 @@ const validateContactNumber = (value:any) => {
     };
 
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange = (value :any) => {
+      const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
+    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const handleNumberOfEmployeesChange = (value: any) => {
         const num = parseInt(value, 10);
         setNumberOfEmployees(num);
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            setPreviousSelections(new Array(num).fill(null));
             return updatedDetails;
         });
     };
 
+    const handleEvent = (employeeIndex: number, people_name: string) => {
+        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+            setErrorMessage('Select another employee');
+            return;
+        } else {
+            setErrorMessage(null);
+        }
 
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            return updatedDetails;
+        });
+
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections[employeeIndex];
+
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+
+            const updatedSelections = [...previousSelections];
+            updatedSelections[employeeIndex] = people_name;
+            setPreviousSelections(updatedSelections);
+
+            return updatedSelected;
+        });
+    };
+
+   
     const handleChange = (index: number, field: string, value: string) => {
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
@@ -755,45 +795,67 @@ const validateContactNumber = (value:any) => {
             return updatedDetails;
         });
     };
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = selectedEmployee;
-            return updatedDetails;
-        });
-    };
-
     const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
-    const handleNumberOfEmployeesChange2 = (value :any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees2(num);
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            return updatedDetails;
-        });
-    };
+    const [selectedEmployees2, setSelectedEmployees2] = useState<Set<string>>(new Set());
+  const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
+  const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
+  const handleNumberOfEmployeesChange2 = (value: any) => {
+      const num = parseInt(value, 10);
+      setNumberOfEmployees2(num);
+      setEmployeeDetails2((prevDetails) => {
+          const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+          setPreviousSelections2(new Array(num).fill(null));
+          return updatedDetails;
+      });
+  };
 
+  const handleEvent2 = (employeeIndex: number, people_name: string) => {
+      if (selectedEmployees2.has(people_name) && previousSelections2[employeeIndex] !== people_name) {
+          setErrorMessage2('Select another employee');
+          return;
+      } else {
+          setErrorMessage2(null);
+      }
 
-    const handleChange2 = (index: number, field: string, value: string) => {
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails2 = [...prevDetails];
-            updatedDetails2[index] = {
-                ...updatedDetails2[index],
-                [field]: value,
-            };
-            return updatedDetails2;
-        });
-    };
-    const handleEvent2 = (employeeIndex2: number, people_name: string) => {
-        const selectedEmployee2 = employee.find((emp) => emp.people_name === people_name) || {};
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex2] = selectedEmployee2;
-            return updatedDetails;
-        });
-    };
+      const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
 
+      setEmployeeDetails2((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+          return updatedDetails;
+      });
+
+      setSelectedEmployees2((prevSelected) => {
+          const updatedSelected = new Set(prevSelected);
+          const previousSelection = previousSelections2[employeeIndex];
+
+          if (previousSelection) {
+              updatedSelected.delete(previousSelection);
+          }
+
+          if (people_name) {
+              updatedSelected.add(people_name);
+          }
+
+          const updatedSelections = [...previousSelections2];
+          updatedSelections[employeeIndex] = people_name;
+          setPreviousSelections2(updatedSelections);
+
+          return updatedSelected;
+      });
+  };
+
+ 
+  const handleChange2 = (index: number, field: string, value: string) => {
+      setEmployeeDetails2((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[index] = {
+              ...updatedDetails[index],
+              [field]: value,
+          };
+          return updatedDetails;
+      });
+  };
 
     useEffect(() => {
         fetchCities();
@@ -1619,12 +1681,16 @@ const validateContactNumber = (value:any) => {
                                                             
                                                         >
                                                             <option value="">--Select--</option>
-                                                            {employee.length > 0 &&
-                                                                employee.map((emp) => (
-                                                                    <option key={emp.people_cid} value={emp.people_name}>
-                                                                        {emp.people_name} | {emp.people_cid}
-                                                                    </option>
-                                                                ))}
+                                                            {employee.map((emp) => (
+                                            <option
+                                                key={emp.people_cid}
+                                                value={emp.people_name}
+                                                className={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name ? 'option-faded' : 'option-dark'}
+                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
+                                            >
+                                                {emp.people_name} | {emp.people_cid}
+                                            </option>
+                                        ))}
                                                         </select>
                                                         {(employeeDetails[index] as Employee)?.people_name === '' && errors.people_name && (
                                                         <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
@@ -2039,12 +2105,16 @@ const validateContactNumber = (value:any) => {
                                                             
                                                         >
                                                             <option value="">--Select--</option>
-                                                            {employee.length > 0 &&
-                                                                employee.map((emp) => (
-                                                                    <option key={emp.people_cid} value={emp.people_name}>
-                                                                        {emp.people_name} | {emp.people_cid}
-                                                                    </option>
-                                                                ))}
+                                                            {employee.map((emp) => (
+                                            <option
+                                                key={emp.people_cid}
+                                                value={emp.people_name}
+                                                className={selectedEmployees2.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name ? 'option-faded' : 'option-dark'}
+                                                disabled={selectedEmployees2.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name}
+                                            >
+                                                {emp.people_name} | {emp.people_cid}
+                                            </option>
+                                        ))}
                                                         </select>
                                                         {/* {(employeeDetails2[index] as Employee)?.people_name === '' && errors.people_name && (
                                                             <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
