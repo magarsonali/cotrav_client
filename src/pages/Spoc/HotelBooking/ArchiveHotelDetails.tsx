@@ -109,12 +109,12 @@ const ArchiveHotelDetail = () => {
                                         <td className="mb-5 mr-5">Approval Date | Time	</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    {Data && (
+                                    {/* {Data && (
                                     <tr>
                                         <td className="mb-5 mr-5">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{Data.room_type_name}|{Data.room_type_2_name}</td>
                                     </tr>
-                                    )}
+                                    )} */}
                                     <tr>
                                         <td className="mb-5 mr-5">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -132,7 +132,7 @@ const ArchiveHotelDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">No. Of Days</td>
+                                        <td className="mb-5 mr-5">No. Of Nights</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                     </tr>
                                     
@@ -145,7 +145,7 @@ const ArchiveHotelDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Reason</td>
+                                        <td className="mb-5 mr-5">Reason For Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                     </tr>
                                 </tbody>

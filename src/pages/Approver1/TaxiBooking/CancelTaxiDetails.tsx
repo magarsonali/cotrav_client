@@ -121,6 +121,12 @@ const CancelledTaxiDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
                                     </tr>
+                                    {Data && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Package</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
+                                    </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Taxi Type	</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -147,7 +153,7 @@ const CancelledTaxiDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                        <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                     </tr>
                                 </tbody>

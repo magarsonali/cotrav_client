@@ -193,30 +193,24 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-                {/* <li className="menu nav-item relative">
+                {Admin_id &&(
+                <li className="menu nav-item relative">
                     <NavLink to="/Admin/Employee" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Employee')}</span>
                         </div>
                     </NavLink>
-                </li> */}
-                {Admin_id &&(
-                    <li className="menu nav-item relative">
-                    <NavLink to="/Admin/Empolyee" className="nav-link">
-                        <div className="flex items-center">
-                        <IconUser className="shrink-0" />
-                            <span className="px-1 test">{t('Employee')}</span>
-                        </div>
-                    </NavLink>
                 </li>
-            )}
+                )}
+               
+                  
                 {Employee &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/TaxiEmployee" className="nav-link">
                         <div className="flex items-center">
-                        <IconMenuDocumentation className="shrink-0" />
-                            <span className="px-1 test">{t('Taxi Employee')}</span>
+                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
+                            <span className="px-1 test nav-color">{t('Taxi Employee')}</span>
                         </div>
                     </NavLink>
                 </li>

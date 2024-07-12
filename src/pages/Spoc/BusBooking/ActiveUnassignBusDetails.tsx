@@ -136,7 +136,10 @@ const ActveUnassignBustDetail = () => {
                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
-
+                                            <tr>
+                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup City</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
@@ -166,7 +169,7 @@ const ActveUnassignBustDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Reason</td>
+                                                <td className="mb-5 mr-5">Reason Of Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                             </tr>
                                         </tbody>

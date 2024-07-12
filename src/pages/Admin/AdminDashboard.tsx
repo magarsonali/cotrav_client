@@ -21,6 +21,18 @@ interface RowData {
 }
 interface InputState {
     year: string;
+    reference_no: string;
+    pickup_location: string;
+    pickup_datetime: string;
+    spoc_name:string;
+    date:string;
+    operation_name:string;
+}
+interface Spoc{
+    id:number;
+    user_name:string;
+    subgroup_name:string;
+
 }
 const dashborad = () => {
     const dispatch = useDispatch();
@@ -39,6 +51,12 @@ const dashborad = () => {
     const currentYear = new Date().getFullYear();
      const [inputValues, setInputValues] = useState({
         year: currentYear.toString(),
+        reference_no: '',
+        pickup_location: '',
+        pickup_datetime: '',
+        spoc_name:'',
+        date:'',
+        operation_name:'',
         
     });
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
@@ -47,42 +65,40 @@ const dashborad = () => {
             [fieldName]: value,
         }));
     };
-    // useEffect(() => {
-    //     loderData();
-    // }, []);
-    // const loderData = async () => {
-    //     try {
-    //         setLoading(true); // Set loading state to true while fetching data
+    const [spoc , setSpoc]= useState<Spoc[]>([]);
+    useEffect(() => {
+        // Fetch data from API
+        fetchspocData();
+    }, []);
+// console.log(access_token);
+    const fetchspocData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
 
-    //         if (access_token) {
-    //             // If access_token exists, proceed with making the API call
-    //             // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-    //         // const year = '2023';
-    //         // const month = '5';
-    //         // const from_date = '01/05/2023';
-    //         // const to_date = '30/05/2023';
-    //             const formData = new URLSearchParams();
-    //             formData.append('access_token', access_token);
-    //             // formData.append('month', month);
-    //             // formData.append('year', year);
-    //             // formData.append('from_date', from_date);
-    //             // formData.append('to_date', to_date);
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-    //             const response = await fetch(`${API_BASE_URL}/analytics/getBussinessAdminBookingAnalyticsDetails`, {
-    //                 method: 'POST',
-    //                 headers: {
-    //                     'Content-Type': 'application/x-www-form-urlencoded',
-    //                 },
-    //                 body: formData.toString(),
-    //             });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
 
-    //         // Set loading state to false when data fetching is complete
-    //     }
-    // } catch (error) {
-    //         console.error('Error fetching data:', error);
-    //         setLoading(false); // Ensure loading state is set to false in case of error
-    //     }
-    // };
+                const responseData = await response.json();
+                const data =responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
 
     const [card, setCard] = useState(['']);
     const [card2, setCard2] = useState(['']);
@@ -189,6 +205,7 @@ const dashborad = () => {
         options: {
             chart: {
                 type: string;
+
             };
             xaxis: {
                 categories: string[];
@@ -948,34 +965,31 @@ const dashborad = () => {
     const [rowData, setRowData] = useState<RowData[]>([]);
 
     const handleOnClick = () => {
-        if (rowData) {
-            // Navigate to home page with data
-            navigate(`/admin/taxi/SearchTaxi`, { state: { rowData } });
-        }
+        navigate('/admin/taxi/SearchTaxi', { state: { inputValues } });
     };
 
     const handleONNClick = () => {
         if (rowData) {
             // Navigate to home page with data
-            navigate(`/admin/bus/SearchBus`, { state: { rowData } });
+            navigate(`/admin/bus/SearchBus`, { state: { inputValues } });
         }
     };
     const handleClick = () => {
         if (rowData) {
             // Navigate to home page with data
-            navigate(`/admin/train/SearchTrain`, { state: { rowData } });
+            navigate(`/admin/train/SearchTrain`, { state: { inputValues } });
         }
     };
     const handleActionClick = () => {
         if (rowData) {
             // Navigate to home page with data
-            navigate(`/admin/hotel/SearchHotel`, { state: { rowData } });
+            navigate(`/admin/hotel/SearchHotel`, { state: { inputValues } });
         }
     };
     const handleActionsClick = () => {
         if (rowData) {
             // Navigate to home page with data
-            navigate(`/admin/flight/SearchFlight`, { state: { rowData } });
+            navigate(`/admin/flight/SearchFlight`, { state: { inputValues } });
         }
     };
 
@@ -1284,88 +1298,165 @@ const dashborad = () => {
                     </div>
                 </div>
                 <div className="grid grid lg:grid-cols-3">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
-                            <form className="space-y-5 ml-2 item-center">
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking ID
-                                    </label>
-                                    <input id="horizontalEmail" type="text" placeholder="Booking Id " className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Pickup Location
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="pickup location" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Pickup Date
-                                    </label>
-                                    <input id="horizontalPassword" type="date" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        SPOC Name
-                                    </label>
-                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                        <option>Select Spoc</option>
-                                        <option>DEMO SPOC</option>
-                                    </select>
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Operation Name
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="Operation Name" className="form-input text-white-dark" />
-                                </div>
-                            </form>
-                            <div className="button-center mt-5">
-                                <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleOnClick()}>
-                                    Search
-                                </button>
-                            </div>
+            <div className="mb-5 flex items-center justify-center width-adjustment">
+                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                    <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
+                    <form className="space-y-5 ml-2 item-center">
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Booking ID
+                            </label>
+                            <input
+                                id="horizontalEmail"
+                                type="text"
+                                placeholder="Booking ID"
+                                className="form-input text-white-dark"
+                                value={inputValues.reference_no}
+                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                            />
                         </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Location
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="pickup location"
+                                className="form-input text-white-dark"
+                                value={inputValues.pickup_location}
+                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Date
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="date"
+                                className="form-input text-white-dark"
+                                value={inputValues.date}
+                                onChange={(e) => handleInputChange('date', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Select Spoc
+                            </label>
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.spoc_name}
+                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                required
+                            >
+                                <option value="">Select</option>
+                                {spoc.length > 0 &&
+                                    spoc.map((Spoc) => (
+                                        <option key={Spoc.id} value={Spoc.id}>
+                                            {Spoc.user_name}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Operation Name
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="Operation Name"
+                                className="form-input text-white-dark"
+                                value={inputValues.operation_name}
+                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                            />
+                        </div>
+                    </form>
+                    <div className="button-center mt-5">
+                        <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" onClick={handleOnClick}>
+                            Search
+                        </button>
                     </div>
+                </div>
+            </div>
+    
                     <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Bus Booking</h6>
                             <form className="space-y-5 ml-2 item-center">
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking ID
-                                    </label>
-                                    <input id="horizontalEmail" type="text" placeholder="Booking Id " className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        PRN NO
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="PRN" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        City
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="City Name" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Journey Date
-                                    </label>
-                                    <input id="horizontalPassword" type="date" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        SPOC Name
-                                    </label>
-                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                        <option>Select Spoc</option>
-                                        <option>DEMO SPOC</option>
-                                    </select>
-                                </div>
+                            <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Booking ID
+                            </label>
+                            <input
+                                id="horizontalEmail"
+                                type="text"
+                                placeholder="Booking ID"
+                                className="form-input text-white-dark"
+                                value={inputValues.reference_no}
+                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Location
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="pickup location"
+                                className="form-input text-white-dark"
+                                value={inputValues.pickup_location}
+                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Date
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="date"
+                                className="form-input text-white-dark"
+                                value={inputValues.date}
+                                onChange={(e) => handleInputChange('date', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Select Spoc
+                            </label>
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.spoc_name}
+                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                required
+                            >
+                                <option value="">Select</option>
+                                {spoc.length > 0 &&
+                                    spoc.map((Spoc) => (
+                                        <option key={Spoc.id} value={Spoc.id}>
+                                            {Spoc.user_name}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Operation Name
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="Operation Name"
+                                className="form-input text-white-dark"
+                                value={inputValues.operation_name}
+                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                            />
+                        </div>
                             </form>
                             <div className="button-center  mt-5">
                                 <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleONNClick()}>
@@ -1378,39 +1469,77 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Train Booking</h6>
                             <form className="space-y-5 ml-2 item-center">
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking ID
-                                    </label>
-                                    <input id="horizontalEmail" type="text" placeholder="Booking Id " className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        PRN No
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="PRN" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        City
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="City Name" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Journey Date
-                                    </label>
-                                    <input id="horizontalPassword" type="date" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        SPOC Name
-                                    </label>
-                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                        <option>Select Spoc</option>
-                                        <option>DEMO SPOC</option>
-                                    </select>
-                                </div>
+                            <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Booking ID
+                            </label>
+                            <input
+                                id="horizontalEmail"
+                                type="text"
+                                placeholder="Booking ID"
+                                className="form-input text-white-dark"
+                                value={inputValues.reference_no}
+                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Location
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="pickup location"
+                                className="form-input text-white-dark"
+                                value={inputValues.pickup_location}
+                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Date
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="date"
+                                className="form-input text-white-dark"
+                                value={inputValues.date}
+                                onChange={(e) => handleInputChange('date', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Select Spoc
+                            </label>
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.spoc_name}
+                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                required
+                            >
+                                <option value="">Select</option>
+                                {spoc.length > 0 &&
+                                    spoc.map((Spoc) => (
+                                        <option key={Spoc.id} value={Spoc.id}>
+                                            {Spoc.user_name}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Operation Name
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="Operation Name"
+                                className="form-input text-white-dark"
+                                value={inputValues.operation_name}
+                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                            />
+                        </div>
                             </form>
                             <div className="button-center  mt-5">
                                 <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleClick()}>
@@ -1425,39 +1554,77 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Hotel Booking</h6>
                             <form className="space-y-5 ml-2 item-center">
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking ID
-                                    </label>
-                                    <input id="horizontalEmail" type="text" placeholder="Booking Id " className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        PRN No
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="PRN" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        City
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="City Name" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Journey Date
-                                    </label>
-                                    <input id="horizontalPassword" type="date" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        SPOC Name
-                                    </label>
-                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                        <option>Select Spoc</option>
-                                        <option>DEMO SPOC</option>
-                                    </select>
-                                </div>
+                            <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Booking ID
+                            </label>
+                            <input
+                                id="horizontalEmail"
+                                type="text"
+                                placeholder="Booking ID"
+                                className="form-input text-white-dark"
+                                value={inputValues.reference_no}
+                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Location
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="pickup location"
+                                className="form-input text-white-dark"
+                                value={inputValues.pickup_location}
+                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Date
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="date"
+                                className="form-input text-white-dark"
+                                value={inputValues.date}
+                                onChange={(e) => handleInputChange('date', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Select Spoc
+                            </label>
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.spoc_name}
+                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                required
+                            >
+                                <option value="">Select</option>
+                                {spoc.length > 0 &&
+                                    spoc.map((Spoc) => (
+                                        <option key={Spoc.id} value={Spoc.id}>
+                                            {Spoc.user_name}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Operation Name
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="Operation Name"
+                                className="form-input text-white-dark"
+                                value={inputValues.operation_name}
+                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                            />
+                        </div>
                             </form>
                             <div className="button-center  mt-5">
                                 <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionClick()}>
@@ -1470,39 +1637,77 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Flight Booking</h6>
                             <form className="space-y-5 ml-2 item-center">
-                                <div className="flex sm:flex-row flex-col get-text-middle">
-                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking ID
-                                    </label>
-                                    <input id="horizontalEmail" type="text" placeholder="Booking Id " className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col get-text-middle">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        PRN No
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="PRN" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col get-text-middle">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        City
-                                    </label>
-                                    <input id="horizontalPassword" type="text" placeholder="City Name" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col get-text-middle">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Journey Date
-                                    </label>
-                                    <input id="horizontalPassword" type="date" className="form-input text-white-dark" />
-                                </div>
-                                <div className="flex sm:flex-row flex-col get-text-middle">
-                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        SPOC Name
-                                    </label>
-                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                        <option>Select Spoc</option>
-                                        <option>DEMO SPOC</option>
-                                    </select>
-                                </div>
+                            <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Booking ID
+                            </label>
+                            <input
+                                id="horizontalEmail"
+                                type="text"
+                                placeholder="Booking ID"
+                                className="form-input text-white-dark"
+                                value={inputValues.reference_no}
+                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Location
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="pickup location"
+                                className="form-input text-white-dark"
+                                value={inputValues.pickup_location}
+                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Date
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="date"
+                                className="form-input text-white-dark"
+                                value={inputValues.date}
+                                onChange={(e) => handleInputChange('date', e.target.value)}
+                            />
+                        </div>
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Select Spoc
+                            </label>
+                            <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.spoc_name}
+                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                required
+                            >
+                                <option value="">Select</option>
+                                {spoc.length > 0 &&
+                                    spoc.map((Spoc) => (
+                                        <option key={Spoc.id} value={Spoc.id}>
+                                            {Spoc.user_name}
+                                        </option>
+                                    ))}
+                            </select>
+                        </div>
+                        <div className="flex sm:flex-row flex-col">
+                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Operation Name
+                            </label>
+                            <input
+                                id="horizontalPassword"
+                                type="text"
+                                placeholder="Operation Name"
+                                className="form-input text-white-dark"
+                                value={inputValues.operation_name}
+                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                            />
+                        </div>
                             </form>
                             <div className="button-center mt-5">
                                 <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionsClick()}>

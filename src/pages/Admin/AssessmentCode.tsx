@@ -16,6 +16,8 @@ import Swal from 'sweetalert2';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import IconTrash from '../../components/Icon/IconTrash';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 
 interface RowData {
     [key: string]: string;
@@ -47,7 +49,7 @@ const Assessment = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Taxi Booking'));
+        dispatch(setPageTitle('Assessment'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -356,7 +358,7 @@ const Assessment = () => {
     }, [location.state, navigate]);
 
     const [serviceDates, setServiceDates] = useState<ServiceView[]>([]);
-    const fetchServiceDates = async (event:any ,id: any) => {
+    const fetchServiceDates = async (event: any, id: any) => {
         event.preventDefault();
         try {
             if (access_token) {
@@ -449,14 +451,14 @@ const Assessment = () => {
     };
     const [selectedAssessmentId, setSelectedAssessmentId] = useState<string | null>(null);
 
-    const handleDelete = async (event : any , id:any) => {
+    const handleDelete = async (event: any, id: any) => {
         event.preventDefault();
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('assessment_id', id);
-    
+
                 const response = await fetch(`${API_BASE_URL}/deleteAssessmentServiceDates`, {
                     method: 'POST',
                     headers: {
@@ -464,25 +466,79 @@ const Assessment = () => {
                     },
                     body: formData.toString(),
                 });
-    
-               console.log(formData.toString());
-                    const data = await response.json();
-                    if (response.ok && data.success === '1') {
-                        const message ='Service Date Deleted!!!'; 
-                        console.log('Success Message:', message);
-                        setModal5(false);
-                        navigate('/Admin/AssessmentCode', { state: { message } });
-                    } else {
-                        const message2 = 'Service Date Was Not Deleted!!!';
-                        console.log('Error Message:', message2);
-                        setModal5(false);
-                        navigate('/Admin/AssessmentCode', { state: { message2 } });
-                    }
+
+                console.log(formData.toString());
+                const data = await response.json();
+                if (response.ok && data.success === '1') {
+                    const message = 'Service Date Deleted!!!';
+                    console.log('Success Message:', message);
+                    setModal5(false);
+                    navigate('/Admin/AssessmentCode', { state: { message } });
+                } else {
+                    const message2 = 'Service Date Was Not Deleted!!!';
+                    console.log('Error Message:', message2);
+                    setModal5(false);
+                    navigate('/Admin/AssessmentCode', { state: { message2 } });
+                }
             }
         } catch (error) {
             console.error('Error deleting service date:', error);
         }
     };
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+         if(access_token && admin_id){
+          const user_type = 'cadmin';
+          const show_all_assessment_codes = '0';
+          const Download = '1';
+    
+          const formData = new URLSearchParams();
+          formData.append('access_token', access_token);
+          formData.append('admin_id', admin_id);
+          formData.append('user_type', user_type);
+          formData.append('is_download', Download);
+          formData.append('show_all_assessment_codes', show_all_assessment_codes);
+    
+          const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData.toString(),
+          });
+    
+          const responseData = await response.json();
+          console.log(responseData);
+          return responseData.response.AssCodes; // Return the AssCodes array
+        }
+     } catch (error) {
+          console.error('Error fetching data', error);
+          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+      };
+    
+      const handleDownloadClick = async () => {
+        try {
+          const data = await fetchDownloadData();
+          console.log('Fetched data:', data);
+          if (data && Array.isArray(data)) {
+            downloadExcel(data);
+          } else {
+            console.error('No data to download');
+          }
+        } catch (error) {
+          console.error('Error downloading data:', error);
+        }
+      };
+    
+      const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'Assessment-code.xlsx');
+      };
     
     return (
         <div>
@@ -845,7 +901,9 @@ const Assessment = () => {
                         <h5 className="font-semibold text-sm dark:text-white-lightt">Assessment Code </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
-                                <button className="btn btn-success test2 mr-2 ">Download&nbsp;Code&nbsp;List</button>
+                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                                    Download&nbsp;Code&nbsp;List
+                                </button>
                             </div>
                             <div>
                                 <button className="btn btn-success btn-sm mr-2  " onClick={() => setModal2(true)}>
@@ -898,7 +956,7 @@ const Assessment = () => {
                                                 <div onClick={() => handleservice(rowData)}>
                                                     <IconPlus />
                                                 </div>
-                                                <div onClick={(event) => fetchServiceDates(event,rowData.id)}>
+                                                <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
                                                     <IconEye />
                                                 </div>
                                             </div>
@@ -1056,7 +1114,7 @@ const Assessment = () => {
                                                             <td className="mb-5 mr-5">{date.valid_till}</td>
                                                             <td className="mb-5 mr-5">{date.is_deleted === '0' ? 'Active' : 'Deleted'}</td>
                                                             <td className="mb-5 mr-5">
-                                                            <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
+                                                                <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
                                                                     <IconTrash />
                                                                 </div>
                                                             </td>

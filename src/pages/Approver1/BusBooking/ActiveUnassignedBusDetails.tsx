@@ -131,54 +131,56 @@ const ActiveUnassignedBusDetails = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking ID</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td className="mb-5 mr-5">Pickup City</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td className="mb-5 mr-5">Drop City</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Pickup Time Range</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5">{rowData.status_company}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell" >{rowData.reason_of_booking}</td>
-                                        </tr>
-                                    </tbody>
+                                <tbody>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Booking ID</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Booking Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Pickup City</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Drop City</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Preferred Boarding Point</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Pickup Time Range</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Booking Status</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Assessment Code</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Reason Of Booking</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                            </tr>
+                                        </tbody>
                                 </table>
                             </div>
                         </div>

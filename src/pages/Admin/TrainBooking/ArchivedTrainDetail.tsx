@@ -14,6 +14,9 @@ interface Passenger {
 interface PackageData {
    
     user_email:string;
+    requested_to_time:string;
+    requested_from_time:string;
+
     
 }
 
@@ -109,6 +112,10 @@ const ArchiveTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
                                     <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
+                                    <tr>
                                         <td className="mb-5 mr-5">Coach Priority Requested	</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}</td>
                                     </tr>
@@ -130,10 +137,14 @@ const ArchiveTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
                                     
+                                    {Data && (
                                     <tr>
-                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                    </tr>
+                                            <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                            <td className="mb-5 mr-5 table-cell">
+                                            {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.requested_from_time)}
+                                            </td>
+                                        </tr>
+                                         )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.booking_status}</td>
@@ -143,7 +154,7 @@ const ArchiveTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Reason</td>
+                                        <td className="mb-5 mr-5">Reason For Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                     </tr>
                                 </tbody>

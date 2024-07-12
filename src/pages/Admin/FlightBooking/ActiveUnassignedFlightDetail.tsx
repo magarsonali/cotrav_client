@@ -103,8 +103,12 @@ const ActiveUnassignFlightDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
+                                            <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
@@ -135,7 +139,7 @@ const ActiveUnassignFlightDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Departure Date</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status</td>
@@ -146,7 +150,7 @@ const ActiveUnassignFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Reason</td>
+                                                <td className="mb-5 mr-5">Reason for Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                             </tr>
                                         </tbody>

@@ -15,6 +15,8 @@ import Swal from 'sweetalert2';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import IconDownload from '../../components/Icon/IconDownload';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 interface Booking {
     budget: string;
     group_id: string;
@@ -137,7 +139,7 @@ const Group = () => {
 
                 const responseData = await response.json();
                 setLoading(false);
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Groups;
                 // console.log(data);
                 const bookings = data;
@@ -214,27 +216,8 @@ const Group = () => {
                 formData.append('auth_password', inputValues.approve_password);
                 formData.append('auth_contact', inputValues.group_auth_contact);
                 formData.append('auth_email', inputValues.group_auth_email);
-                // formData.append('is_local', checkboxValues.is_local.toString());
-                // formData.append('is_outstation', checkboxValues.is_outstation.toString());
-                // formData.append('is_bus', checkboxValues.is_bus.toString());
-                // formData.append('is_train', checkboxValues.is_train.toString());
-                // formData.append('is_flight', checkboxValues.is_flight.toString());
-                // formData.append('is_hotel', checkboxValues.is_hotel.toString());
-    
-                console.log('Request Body:', formData.toString());
-                console.log('Group Name:', inputValues.group_name);
-console.log('Auth Name:', inputValues.auth_name);
-console.log('Approve ID:', inputValues.approve_id);
-console.log('Approve Password:', inputValues.approve_password);
-console.log('Auth Contact:', inputValues.group_auth_contact);
-console.log('Auth Email:', inputValues.group_auth_email);
-// console.log('Is Local:', checkboxValues.is_local);
-// console.log('Is Outstation:', checkboxValues.is_outstation);
-// console.log('Is Bus:', checkboxValues.is_bus);
-// console.log('Is Train:', checkboxValues.is_train);
-// console.log('Is Flight:', checkboxValues.is_flight);
-// console.log('Is Hotel:', checkboxValues.is_hotel);
-
+              
+// console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to Add this Form?',
@@ -257,7 +240,7 @@ console.log('Auth Email:', inputValues.group_auth_email);
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.message;
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal2(false);
                         window.location.reload();
                         navigate('/Admin/Group', { state: { message } });
@@ -341,6 +324,57 @@ console.log('Auth Email:', inputValues.group_auth_email);
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
+
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllGroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+          const responseData = await response.json();
+        //   console.log(responseData);
+          return responseData.response.Groups; // Return the AssCodes array
+        }
+     } catch (error) {
+          console.error('Error fetching data', error);
+          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+      };
+    
+      const handleDownloadClick = async () => {
+        try {
+          const data = await fetchDownloadData();
+        //   console.log('Fetched data:', data);
+          if (data && Array.isArray(data)) {
+            downloadExcel(data);
+          } else {
+            // console.error('No data to download');
+          }
+        } catch (error) {
+          console.error('Error downloading data:', error);
+        }
+      };
+    
+      const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'Group.xlsx');
+      };
+    
     return (
         <div>
             <div className="mb-5">
@@ -688,7 +722,7 @@ console.log('Auth Email:', inputValues.group_auth_email);
                         <h5 className="font-semibold text-sm dark:text-white-light">Group</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <div>
-                                <button className="btn btn-success test2 mr-2 " >
+                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
                                   Download&nbsp;Group&nbsp;List
                                 </button>
                             </div>

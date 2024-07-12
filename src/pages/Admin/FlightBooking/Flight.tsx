@@ -28,7 +28,7 @@ const Flight = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Taxi Booking'));
+        dispatch(setPageTitle('Flight Booking'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');

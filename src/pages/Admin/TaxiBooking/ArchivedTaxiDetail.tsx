@@ -113,10 +113,10 @@ const ArchiveTaxiDetail = () => {
                                                 <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                            </tr>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -125,6 +125,10 @@ const ArchiveTaxiDetail = () => {
                                                 <td className="mb-5 mr-5">Approval Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
                                             </tr>
+                                            <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Email</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>

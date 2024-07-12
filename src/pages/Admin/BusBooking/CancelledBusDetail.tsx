@@ -104,7 +104,14 @@ const CancelBusDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-                                        
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
+                                        <tr>
+                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                            </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup City</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
@@ -145,7 +152,7 @@ const CancelBusDetail = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
-                                    <tbody>
+                                <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
                                                 {/* <tr>

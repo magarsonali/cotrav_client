@@ -16,6 +16,8 @@ import IconLoader from '../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../pages/API';
 import IconDownload from '../../components/Icon/IconDownload';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 interface Booking {
     group_id: string;
     subgroup_id: string;
@@ -81,6 +83,7 @@ const OrderSorting = () => {
     const [subgroup, setSubgroup] = useState<SubGroup[]>([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('access_token');
+    
     const closeModal2AndOpenModal3 = () => {
         setModal2(false); // Close modal2
         setModal3(true); // Open modal3
@@ -153,32 +156,7 @@ const OrderSorting = () => {
     };
 
     const [loading, setLoading] = useState(true); // State to track loading
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
+  
 
     useEffect(() => {
         // Fetch data from API
@@ -205,6 +183,7 @@ const OrderSorting = () => {
                 }
 
                 const responseData = await response.json();
+                 setLoading(false);
                 const data = responseData.response.Employees;
                 const bookings = data;
                 const employees = bookings.map((booking: Booking) => ({
@@ -468,6 +447,56 @@ const OrderSorting = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
+
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+          const responseData = await response.json();
+          console.log(responseData);
+          return responseData.response.Employees; // Return the AssCodes array
+        }
+     } catch (error) {
+          console.error('Error fetching data', error);
+          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+      };
+    
+      const handleDownloadClick = async () => {
+        try {
+          const data = await fetchDownloadData();
+          console.log('Fetched data:', data);
+          if (data && Array.isArray(data)) {
+            downloadExcel(data);
+          } else {
+            console.error('No data to download');
+          }
+        } catch (error) {
+          console.error('Error downloading data:', error);
+        }
+      };
+    
+      const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'User_list.xlsx');
+      };
     return (
         <div>
             <div className="mb-5">
@@ -1050,7 +1079,7 @@ const OrderSorting = () => {
                         <h5 className="font-semibold text-sm dark:text-white-light">SPOC</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <div>
-                                <button className="btn btn-success test2 mr-2 " >
+                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
                                 Download&nbsp;User&nbsp;List
                                 </button>
                             </div>

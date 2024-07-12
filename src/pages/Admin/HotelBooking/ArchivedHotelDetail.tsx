@@ -94,11 +94,23 @@ const ArchivedHotelDetail = () => {
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
-                                        <tbody>
+                                    <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking ID:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Travel Request/BTA Code</td>
+                                                <td className="mb-5 mr-5 table-cell"></td>
+                                            </tr>
+                                            <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Checkout Acknowledge Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time :</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -107,20 +119,25 @@ const ArchivedHotelDetail = () => {
                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
-                                            <tr>
+                                           
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">Room Type Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">
                                                     {rowData.room_type}|{rowData.room_type_2}
                                                 </td>
-                                            </tr>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
                                             </tr>
                                             <tr>
+                                                <td className="mb-5 mr-5">Preferred Hotel</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                            </tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">Nearby Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
-                                            </tr>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Check-IN Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
@@ -129,10 +146,10 @@ const ArchivedHotelDetail = () => {
                                                 <td className="mb-5 mr-5">Check-Out Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">No. Of Days</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                            </tr>
+                                            </tr> */}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status</td>
@@ -143,8 +160,12 @@ const ArchivedHotelDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Reason</td>
+                                                <td className="mb-5 mr-5">Reason for Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Checkout Email Status</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.send_checkout_mail}</td>
                                             </tr>
                                         </tbody>
                                     </table>

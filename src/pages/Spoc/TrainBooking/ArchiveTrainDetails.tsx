@@ -22,6 +22,8 @@ interface PackageData {
     booking_type: string;
     booking_status: string;
     taxi_model_name_o: string;
+    requested_to_time:string;
+    requested_from_time:string;
 }
 
 const Detail = () => {
@@ -117,7 +119,7 @@ const Detail = () => {
                                             <tr>
                                                 <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                 <td className="mb-5 mr-5 table-cell">
-                                                    {rowData.coach_type_priority_1}|{rowData.coach_type_priority_2}|{rowData.coach_type_priority_3}
+                                                    {rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}
                                                 </td>
                                             </tr>
 
@@ -137,13 +139,17 @@ const Detail = () => {
                                                 <td className="mb-5 mr-5">Preferred Trains</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                             </tr>
+                                        {Data && (
 
+                                     
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">
-                                                    {formatDate(rowData.requested_to_time)}To{formatDate(rowData.requested_from_time)}
+                                                    {formatDate(Data.requested_to_time)}<br/>
+                                                    To <br/>{formatDate(Data.requested_from_time)}
                                                 </td>
                                             </tr>
+                                               )}
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_status}</td>

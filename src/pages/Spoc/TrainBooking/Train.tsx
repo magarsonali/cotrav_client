@@ -1220,8 +1220,6 @@ const OrderSorting = () => {
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'date_of_journey', title: 'Journey Date | Time', sortable: true, render: (rowData) => formatDate(rowData.date_of_journey) },
-                                                        { accessor: 'booking_status', title: 'Booking Status', sortable: true },
-                                                        { accessor: '', title: 'TaxiVaxi Contact Person', sortable: true },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1234,6 +1232,9 @@ const OrderSorting = () => {
                                                             sortable: true,
                                                             render: (rowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
+                                                        { accessor: 'booking_status', title: 'Booking Status', sortable: true },
+                                                        { accessor: '', title: 'TaxiVaxi Contact Person', sortable: true },
+                                                       
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Cancel Booking',

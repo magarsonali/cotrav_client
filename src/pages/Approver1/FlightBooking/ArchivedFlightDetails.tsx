@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../../API';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -31,7 +32,7 @@ const ArchivedFlightDetail = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
 
-                const response = await fetch('https://demo.taxivaxi.com/api/flights/viewFlightBooking', {
+                const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -93,17 +94,17 @@ const ArchivedFlightDetail = () => {
                     <table className="w-full table-auto table-striped">
                                 <tbody>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time	:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
-                                    </tr>
+                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
+                                            </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
@@ -133,9 +134,9 @@ const ArchivedFlightDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Departure Date</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                    </tr>
+                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                            </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
@@ -163,29 +164,35 @@ const ArchivedFlightDetail = () => {
                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                     <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
                     <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Employee Id:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Name:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Contact Number:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
-                                    </tr>
-                                    
-                                </tbody>
+                    <tbody>
+                                        {passengerData.map((passenger, index) => (
+                                            <React.Fragment key={index}>
+                                                {/* <tr>
+                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
+                                                </tr> */}
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Name</td>
+                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
+                                                </tr>
+                                            </React.Fragment>
+                                        ))}
+                                    </tbody>
                             </table>
                         </div>
                       </div>
@@ -210,10 +217,12 @@ const ArchivedFlightDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                     </tr>
+                                    {Data && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_email}</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                     </tr>
+                                    )}
                                 </tbody>
                                 )}
                             </table>

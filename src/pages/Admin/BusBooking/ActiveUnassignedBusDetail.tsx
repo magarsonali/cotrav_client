@@ -103,7 +103,14 @@ const ActiveUnassignBusDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-                                        
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
+                                        </tr>
+                                        <tr>
+                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                            </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup City</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
@@ -129,7 +136,7 @@ const ActiveUnassignBusDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                            <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
