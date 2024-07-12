@@ -5,7 +5,7 @@ import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm, SubmitHandler, Controller } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
 import Assessment from '../../Admin/AssessmentCode';
 interface InputState {
@@ -79,12 +79,13 @@ const AddTrainBookings = () => {
     const [station, setStations] = useState<Stations[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    const Train = localStorage.getItem('is_train') == '0';
     // console.log(group_id);
     const {
         register,
         handleSubmit,
         formState: { errors },
+        clearErrors,
+        control,
     } = useForm();
     const handleSelect = (place: any) => {};
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
@@ -188,7 +189,7 @@ const AddTrainBookings = () => {
             console.error('Error fetching :', error);
         }
     };
-    const handleCodeChange = (selectedOption: SingleValue<codeOption>, actionMeta: ActionMeta<codeOption>) => {
+    const handleCodeChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, assessment_code: selectedOption.value });
           } else {
@@ -234,7 +235,7 @@ const AddTrainBookings = () => {
     };
 
 
-    const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, actionMeta: ActionMeta<AssessmentOption>) => {
+    const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, assessment_city: selectedOption.value });
           } else {
@@ -242,10 +243,257 @@ const AddTrainBookings = () => {
             setInputValues({ ...inputValues, assessment_city: '' });
           }
     };
+
+    //Employee Details
+    useEffect(() => {
+        fetchEmployee();
+    }, []);
+
+    const fetchEmployee = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                const data2 = data.response.People;
+                // console.log(data2);
+                // const data3 = data2.people_cid();
+                // console.log(data);
+                setEmployee(data2); // Set the fetched cities to state
+            }
+        } catch (error) {
+            console.error('Error fetching :', error);
+        }
+    };
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+      const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
+    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const handleNumberOfEmployeesChange = (value: any) => {
+        const num = parseInt(value, 10);
+        setNumberOfEmployees(num);
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            setPreviousSelections(new Array(num).fill(null));
+            return updatedDetails;
+        });
+    };
+
+    const handleEvent = (employeeIndex: number, people_name: string) => {
+        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+            setErrorMessage('Select another employee');
+            return;
+        } else {
+            setErrorMessage(null);
+        }
+
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            return updatedDetails;
+        });
+
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections[employeeIndex];
+
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+
+            const updatedSelections = [...previousSelections];
+            updatedSelections[employeeIndex] = people_name;
+            setPreviousSelections(updatedSelections);
+
+            return updatedSelected;
+        });
+    };
+
+   
+    const handleChange = (index: number, field: string, value: string) => {
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = [...prevDetails];
+            updatedDetails[index] = {
+                ...updatedDetails[index],
+                [field]: value,
+            };
+            return updatedDetails;
+        });
+    };
+//Contact Validation
+    const [contactNumber, setContactNumber] = useState('');
+    const [emperror, setempError] = useState('')
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+       
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+          e.preventDefault();
+          return;
+        }
+      
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+      
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+          e.preventDefault();
+          return;
+        }
+        
+};
+const validateContactNumber = (value:any) => {
+    if (value.length !== 10) {
+      setempError('Contact number should be exactly 10 digits');
+      return false;
+    }else{
+        setempError('');
+        return true;
+    }
+    
+  };
+
+ 
+
+//Validation for Id proof
+  const [idCardNumberError, setIdCardNumberError] = useState<string>('');
+  const [maxLength, setMaxLength] =useState(Infinity);
+  
+  const handleValidSubmit = () => {
+  //   event.preventDefault();
+    const isValid = employeeDetails.every((employee, index) => {
+      const idProofType =  (employeeDetails[index] as Employee)?.id_proof_type;
+      const idCardNumber = (employeeDetails[index] as Employee)?.id_proof_no;
+      let errorMessage = '';
+  
+      if (!idProofType) {
+        errorMessage = 'Please select an ID proof type';
+      } else if (!idCardNumber) {
+        errorMessage = 'Please enter an ID card number';
+      } else {
+        switch (idProofType) {
+          case 'Adhar Card':
+            if (idCardNumber.length!== 12) {
+              errorMessage = 'Adhar card number must be 12 digits';
+            }
+            else if(!/^[0-9]{12}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the ADHAR CARD no. in proper format. ';
+            }
+            setMaxLength(12);
+            break;
+          case 'Pan Card':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Pan card number must be 10 characters';
+            }
+            else if(!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the PAN CARD no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Voter ID':
+            if (idCardNumber.length!== 10) {
+              errorMessage = 'Voter ID number must be 10 digits';
+            }
+            else if(!/^[A-Z]{3}[0-9]{7}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the VOTER ID no. in proper format. ';
+            }
+            setMaxLength(10);
+            break;
+          case 'Driving License':
+            if (idCardNumber.length < 6 || idCardNumber.length > 15) {
+              errorMessage = 'Driving license number must be between 6 and 15 characters';
+            }
+            else if( /^[A-Z]{2}[0-9]{2}[0-9]{11}$/.test(idCardNumber)){
+              errorMessage = 'Please enter the DRIVING LICENSE no. in proper format. ';
+            }
+            setMaxLength(15);
+            break;
+          default:
+            errorMessage = 'Select ID proof type';
+        }
+      }
+  
+      if (errorMessage) {
+        setIdCardNumberError(errorMessage);
+        return false;
+      } else {
+          setIdCardNumberError(''); // Clear the error message
+          return true;
+        }
+  
+  
+    });
+  return isValid;
+  };
+  
+  
+  const handleIdCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const value = e.target.value;
+    const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
+  
+    // Update maxLength based on ID proof type
+    if (idProofType === 'Adhar Card') {
+      setMaxLength(12);
+    } else if (idProofType === 'Pan Card' || idProofType === 'Voter ID') {
+      setMaxLength(10);
+    } else if (idProofType === 'Driving License') {
+      setMaxLength(15);
+    } else {
+      setMaxLength(Infinity); // Default to no limit
+    }
+  
+    // Allow only valid characters based on ID proof type
+    let isValidChar = true;
+    switch (idProofType) {
+      case 'Adhar Card':
+        isValidChar = /^[0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Pan Card':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      case 'Voter ID':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only digits
+        break;
+      case 'Driving License':
+        isValidChar = /^[A-Z0-9]*$/.test(value); // Allow only uppercase letters and digits
+        break;
+      default:
+        isValidChar = true; // Allow anything for other ID proof types
+    }
+  
+    // Update the value only if it's within maxLength and contains valid characters
+    if (value.length <= maxLength && isValidChar) {
+      (employeeDetails[index] as Employee).id_proof_no = value;
+    }
+  };
+
+  const [errorvalidMessage, setvalidErrorMessage] = useState('');
+
     
     const OnSubmit = async () => {
         // e.preventDefault();
-
+        const isContactValid = validateContactNumber(contactNumber);
+        const isIdProofValid = handleValidSubmit();
+      
+        if (!isContactValid || !isIdProofValid) {
+          setvalidErrorMessage('Please fix the errors before submitting the form.');
+          return;
+        }
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
@@ -385,34 +633,7 @@ const AddTrainBookings = () => {
             console.error('Error adding booking:', error);
         }
     };
-    useEffect(() => {
-        fetchEmployee();
-    }, []);
-
-    // Function to fetch employee
-    const fetchEmployee = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.People;
-                // console.log(data);
-                // console.log(data2);
-                setEmployee(data2); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
-        }
-    };
+    
 
     useEffect(() => {
         fetchStation();
@@ -451,7 +672,7 @@ const AddTrainBookings = () => {
         }
     };
 
-    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, actionMeta: ActionMeta<StationOption>) => {
+    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, from_station: selectedOption.value });
           } else {
@@ -459,7 +680,7 @@ const AddTrainBookings = () => {
             setInputValues({ ...inputValues, from_station: '' });
           }
     };
-    const handleToStationChange = (selectedOption: SingleValue<codeOption>, actionMeta: ActionMeta<codeOption>) => {
+    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, to_station: selectedOption.value });
           } else {
@@ -470,68 +691,6 @@ const AddTrainBookings = () => {
 
 
    
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
-      const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
-    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const handleNumberOfEmployeesChange = (value: any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees(num);
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            setPreviousSelections(new Array(num).fill(null));
-            return updatedDetails;
-        });
-    };
-
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
-            setErrorMessage('Select another employee');
-            return;
-        } else {
-            setErrorMessage(null);
-        }
-
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
-            return updatedDetails;
-        });
-
-        setSelectedEmployees((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections[employeeIndex];
-
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
-            }
-
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
-
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections(updatedSelections);
-
-            return updatedSelected;
-        });
-    };
-
-   
-    const handleChange = (index: number, field: string, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            return updatedDetails;
-        });
-    };
-
     
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
@@ -546,75 +705,19 @@ const AddTrainBookings = () => {
         return formatDate(date);
              }
     const currentDateTime = getCurrentDateTime();
-    const [contactNumber, setContactNumber] = useState('');
-    const [emperror, setError] = useState('')
-    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-       
-        const charCode = e.charCode;
-
-        // Allow only digits (0-9)
-        if (charCode < 48 || charCode > 57) {
-          e.preventDefault();
-          return;
-        }
-      
-        const inputTarget = e.target as HTMLInputElement;
-        const value = inputTarget.value;
-      
-        // Limit input to 10 digits
-        if (value.length >= 10) {
-          e.preventDefault();
-          return;
-        }
-        
-};
-const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-
-    if (value.length < 10) {
-      setError('Contact number should be  10 digits');
-    } else {
-      setError('');
-    }
-
-    setContactNumber(value);
-  };
-  //Validation for Id proof
-
-  const [idCardNumberError, setIdCardNumberError] = useState('');
-const idProofTypeValidation = (idProofType: string, idCardNumber: string) => {
-  switch (idProofType) {
-    case 'Adhar Card':
-      // Adhar Card number validation (12 digits)
-      return /^[0-9]{12}$/.test(idCardNumber);
-    case 'Pan Card':
-      // Pan Card number validation (10 characters, alphanumeric)
-      return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(idCardNumber);
-    case 'Voter ID':
-      // Voter ID number validation (10 digits)
-      return /^[0-9]{10}$/.test(idCardNumber);
-    case 'Driving License':
-      // Driving License number validation (15-20 characters, alphanumeric)
-      return /^[A-Z]{2}[0-9]{13}[A-Z]{1}$/.test(idCardNumber);
-    default:
-      return true; // no validation for other ID proof types
-  }
-};
-
-const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
-  const idProofType = (employeeDetails[index] as Employee)?.id_proof_type;
-  const idCardNumber = e.target.value;
-  const isValid = idProofTypeValidation(idProofType, idCardNumber);
-
-  if (!isValid) {
-    // show error message or alert
-    setIdCardNumberError(`Invalid ID Card Number for ${idProofType}`);
-  } else {
-    setIdCardNumberError('');
-    // update employeeDetails state
-    handleChange(index, 'id_proof_no', idCardNumber);
-  }
-};
+    const selectStyles = {
+        option: (styles: any, { isSelected }: any) => ({
+          ...styles,
+          fontSize: 10, // Change font size
+          color: isSelected ? 'black' : 'black', // Change text color
+          backgroundColor: isSelected ? 'lightgray' : 'white', // Change background color
+        }),
+        singleValue: (styles: any) => ({
+          ...styles,
+          fontSize:10,
+          color: 'black', // Change text color of selected option in input box
+        }),
+      };
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -627,20 +730,28 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                             Form Station<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="from_city"
+                        control={control}
+                        rules={{ required: 'Select the Station' }}
+                        render={({ field }) => (
                         <Select
                             id="from_city"
                             className="Select input text-white-dark"
                          
-                            value={options.find(option => option.value === inputValues.from_station) }
-                            onChange={handleFromStationChange}
+                            value={Stationoption.find(option => option.value === inputValues.from_station) }
+                            onChange={(selectedOption)=>{handleFromStationChange(selectedOption,'from_city'),field.onChange(selectedOption);clearErrors('from_city')}}
                             options={Stationoption}
                             isClearable
                             placeholder="--Select--"
                             classNamePrefix="select"
-                            required
                             
-                            // styles={customStyles}
+                            
+                            styles={selectStyles}
                             />
+                        )}
+                        />
+                           {errors.from_city&& <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
                             {/* <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
@@ -666,12 +777,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select
-                                id="ctnSelect1"
+                                id="coach_priority_1"
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_1}
-                                onChange={(e) => handleInputChange('coach_priority_1', e.target.value)}
+                                {...register('coach_priority_1', { required: 'Select the Priority Coach' })}
+                                onChange={(e) => {handleInputChange('coach_priority_1', e.target.value);clearErrors('coach_priority_1')}}
                                 // onBlur={() => handleInputBlur('coach_priority_1')}
-                                required
+                                
                             >
                                <option value=''>--Select--</option>
                                 <option value='First AC (1A)'>First AC (1A)</option>
@@ -684,6 +796,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
                                 <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
+                            {errors.coach_priority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.coach_priority_1.message)}</p>}
                         </div>
                     </div>
 
@@ -695,20 +808,26 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                             To Station<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="to_station"
+                        control={control}
+                        rules={{ required: 'Select the Station' }}
+                        render={({ field }) => (
                         <Select
-                            id="from_city"
+                            id="to_station"
                             className="Select input text-white-dark"
                          
-                            value={options.find(option => option.value === inputValues.to_station) }
-                            onChange={handleToStationChange}
+                            value={Stationoption.find(option => option.value === inputValues.to_station) }
+                            onChange={(selectedOption)=>{handleToStationChange(selectedOption,'to_station'),field.onChange(selectedOption);clearErrors('to_station')}}
                             options={Stationoption}
                             isClearable
                             placeholder="--Select--"
                             classNamePrefix="select"
-                            required
-                            
-                            // styles={customStyles}
+                            styles={selectStyles}
                             />
+                        )}
+                        />
+                           {errors.to_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_station.message)}</p>}
                             {/* <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
@@ -734,12 +853,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select
-                                id="ctnSelect1"
+                                id="coach_priority_2"
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_2}
-                                onChange={(e) => handleInputChange('coach_priority_2', e.target.value)}
+                                {...register('coach_priority_2', { required: 'Enter the Priority Coach' })}
+                                onChange={(e) => {handleInputChange('coach_priority_2', e.target.value);clearErrors('coach_priority_2')}}
                                 // onBlur={() => handleInputBlur('coach_priority_2')}
-                                required
+                                
                             >
                                 <option value=''>--Select--</option>
                                 <option value='First AC (1A)'>First AC (1A)</option>
@@ -752,6 +872,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
                                 <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
+                            {errors.coach_priority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.coach_priority_2.message)}</p>}
                         </div>
                     </div>
                    
@@ -761,7 +882,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                 <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Pickup Time Form<span>*</span>
+                            Pickup Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <input
@@ -770,11 +891,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 placeholder="pickup_time_from"
                                 className="form-input"
                                 value={inputValues.pickup_time_from}
-                                onChange={(e) => handleInputChange('pickup_time_from', e.target.value)}
+                                {...register('pickup_time_from', { required: 'Choose the PickUp Time' })}
+                                onChange={(e) => {handleInputChange('pickup_time_from', e.target.value);clearErrors('pickup_time_from')}}
                                 min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_from')}
-                                required
+                            
                             />
+                               {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.pickup_time_from}</div> */}
                         </div>
                     </div>
@@ -784,12 +907,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <select
-                                id="ctnSelect1"
+                                id="coach_priority_3"
                                 className="form-select text-white-dark"
                                 value={inputValues.coach_priority_3}
-                                onChange={(e) => handleInputChange('coach_priority_3', e.target.value)}
+                                {...register('coach_priority_3', { required: 'Enter the Priority Coach' })}
+                                onChange={(e) => {handleInputChange('coach_priority_3', e.target.value);clearErrors('coach_priority_3')}}
                                 // onBlur={() => handleInputBlur('coach_priority_3')}
-                                required
+                                
                             >
                               
                                 <option value=''>--Select--</option>
@@ -803,6 +927,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
                                 <option value='Second Sitting(2S)'>Second Sitting(2S)</option>
                             </select>
+                            {errors.coach_priority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.coach_priority_3.message)}</p>}
                         </div>
                     </div>
 
@@ -819,11 +944,13 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 placeholder="Pickup Time To"
                                 className="form-input"
                                 value={inputValues.pickup_time_to}
-                                onChange={(e) => handleInputChange('pickup_time_to', e.target.value)}
+                                {...register('pickup_time_to', { required: 'Choose the PickUp Time' })}
+                                onChange={(e) => {handleInputChange('pickup_time_to', e.target.value),clearErrors('pickup_time_to')}}
                                 min={currentDateTime}
                                 // onBlur={() => handleInputBlur('pickup_time_to')}
-                                required
+                                
                             />
+                               {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.pickup_time_to}</div> */}
                         </div>
                     </div>
@@ -832,18 +959,26 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                             Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="assessment_city"
+                        control={control}
+                        rules={{ required: 'Select the Assessment City' }}
+                        render={({ field }) => (
                         <Select
-                            id="assessment_code"
+                            id="assessment_city"
                             className="Select input text-white-dark"
                             value={options.find(option => option.value === inputValues.assessment_city) }
-                            onChange={handleCityChange}
+                            // {...register('assessment_city', { required: 'Enter the Assessmen' })}
+                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city'),clearErrors('assessment_city'),field.onChange(selectedOption)}}
                             options={options}
                             isClearable
                             placeholder="--Select--"
                             classNamePrefix="select"
-                            required
+                            styles={selectStyles}
                             
                             />
+                        )}
+                        />   {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
                             {/* <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
@@ -876,31 +1011,40 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 placeholder="Boarding Point"
                                 className="form-input"
                                 value={inputValues.boarding}
-                                onChange={(e) => handleInputChange('boarding', e.target.value)}
+                                {...register('Boarding', { required: 'Enter the Boarding Point' })}
+                                onChange={(e) => {handleInputChange('boarding', e.target.value);clearErrors('Boarding')}}
                                 // onBlur={() => handleInputBlur('boarding')}
-                                required
+                                
                             />
+                               {errors.Boarding && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Boarding.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.boarding}</div> */}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Assessmet Code<span>*</span>
+                            Assessment Code<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="assessment_code"
+                        control={control}
+                        rules={{ required: 'Select the Assessment Code' }}
+                        render={({ field }) => (
                         <Select
                             id="assessment_code"
                             className="Select input text-white-dark"
-                         
-                            value={options.find(option => option.value === inputValues.assessment_code) }
-                            onChange={handleCodeChange}
+                            value={codeoptions.find(option => option.value === inputValues.assessment_code) }
+                            onChange={(selectedOption)=>{handleCodeChange(selectedOption,'assessment_code'),field.onChange(selectedOption);clearErrors('assessment_code')}}
                             options={codeoptions}
                             isClearable
                             placeholder="--Select--"
                             classNamePrefix="select"
-                            required
-                            // styles={customStyles}
+                            
+                            styles={selectStyles}
                             />
+                        )}
+                        />
+                           {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                             {/* <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
@@ -932,10 +1076,12 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 placeholder="Preferred Train"
                                 className="form-input"
                                 value={inputValues.Preferred}
-                                onChange={(e) => handleInputChange('Preferred', e.target.value)}
+                                {...register('Preferred', { required: 'Enter the Preferred Train' })}
+                                onChange={(e) => {handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
                                 // onBlur={() => handleInputBlur('Preferred')}
-                                required
+                                
                             />
+                               {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
@@ -951,9 +1097,11 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                 placeholder="Reason/Comment For Booking"
                                 className="textarea"
                                 value={inputValues.bookingReason}
-                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />
+                               {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
@@ -971,7 +1119,7 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                     // value={inputValues.numberOfEmployees}
                                     // onBlur={() => handleInputBlur('suggestedPackage')}
                                     onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
-                                    required
+                                    
                                 >
                                    
                                     <option value="1">1</option>
@@ -989,31 +1137,30 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                
                 <div>
                 {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
-                <>
-                    <div>
-                        <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
-                    </div>
-                    {/* {errorMessage && (
-                        <div style={{ color: 'red', fontSize: '14px', textAlign: 'center' }}>{errorMessage}</div>
-                    )} */}
-                    <br />
-                    <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
-                        {[...Array(numberOfEmployees)].map((_, index) => (
-                            <div key={index} className="flex sm:flex-row flex-col center">
-                                <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                    Employee {index + 1}
-                                    <span>*</span>
-                                </label>
-                                <div className="grid lg:grid-cols-6 w-full">
-                                    <select
-                                        id={`employee${index + 1}`}
-                                        className="form-select text-white-dark"
-                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                        onChange={(e) => handleEvent(index, e.target.value)}
-                                        required
-                                    >
-                                        <option value="">--Select--</option>
-                                        {employee.map((emp) => (
+                    <>
+                        <div>
+                            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                        </div>
+                        <br />
+                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 " >
+                            {[...Array(numberOfEmployees)].map((_, index) => (
+                                <div key={index} className="flex sm:flex-row flex-col center">
+                                    <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                        Employee {index + 1}
+                                        <span>*</span>
+                                    </label>
+                                    <div className="grid lg:grid-cols-6 w-full">
+                                        <div>
+                                        <select
+                                            id={`employee${index + 1}`}
+                                            className="form-select text-white-dark"
+                                            value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                            {...register('people_name', { required: 'Select the Employee' })}
+                                            onChange={(e) => {handleEvent(index, e.target.value);clearErrors('people_name')}}
+                                            
+                                        >
+                                            <option value="">--Select--</option>
+                                            {employee.map((emp) => (
                                             <option
                                                 key={emp.people_cid}
                                                 value={emp.people_name}
@@ -1023,107 +1170,143 @@ const handleIdCardNumberChange = (index: number, e: React.ChangeEvent<HTMLInputE
                                                 {emp.people_name} | {emp.people_cid}
                                             </option>
                                         ))}
-                                    </select>
-
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <input
-                                            id={`contact_number${index + 1}`}
-                                            type="text"
-                                            placeholder="Contact Number"
-                                            className="form-input"
-                                            value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value); handleContact(e); }}
-                                            onKeyPress={handleKeypress}
-                                            required
-                                        />
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <input
-                                            id={`Age${index + 1}`}
-                                            type="text"
-                                            placeholder="Age Of Passenger"
-                                            className="form-input"
-                                            value={(employeeDetails[index] as Employee)?.age || ''}
-                                            onChange={(e) => handleChange(index, 'age', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <select
-                                            id={`gender${index + 1}`}
-                                            className="form-select text-white-dark"
-                                            value={(employeeDetails[index] as Employee)?.gender || ''}
-                                            onChange={(e) => handleChange(index, 'gender', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Gender</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                            <option value="Other">Other</option>
                                         </select>
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <select
-                                            id={`idProofType${index + 1}`}
-                                            className="form-select text-white-dark"
-                                            value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                            onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
-                                        >
-                                            <option value="ID Proof Type">ID Proof Type</option>
-                                            <option value="Adhar Card">Adhar Card</option>
-                                            <option value="Pan Card">Pan Card</option>
-                                            <option value="Voter ID">Voter ID</option>
-                                            <option value="Driving License">Driving License</option>
-                                        </select>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center w-full">
+                                        {(employeeDetails[index] as Employee)?.people_name === '' && errors.people_name && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
+                                        )}
+                                        {errors.people_name && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
+                                        )}
+                                        </div>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id={`contact_number${index + 1}`}
+                                                type="text"
+                                                placeholder="Contact Number"
+                                                className="form-input"
+                                                value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                {...register('people_contact', { required: 'Enter the Contact No.', validate:validateContactNumber })}
+                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                    setContactNumber(e.target.value);clearErrors('people_contact') }}
+                                                onKeyPress={handleKeypress}
+                                                
+                                            />
+                                             {(employeeDetails[index] as Employee)?.people_contact === '' && errors.people_contact && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_contact.message)}</p>
+                                        )}
+                                             {emperror && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{emperror}</div>
+                                        )}
+                                        </div>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id={`Age${index + 1}`}
+                                                type="text"
+                                                placeholder="Age Of Passenger"
+                                                className="form-input"
+                                                value={(employeeDetails[index] as Employee)?.age || ''}
+                                                {...register('age', { required: 'Enter the Age' })}
+                                                onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors('age')}}
+                                                onKeyDown={(e) => {
+                                                    if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= 2) {
+                                                      e.preventDefault();
+                                                    }
+                                                  }}
+                                            />
+                                             {(employeeDetails[index] as Employee)?.age === '' && errors.age && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.age.message)}</p>
+                                        )}
+                                        </div>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select
+                                                id={`gender${index + 1}`}
+                                                className="form-select text-white-dark"
+                                                value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                onChange={(e) => handleChange(index, 'gender', e.target.value)}
+                                                
+                                            >
+                                                <option value="">Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select
+                                                id={`idProofType${index + 1}`}
+                                            //    / placeholder="ID Proof Type"
+                                                className="form-select text-white-dark"
+                                                value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
+                                                {...register('id_proof_type', { required: 'Select the Id Proof' })}
+                                                onChange={(e) => handleChange(index, 'id_proof_type', e.target.value)}
+                                            >
+                                                 <option value="">ID Proof Type</option>
+                                                <option value="Adhar Card">Adhar Card</option>
+                                                <option value="Pan Card">Pan Card</option>
+                                                <option value="Voter ID">Voter ID</option>
+                                                <option value="Driving License">Driving License</option>
+                                            </select>
+                                            {(employeeDetails[index] as Employee)?.id_proof_type === '' && errors.id_proof_type && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_type.message)}</p>
+                                        )}
+                                        </div>
+                                        <div className="flex sm:flex-row flex-col center w-full">
+                                            <div className='grid sm:grid-rows-2'>
                                         <input
                                             id={`idCardNumber${index + 1}`}
                                             type="text"
                                             placeholder="ID Card Number"
                                             className="form-textarea"
-                                            value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                            onChange={(e) => { handleChange(index, 'id_proof_no', e.target.value); handleIdCardNumberChange(index, e); }}
+                                            value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
+                                            {...register('id_proof_no', { required: 'Enter the Id No.' })}
+                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors('id_proof_no')}}
+                                            
+                                            maxLength={maxLength}
+                                            onKeyDown={(e) => {
+                                              // Prevent entering extra digits after maxLength
+                                              if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= maxLength) {
+                                                e.preventDefault();
+                                              }
+                                            }}
+                                            
                                         />
-                                        
-                                        {idCardNumberError && (
-                                            <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
+                                        <div>
+                                        {(employeeDetails[index] as Employee)?.id_proof_no === '' && errors.id_proof_no && (
+                                        <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_no.message)}</p>
                                         )}
+                                        {idCardNumberError && (
+                                            <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
+                                        )}
+                                        </div>
+                                        </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                </>
-            )}
+                            ))}
+                        </div>
+                        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                    </>
+                )}
                 </div>
 
-                {Train ? (
-        <div className="text-center text-danger">
-          <p>You do not have access to add Train Booking..</p>
-        </div>
-      ) : (
-        <>
-          {has_auth_level && (
-            <div className="flex justify-center">
-              <div>
-                <button type="submit" className="btn btn-primary mr-2">
-                  Apply For Approval And Book
-                </button>
-              </div>
-            </div>
-          )}
-          {has_auth_level2 && (
-            <div className="flex justify-center">
-              <div>
-                <button type="submit" className="btn btn-primary mr-2">
-                  Book Now
-                </button>
-              </div>
-            </div>
-          )}
-        </>
-      )}
+                {has_auth_level && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2" >
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
             </form>
         </div>
     );

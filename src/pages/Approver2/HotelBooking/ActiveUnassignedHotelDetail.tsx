@@ -19,6 +19,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    room_type_2_name: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -27,7 +28,6 @@ interface PackageData {
     hour_rate: string;
     base_rate: string;
     user_email: string;
-    room_type_2_name:string;
     
 }
 

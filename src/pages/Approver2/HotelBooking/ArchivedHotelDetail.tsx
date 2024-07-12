@@ -19,6 +19,7 @@ interface Passenger {
 }
 
 interface PackageData {
+   
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -238,6 +239,7 @@ const ArchivedHotelDetail = () => {
                 </div>
             </div>
         </div>
+    
     );
 };
 
