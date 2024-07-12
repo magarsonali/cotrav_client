@@ -73,6 +73,7 @@
         "react-simplemde-editor": "^5.2.0",
         "react-sortablejs": "^6.1.4",
         "react-text-mask": "^5.5.0",
+        "select2": "^4.1.0-rc.0",
         "sortablejs": "^1.15.0",
         "sweetalert2": "^11.6.8",
         "sweetalert2-react-content": "^5.0.7",

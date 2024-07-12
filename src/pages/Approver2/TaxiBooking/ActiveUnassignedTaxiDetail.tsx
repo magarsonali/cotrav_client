@@ -94,6 +94,7 @@ const ActiveUnassignedTaxiDetail = () => {
         return formattedDate;
     };
     // Render details using rowData...
+    
     return (
 
         <div className="panel">
@@ -221,39 +222,78 @@ const ActiveUnassignedTaxiDetail = () => {
                         </div>
                     </div>
                 </div>
-            </div>
-            </div>
-            <div className="py-4 px-6 ">
-                <div className=" w-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assign Date|Time	</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.assign_date)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Model Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Registration Number	</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_reg_no}</td>
-                                    </tr>
-                                    
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Driver Name</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.driver_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Driver Mobile	</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.driver_contact}</td>
-                                    </tr>
-                                    
-                                </tbody>
-                            </table>
+                <div className="py-4 px-6 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                            <div className="whitespace-nowrap table-bordered table-striped">
+                                <table className="table-striped">
+                                    {passengerData.map((passenger, index) => (
+                                        <React.Fragment key={index}>
+                                            <tbody>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Employee Id</td>
+                                                <td className="mb-5 mr-5">{passenger.people_cid}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Name</td>
+                                                <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Email</td>
+                                                <td className="mb-5 mr-5">{passenger.people_email}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Contact Number</td>
+                                                <td className="mb-5 mr-5">{passenger.people_contact}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                <td className="mb-5 mr-5">
+                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </React.Fragment>
+                                    ))}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div className="py-4 px-6 ">
+                    <div className=" w-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                            <div className="whitespace-nowrap table-bordered table-striped">
+                                <table className="table-striped">
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assign Date|Time	</td>
+                                            <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Model Type</td>
+                                            <td className="mb-5 mr-5">{rowData.taxi_model_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Registration Number	</td>
+                                            <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                        </tr>
+                                        
+                                        <tr>
+                                            <td className="mb-5 mr-5">Driver Name</td>
+                                            <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Driver Mobile	</td>
+                                            <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                        </tr>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

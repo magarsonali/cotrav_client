@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { API_BASE_URL } from '../../API';
+import { formatDate } from '@fullcalendar/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -68,7 +69,7 @@ const ActiveUnassignedTrainDetail = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -122,37 +123,33 @@ const ActiveUnassignedTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
 
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup City</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Drop City</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Drop City</td>
+                                            <td className="mb-5 mr-5">{rowData.to_city}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Preferred Boarding Point</td>
+                                            <td className="mb-5 mr-5">{rowData.boarding_point}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Pickup Date|Time</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.date_of_journey)}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Booking Status</td>
+                                            <td className="mb-5 mr-5">{rowData.status_company}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment Code:</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5">Booking Reason</td>
+                                            <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -230,7 +227,7 @@ const ActiveUnassignedTrainDetail = () => {
             </div>
             </div>
         </div>
-    </div>
+    
     );
 };
 

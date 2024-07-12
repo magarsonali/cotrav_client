@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import IconEdit from '../../components/Icon/IconEdit';
 import IconPencil from '../../components/Icon/IconPencil';
@@ -15,6 +15,7 @@ import IconHome from '../../components/Icon/IconHome';
 import IconLoader from '../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../pages/API';
+import IconDownload from '../../components/Icon/IconDownload';
 interface Booking {
     group_id: string;
     subgroup_id: string;
@@ -43,6 +44,7 @@ interface RowData {
     user_contact: string;
     subgroup_name: string;
     group_name: string;
+    user_id:string;
 }
 interface SubGroup {
     subgroup_name: string;
@@ -98,6 +100,7 @@ const OrderSorting = () => {
         email: '',
         user_contact: '',
         status: '',
+        user_id:'',
     });
     const [checkboxValues, setCheckboxValues] = useState({
         is_bus: false,
@@ -110,6 +113,31 @@ const OrderSorting = () => {
         is_meal: false,
         is_frro: false,
     });
+    const handleEditClick = (rowData: any) => {
+        setInputValues({
+            user_name: rowData.user_name,
+            group_id: rowData.group_id,
+            subgroup_id: rowData.subgroup_id,
+            username: rowData.username,
+            user_cid: rowData.user_cid,
+            email: rowData.email,
+            user_contact: rowData.user_contact,
+            status: rowData.status,
+            user_id: rowData.id,
+        });
+        setCheckboxValues({
+            is_bus: rowData.is_bus,
+            is_train: rowData.is_train,
+            is_flight: rowData.is_flight,
+            is_local: rowData.is_local,
+            is_outstation: rowData.is_outstation,
+            is_hotel: rowData.is_hotel,
+            is_radio: rowData.is_radio,
+            is_meal: rowData.is_meal,
+            is_frro: rowData.is_frro,
+        });
+        setModal1(true);
+    };
     const handleInputChange = (fieldName: keyof Booking, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
@@ -278,8 +306,9 @@ const OrderSorting = () => {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('group_id',inputValues.username);
+                formData.append('group_id', inputValues.username);
                 formData.append('subgroup_id', subgroupId);
+                formData.append('user_id', subgroupId);
                 formData.append('user_cid', inputValues.user_cid);
                 formData.append('username', inputValues.username);
                 formData.append('user_name', inputValues.user_name);
@@ -292,37 +321,42 @@ const OrderSorting = () => {
                 formData.append('is_hotel', checkboxValues.is_hotel.toString());
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
-                // console.log('Request Body:', formData.toString());
-                const response = await fetch(`${API_BASE_URL}/addSpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData,
+                console.log('Request Body:', formData.toString());
+
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Add this Form?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
                 });
-                const responseData = await response.json();
-                if (response.ok) {
-                    // If the API call is successful, display the success message
-                    Swal.fire({
-                        title: 'Coporate.taxivaxi.com Says ',
-                        text: 'You have successfully submitted the form!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            window.location.reload();
-                        }
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/addSpoc`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData,
                     });
-                } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+
+                    const data = await response.json();
+                    // console.log('Response:', response);
+                    // console.log('Data:', data);
+
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        console.log('Success Message:', message);
+                        setModal2(false);
+                        navigate('/Admin/Spoc', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        setModal2(false);
+                        navigate('/Admin/Spoc', { state: { message2 } });
+                    }
                 }
             }
         } catch (error) {
@@ -331,13 +365,15 @@ const OrderSorting = () => {
         }
     };
 
-    const handleEdit = async () => {
+    const handleEdit = async (event:any) => {
+        event.preventDefault(); 
         try {
             if (access_token && subgroupId && grouId) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('group_id', grouId);
                 formData.append('subgroup_id', subgroupId);
+                formData.append('user_id', inputValues.user_id);
                 formData.append('user_cid', inputValues.user_cid);
                 formData.append('user_name', inputValues.user_name);
                 formData.append('email', inputValues.email);
@@ -354,6 +390,18 @@ const OrderSorting = () => {
                 formData.append('is_meal', checkboxValues.is_meal.toString());
                 formData.append('is_frro', checkboxValues.is_frro.toString());
                 // console.log('Request Body:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are you sure you want to Updated THis Form?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/editSpoc`, {
                     method: 'POST',
                     headers: {
@@ -361,37 +409,65 @@ const OrderSorting = () => {
                     },
                     body: formData,
                 });
-                const responseData = await response.json();
-                if (response.ok) {
-                    // If the API call is successful, display the success message
-                    Swal.fire({
-                        title: 'Coporate.taxivaxi.com Says ',
-                        text: 'You have successfully submitted the form!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            window.location.reload();
-                        }
-                    });
+                const data = await response.json();
+                console.log('Response:', response);
+                console.log('Data:', data);
+
+                if (response.ok && data.success === '1') {
+                    const message = data.response.message; // Corrected access to the success message
+                    // console.log('Success Message:', message);
+                    setModal1(false);
+                    window.location.reload();
+                    navigate('/Admin/Spoc', { state: { message } });
                 } else {
-                    // Handle other response status codes if needed
-                    // For example, display an error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong!',
-                        padding: '2em',
-                        customClass: 'sweet-alerts',
-                    });
+                    const message2 = data.error;
+                    setModal1(false);
+                    window.location.reload();
+                    navigate('/Admin/Spoc', { state: { message2 } });
                 }
+            }
             }
         } catch (error) {
             console.error('Error fetching data:', error);
             setLoading(false);
         }
     };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
 
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     return (
         <div>
             <div className="mb-5">
@@ -526,9 +602,9 @@ const OrderSorting = () => {
                                                                     </label>
                                                                     <select id="ctnSelect1" className="form-select text-white-dark" required>
                                                                         <option>--Select--</option>
-                                                                        <option>Male</option>
-                                                                        <option>Female</option>
-                                                                        <option>Others</option>
+                                                                        <option value="Male">Male</option>
+                                                                        <option value="Female">Female</option>
+                                                                        <option value="Others">Others</option>
                                                                     </select>
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
@@ -536,7 +612,7 @@ const OrderSorting = () => {
                                                                         Sub Group<span>*</span>
                                                                     </label>
                                                                     <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Select</option>
+                                                                        
                                                                         {subgroup.length > 0 &&
                                                                             subgroup.map((SubGroup) => (
                                                                                 <option key={SubGroup.group_id} value={SubGroup.subgroup_name}>
@@ -570,8 +646,8 @@ const OrderSorting = () => {
                                                                         required
                                                                     >
                                                                         <option>--Select--</option>
-                                                                        <option>Activate</option>
-                                                                        <option>Deactivate</option>
+                                                                        <option value="1">Activate</option>
+                                                                        <option value="0">Deactivate</option>
                                                                     </select>
                                                                 </div>
                                                                 <div className="Row">
@@ -708,7 +784,7 @@ const OrderSorting = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-5">
+                                            <form className="space-y-3" >
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC ID
@@ -759,6 +835,79 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Birth Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="date"
+                                                        // value={inputValues.birth_date}
+                                                        // onChange={(e) => handleInputChange('birth_date', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Base Location City
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="text"
+                                                        // value={inputValues.Base_Location}
+                                                        // onChange={(e) => handleInputChange('Base_Location', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Department
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="text"
+                                                        // value={inputValues.Department}
+                                                        // onChange={(e) => handleInputChange('Department', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Designation
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="text"
+                                                        // value={inputValues.Designation}
+                                                        // onChange={(e) => handleInputChange('Designation', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Band
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="text"
+                                                        // value={inputValues.Band}
+                                                        // onChange={(e) => handleInputChange('Band', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Cost Centre Code
+                                                    </label>
+                                                    <input
+                                                        id="horizontalemail"
+                                                        type="text"
+                                                        // value={inputValues.Cost_Center}
+                                                        // onChange={(e) => handleInputChange('Cost_Center', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                              
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
                                                     </label>
                                                     <select
@@ -768,8 +917,8 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('status', e.target.value)}
                                                         required
                                                     >
-                                                        <option>Activate</option>
-                                                        <option>Deactivate</option>
+                                                        <option value="1">Activate</option>
+                                                        <option value="0">Deactivate</option>
                                                     </select>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
@@ -778,7 +927,7 @@ const OrderSorting = () => {
                                                     </label>
                                                     <div className="row">
                                                         <div className="grid grid-cols-4">
-                                                            <label className="inline-flex ">
+                                                            <label className="inline-flex">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -787,7 +936,6 @@ const OrderSorting = () => {
                                                                 />
                                                                 <span className="test2">Radio</span>
                                                             </label>
-
                                                             <label className="inline-flex">
                                                                 <input
                                                                     type="checkbox"
@@ -804,7 +952,7 @@ const OrderSorting = () => {
                                                                     checked={checkboxValues.is_outstation}
                                                                     onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
                                                                 />
-                                                                <span className="test2">Outstaion</span>
+                                                                <span className="test2">Outstation</span>
                                                             </label>
                                                             <label className="inline-flex">
                                                                 <input
@@ -865,15 +1013,15 @@ const OrderSorting = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <div className="flex justify-end items-center mt-8">
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Cancel
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
+                                                        Save changes
+                                                    </button>
+                                                </div>
                                             </form>
-                                            <div className="flex justify-end items-center mt-8">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
-                                                    cancel
-                                                </button>
-                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onSubmit={() => handleEdit()}>
-                                                    Save changes
-                                                </button>
-                                            </div>
                                         </div>
                                     </Dialog.Panel>
                                 </Transition.Child>
@@ -888,9 +1036,24 @@ const OrderSorting = () => {
                 </div>
             ) : (
                 <div className="panel mt-6">
+                    {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light">SPOC</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div>
+                                <button className="btn btn-success test2 mr-2 " >
+                                Download&nbsp;User&nbsp;List
+                                </button>
+                            </div>
                             <div>
                                 <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
                                     Add&nbsp;New&nbsp;User
@@ -917,21 +1080,24 @@ const OrderSorting = () => {
                                     title: 'Status',
                                     sortable: true,
                                     render: (rowData: RowData) => {
-                                        return rowData.status === '1' ? 'Active' : <span style={{ color: 'green' }}>Active</span>;
+                                        if (rowData.status === '1') {
+                                            return <span style={{ color: 'green' }}>Active</span>;
+                                        } else if (rowData.status === '0') {
+                                            return <span style={{ color: 'orange' }}>DeActive</span>;
+                                        }
+                                        return null; // Return null or a default value if the status is not 0 or 1
                                     },
                                 },
+
                                 {
-                                    accessor: '',
+                                    accessor: 'edit',
                                     title: 'Edit',
-                                    sortable: true,
-                                    render: (rowData: RowData) => {
-                                        return (
-                                            <div onClick={() => setModal1(true)}>
-                                                {' '}
-                                                <IconPencil />
-                                            </div>
-                                        );
-                                    },
+                                    sortable: false,
+                                    render: (rowData) => (
+                                        <div onClick={() => handleEditClick(rowData)}>
+                                            <IconPencil />
+                                        </div>
+                                    ),
                                 },
                             ]}
                             totalRecords={initialRecords.length}

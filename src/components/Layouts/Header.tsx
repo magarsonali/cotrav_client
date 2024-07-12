@@ -66,7 +66,6 @@ const Header: React.FC = () => {
     const handleLogout = () => {
         // Perform logout logic here, such as clearing session storage
         sessionStorage.removeItem('accessToken');
-        // You can also perform additional logout tasks if needed
     };
 
     const access_token = localStorage.getItem('access_token');
@@ -190,18 +189,18 @@ const Header: React.FC = () => {
                     <NavLink to="/Admin/Spoc" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
-                            <span className="px-1 test nav-color">{t('Spoc')}</span>
+                            <span className="px-1 test nav-color">{t('User')}</span>
                         </div>
                     </NavLink>
                 </li>
-                <li className="menu nav-item relative">
+                {/* <li className="menu nav-item relative">
                     <NavLink to="/Admin/Employee" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
                             <span className="px-1 test nav-color">{t('Employee')}</span>
                         </div>
                     </NavLink>
-                </li>
+                </li> */}
                 {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Empolyee" className="nav-link">
@@ -357,7 +356,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* // )} */}
+                            {/* )} */}
 
                             {/* {Train && ( */}
                                 <li className="menu nav-item relative">
@@ -378,7 +377,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* // )} */}
+                            {/* )} */}
 
                             {/* {Flight && ( */}
                                 <li className="menu nav-item relative">

@@ -75,6 +75,7 @@ const AddTaxiBookings = () => {
     const [ToCity, setToCity] = useState<string>('');
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const Flight = localStorage.getItem('is_flight') == '0';
     // const [city, setCity] = useState<string>('');
     const {
         register,
@@ -1048,7 +1049,7 @@ return (
                                     <div className="grid lg:grid-cols-6 w-full">
                                         <div>
                                         <select
-                                            id={`employee${index + 1}`}
+                                            id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.people_name || ''}
                                             {...register(`people_name`, { required: 'Select the Employee' })}
@@ -1179,11 +1180,12 @@ return (
                                         </div>
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                    </>
-                )}
+                            
+                        ))}
+                    </div>
+                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                </>
+            )}
 
                 {has_auth_level && (
                     <div className="flex justify-center">

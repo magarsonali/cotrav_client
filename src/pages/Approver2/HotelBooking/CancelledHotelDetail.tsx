@@ -79,6 +79,8 @@ const CancelledHotelDetail = () => {
             fetchData();
         }
     }, [rowData]);
+    
+    // Render details using rowData...
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -92,7 +94,6 @@ const CancelledHotelDetail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
     return (
         <div className="panel">
         <div className="flex flex-wrap justify-center ">

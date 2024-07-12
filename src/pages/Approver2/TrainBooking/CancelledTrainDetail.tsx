@@ -92,6 +92,19 @@ const CancelledTrainDetail = () => {
         return formattedDate;
     };
     // Render details using rowData...
+    const formatDateTime = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
@@ -130,20 +143,20 @@ const CancelledTrainDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5">Pickup Date|Time</td>
+                                            <td className="mb-5 mr-5">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                            <td className="mb-5 mr-5">Assessment Code:</td>
+                                            <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                            <td className="mb-5 mr-5">Booking Reason</td>
+                                            <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>

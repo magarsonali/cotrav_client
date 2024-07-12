@@ -83,6 +83,7 @@ const AddHotelBookings = () => {
     const [cities, setCities] = useState<City[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const Hotel = localStorage.getItem('is_hotel') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const {
@@ -1398,6 +1399,9 @@ const AddHotelBookings = () => {
                     <div>
                         <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
                     </div>
+                    {/* {errorMessage && (
+                        <div style={{ color: 'red', fontSize: '14px', textAlign: 'center' }}>{errorMessage}</div>
+                    )} */}
                     <br />
                     <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
                         {[...Array(numberOfEmployees)].map((_, index) => (

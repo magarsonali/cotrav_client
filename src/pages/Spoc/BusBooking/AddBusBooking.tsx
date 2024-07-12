@@ -83,6 +83,7 @@ const AddBusBookings: React.FC = ()=> {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const Bus = localStorage.getItem('is_bus') == '0';
     // console.log(group_id);
 
     const { register,handleSubmit, formState: { errors },control,clearErrors } = useForm();
@@ -657,7 +658,6 @@ const validateContactNumber = (value: any) => {
   };
     
 
-
   const formatDate = (date: Date) => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1089,10 +1089,9 @@ const selectStyles = {
                                     <div className="grid lg:grid-cols-6 w-full">
                                     {/* <Select 
                                         id={`employee${index + 1}`}
-                                        className="Select text-white-dark"
-                                        value={selectedOption}
-                                        onChange={handleSelectChange}
-                                        options={Empoptions}
+                                        className="form-select text-white-dark"
+                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                        onChange={(e) => handleEvent(index, e.target.value)}
                                         required
                                     /> */}
                                     <div>
@@ -1313,13 +1312,17 @@ const selectStyles = {
                                             )}
                                         </div> */}
                                         
+                                        {idCardNumberError && (
+                                            <div style={{color: 'red', fontSize: '9px'}}>{idCardNumberError}</div>
+                                        )}
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                    </>
-                )}
+                            
+                        ))}
+                    </div>
+                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                </>
+            )}
                 </div>
 
                 {has_auth_level && (

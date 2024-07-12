@@ -126,6 +126,10 @@ const ArchiveTaxiDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
                                             </tr>
                                             <tr>
+                                                <td className="mb-5 mr-5">Booking Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                            </tr>
+                                            <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
                                             </tr>

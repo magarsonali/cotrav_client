@@ -63,7 +63,7 @@ const ArchivedHotelDetail = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -79,6 +79,8 @@ const ArchivedHotelDetail = () => {
             fetchData();
         }
     }, [rowData]);
+    
+    // Render details using rowData...
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -92,7 +94,6 @@ const ArchivedHotelDetail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
     return (
         <div className="panel">
         <div className="flex flex-wrap justify-center ">

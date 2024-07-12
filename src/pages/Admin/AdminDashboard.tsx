@@ -35,8 +35,10 @@ const dashborad = () => {
     
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-    const [inputValues, setInputValues] = useState({
-        year: '',
+   
+    const currentYear = new Date().getFullYear();
+     const [inputValues, setInputValues] = useState({
+        year: currentYear.toString(),
         
     });
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
@@ -74,7 +76,7 @@ const dashborad = () => {
     //                 body: formData.toString(),
     //             });
 
-    //         setLoading(false); // Set loading state to false when data fetching is complete
+    //         // Set loading state to false when data fetching is complete
     //     }
     // } catch (error) {
     //         console.error('Error fetching data:', error);
@@ -425,7 +427,7 @@ const dashborad = () => {
     });
     useEffect(() => {
         fetchData2();
-    }, []);
+    }, [inputValues.year]); // Fetch data when the year change
 
     const fetchData2 = async () => {
         try {
@@ -445,7 +447,7 @@ const dashborad = () => {
                     },
                     body: formData.toString(),
                 });
-
+                setLoading(false);
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
@@ -936,6 +938,7 @@ const dashborad = () => {
                 };
 
                 setPieData10(pieData10);
+                
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -978,18 +981,18 @@ const dashborad = () => {
 
     return (
         <div>
-            {/* {loading ? ( // Display loader if loading state is true
+            {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : ( */}
+            ) : (
             <div className="panel">
                 <div className="grid grid lg:grid-cols-4">
                     <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                             <div className="flex justify-between mb-5">
                                 <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    <IconUser className=" shrink-0" />
+                                   
                                     Total Active Users
                                 </h6>
                                 <span className="text-lg">{card}</span>
@@ -1000,7 +1003,7 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                             <div className="flex justify-between mb-5">
                                 <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    <IconClock className="shrink-0" />
+                                   
                                     Total Bookings Done
                                 </h6>
                                 <span className="text-lg">{card2}</span>
@@ -1011,7 +1014,7 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                             <div className="flex justify-between mb-5">
                                 <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    <IconUser className="shrink-0" /> Upcoming Trips
+                                    Upcoming Trips
                                 </h6>
                                 <span className="text-lg">{card3}</span>
                             </div>
@@ -1021,7 +1024,7 @@ const dashborad = () => {
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                             <div className="flex justify-between mb-5">
                                 <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    <IconUser className="shrink-0" />
+                                    
                                     Bookings - Pending
                                 </h6>
                                 <span className="text-lg">{card4}</span>
@@ -1031,9 +1034,9 @@ const dashborad = () => {
                 </div>
 
                 <div>
-                    <h5 className="text-lg text-center mb-2">Booking Analytics (FY 2023-2024)</h5>
+                    <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
-                        <div className="ltr:ml-auto rtl:mr-auto ">
+                        <div className="ltr:ml-auto rtl:mr-auto w-20">
                             <select
                                 id="year"
                                 className="form-select text-white-dark"
@@ -1043,12 +1046,15 @@ const dashborad = () => {
                                 // onBlur={() => handleInputBlur('year')}
                                 required
                             >
-                                <option value="">Year</option>
-                                <option value="2024">2020</option>
-                                <option value="2021">2021</option>
-                                <option value="2022">2022</option>
-                                <option value="2023">2023</option>
-                                <option value="2024">2024</option>
+                              <option value="2024">2024</option>
+                               <option value="2023">2023</option>
+                               <option value="2022">2022</option>
+                               <option value="2021">2021</option>
+                             <option value="2020">2020</option>
+           
+           
+          
+            {/* <option value="2024">2024</option> */}
                             </select>
                         </div>
                     </div>
@@ -1058,7 +1064,7 @@ const dashborad = () => {
                 <div className="grid grid lg:grid-cols-2">
                     <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Monthwise Data Of Invoice Volume Fy(2023-2024)</h6>
+                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Monthwise Data Of Invoice Volume (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
                             {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
                             {chartData && (
                                 <ReactApexChart
@@ -1096,7 +1102,7 @@ const dashborad = () => {
                 <div className="grid grid lg:grid-cols-3">
                     <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Number of Room Nights Per Month(FY 2023-2024)</h6>
+                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
                             {/* <ReactApexChart options={chartData.options} series={chartData.series} type="bar" width="500" ></ReactApexChart> */}
                             {chartData && (
                                 <ReactApexChart
@@ -1188,7 +1194,7 @@ const dashborad = () => {
                 <div className="grid grid lg:grid-cols-2">
                     <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Number of days between booking and actual check-in/Departure Date (FY 2023-2024)</h6>
+                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
                             {/* <ReactApexChart series={columnChart2.series} options={columnChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
                             {chartData3 && (
                                 <ReactApexChart
@@ -1507,7 +1513,8 @@ const dashborad = () => {
                     </div>
                 </div>
             </div>
-            {/* )} */}
+            )}
+          
         </div>
     );
 };
