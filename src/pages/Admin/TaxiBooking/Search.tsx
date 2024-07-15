@@ -5,31 +5,35 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 
-
-
 interface RowData {
     [key: string]: string;
-   city_name: string;
-    package_name: string;
-    taxi_type: string;
-    tour_type: string;
-    kms: string;
-    booking_datetime: string;
-    status_company: string;
-    status_tv: string;
-    booking_type: string;
-}
+    reference_no: string;
+    pickup_location: string;
+    pickup_datetime: string;
 
+}
+interface Spoc {
+    id: number;
+    user_name: string;
+    subgroup_name: string;
+}
+interface InputState {
+    reference_no: string;
+    pickup_location: string;
+    pickup_datetime: string;
+    spoc_name:string;
+    date:string;
+}
 const SerchTaxi = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Rates'));
+        dispatch(setPageTitle('Search Taxi'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -40,49 +44,101 @@ const SerchTaxi = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const access_token = localStorage.getItem("access_token");
+    const access_token = localStorage.getItem('access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [inputValues, setInputValues] = useState<InputState>({
+        reference_no: '',
+        pickup_datetime: '',
+        spoc_name:'',
+        pickup_location: '',
+        date:'',
+    });
+    const handleInputChange = async (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    };
+    const location = useLocation();
+    useEffect(() => {
+        if (location.state && location.state.inputValues) {
+            setInputValues(location.state.inputValues);
+        }
+    }, [location.state]);
     useEffect(() => {
         // Fetch data from API
-        fetchData();
+        fetchspocData();
     }, []);
-
-    const fetchData = async () => {
+    // console.log(access_token);
+    const fetchspocData = async () => {
         try {
-            if(access_token){
-            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-            // const user ='Admin';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            // formData.append('user', user);
-            // Fetch data from API
-            
-            const response = await fetch(`${API_BASE_URL}/taxis/searchTaxiBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
             }
-    
-            const responseData = await response.json();
-            const data = responseData.response.Bookings;
-            // console.log(data);
-            const bookings = data;
-            
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize));
-            } else {
-                console.error('Error: Response data is not an array');
-            }
+        } catch (error) {
+            console.error('Error fetching data');
         }
-     } catch (error) {
+    };
+   
+
+    const handleSearch = async () => {
+        try {
+            if (access_token) {
+              
+                const user ='cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('booking_id',inputValues.reference_no);
+                formData.append('pickup_date',inputValues.date)
+                formData.append('spoc_id',inputValues.spoc_name);
+                formData.append('pickup_location',inputValues.pickup_location);
+             
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/taxis/searchTaxiBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                const data = responseData.response.Bookings;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -98,9 +154,7 @@ const SerchTaxi = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -122,34 +176,82 @@ const SerchTaxi = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-
-    // const handleActionClick = (rowData: RowData) => {
-    //     // Navigate to home page with data
-    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
-    // };
+    const handle = (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            [fieldName]: value,
+        }));
+    };
+   
 
     return (
         <div>
             <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5" >
-                    <h5 className="font-semibold text-xs dark:text-white-light test" >Search Taxi Bookings</h5>
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-sm dark:text-white-light test">Search Taxi Bookings</h5>
+
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
+                <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
+              
+            <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
+                <input
+                    id="horizontalCode_desc"
+                    type="text"
+                    className="form-input w-auto"
+                    placeholder="Booking ID"
+                    value={inputValues.reference_no}
+                    onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                />
+                <input
+                    id="horizontalCode_desc"
+                    type="text"
+                    className="form-input w-auto"
+                    placeholder="Pickup Location"
+                    value={inputValues.pickup_location}
+                    onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                />
+                <select
+                    id="ctnSelect1"
+                    className="form-select text-white-dark w-full"
+                    value={inputValues.spoc_name}
+                    onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                    required
+                >
+                    <option value="">Select</option>
+                    {spoc.length > 0 &&
+                        spoc.map((Spoc) => (
+                            <option key={Spoc.id} value={Spoc.id}>
+                                {Spoc.user_name}
+                            </option>
+                        ))}
+                </select>
+                <input
+                    id="horizontalCode_desc"
+                    type="date"
+                    className="form-input w-auto"
+                    value={inputValues.date}
+                    onChange={(e) => handleInputChange('date', e.target.value)}
+                />
+                <button className="btn btn-success" onClick={handleSearch}>Search</button>
+            </div>
+        
+                </div>
+
                 <div className="datatables">
-                    <DataTable 
+                    <DataTable
                         highlightOnHover
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
@@ -160,8 +262,8 @@ const SerchTaxi = () => {
                             { accessor: 'spoc_name', title: 'Spoc Name', sortable: true },
                             { accessor: 'pickup_location', title: 'pickup Location', sortable: true },
                             { accessor: 'drop_location', title: 'Drop Location', sortable: true },
-                            { accessor: 'booking_date', title: 'Booking Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date) },
-                            { accessor: 'pickup_datetime', title: 'Pickup Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime)},
+                            { accessor: 'booking_date', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
+                            { accessor: 'pickup_datetime', title: 'Pickup Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                             { accessor: 'hour_rate', title: 'Client Approval Status', sortable: true },
                             { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true },
                             { accessor: 'base_rate', title: ' Taxi/Driver Details', sortable: true },
@@ -180,9 +282,7 @@ const SerchTaxi = () => {
                                     );
                                 },
                             },
-                            
                         ]}
-                        
                         totalRecords={initialRecords.length}
                         recordsPerPage={pageSize}
                         page={page}
@@ -193,7 +293,6 @@ const SerchTaxi = () => {
                         onSortStatusChange={setSortStatus}
                         minHeight={200}
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        
                     />
                 </div>
             </div>

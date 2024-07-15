@@ -144,7 +144,10 @@ const ActiveCancelledBusDetails = () => {
                                             <td className="mb-5 mr-5">Approval Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-
+                                        <tr>
+                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                            </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup City</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>

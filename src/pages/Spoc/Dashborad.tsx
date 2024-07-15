@@ -10,6 +10,7 @@ import IconUser from '../../components/Icon/IconUser';
 import { bottom } from '@popperjs/core';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import IconClock from '../../components/Icon/IconClock';
 
 interface ChartData {
     series: number[];

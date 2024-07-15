@@ -10,6 +10,8 @@ import IconDownload from '../../components/Icon/IconDownload';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import { CSVLink } from 'react-csv';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 
 interface RowData {
     [key: string]: string;
@@ -44,36 +46,7 @@ const Rate = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const [download , setDownload] =useState([]);
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
 
-            if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                
-
-                const response = await fetch(`${API_BASE_URL}/getAllRates`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -102,6 +75,7 @@ const Rate = () => {
                 }
 
                 const responseData = await response.json();
+                setLoading(false);
                 const data = responseData.response.Rates;
                 // console.log(data);
                 const bookings = data;
@@ -167,7 +141,54 @@ const Rate = () => {
     //     // Navigate to home page with data
     //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
     // };
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                const user = 'Admin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
 
+                const response = await fetch(`${API_BASE_URL}/getAllRates`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+          const responseData = await response.json();
+        //  console.log(responseData);
+          return responseData.response.Rates; // Return the AssCodes array
+        }
+     } catch (error) {
+          console.error('Error fetching data', error);
+          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+      };
+    
+      const handleDownloadClick = async () => {
+        try {
+          const data = await fetchDownloadData();
+        //   console.log('Fetched data:', data);
+          if (data && Array.isArray(data)) {
+            downloadExcel(data);
+          } else {
+            // console.error('No data to download');
+          }
+        } catch (error) {
+          console.error('Error downloading data:', error);
+        }
+      };
+    
+      const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'Rates.xlsx');
+      };
     return (
         <div>
             {loading ? ( // Display loader if loading state is true
@@ -181,7 +202,11 @@ const Rate = () => {
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
                                 <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">
-                                <CSVLink data={download} filename="TaxiBookingReport" className='btn btn-success'><IconDownload/>&nbsp;&nbsp;Download Rates</CSVLink>
+                                
+                        <button className="btn btn-success test2" onClick={handleDownloadClick}>
+                                  Download&nbsp;Rates
+                                </button>
+                           
                                     <button className="btn btn-success">Fare T&C</button>
                                     <button className="btn btn-success">Signed Fare Docs</button>
                                 </div>

@@ -5,23 +5,27 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
-
-
-
 interface RowData {
     [key: string]: string;
-   city_name: string;
-    package_name: string;
-    taxi_type: string;
-    tour_type: string;
-    kms: string;
-    booking_datetime: string;
-    status_company: string;
-    status_tv: string;
-    booking_type: string;
+    reference_no: string;
+    pickup_location: string;
+    pickup_datetime: string;
+
+}
+interface Spoc {
+    id: number;
+    user_name: string;
+    subgroup_name: string;
+}
+interface InputState {
+    reference_no: string;
+    pickup_location: string;
+    pickup_datetime: string;
+    spoc_name:string;
+    date:string;
 }
 
 const SearchTrain = () => {
@@ -42,57 +46,98 @@ const SearchTrain = () => {
     const [search, setSearch] = useState('');
     const access_token = localStorage.getItem("access_token");
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [inputValues, setInputValues] = useState<InputState>({
+        reference_no: '',
+        pickup_datetime: '',
+        spoc_name:'',
+        pickup_location: '',
+        date:'',
+    });
+    const handleInputChange = async (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    };
+    const location = useLocation();
+    useEffect(() => {
+        if (location.state && location.state.inputValues) {
+            setInputValues(location.state.inputValues);
+        }
+    }, [location.state]);
     useEffect(() => {
         // Fetch data from API
-        fetchData();
+        fetchspocData();
     }, []);
-
-    const fetchData = async () => {
+    // console.log(access_token);
+    const fetchspocData = async () => {
         try {
-            if(access_token){
-            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-            const user ='Cadmin';
-            const booking_id='TVTEST83271';
-            const pickup_date ='27/06/2022';
-            const pickup_location='Baner,Pune Maharastra';
-            const city_id ='103';
-            const spoc_id='76';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('user', user);
-            formData.append('booking_id', booking_id);
-            formData.append('pickup_date', pickup_date);
-            formData.append('pickup_location', pickup_location);
-            formData.append('city_id', city_id);
-            formData.append('spoc_id', spoc_id);
-            // Fetch data from API
-            
-            const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
             }
-    
-            const responseData = await response.json();
-            const data = responseData.response.Bookings;
-            // console.log(data);
-            const bookings = data;
-            
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize));
-            } else {
-                console.error('Error: Response data is not an array');
-            }
+        } catch (error) {
+            console.error('Error fetching data');
         }
-     } catch (error) {
+    };
+   
+   
+    const handleSearch = async () => {
+        try {
+            if (access_token) {
+              
+                const user ='cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('booking_id',inputValues.reference_no);
+                formData.append('pickup_date',inputValues.date)
+                formData.append('spoc_id',inputValues.spoc_name);
+                formData.append('pickup_location',inputValues.pickup_location);
+             
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                const data = responseData.response.Bookings;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -157,6 +202,50 @@ const SearchTrain = () => {
                         
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
+                    <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
+              
+              <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
+                  <input
+                      id="horizontalCode_desc"
+                      type="text"
+                      className="form-input w-auto"
+                      placeholder="Booking ID"
+                      value={inputValues.reference_no}
+                      onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                  />
+                  <input
+                      id="horizontalCode_desc"
+                      type="text"
+                      className="form-input w-auto"
+                      placeholder="Pickup Location"
+                      value={inputValues.pickup_location}
+                      onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                  />
+                  <select
+                      id="ctnSelect1"
+                      className="form-select text-white-dark w-full"
+                      value={inputValues.spoc_name}
+                      onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                      required
+                  >
+                      <option value="">Select</option>
+                      {spoc.length > 0 &&
+                          spoc.map((Spoc) => (
+                              <option key={Spoc.id} value={Spoc.id}>
+                                  {Spoc.user_name}
+                              </option>
+                          ))}
+                  </select>
+                  <input
+                      id="horizontalCode_desc"
+                      type="date"
+                      className="form-input w-auto"
+                      value={inputValues.date}
+                      onChange={(e) => handleInputChange('date', e.target.value)}
+                  />
+                  <button className="btn btn-success" onClick={handleSearch}>Search</button>
+              </div>
+          
                 </div>
                 <div className="datatables">
                     <DataTable 
@@ -203,6 +292,7 @@ const SearchTrain = () => {
                     />
                 </div>
             </div>
+        </div>
         </div>
     );
 };

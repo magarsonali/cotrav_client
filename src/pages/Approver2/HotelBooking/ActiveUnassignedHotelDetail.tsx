@@ -96,36 +96,36 @@ const ActiveUnassignedHotelDetail = () => {
     };
     return (
         <div className="panel">
-            <div className="flex flex-wrap justify-center ">
-                <div className='grid lg:grid-cols-3'>
-            <div className="py-4 px-6 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                            <div className="whitespace-nowrap table-bordered table-striped">
-                                <table className="table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking ID</td>
-                                            <td className="mb-5 mr-5">{rowData.reference_no}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Room Type Requested</td>
-                                            <td className="mb-5 mr-5">{rowData.room_type_name}<br/>{rowData.room_type_2_name}</td>
-                                            
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Location</td>
-                                            <td className="mb-5 mr-5">{rowData.city}</td>
-                                        </tr>
+        <div className="flex flex-wrap justify-center ">
+        <div className='grid lg:grid-cols-3'>
+        <div className="py-4 px-6 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                        <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                            {Data &&(
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Location</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
+                                    </tr>
 
                                     
                                     <tr>
@@ -153,11 +153,11 @@ const ActiveUnassignedHotelDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                        <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                     </tr>
                                 </tbody>
-                            
+                            )}
                             </table>
                         
                         </div>

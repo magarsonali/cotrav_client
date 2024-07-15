@@ -176,6 +176,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .horizontal-menu ul.sub-menu button.active {
         @apply bg-gray-100 text-primary dark:bg-primary/10;
     }
+    
 
     .horizontal-menu > li.nav-item:hover > ul.sub-menu,
     .horizontal-menu > li.nav-item > ul.sub-menu > li:hover > ul {

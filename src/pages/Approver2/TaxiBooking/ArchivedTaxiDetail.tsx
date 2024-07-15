@@ -118,6 +118,12 @@ const ArchivedTaxiDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
                                     </tr>
+                                    {Data && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Package</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
+                                    </tr>
+                                    )}
                                     
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
@@ -149,7 +155,7 @@ const ArchivedTaxiDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                        <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                     </tr>
                                 </tbody>

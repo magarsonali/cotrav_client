@@ -178,7 +178,7 @@ const Detail = () => {
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">
-                                                {formatDateTime(rowData.time_range)}
+                                            {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.requested_from_time)}
                                             </td>
                                         </tr>
                                         <tr>

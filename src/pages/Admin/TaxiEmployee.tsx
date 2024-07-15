@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
 import IconPencil from '../../components/Icon/IconPencil';
 import { Dialog, Transition } from '@headlessui/react';
@@ -15,16 +15,58 @@ import Swal from 'sweetalert2';
 import IconLoader from '../../components/Icon/IconLoader';
 import IconMenuMore from '../../components/Icon/Menu/IconMenuMore';
 import IconPlus from '../../components/Icon/IconPlus';
-
+import { API_BASE_URL } from '../API';
+import IconEye from '../../components/Icon/IconEye';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 
 interface RowData {
     [key: string]: string;
-    group_name: string;
-    zone_name: string;
-    group_auth_cid: string;
-    group_auth_name: string;
-    group_auth_email: string;
-    group_auth_contact: string;
+    id: string;
+    people_name: string;
+    people_email: string;
+    people_cid: string;
+    people_contact: string;
+    gender: string;
+    date_of_birth: string;
+    aadhar_card_number: string;
+    is_active: string;
+    spoc_name: string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
+    tagging_start_date: string;
+    tagging_end_date: string;
+}
+interface InputState {
+    people_name: string;
+    people_email: string;
+    people_cid: string;
+    people_contact: string;
+    gender: string;
+    date_of_birth: string;
+    aadhar_card_number: string;
+    is_active: string;
+    spoc_name: string;
+    Location: string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
+    id: string;
+    tagging_start_date: string;
+    tagging_end_date: string;
+}
+interface City {
+    id: number;
+    name: string;
+    place_id: string;
+}
+interface Spoc {
+    id: number;
+    people_name: string;
+    subgroup_name: string;
 }
 
 const TaxiEmployee = () => {
@@ -32,57 +74,99 @@ const TaxiEmployee = () => {
     // const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Group'));
+        dispatch(setPageTitle('Taxi Employee'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
-    const [modal1,setModal1]=useState(false);
-    const [modal2,setModal2]=useState(false);
+    const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
-    const [data,setData]=useState({});
-    const[group_name,setGroupName]=useState('');
-    const[auth_name,setAuthName]=useState('');
-    const[auth_cid , setAuthId]=useState('');
-    const[auth_contact, setAuthNo]=useState('');
-    const[auth_email, setEmail]=useState('');
-    const[auth_password,setAuthPass]=useState('');
+
     // const [tourType, setTourType] = useState([]);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const [message, setMessage] = useState('');
+    const [cities, setCities] = useState<City[]>([]);
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
     const [activeTab, setActiveTab] = useState<any>(1);
-    const [activeTab1, setActiveTab1] = useState<any>(1);
     const [activeTab2, setActiveTab2] = useState<any>(1);
-    const [activeTab3, setActiveTab3] = useState<any>(1);
-    const access_token = localStorage.getItem("access_token");
+    const access_token = localStorage.getItem('access_token');
+    const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
+    const [inputValues, setInputValues] = useState<InputState>({
+        people_name: '',
+        people_email: '',
+        people_cid: '',
+        people_contact: '',
+        gender: '',
+        date_of_birth: '',
+        aadhar_card_number: '',
+        is_active: '',
+        spoc_name: '',
+        Location: '',
+        Age: '',
+        band: '',
+        department: '',
+        designation: '',
+        id: '',
+        tagging_start_date: '',
+        tagging_end_date: '',
+    });
+    const handle = (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            [fieldName]: value,
+        }));
+    };
 
+    useEffect(() => {
+        // Fetch data from API
+        fetchCities();
+    }, []);
+    const fetchCities = async () => {
+        try {
+            const access_token = '9492f96938d297bdd4fc15223e8fa26b';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+            const data = await response.json();
+            const data2 = data.response.Cities;
+            // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
+            //     key: city.id,
+            //     value:city.name,
+            //     label:city.name,
+            // }));
+            // setcityOptions(formatted);
+            // console.log(data2);
+            setCities(data2); // Set the fetched cities to state
+        } catch (error) {
+            console.error('Error fetching cities:', error);
+        }
+    };
+    useEffect(() => {
+        // Fetch data from API
+        fetchspocData();
+    }, []);
+    // console.log(access_token);
+    const fetchspocData = async () => {
+        try {
             if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-            const year = '2023';
-            const month = '5';
-            const from_date = '01/05/2023';
-            const to_date = '30/05/2023';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('month', month);
-                formData.append('year', year);
-                formData.append('from_date', from_date);
-                formData.append('to_date', to_date);
-            
-                const response = await fetch('https://corporate.taxivaxi.com/api/getAllGroups', {
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -90,114 +174,189 @@ const TaxiEmployee = () => {
                     body: formData.toString(),
                 });
 
-            setLoading(false); // Set loading state to false when data fetching is complete
-        }
-    } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
+            }
+        } catch (error) {
+            console.error('Error fetching data');
         }
     };
-    
     useEffect(() => {
         // Fetch data from API
         fetchData();
     }, []);
-    useEffect(() => {
-        // Fetch data from API
-        handleSumbit();
-    }, []);
-    const MySwal = withReactContent(Swal);
-    let notificationShown = false; 
-    
-    const handleSumbit = async() =>{
-        try{
+
+    const handleSubmit = async () => {
+        try {
             if (access_token) {
-            // const access_token ='33ebf68a8b294b1f2b63c4e0e3bcd03a';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // formData.append('user_id', inputValues.id);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('user_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                formData.append('tagging_start_date', inputValues.tagging_start_date);
+                formData.append('tagging_end_date', inputValues.tagging_end_date);
+                // formData.append('is_active',inputValues.is_active);
+                // formData.append('designation',inputValues.designation);
+                // formData.append('department',inputValues.department);
+                // formData.append('band',inputValues.band);
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/addTcsTaxiPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                // console.log('Response:', response);
+                // console.log('Data:', data);
 
-            const formData = new URLSearchParams();
-            formData.append('access_token',access_token);
-            formData.append('group_name',group_name);
-            formData.append('auth_name',auth_name);
-            formData.append('auth_cid',auth_cid);
-            formData.append('auth_contact',auth_contact);
-            formData.append('auth_email',auth_email);
-            formData.append('auth_password',auth_password);
-
-
-
-            const response = await fetch('https://demo.taxivaxi.com/reactapi/addGroup',{
-                method:'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-            const responseData = await response.json();
-            // const data = responseData.response.Groups;
-            // console.log(responseData);
-            // if (responseData["success"]==1) {
-            //     coloredToast(responseData["response"]["message"], ('success'));
-            // } else if(responseData["success"]==0) {
-            //     coloredToast(responseData["error"], ('danger'));
-            // }
-            // showNotification();
-        }
-    }catch (error) {
+                if (response.ok && data.success === '1') {
+                    const message = data.response.message; // Corrected access to the success message
+                    console.log('Success Message:', message);
+                    setModal2(false);
+                    // window.location.reload();
+                    navigate('/Admin/TaxiEmployee', { state: { message } });
+                } else {
+                    const message2 = data.error;
+                    console.log('Error Message:', message2);
+                    setModal2(false);
+                    // window.location.reload();
+                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                }
+                console.log(data);
+            }
+        } catch (error) {
             console.error('Error fetching data');
         }
+    };
+    const handleEditClick = (rowData: any) => {
+        setInputValues({
+            people_name: rowData.people_name,
+            people_cid: rowData.people_cid,
+            people_contact: rowData.people_contact,
+            people_email: rowData.people_email,
+            date_of_birth: rowData.date_of_birth,
+            gender: rowData.gender,
+            aadhar_card_number: rowData.aadhar_card_number,
+            is_active: rowData.is_active,
+            spoc_name: rowData.spoc_name,
+            Location: '',
+            Age: rowData.Age,
+            band: rowData.band,
+            department: rowData.department,
+            designation: rowData.designation,
+            id: rowData.id,
+            tagging_start_date: rowData.tagging_start_date,
+            tagging_end_date: rowData.tagging_end_date,
+        });
+        setModal1(true);
+    };
+    const handleInputChange = async (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    };
+    const handleEditTaxiEmployee = async (e: any) => {
+        e.preventDefault();
 
-    }
-    // const coloredToast = (title:string ,color: any) => {
-    //     const toast = Swal.mixin({
-    //         toast: true,
-    //         position: isRtl ? 'top-start' : 'top-end',
-    //         showConfirmButton: false,
-    //         timer: 3000,
-    //         showCloseButton: true,
-    //         customClass: {
-    //             popup: `color-${color}`,
-    //         },
-    //     });
-    
-    //     toast.fire({
-    //         title: title,
-    //     });
-    // }
+        try {
+             if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // formData.append('user_id', inputValues.id);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('spoc_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                formData.append('tagging_start_date', inputValues.tagging_start_date);
+                formData.append('tagging_end_date', inputValues.tagging_end_date);
+                formData.append('is_active',inputValues.is_active);
+                // formData.append('designation',inputValues.designation);
+                // formData.append('department',inputValues.department);
+                // formData.append('band',inputValues.band);
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/editTcsTaxiPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                // console.log('Response:', response);
+                // console.log('Data:', data);
+
+                if (response.ok && data.success === '1') {
+                    const message = data.response.message; // Corrected access to the success message
+                    console.log('Success Message:', message);
+                    setModal1(false);
+                    // window.location.reload();
+                    navigate('/Admin/TaxiEmployee', { state: { message } });
+                } else {
+                    const message2 = data.error;
+                    console.log('Error Message:', message2);
+                    setModal1(false);
+                    // window.location.reload();
+                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                }
+                
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
     const fetchData = async () => {
         try {
             if (access_token) {
+                const user = 'cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
 
-            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-         
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            // Fetch data from API
-            
-            const response = await fetch('https://corporate.taxivaxi.com/api/getAllGroups', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+                const response = await fetch(`${API_BASE_URL}/getAllTcsTaxiEmployees`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                setLoading(false);
+                const data = responseData.response.People;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
             }
-    
-            const responseData = await response.json();
-            const data = responseData.response.Groups;
-            console.log(data);
-            const bookings = data;
-            
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize));
-            } else{
-                console.error('Error: Response data is not an array');
-            }
-        }
-     } catch (error) {
+        } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -213,9 +372,7 @@ const TaxiEmployee = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase()))
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -237,163 +394,363 @@ const TaxiEmployee = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
 
-    // const handleActionClick = (rowData: RowData) => {
-    //     // Navigate to home page with data
-    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
-    // };
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                const user = 'cadmin';
+                const Download = '1';
 
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('is_download', Download);
+
+                const response = await fetch(`${API_BASE_URL}/getAllTcsTaxiEmployees`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // const data = responseData.response.People;
+                //   console.log(responseData);
+                return responseData.response.People; // Return the AssCodes array
+            }
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+    };
+    const handleDownloadClick = async () => {
+        try {
+            const data = await fetchDownloadData();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'Employee.xlsx');
+    };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     return (
         <div>
             <div className="mb-5">
-                           
-                            <Transition appear show={modal1} as={Fragment}>
-                                <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
-                                    <Transition.Child
-                                        as={Fragment}
-                                        enter="ease-out duration-300"
-                                        enterFrom="opacity-0"
-                                        enterTo="opacity-100"
-                                        leave="ease-in duration-200"
-                                        leaveFrom="opacity-100"
-                                        leaveTo="opacity-0"
-                                    >
-                                        <div className="fixed inset-0" />
-                                    </Transition.Child>
-                                    <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                        <div className="flex min-h-screen items-start justify-center px-4">
-                                            <Transition.Child
-                                                as={Fragment}
-                                                enter="ease-out duration-300"
-                                                enterFrom="opacity-0 scale-95"
-                                                enterTo="opacity-100 scale-100"
-                                                leave="ease-in duration-200"
-                                                leaveFrom="opacity-100 scale-100"
-                                                leaveTo="opacity-0 scale-95"
-                                            >
-                                                <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                                    <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                        <div className="text-lg font-bold">Tagging Employee</div>
-                                                        <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
-                                                            <IconX />
-                                                        </button>
-                                                    </div>
-                                                    <div className="p-5">
-                                                    <form className="space-y-3">
-                                                               
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                     Employee ID<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalName" type="text" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                         Name<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalEmail" type="text" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                         Email<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalUserName" type="email" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                         Contact Number<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalEmail" type="text" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Select SPOC<span>*</span>
-                                                                    </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Select</option>
-                                                                        <option></option>
-                                                                        <option></option>
-                                                                    </select>
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                         Tagging Start Date<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalEmail" type="date" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                         Tagging End Date<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalEmail" type="text" placeholder=" " className="form-input" />
-                                                                </div>
-                                                                <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Is Active<span>*</span>
-                                                                    </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Yes</option>
-                                                                        <option>No</option>
-                                                                       
-                                                                    </select>
-                                                                </div>
-                                                                
-                                                            </form>
-                                                        <div className="mt-8 flex items-center  justify-end">
-                                                            <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
-                                                                Close
-                                                            </button>
-                                                            <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={() => setModal1(false)}>
-                                                                Save
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </Dialog.Panel>
-                                            </Transition.Child>
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Edit Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
                                         </div>
-                                    </div>
-                                </Dialog>
-                            </Transition>
+                                        <div className="p-5">
+                                            <form className="space-y-3">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee ID
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="text"
+                                                        value={inputValues.people_cid}
+                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Name
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_name}
+                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Email
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalid"
+                                                        type="email"
+                                                        className="form-input"
+                                                        value={inputValues.people_email}
+                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Contact Number
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_contact}
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Base Location City
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        onChange={(e) => handle('Location', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.Location}
+                                                        required
+                                                    >
+                                                        <option value="">Select Base Location City</option>
+                                                        {cities.length > 0 &&
+                                                            cities.map((city) => (
+                                                                <option key={city.id} value={city.id}>
+                                                                    {city.name}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Date Of Birth
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Gender
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">Select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Adhar Card Number
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.aadhar_card_number}
+                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        onChange={(e) => handle('spoc_name', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.spoc_name}
+                                                        required
+                                                    >
+                                                        <option value="">Select </option>
+                                                        {spoc.length > 0 &&
+                                                            spoc.map((Spoc) => (
+                                                                <option key={Spoc.id} value={Spoc.id}>
+                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Is Active
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={inputValues.is_active}
+                                                        onChange={(e) => handleInputChange('is_active', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="1">Yes</option>
+                                                        <option value="0">No</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Tagging Start Date<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalEmail"
+                                                        type="date"
+                                                       
+                                                        className="form-input"
+                                                        value={inputValues.tagging_start_date}
+                                                        onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Tagging End Date<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalEmail"
+                                                        type="date"
+                                                        
+                                                        className="form-input"
+                                                        value={inputValues.tagging_end_date}
+                                                        onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
+                                                    />
+                                                </div>
+                                            </form>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
+                                                    close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"onClick={handleEditTaxiEmployee} >
+                                                    Add Code
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
                         </div>
-                        <div className="mb-5">
-                           
-                            <Transition appear show={modal2} as={Fragment}>
-                                <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
-                                    <Transition.Child
-                                        as={Fragment}
-                                        enter="ease-out duration-300"
-                                        enterFrom="opacity-0"
-                                        enterTo="opacity-100"
-                                        leave="ease-in duration-200"
-                                        leaveFrom="opacity-100"
-                                        leaveTo="opacity-0"
-                                    >
-                                        <div className="fixed inset-0" />
-                                    </Transition.Child>
-                                    <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                        <div className="flex min-h-screen items-start justify-center px-4">
-                                            <Transition.Child
-                                                as={Fragment}
-                                                enter="ease-out duration-300"
-                                                enterFrom="opacity-0 scale-95"
-                                                enterTo="opacity-100 scale-100"
-                                                leave="ease-in duration-200"
-                                                leaveFrom="opacity-100 scale-100"
-                                                leaveTo="opacity-0 scale-95"
-                                            >
-                                                 <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
-                                            <div className="text-lg font-bold">Add Employee</div>
+                                            <div className="text-sm ">Add New Employee</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
@@ -422,46 +779,90 @@ const TaxiEmployee = () => {
                                                         <div className="p-5">
                                                             <form className="space-y-3">
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Empolyee Name<span>*</span>
+                                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee ID
                                                                     </label>
-                                                                    <input id="horizontalEmail" type="text" placeholder="Employee Name" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalAssessmentCode"
+                                                                        type="text"
+                                                                        placeholder="Employee ID"
+                                                                        value={inputValues.people_cid}
+                                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                                        className="form-input"
+                                                                    />
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Employee ID<span>*</span>
+                                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee Name
                                                                     </label>
-                                                                    <input id="horizontalName" type="text" placeholder="Employee ID" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalCode_desc"
+                                                                        type="text"
+                                                                        placeholder="Employee Name"
+                                                                        className="form-input"
+                                                                        value={inputValues.people_name}
+                                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                                    />
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                      Employee  Email<span>*</span>
+                                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee Email
                                                                     </label>
-                                                                    <input id="horizontalEmail" type="email" placeholder="Employee Email" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalvalid"
+                                                                        type="email"
+                                                                        placeholder="Employee Email"
+                                                                        className="form-input"
+                                                                        value={inputValues.people_email}
+                                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                                    />
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Employee Mobile<span>*</span>
+                                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Employee Mobile
                                                                     </label>
-                                                                    <input id="horizontalUserName" type="text" placeholder="Employee Mobile Number" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalvalidtill"
+                                                                        type="text"
+                                                                        placeholder=" Employee Mobile"
+                                                                        className="form-input"
+                                                                        value={inputValues.people_contact}
+                                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                                    />
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Select SPOC<span>*</span>
+                                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Select Base Location City
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Select</option>
-                                                                        <option></option>
-                                                                        <option></option>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        onChange={(e) => handle('Location', e.target.value)}
+                                                                        // onBlur={() => handleInputBlur('Location')}
+                                                                        // onChange={(e)=> handle}
+                                                                        value={inputValues.Location}
+                                                                        required
+                                                                    >
+                                                                        <option value="">Select Base Location City</option>
+                                                                        {cities.length > 0 &&
+                                                                            cities.map((city) => (
+                                                                                <option key={city.id} value={city.id}>
+                                                                                    {city.name}
+                                                                                </option>
+                                                                            ))}
                                                                     </select>
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Select Base Location City<span>*</span>
+                                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Date Of Birth
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Select Base Location City </option>
-                                                                    </select>
+                                                                    <input
+                                                                        id="horizontalvalidtill"
+                                                                        type="date"
+                                                                        className="form-input"
+                                                                        value={inputValues.date_of_birth}
+                                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                                    />
                                                                 </div>
                                                             </form>
                                                         </div>
@@ -469,115 +870,234 @@ const TaxiEmployee = () => {
                                                     {activeTab === 2 && (
                                                         <div className="p-5">
                                                             <form className="space-y-3">
-                                                            
-                                                            <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Date Of Birth<span>*</span>
-                                                                    </label>
-                                                                    <input id="horizontalContact text-semibold" type="date" placeholder="" className="form-input" />
-                                                                </div>
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Gender<span>*</span>
+                                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Gender
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                        <option>Male</option>
-                                                                        <option>Female</option>
-                                                                        <option>Others</option>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.gender}
+                                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                                        required
+                                                                    >
+                                                                        <option value="">Select</option>
+                                                                        <option value="Male">Male</option>
+                                                                        <option value="Female">Female</option>
+                                                                        <option value="Others">Others</option>
                                                                     </select>
                                                                 </div>
+
                                                                 <div className="flex sm:flex-row flex-col center">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        AadharCard Number<span>*</span>
+                                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Select Spoc
                                                                     </label>
-                                                                    <input id="horizontalName" type="text" placeholder="AadharCard Number" className="form-input" />
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        onChange={(e) => handle('spoc_name', e.target.value)}
+                                                                        // onBlur={() => handleInputBlur('Location')}
+                                                                        // onChange={(e)=> handle}
+                                                                        value={inputValues.spoc_name}
+                                                                        required
+                                                                    >
+                                                                        <option value="">Select </option>
+                                                                        {spoc.length > 0 &&
+                                                                            spoc.map((Spoc) => (
+                                                                                <option key={Spoc.id} value={Spoc.id}>
+                                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                                                </option>
+                                                                            ))}
+                                                                    </select>
                                                                 </div>
+
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging Start Date<span>*</span>
                                                                     </label>
-                                                                    <input id="horizontalContact text-semibold" type="date" placeholder="" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalEmail"
+                                                                        type="date"
+                                                                        placeholder=" "
+                                                                        className="form-input"
+                                                                        value={inputValues.tagging_start_date}
+                                                                        onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
+                                                                    />
                                                                 </div>
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging End Date<span>*</span>
                                                                     </label>
-                                                                    <input id="horizontalContact text-semibold" type="date" placeholder="" className="form-input" />
+                                                                    <input
+                                                                        id="horizontalEmail"
+                                                                        type="date"
+                                                                        placeholder=" "
+                                                                        className="form-input"
+                                                                        value={inputValues.tagging_end_date}
+                                                                        onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
+                                                                    />
                                                                 </div>
-                                                                
-                                                                
+                                                                <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Adhar Card Number
+                                                                    </label>
+                                                                    <input
+                                                                        id="horizontalvalidtill"
+                                                                        type="text"
+                                                                        className="form-input"
+                                                                        placeholder="Adhar Card Number"
+                                                                        value={inputValues.aadhar_card_number}
+                                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                                    />
+                                                                </div>
+                                                                {/* <div className="flex sm:flex-row flex-col center">
+                                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                        Is Active
+                                                                    </label>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.is_active}
+                                                                        onChange={(e) => handleInputChange('is_active', e.target.value)}
+                                                                        required
+                                                                    >
+                                                                        <option value="1">Yes</option>
+                                                                        <option value="0">No</option>
+                                                                    </select>
+                                                                </div> */}
                                                             </form>
                                                         </div>
                                                     )}
                                                 </div>
                                                 <div className="flex justify-between">
-                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(activeTab === 3 ? 2 : 1)}>
+                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
                                                         Back
                                                     </button>
-                                                    <button type="button" className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2" onClick={() => setActiveTab(activeTab === 1 ? 2 : 3)}>
-                                                        {activeTab === 2 ? 'Finish' : 'Next'}
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2"
+                                                        onClick={() => {
+                                                            if (activeTab === 2) {
+                                                                handleSubmit();
+                                                            } else {
+                                                                setActiveTab(2);
+                                                            }
+                                                        }}
+                                                    >
+                                                        {activeTab === 1 ? 'Next' : 'Finish'}
                                                     </button>
                                                 </div>
                                             </div>
                                         </div>
                                     </Dialog.Panel>
-                                            </Transition.Child>
-                                        </div>
-                                    </div>
-                                </Dialog>
-                            </Transition>
+                                </Transition.Child>
+                            </div>
                         </div>
-                        {loading ? ( // Display loader if loading state is true
+                    </Dialog>
+                </Transition>
+            </div>
+            {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-            <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <h5 className="font-semibold text-sm dark:text-white-light">Taxi Employees</h5>
-                    <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        <div>
-                            <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
-                                {/* Add&nbsp;New&nbsp;Group */}Add&nbsp;Employee
-                            </button>
+                <div className="panel mt-6">
+                    {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
                         </div>
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light">Taxi Employees</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div>
+                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                                    Download&nbsp;Employee&nbsp;List
+                                </button>
+                            </div>
+                            <div>
+                                <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
+                                    {/* Add&nbsp;New&nbsp;Group */}Add&nbsp;Employee
+                                </button>
+                            </div>
+                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                { accessor: 'people_name', title: 'Employee Name', sortable: true },
+                                { accessor: 'people_cid', title: 'Employee ID', sortable: true },
+                                { accessor: 'people_email', title: 'Employee Email', sortable: true },
+                                { accessor: 'people_contact', title: 'Employee Mobile', sortable: true },
+                                { accessor: 'age', title: 'Age', sortable: true },
+                                { accessor: 'group_name', title: 'Group Name', sortable: true },
+                                { accessor: 'subgroup_name', title: 'Region', sortable: true },
+                                { accessor: 'spoc_name', title: 'SPOC Name', sortable: true },
+                                { accessor: 'tagging_start_date', title: 'Start Date', sortable: true },
+                                { accessor: 'tagging_end_date', title: 'End Date', sortable: true },
+                                {
+                                    accessor: 'is_active',
+                                    title: 'Status',
+                                    sortable: true,
+                                    render: (rowData: RowData) => {
+                                        if (rowData.is_active === '1') {
+                                            return <span style={{ color: 'green' }}>Active</span>;
+                                        } else if (rowData.is_active === '0') {
+                                            return <span style={{ color: 'red' }}>InActive</span>;
+                                        }
+                                        return null;
+                                    },
+                                },
+                                {
+                                    accessor: '',
+                                    title: 'Service Dates',
+                                    sortable: true,
+                                    render: (rowData: RowData) => {
+                                        return (
+                                            <div className="flex">
+                                                {/* <div onClick={() => handleservice(rowData)}> */}
+                                                <IconPlus />
+                                                {/* </div> */}
+                                                {/* <div onClick={(event) => fetchServiceDates(event, rowData.id)}> */}
+                                                <IconEye />
+                                                {/* </div> */}
+                                            </div>
+                                        );
+                                    },
+                                },
+                                {
+                                    accessor: 'edit',
+                                    title: 'Edit',
+                                    sortable: false,
+                                    render: (rowData) => (
+                                        <div onClick={() => handleEditClick(rowData)}>
+                                            <IconPencil />
+                                        </div>
+                                    ),
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
                     </div>
                 </div>
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                        records={recordsData}
-                        columns={[
-                            { accessor: 'group_name', title: 'Employee Name', sortable: true },
-                            { accessor: 'zone_name', title: 'Employee ID', sortable: true },
-                            { accessor: 'group_auth_cid', title: 'Employee Email', sortable: true },
-                            { accessor: 'group_auth_name', title: 'Employee Mobile', sortable: true },
-                            { accessor: 'group_auth_email', title: 'Age', sortable: true },
-                            { accessor: 'group_auth_contact', title: 'Group Name', sortable: true},
-                            { accessor: 'Group Name', title: 'Region', sortable: true},
-                            { accessor: 'Group Name', title: 'SPOC Name', sortable: true},
-                            { accessor: 'Group Name', title: 'Start Date', sortable: true},
-                            { accessor: 'Group Name', title: 'End Date', sortable: true},
-                            { accessor: 'Group Name', title: 'is Active', sortable: true},
-                            { accessor: '', title: 'Service Dates', sortable: true,  render: (rowData: RowData) => {return <div onClick={() => setModal1(true)}>{''}<IconPlus/></div>} },
-                            
-                            
-                        ]}
-                        totalRecords={initialRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            </div>
             )}
         </div>
     );

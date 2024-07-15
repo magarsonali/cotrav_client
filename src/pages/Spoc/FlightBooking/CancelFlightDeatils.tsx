@@ -142,13 +142,17 @@ const Detail = () => {
                                         <td className="mb-5 mr-5">{rowData.status}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Booking Reason</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
-                                    </tr>
+                                                <td className="mb-5 mr-5">Assessment Code:</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Assessment City</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.assessment_city}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Reason Of Booking</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                            </tr>
                                 </tbody>
                             </table>
                         </div>

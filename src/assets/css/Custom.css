@@ -30,13 +30,15 @@
     background-color: red !important;
    } */
  /* swal2-toast popupClass swal2-show */
-
+.custom-footer{
+    z-index: 1 !important;
+}
 .custom-loader
 {
     height: 80vh !important;
     width: 100% !important;
     color: blue !important;
-    /* background-color: red !important; */
+    background-color: rgb(255, 255, 255) !important;
     position: absolute !important;
     z-index: 999999999999 !important;
     display: grid !important;
@@ -322,3 +324,10 @@ label{
 .select__value-container, .css-art2ul-ValueContainer2{
     margin-top: -3px !important;
 }
+
+.nav-link.active {
+    border-bottom: 10px solid red !important ; /* Adjust the border style and color as needed */
+  }
+.link{
+    color: blue;
+}  

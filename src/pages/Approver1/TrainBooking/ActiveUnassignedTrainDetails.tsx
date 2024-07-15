@@ -114,7 +114,12 @@ const ActiveUnassignedTrainDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-
+                                        <tr>
+                                            <td className="mb-5 mr-5">Coach Priority Requested </td>
+                                            <td className="mb-5 mr-5 table-cell">
+                                                {rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}
+                                            </td>
+                                        </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup City</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
@@ -130,7 +135,7 @@ const ActiveUnassignedTrainDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>

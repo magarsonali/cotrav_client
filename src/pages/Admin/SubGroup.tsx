@@ -13,6 +13,8 @@ import IconLoader from '../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../API';
 import IconDownload from '../../components/Icon/IconDownload';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 
 interface Booking {
     budget: string;
@@ -354,6 +356,56 @@ const OrderSorting = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSubgroups`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+          const responseData = await response.json();
+        //   console.log(responseData);
+          return responseData.response.Subgroups; // Return the AssCodes array
+        }
+     } catch (error) {
+          console.error('Error fetching data', error);
+          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+      };
+    
+      const handleDownloadClick = async () => {
+        try {
+          const data = await fetchDownloadData();
+          console.log('Fetched data:', data);
+          if (data && Array.isArray(data)) {
+            downloadExcel(data);
+          } else {
+            console.error('No data to download');
+          }
+        } catch (error) {
+          console.error('Error downloading data:', error);
+        }
+      };
+    
+      const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'SubGroup.xlsx');
+      };
+
     return (
         <div>
             <div className="mb-5">
@@ -575,7 +627,7 @@ const OrderSorting = () => {
                         <h5 className="font-semibold text-sm dark:text-white-light">Sub Group</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <div>
-                                <button className="btn btn-success test2 mr-2 " >
+                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
                                   Download&nbsp;SubGroup&nbsp;List
                                 </button>
                             </div>

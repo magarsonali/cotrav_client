@@ -30,7 +30,7 @@ const Hotel = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Taxi Booking'));
+        dispatch(setPageTitle('Hotel Booking'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');

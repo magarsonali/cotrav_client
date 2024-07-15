@@ -402,7 +402,7 @@ const LoginWithOTP = () => {
                                         </div>
                                     </div>
                                 )}
-
+                                <p className='text-center'>I accept the all <a href='#'style={{color:'blue'}}>Terms & Conditions</a></p>
                                 <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                     Login
                                 </button>
