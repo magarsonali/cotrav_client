@@ -29,6 +29,7 @@ interface InputState {
     gender:string;
     id_proof_type:string;
     id_proof_no:string;
+    employeeDetails: Employee[];
 }
 interface Assessment {
     id: number;
@@ -71,6 +72,7 @@ const AddTaxiBookings = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     // console.log(group_id);
+    type EmployeeDetailsField = `employeeDetails.${number}.${keyof Employee}`;
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
@@ -703,10 +705,9 @@ const selectStyles = {
     }),
   };
 
-
   const getErrorMessage = (index: number, field: keyof Employee) => {
-    const fieldError = (employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
-    return fieldError ? (fieldError.message as string) : null;
+    const fieldError = errors.employeeDetails?.[index]?.[field];
+    return fieldError ? String(fieldError.message) : null;
 };
 
 
@@ -1046,7 +1047,7 @@ return (
                                 <div className="grid lg:grid-cols-6 w-full">
                                     <div>
                                     <Controller
-                                    name={`employeeDetails[${index}].people_name`}
+                                    name={`employeeDetails[${index}].people_name` as EmployeeDetailsField}
                                     control={control}
                                     // defaultValue={(employeeDetails[index] || {}).people_name || ''}
                                     rules={{ required: 'Select the Employee' }}
@@ -1056,7 +1057,7 @@ return (
                                         className="form-select text-white-dark"
                                         value={(employeeDetails[index] as Employee)?.people_name || ''}
                                         // {...register(`employeeDetails[${index}].people_name`, { required: 'Select the Employee' })}
-                                        onChange={(e) => {handleEvent(index, e.target.value);clearErrors(`employeeDetails[${index}].people_name`);field.onChange(e)}}
+                                        onChange={(e) => {handleEvent(index, e.target.value);clearErrors(`employeeDetails[${index}].people_name` as EmployeeDetailsField);field.onChange(e)}}
                                         
                                     >
                                         <option value="">--Select--</option>
@@ -1091,8 +1092,8 @@ return (
                                             placeholder="Contact Number"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);setContactNumber(e.target.value);clearErrors(`employeeDetails[${index}].people_contact`) ;}}
+                                            {...register(`employeeDetails[${index}].people_contact` as EmployeeDetailsField, { required: 'Enter the Contact No.', })}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);setContactNumber(e.target.value);clearErrors(`employeeDetails[${index}].people_contact` as EmployeeDetailsField) ;}}
                                             onKeyPress={handleKeypress}
                                             
                                         />
@@ -1109,8 +1110,8 @@ return (
                                             placeholder="Age Of Passenger"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
-                                            {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age`)}}
+                                            {...register(`employeeDetails[${index}].age` as EmployeeDetailsField, { required: 'Enter the Age' })}
+                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age` as EmployeeDetailsField)}}
                                             onKeyDown={(e) => {
                                                 if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= 2) {
                                                   e.preventDefault();
@@ -1127,8 +1128,8 @@ return (
                                             id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
-                                            {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearErrors(`employeeDetails[${index}].gender`)}}
+                                            {...register(`employeeDetails[${index}].gender` as EmployeeDetailsField, { required: 'Select the Gender' })}
+                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearErrors(`employeeDetails[${index}].gender`as EmployeeDetailsField)}}
                                         
                                         >
                                             <option value="">Gender</option>
@@ -1146,8 +1147,8 @@ return (
                                             id={`idProofType${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                            {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                            onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value),clearErrors(`employeeDetails[${index}].id_proof_type`)}}
+                                            {...register(`employeeDetails[${index}].id_proof_type` as EmployeeDetailsField, { required: 'Select the Id Proof' })}
+                                            onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value),clearErrors(`employeeDetails[${index}].id_proof_type` as EmployeeDetailsField)}}
                                             
                                         >
                                             <option value="">ID Proof Type</option>
@@ -1169,8 +1170,8 @@ return (
                                             placeholder="ID Card Number"
                                             className="form-textarea"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
-                                            {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors(`employeeDetails[${index}].id_proof_no`)}}
+                                            {...register(`employeeDetails[${index}].id_proof_no` as  EmployeeDetailsField, { required: 'Enter the Id No.' })}
+                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors(`employeeDetails[${index}].id_proof_no` as EmployeeDetailsField)}}
                                             
                                             maxLength={maxLength}
                                             onKeyDown={(e) => {

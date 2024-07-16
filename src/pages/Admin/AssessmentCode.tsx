@@ -18,7 +18,7 @@ import { API_BASE_URL } from '../API';
 import IconTrash from '../../components/Icon/IconTrash';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
-
+import { useForm , SubmitHandler, Controller, FieldErrors} from 'react-hook-form';
 interface RowData {
     [key: string]: string;
     assessment_code: string;
@@ -68,7 +68,7 @@ const Assessment = () => {
     const admin_id = localStorage.getItem('admin_id');
     const user_type = localStorage.getItem('userRole');
     // console.log(admin_id);
-
+    const { register,handleSubmit, formState: { errors },control,clearErrors } = useForm();
     const access_token = localStorage.getItem('access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -119,7 +119,7 @@ const Assessment = () => {
         fetchData();
     }, []);
 
-    const handleSubmit = async (event: any) => {
+    const onSubmit = async (event: any) => {
         event.preventDefault();
         try {
             if (access_token) {
@@ -575,44 +575,51 @@ const Assessment = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-3">
+                                            <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Assessment Description<span>*</span>
                                                     </label>
                                                     <input
-                                                        id="horizontalCode_desc"
+                                                        id="Code_Desc"
                                                         type="text"
                                                         placeholder="Assessment Description"
                                                         value={inputValues.Code_Desc}
-                                                        onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
+                                                        {...register('Code_Desc', { required: 'Enter the Boarding Point' })}
+                                                        onChange={(e) => {handleInputChange('Code_Desc', e.target.value);clearErrors('Code_Desc')}}
                                                         className="form-input"
+                                                        
                                                     />
+                                                    {errors.Code_Desc && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Code_Desc.message)}</p>}
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Assessment Code<span>*</span>
                                                     </label>
                                                     <input
-                                                        id="horizontalCode_desc"
+                                                        id="Assessment_Code"
                                                         type="text"
                                                         placeholder="Assessment Code"
                                                         value={inputValues.Assessment_Code}
-                                                        onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
+                                                        {...register('Assessment_Code', { required: 'Assessment Description is required' })}
+                                                        onChange={(e) => {handleInputChange('Assessment_Code', e.target.value);clearErrors('Assessment_Code')}}
                                                         className="form-input"
                                                     />
+                                                    {errors.Assessment_Code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Assessment_Code.message)}</p>}
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date<span>*</span>
                                                     </label>
                                                     <input
-                                                        id="horizontalCode_desc"
+                                                        id="From_Date"
                                                         type="date"
                                                         className="form-input"
                                                         value={inputValues.From_Date}
-                                                        onChange={(e) => handleInputChange('From_Date', e.target.value)}
+                                                        {...register('From_Date', { required: 'Assessment Description is required' })}
+                                                        onChange={(e) => {handleInputChange('From_Date', e.target.value);clearErrors('From_Date')}}
                                                     />
+                                                    {errors.From_Date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_Date.message)}</p>}
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -656,7 +663,7 @@ const Assessment = () => {
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" >
                                                     Add Code
                                                 </button>
                                             </div>
