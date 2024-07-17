@@ -299,7 +299,7 @@ const CancelledFlightDetail = () => {
             </div>
            
         </div>
-    </div>
+  
     );
 };
 

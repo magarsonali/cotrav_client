@@ -68,6 +68,14 @@ interface Spoc {
     people_name: string;
     subgroup_name: string;
 }
+interface ServiceView {
+    id: string;
+    tagging_end_date: string;
+    tagging_start_date: string;
+    spoc_name: string;
+    region_name: string;
+    is_deleted:string
+}
 
 const TaxiEmployee = () => {
     const dispatch = useDispatch();
@@ -81,6 +89,8 @@ const TaxiEmployee = () => {
 
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
+    const [modal3, setModal3] = useState(false);
+    const [modal4, setModal4] = useState(false);
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
 
@@ -93,6 +103,7 @@ const TaxiEmployee = () => {
     const [spoc, setSpoc] = useState<Spoc[]>([]);
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab2, setActiveTab2] = useState<any>(1);
+    
     const access_token = localStorage.getItem('access_token');
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -323,6 +334,46 @@ const TaxiEmployee = () => {
             console.error('Error fetching data');
         }
     };
+    const [serviceDates, setServiceDates] = useState<ServiceView[]>([]);
+    const fetchServiceDates = async (event: any, id: any) => {
+        event.preventDefault();
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // formData.append('admin_id', admin_id);
+                formData.append('employee_id', id);
+
+                const response = await fetch(`${API_BASE_URL}/getAllTCSEmployeeTaggingDates `, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                if (responseData.success === '1') {
+                    setServiceDates(responseData.response.Dates);
+                    setModal4(true);
+                } else if (responseData.success === '0') {
+                    const message2 = 'No Assessment Service Date found!';
+                    console.log('Error Message:', message2);
+                    setModal4(true);
+                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                } else {
+                    console.error('Error fetching data:', responseData.error);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
     const fetchData = async () => {
         try {
             if (access_token) {
@@ -525,7 +576,7 @@ const TaxiEmployee = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Edit Employee</div>
+                                            <div className="text-sm font-bold">Tagging Employee</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -582,6 +633,71 @@ const TaxiEmployee = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Gender
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">Select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        onChange={(e) => handle('spoc_name', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.spoc_name}
+                                                        required
+                                                    >
+                                                        <option value="">Select </option>
+                                                        {spoc.length > 0 &&
+                                                            spoc.map((Spoc) => (
+                                                                <option key={Spoc.id} value={Spoc.id}>
+                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Tagging Start Date<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalEmail"
+                                                        type="date"
+                                                       
+                                                        className="form-input"
+                                                        value={inputValues.tagging_start_date}
+                                                        onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Tagging End Date<span>*</span>
+                                                    </label>
+                                                    <input
+                                                        id="horizontalEmail"
+                                                        type="date"
+                                                        
+                                                        className="form-input"
+                                                        value={inputValues.tagging_end_date}
+                                                        onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
+                                                    />
+                                                </div>
+                                                {/* <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
                                                     <select
@@ -614,23 +730,7 @@ const TaxiEmployee = () => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Gender
-                                                    </label>
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={inputValues.gender}
-                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
-                                                        required
-                                                    >
-                                                        <option value="">Select</option>
-                                                        <option value="Male">Male</option>
-                                                        <option value="Female">Female</option>
-                                                        <option value="Others">Others</option>
-                                                    </select>
-                                                </div>
+                                               
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Adhar Card Number
@@ -643,28 +743,7 @@ const TaxiEmployee = () => {
                                                         onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Spoc
-                                                    </label>
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        onChange={(e) => handle('spoc_name', e.target.value)}
-                                                        // onBlur={() => handleInputBlur('Location')}
-                                                        // onChange={(e)=> handle}
-                                                        value={inputValues.spoc_name}
-                                                        required
-                                                    >
-                                                        <option value="">Select </option>
-                                                        {spoc.length > 0 &&
-                                                            spoc.map((Spoc) => (
-                                                                <option key={Spoc.id} value={Spoc.id}>
-                                                                    {Spoc.people_name}({Spoc.subgroup_name})
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div>
+                                                */}
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Is Active
@@ -680,32 +759,7 @@ const TaxiEmployee = () => {
                                                         <option value="0">No</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging Start Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalEmail"
-                                                        type="date"
-                                                       
-                                                        className="form-input"
-                                                        value={inputValues.tagging_start_date}
-                                                        onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging End Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalEmail"
-                                                        type="date"
-                                                        
-                                                        className="form-input"
-                                                        value={inputValues.tagging_end_date}
-                                                        onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
-                                                    />
-                                                </div>
+                                               
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
@@ -996,6 +1050,180 @@ const TaxiEmployee = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {/* <div className="mb-5">
+                <Transition appear show={modal3} as={Fragment}>
+                    <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Add Service Date</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal3(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-3">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment Code
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="text"
+                                                        value={inputValues.Assessment_Code}
+                                                        onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Code Description
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        value={inputValues.Code_Desc}
+                                                        onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Service Start Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalid"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.Service_From}
+                                                        onChange={(e) => handleInputChange('Service_From', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Service End Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="date"
+                                                        value={inputValues.Service_To}
+                                                        onChange={(e) => handleInputChange('Service_To', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                            </form>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal3(false)}>
+                                                    Close
+                                                </button>
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleservicedate}>
+                                                    Save Changes
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div> */}
+              <div className="mb-5">
+                <Transition appear show={modal4} as={Fragment}>
+                    <Dialog as="div" open={modal4} onClose={() => setModal4(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">All Service Dates</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal4(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <table className='w-full'>
+                                                <thead>
+                                                    <tr>
+                                                        <th className="mb-5 mr-5 text-xs">Sr No.</th>
+                                                        <th className="mb-5 mr-5  text-xs">Region Name</th>
+                                                        <th className="mb-5 mr-5 text-xs">Spoc Name</th>
+                                                        <th className="mb-5 mr-5 text-xs">Tagging Start Date</th>
+                                                        <th className="mb-5 mr-5 text-xs">Tagging End Date</th>
+                                                        <th className="mb-5 mr-5 text-xs">Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="table_border">
+                                                    {serviceDates.map((date, index) => (
+                                                        <tr key={date.id}>
+                                                            <td className="mb-5 mr-5 text-xs">{index + 1}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.region_name}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.spoc_name}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.tagging_start_date}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.tagging_end_date}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.is_deleted === '0' ? 'Active' : 'Inactive'}</td>
+                                                            <td className="mb-5 mr-5">
+                                                                {/* <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
+                                                                    <IconTrash />
+                                                                </div> */}
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal4(false)}>
+                                                    Close
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -1064,12 +1292,12 @@ const TaxiEmployee = () => {
                                     render: (rowData: RowData) => {
                                         return (
                                             <div className="flex">
-                                                {/* <div onClick={() => handleservice(rowData)}> */}
-                                                <IconPlus />
-                                                {/* </div> */}
-                                                {/* <div onClick={(event) => fetchServiceDates(event, rowData.id)}> */}
-                                                <IconEye />
-                                                {/* </div> */}
+                                                <div onClick={() => handleEditClick(rowData)}>
+                                                    <IconPlus />
+                                                </div>
+                                                <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                    <IconEye />
+                                                </div>
                                             </div>
                                         );
                                     },

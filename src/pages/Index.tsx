@@ -15,17 +15,28 @@ const LoginWithOTP = () => {
     const [selectedRole, setSelectedRole] = useState('');
     const navigate = useNavigate();
     const [isOtpSent, setIsOtpSent] = useState(false);
+    const [isChecked, setIsChecked] = useState(false);
 
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
         // /console.log(e);
         localStorage.setItem('userRole', e);
     };
+    const handleCheckboxChange = (e:any) => {
+        setIsChecked(e.target.checked);
+        if (e.target.checked) {
+            setError('');
+        }
+    };
     const handleLogin = async (event: any) => {
         event.preventDefault();
         const userRole = selectedRole; // Replace with actual role fetched from the backend
         //console.log(userRole);
         // Store the user role in local storage
+        if (!isChecked) {
+            setError('You must accept the terms and conditions.');
+            return;
+        }
 
         const test = localStorage.setItem('userRole', userRole);
 
@@ -402,11 +413,25 @@ const LoginWithOTP = () => {
                                         </div>
                                     </div>
                                 )}
-                                <p className='text-center'>I accept the all <a href='#'style={{color:'blue'}}>Terms & Conditions</a></p>
-                                <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
-                                    Login
-                                </button>
-                                {error && <div className="text-red-500 text-xs">{error}</div>}
+                                <p className='text-center'>
+                <input
+                    type='checkbox'
+                    className='form-checkbox w-4 h-4'
+                    onChange={handleCheckboxChange}
+                />
+                I accept the all{' '}
+                <a href='#' style={{ color: 'blue' }}>
+                    Terms & Conditions
+                </a>
+            </p>
+            <button
+                type="submit"
+                className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
+                onClick={handleLogin}
+            >
+                Login
+            </button>
+            {error && <div className="text-red-500 text-xs">{error}</div>}
                             </form>
                             <div className="relative my-7 text-center md:mb-9">
                                 <span className="absolute inset-x-0 top-1/2 h-px w-full -translate-y-1/2 bg-white-light dark:bg-white-dark"></span>

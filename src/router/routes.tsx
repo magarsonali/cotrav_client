@@ -5,7 +5,7 @@ const Index = lazy(() => import('../pages/Index'));
 const Admindashboard =lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
 const AdminAssignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveAssignedTaxiDetail'));
-const AdminUnassignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveUnassignedTaxiDetail'));
+const AdminUnassignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/TaxiDetails'));
 const AdminArchivedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ArchivedTaxiDetail'));
 const AdminCancelledTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/CancelledTaxiDetail'));
 const AdminPendingSpocTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PendingSpocApproverTaxiDetail'));
@@ -18,7 +18,7 @@ const AdminSearchTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/Search'));
 
 const AdminBus = lazy(() => import('../pages/Admin/BusBooking/Bus'));
 const AdminAssignedBus = lazy (() => import('../pages/Admin/BusBooking/ActiveAssignedBusDetail'));
-const AdminUnassignedBus =lazy (() => import('../pages/Admin/BusBooking/ActiveUnassignedBusDetail'));
+const AdminUnassignedBus =lazy (() => import('../pages/Admin/BusBooking/Bus Details'));
 const AdminArchivedBus =lazy (() => import ('../pages/Admin/BusBooking/ArchivedBusDetail'));
 const AdminCancelledBus = lazy (() => import('../pages/Admin/BusBooking/CancelledBusDetail'));
 const AdminPendingAdminBus = lazy(() => import('../pages/Admin/BusBooking/PendingAdminApprovalBusDetail'));
@@ -28,10 +28,11 @@ const AdminUnderCorreactionBus = lazy(() => import('../pages/Admin/BusBooking/Un
 const AdminUnPaidBus = lazy(() => import('../pages/Admin/BusBooking/UnpaidBusDetail'));
 const AdminPaidBus = lazy(() => import('../pages/Admin/BusBooking/PaidBusDetail'));
 const AdminSearchBus= lazy(() => import ('../pages/Admin/BusBooking/SearchBus'));
+// const AdminSerchBusDetails = lazy(()=> import('../pages/Admin/BusBooking/SerachBusDetails'));
 
 const AdminTrain = lazy(() => import('../pages/Admin/TrainBooking/Train'));
 const AdminAssignedTrain = lazy (() => import('../pages/Admin/TrainBooking/ActiveAssignedTrainDetail'));
-const AdminUnassignedTrain =lazy (() => import('../pages/Admin/TrainBooking/ActiveUnassignedTrainDetail'));
+const AdminUnassignedTrain =lazy (() => import('../pages/Admin/TrainBooking/TrainDetails'));
 const AdminArchivedTrain =lazy (() => import ('../pages/Admin/TrainBooking/ArchivedTrainDetail'));
 const AdminCancelledTrain= lazy (() => import('../pages/Admin/TrainBooking/CancelledTrainDetail'));
 const AdminPendingAdminTrain= lazy(() => import('../pages/Admin/TrainBooking/PendingAdminApprovalTrainDetail'));
@@ -41,6 +42,7 @@ const AdminUnderCorreactionTrain = lazy(() => import('../pages/Admin/TrainBookin
 const AdminUnpaidTrain = lazy(() => import('../pages/Admin/TrainBooking/UnpaidTrainDetail'));
 const AdminPaidTrain = lazy(() => import('../pages/Admin/TrainBooking/PaidTraindetail'));
 const AdminSearchTrain= lazy(() => import ('../pages/Admin/TrainBooking/SearchTrain'));
+// const AdminSearchTrainDetails =lazy(()=> import('../pages/Admin/TrainBooking/SearchTrainDeatils'));
 
 const AdminHotel = lazy(() => import('../pages/Admin/HotelBooking/Hotel'));
 const AdminAssignedHotel = lazy (() => import('../pages/Admin/HotelBooking/ActiveAssignedHoteldetail'));
@@ -697,7 +699,7 @@ const routes = [
         element:<AdminAssignedTaxi/>
     },
     {
-        path:'/Admin/Taxi/ActiveUnassigned/view/:id',
+        path:'/Admin/Taxi/view/:id',
         element:<AdminUnassignedTaxi/>
     },
     {
@@ -749,7 +751,7 @@ const routes = [
         element:<AdminAssignedBus/>
     },
     {
-        path:'/Admin/Bus/ActiveUnassigned/view/:id',
+        path:'/Admin/Bus/view/:id',
         element:<AdminUnassignedBus/>
     },
     {
@@ -789,6 +791,11 @@ const routes = [
         path:'/Admin/Bus/SearchBus',
         element:<AdminSearchBus/>
     },
+    // {
+    //     path:'/Admin/Bus/SearchBusDetails/view/:id',
+    //     element:<AdminSerchBusDetails/>
+    // },
+
 
     // Train
     {
@@ -800,7 +807,7 @@ const routes = [
         element:<AdminAssignedTrain/>
     },
     {
-        path:'/Admin/Train/ActiveUnassigned/view/:id',
+        path:'/Admin/Train/view/:id',
         element:<AdminUnassignedTrain/>
     },
     {
@@ -840,7 +847,10 @@ const routes = [
         path:'/Admin/Train/SearchTrain',
         element:<AdminSearchTrain/>
     },
-
+    // {
+    //     path:'/Admin/Train/SearchTrainDetails/view/:id',
+    //     element:<AdminSearchTrainDetails/>
+    // },
     //Hotel
     {
         path:'/Admin/Hotel',

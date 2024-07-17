@@ -9,6 +9,10 @@ import { useNavigate } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
+import { Dialog, Transition } from '@headlessui/react';
+import * as XLSX from 'xlsx';
+import IconX from '../../../components/Icon/IconX'
+
 
 interface RowData {
     [key: string]: string;
@@ -22,7 +26,23 @@ interface RowData {
     status_tv: string;
     booking_type: string;
 }
-
+interface Assessment_code {
+    id: number;
+    assessment_code: string;
+}
+interface InputState {
+    fromdate: string;
+    todate: string;
+    bookingtype: string;
+    people_id: string;
+    Assessment_code: string;
+    Data: string;
+}
+interface Booking {
+    booking_datetime: string;
+    date_of_journey: string;
+    // Add other properties as needed
+}
 const Flight = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -65,6 +85,190 @@ const Flight = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const [assessment, setAssessment] = useState<Assessment_code[]>([]);
+    const admin_id = localStorage.getItem("admin_id");
+    const [modal1, setModal1] = useState(false);
+    const [error, setError] = useState<string>('');
+
+    
+
+    const [InputValues, setInputValues] = useState<InputState>({
+        fromdate: '',
+        todate: '',
+        bookingtype: '',
+        people_id: '',
+        Assessment_code: '',
+        Data: '',
+    });
+
+    const [minDate, setMinDate] = useState<string>('');
+
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+
+        if (field === 'fromdate') {
+            const fromDate = new Date(value);
+
+            // Calculate min date (31 days after from date)
+            const minDate = new Date(fromDate);
+            minDate.setDate(fromDate.getDate() + 30);
+            setMinDate(minDate.toISOString().split('T')[0]);
+        }
+    };
+
+    const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const { value } = e.target;
+        setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
+    };
+
+    const Reporting = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('from_date', InputValues.fromdate);
+                formData.append('to_date', InputValues.todate);
+                formData.append('date_type', InputValues.Data);
+                // formData.append('people_id', InputValues.people_id);
+                formData.append('ass_code', InputValues.Assessment_code);
+
+                const response = await fetch(`${API_BASE_URL}/flights/getAdminFlightBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                console.log(formData.toString());
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+
+    const handleDownloadClick = async (e: React.FormEvent) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: Booking[]) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Flight_Report.xlsx');
+    };
+    const [invoiceStatus, setInvoiceStatus] = useState('');
+    useEffect(() => {
+        handleTabClick('1');
+    }, []);
+    const handleTabClick = (status:any) => {
+       
+        setInvoiceStatus(status);
+    };
+    
+    const Reporting2 = async () => {
+        try {
+            if (invoiceStatus!== 'null' && access_token) {
+                const is_invoice = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('is_invoice', is_invoice);
+                formData.append('invoice_status', invoiceStatus); // Use invoiceStatus here
+                
+                const response = await fetch(`${API_BASE_URL}/flights/getAdminFlightBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                console.log(formData.toString());
+    
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+               
+            
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+    const handleDownloadClick2 = async (e:any) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting2();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel2(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+    
+    const downloadExcel2 = (data:any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Flight_Report.xlsx');
+    };
+    useEffect(() => {
+        AssessmentCode();
+    }, []);
+
+    const AssessmentCode = async () => {
+        try {
+            if (access_token && admin_id) {
+                
+                const user_type = 'cadmin';
+                const show_all_assessment_codes = '0';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+                formData.append('show_all_assessment_codes', show_all_assessment_codes);
+               
+
+                const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // console.log(responseData);
+                const data = responseData.response.AssCodes;
+                setAssessment(data);
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
     useEffect(() => {
         loderData();
     }, []);
@@ -126,10 +330,18 @@ const Flight = () => {
                 const data = responseData.response;
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
               //  console.log(unassignedbookings);
+              const UnassignedWithEmployee = unassignedbookings.map((booking:any) => {
+                const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                // console.log(employeeName);
+                return {
+                    ...booking,
+                    employee_name: employeeName,
+                };
+            });
 
-                if (Array.isArray(unassignedbookings)) {
-                    setUnAssignedRecords(unassignedbookings);
-                    setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
+                if (Array.isArray(UnassignedWithEmployee)) {
+                    setUnAssignedRecords(UnassignedWithEmployee);
+                    setUnAssignedRecordsData(UnassignedWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -168,10 +380,18 @@ const Flight = () => {
                 const data = responseData.response;
                 const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
                 // console.log(assignedbookings);
+                const AssignedWithEmployee = assignedbookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
 
-                if (Array.isArray(assignedbookings)) {
-                    setAssignedRecords(assignedbookings);
-                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+                if (Array.isArray(AssignedWithEmployee)) {
+                    setAssignedRecords(AssignedWithEmployee);
+                    setAssignedRecordsData(AssignedWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -210,11 +430,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
-
+                const ArchivedWithEmployee = archivedBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(archivedBookings);
-                if (Array.isArray(archivedBookings)) {
-                    setArchivedRecords(archivedBookings);
-                    setArchivedRecordsData(archivedBookings.slice(0, pageSize));
+                if (Array.isArray(ArchivedWithEmployee)) {
+                    setArchivedRecords(ArchivedWithEmployee);
+                    setArchivedRecordsData(ArchivedWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -252,11 +479,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-
+                const rejectedBookingsWithEmployee = rejectedBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(rejectedBookings);
-                if (Array.isArray(rejectedBookings)) {
-                    setRejectedRecords(rejectedBookings);
-                    setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
+                if (Array.isArray(rejectedBookingsWithEmployee)) {
+                    setRejectedRecords(rejectedBookingsWithEmployee);
+                    setRejectedRecordsData(rejectedBookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -295,11 +529,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-
+                const unbilledBookingsWithEmployee = unbilledBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(unbilledBookings);
-                if (Array.isArray(unbilledBookings)) {
-                    setUnbilledRecords(unbilledBookings);
-                    setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
+                if (Array.isArray(unbilledBookingsWithEmployee)) {
+                    setUnbilledRecords(unbilledBookingsWithEmployee);
+                    setUnbilledRecordsData(unbilledBookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -339,11 +580,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending admin approval');
-
+                const pendingBookingsWithEmployee = pendingBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setPendingRecords(pendingBookings);
-                    setPendingRecordsData(pendingBookings.slice(0, pageSize));
+                if (Array.isArray(pendingBookingsWithEmployee)) {
+                    setPendingRecords(pendingBookingsWithEmployee);
+                    setPendingRecordsData(pendingBookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -383,11 +631,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
+                const clearBookingssWithEmployee = clearBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(clearBookings);
-                if (Array.isArray(clearBookings)) {
-                    setClearedRecords(clearBookings);
-                    setClearedRecordsData(clearBookings.slice(0, pageSize));
+                if (Array.isArray(clearBookingssWithEmployee)) {
+                    setClearedRecords(clearBookingssWithEmployee);
+                    setClearedRecordsData(clearBookingssWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -426,12 +681,19 @@ const Flight = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correaction');
-
+                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                const BookingsWithEmployee = Bookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(Bookings);
-                if (Array.isArray(Bookings)) {
-                    setCorreactionRecords(Bookings);
-                    setCorreactionRecordsData(Bookings.slice(0, pageSize));
+                if (Array.isArray(BookingsWithEmployee)) {
+                    setCorreactionRecords(BookingsWithEmployee);
+                    setCorreactionRecordsData(BookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -471,11 +733,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'Billed');
-
+                const unpaidBookingsWithEmployee = unpaidBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(unpaidBookings);
-                if (Array.isArray(unpaidBookings)) {
-                    setUnpaidRecords(unpaidBookings);
-                    setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
+                if (Array.isArray(unpaidBookingsWithEmployee)) {
+                    setUnpaidRecords(unpaidBookingsWithEmployee);
+                    setUnpaidRecordsData(unpaidBookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -515,11 +784,18 @@ const Flight = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-
+                const paidBookingsWithEmployee = paidBookings.map((booking:any) => {
+                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
+                    // console.log(employeeName);
+                    return {
+                        ...booking,
+                        employee_name: employeeName,
+                    };
+                });
                 // console.log(paidBookings);
-                if (Array.isArray(paidBookings)) {
-                    setPaidRecords(paidBookings);
-                    setPaidRecordsData(paidBookings.slice(0, pageSize));
+                if (Array.isArray(paidBookingsWithEmployee)) {
+                    setPaidRecords(paidBookingsWithEmployee);
+                    setPaidRecordsData(paidBookingsWithEmployee.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -877,6 +1153,107 @@ const Flight = () => {
     };
     return (
         <div>
+              <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Download Report</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-2 center" onSubmit={handleDownloadClick}>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="date"
+                                                        value={InputValues.fromdate}
+                                                        onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={InputValues.todate}
+                                                        onChange={(e) => handleInputChange('todate', e.target.value)}
+                                                        min={minDate}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Data}
+                                                        onChange={(e) => handleInputChange('Data', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--By--</option>
+                                                        <option value="booking_date">Booking Date</option>
+                                                        <option value="service_date">Service Date</option>
+                                                    </select>
+                                                </div>
+                                               
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Assessment_code}
+                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                    >
+                                                        <option value="">--Select Assessment--</option>
+                                                        {assessment.length > 0 &&
+                                                            assessment.map((Assessment_code) => (
+                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
+                                                                    {Assessment_code.assessment_code}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div>
+                                                {error && <div className="text-red-500">{error}</div>}
+                                                <div className="mt-8 flex items-center justify-end">
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                        Download Report
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -954,25 +1331,15 @@ const Flight = () => {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark w-auto" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <select id="ctnSelect1" className="form-select text-white-dark w-auto" required>
-                                                        <option>--Select Assessment--</option>
-                                                        
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -983,7 +1350,7 @@ const Flight = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1033,21 +1400,15 @@ const Flight = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark w-auto" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1058,7 +1419,7 @@ const Flight = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1092,21 +1453,15 @@ const Flight = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark w-auto" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1117,6 +1472,7 @@ const Flight = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1167,21 +1523,15 @@ const Flight = () => {
 
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input w-auto " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark w-auto" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1193,6 +1543,7 @@ const Flight = () => {
 
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1248,13 +1599,15 @@ const Flight = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('1')}
+                                                >
                                                     Unbilled | Pending SPOC Approval
                                                 </button>
                                             )}
@@ -1262,9 +1615,11 @@ const Flight = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('2')}
+                                                >
                                                     Unbilled | Pending Admin Approval
                                                 </button>
                                             )}
@@ -1272,9 +1627,11 @@ const Flight = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('6')}
+                                                >
                                                     Unbilled | Cleared For Billing
                                                 </button>
                                             )}
@@ -1282,19 +1639,24 @@ const Flight = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
-                                                    Pending | Under Correaction / Comments
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('3')}
+                                                >
+                                                    Pending | Under Correction / Comments
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                            >
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('4')}
+                                                >
                                                     Billed|Unpaid
                                                 </button>
                                             )}
@@ -1302,9 +1664,12 @@ const Flight = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                             >
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('5')}
+                                                >
                                                     Billed|Paid
                                                 </button>
                                             )}
@@ -1313,9 +1678,14 @@ const Flight = () => {
                                     <Tab.Panels>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1326,6 +1696,7 @@ const Flight = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1359,9 +1730,14 @@ const Flight = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1374,6 +1750,7 @@ const Flight = () => {
 
                                                         { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1382,6 +1759,8 @@ const Flight = () => {
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
                                                         { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
+                                                        { accessor: '', title: 'Approve', sortable: true },
+                                                        { accessor: '', title: 'Comment', sortable: true },
 
 
                                                         {
@@ -1410,9 +1789,14 @@ const Flight = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1425,6 +1809,7 @@ const Flight = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1460,9 +1845,14 @@ const Flight = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1475,6 +1865,7 @@ const Flight = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1510,9 +1901,14 @@ const Flight = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1524,6 +1920,7 @@ const Flight = () => {
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Bill ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1557,9 +1954,14 @@ const Flight = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto">
-                                                    <button type='button' className='btn btn-success mb-2'>Download Booking Reports</button>
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1571,6 +1973,7 @@ const Flight = () => {
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: '', title: 'Bill ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },

@@ -22,17 +22,36 @@ interface RowData {
 interface InputState {
     year: string;
     reference_no: string;
+    reference_no1: string;
+    reference_no2: string;
+    reference_no3: string;
+    reference_no4: string;
     pickup_location: string;
     pickup_datetime: string;
-    spoc_name:string;
-    date:string;
-    operation_name:string;
+    spoc_name: string;
+    spoc_name1: string;
+    spoc_name2: string;
+    spoc_name3: string;
+    spoc_name4: string;
+    date: string;
+    date1: string;
+    date2: string;
+    date3: string;
+    date4: string;
+    prn_no: string;
+    prn_no1: string;
+    prn_no2: string;
+    prn_no3: string;
+    city: string;
+    city1: string;
+    city2: string;
+    city3: string;
+    operation_name: string;
 }
-interface Spoc{
-    id:number;
-    user_name:string;
-    subgroup_name:string;
-
+interface Spoc {
+    id: number;
+    user_name: string;
+    subgroup_name: string;
 }
 const dashborad = () => {
     const dispatch = useDispatch();
@@ -44,20 +63,39 @@ const dashborad = () => {
 
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('access_token');
-    
+
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-   
+
     const currentYear = new Date().getFullYear();
-     const [inputValues, setInputValues] = useState({
+    const [inputValues, setInputValues] = useState({
         year: currentYear.toString(),
         reference_no: '',
+        reference_no1: '',
+        reference_no2: '',
+        reference_no3: '',
+        reference_no4: '',
         pickup_location: '',
         pickup_datetime: '',
-        spoc_name:'',
-        date:'',
-        operation_name:'',
-        
+        spoc_name: '',
+        spoc_name1: '',
+        spoc_name2: '',
+        spoc_name3: '',
+        spoc_name4: '',
+        prn_no: '',
+        prn_no1: '',
+        prn_no2: '',
+        prn_no3: '',
+        city: '',
+        city1: '',
+        city2: '',
+        city3: '',
+        date: '',
+        date1: '',
+        date2: '',
+        date3: '',
+        date4: '',
+        operation_name: '',
     });
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
@@ -65,12 +103,12 @@ const dashborad = () => {
             [fieldName]: value,
         }));
     };
-    const [spoc , setSpoc]= useState<Spoc[]>([]);
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
     useEffect(() => {
         // Fetch data from API
         fetchspocData();
     }, []);
-// console.log(access_token);
+    // console.log(access_token);
     const fetchspocData = async () => {
         try {
             if (access_token) {
@@ -91,7 +129,7 @@ const dashborad = () => {
                 }
 
                 const responseData = await response.json();
-                const data =responseData.response.Employees;
+                const data = responseData.response.Employees;
                 // console.log(data);
                 setSpoc(data);
             }
@@ -205,7 +243,6 @@ const dashborad = () => {
         options: {
             chart: {
                 type: string;
-
             };
             xaxis: {
                 categories: string[];
@@ -450,7 +487,6 @@ const dashborad = () => {
         try {
             if (access_token) {
                 // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-              
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -955,7 +991,6 @@ const dashborad = () => {
                 };
 
                 setPieData10(pieData10);
-                
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -1000,726 +1035,718 @@ const dashborad = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-            <div className="panel">
-                <div className="grid grid lg:grid-cols-4">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="flex justify-between mb-5">
-                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                   
-                                    Total Active Users
+                <div className="panel">
+                    <div className="grid grid lg:grid-cols-4">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="flex justify-between mb-5">
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
+                                    <span className="text-lg">{card}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="flex justify-between mb-5">
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Bookings Done</h6>
+                                    <span className="text-lg">{card2}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="flex justify-between mb-5">
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
+                                    <span className="text-lg">{card3}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                                <div className="flex justify-between mb-5">
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings - Pending</h6>
+                                    <span className="text-lg">{card4}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
+                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
+                            <div className="ltr:ml-auto rtl:mr-auto w-20">
+                                <select
+                                    id="year"
+                                    className="form-select text-white-dark"
+                                    value={inputValues.year}
+                                    // {...register('busPriority_1', { required: ' Select Bus Priority' })}
+                                    onChange={(e) => handleInputChange('year', e.target.value)}
+                                    // onBlur={() => handleInputBlur('year')}
+                                    required
+                                >
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+
+                                    {/* <option value="2024">2024</option> */}
+                                </select>
+                            </div>
+                        </div>
+                        {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
+                    </div>
+
+                    <div className="grid grid lg:grid-cols-2">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">
+                                    {inputValues.year && `Monthwise Data Of Invoice Volume (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                <span className="text-lg">{card}</span>
+                                {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
+                                {chartData && (
+                                    <ReactApexChart
+                                        options={{
+                                            chart: {
+                                                type: 'bar', // Set the chart type to 'bar'
+                                            },
+                                            xaxis: {
+                                                categories: chartData2.options.xaxis.categories,
+                                            },
+                                        }}
+                                        series={chartData2.series}
+                                        type="bar"
+                                        // width="auto"
+                                        height="250"
+                                    />
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">Breakup Of Booking Amount</h6>
+                                {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                                {pieData && pieData.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="flex justify-between mb-5">
-                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                   
-                                    Total Bookings Done
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">
+                                    {inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                <span className="text-lg">{card2}</span>
+                                {/* <ReactApexChart options={chartData.options} series={chartData.series} type="bar" width="500" ></ReactApexChart> */}
+                                {chartData && (
+                                    <ReactApexChart
+                                        options={{
+                                            chart: {
+                                                type: 'bar', // Set the chart type to 'bar'
+                                            },
+                                            xaxis: {
+                                                categories: chartData.options.xaxis.categories,
+                                            },
+                                        }}
+                                        series={chartData.series}
+                                        type="bar"
+                                        // width="auto"
+                                        height="250"
+                                    />
+                                )}
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
+                                {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                                {pieData2 && pieData2.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
+                                {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                                {pieData3 && pieData3.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="flex justify-between mb-5">
-                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    Upcoming Trips
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
+                                {/* <ReactApexChart series={pieChart3.series} options={pieChart3.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                                {pieData4 && pieData4.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
+                                {/* <ReactApexChart series={pieChart4.series} options={pieChart4.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                                {pieData5 && pieData5.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 ">Route-Wise Train Booking</h6>
+                                {/* <ReactApexChart series={pieChart5.series} options={pieChart5.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+
+                                {pieData6 && pieData6.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="grid grid lg:grid-cols-2">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">
+                                    {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                <span className="text-lg">{card3}</span>
+                                {/* <ReactApexChart series={columnChart2.series} options={columnChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
+                                {chartData3 && (
+                                    <ReactApexChart
+                                        options={{
+                                            chart: {
+                                                type: 'bar', // Set the chart type to 'bar'
+                                            },
+                                            xaxis: {
+                                                categories: chartData3.options.xaxis.categories,
+                                            },
+                                        }}
+                                        series={chartData3.series}
+                                        type="bar"
+                                        // width="auto"
+                                        height="250"
+                                    />
+                                )}
                             </div>
                         </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                            <div className="flex justify-between mb-5">
-                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">
-                                    
-                                    Bookings - Pending
-                                </h6>
-                                <span className="text-lg">{card4}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div>
-                    <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
-                        <div className="ltr:ml-auto rtl:mr-auto w-20">
-                            <select
-                                id="year"
-                                className="form-select text-white-dark"
-                                value={inputValues.year}
-                                // {...register('busPriority_1', { required: ' Select Bus Priority' })}
-                                onChange={(e) => handleInputChange('year', e.target.value)}
-                                // onBlur={() => handleInputBlur('year')}
-                                required
-                            >
-                              <option value="2024">2024</option>
-                               <option value="2023">2023</option>
-                               <option value="2022">2022</option>
-                               <option value="2021">2021</option>
-                             <option value="2020">2020</option>
-           
-           
-          
-            {/* <option value="2024">2024</option> */}
-                            </select>
-                        </div>
-                    </div>
-                    {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
-                </div>
-
-                <div className="grid grid lg:grid-cols-2">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Monthwise Data Of Invoice Volume (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
-                            {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
-                            {chartData && (
-                                <ReactApexChart
-                                    options={{
-                                        chart: {
-                                            type: 'bar', // Set the chart type to 'bar'
-                                        },
-                                        xaxis: {
-                                            categories: chartData2.options.xaxis.categories,
-                                        },
-                                    }}
-                                    series={chartData2.series}
-                                    type="bar"
-                                    // width="auto"
-                                    height="250"
-                                />
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Breakup Of Booking Amount</h6>
-                            {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                            {pieData && pieData.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid lg:grid-cols-3">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
-                            {/* <ReactApexChart options={chartData.options} series={chartData.series} type="bar" width="500" ></ReactApexChart> */}
-                            {chartData && (
-                                <ReactApexChart
-                                    options={{
-                                        chart: {
-                                            type: 'bar', // Set the chart type to 'bar'
-                                        },
-                                        xaxis: {
-                                            categories: chartData.options.xaxis.categories,
-                                        },
-                                    }}
-                                    series={chartData.series}
-                                    type="bar"
-                                    // width="auto"
-                                    height="250"
-                                />
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
-                            {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                            {pieData2 && pieData2.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
-                            {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                            {pieData3 && pieData3.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid lg:grid-cols-3">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
-                            {/* <ReactApexChart series={pieChart3.series} options={pieChart3.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                            {pieData4 && pieData4.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
-                            {/* <ReactApexChart series={pieChart4.series} options={pieChart4.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                            {pieData5 && pieData5.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 ">Route-Wise Train Booking</h6>
-                            {/* <ReactApexChart series={pieChart5.series} options={pieChart5.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-
-                            {pieData6 && pieData6.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid lg:grid-cols-2">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">{inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h6>
-                            {/* <ReactApexChart series={columnChart2.series} options={columnChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
-                            {chartData3 && (
-                                <ReactApexChart
-                                    options={{
-                                        chart: {
-                                            type: 'bar', // Set the chart type to 'bar'
-                                        },
-                                        xaxis: {
-                                            categories: chartData3.options.xaxis.categories,
-                                        },
-                                    }}
-                                    series={chartData3.series}
-                                    type="bar"
-                                    // width="auto"
-                                    height="250"
-                                />
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
-                            {/* <ReactApexChart series={pieChart6.series} options={pieChart6.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                            {pieData7 && pieData7.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }} series={pieData7.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid lg:grid-cols-3">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
-                            {/* <ReactApexChart series={pieChart7.series} options={pieChart7.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                            {pieData8 && pieData8.series.length > 0 ? (
-                                <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
-                            {/* <ReactApexChart series={pieChart8.series} options={pieChart8.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                            {/* <p className="text-center get-text-middle" >No Data Found</p> */}
-                            {pieData9 && pieData9.series.length > 0 ? (
-                                <ReactApexChart
-                                    options={{ ...pieData9.options, chart: { ...pieData9.options.chart, type: 'pie' } }}
-                                    series={pieData9.series}
-                                    type="pie"
-                                    // width="auto"
-                                    height="250"
-                                />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
-                            {/* <ReactApexChart series={pieChart9.series} options={pieChart9.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                            {pieData10 && pieData10.series.length > 0 ? (
-                                <ReactApexChart
-                                    options={{ ...pieData10.options, chart: { ...pieData10.options.chart, type: 'pie' } }}
-                                    series={pieData10.series}
-                                    type="pie"
-                                    // width="100"
-                                    height="250"
-                                />
-                            ) : (
-                                <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                    No data found
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid lg:grid-cols-3">
-            <div className="mb-5 flex items-center justify-center width-adjustment">
-                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                    <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
-                    <form className="space-y-5 ml-2 item-center">
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking ID
-                            </label>
-                            <input
-                                id="horizontalEmail"
-                                type="text"
-                                placeholder="Booking ID"
-                                className="form-input text-white-dark"
-                                value={inputValues.reference_no}
-                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Location
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="pickup location"
-                                className="form-input text-white-dark"
-                                value={inputValues.pickup_location}
-                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Date
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="date"
-                                className="form-input text-white-dark"
-                                value={inputValues.date}
-                                onChange={(e) => handleInputChange('date', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Select Spoc
-                            </label>
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.spoc_name}
-                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                required
-                            >
-                                <option value="">Select</option>
-                                {spoc.length > 0 &&
-                                    spoc.map((Spoc) => (
-                                        <option key={Spoc.id} value={Spoc.id}>
-                                            {Spoc.user_name}
-                                        </option>
-                                    ))}
-                            </select>
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Operation Name
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="Operation Name"
-                                className="form-input text-white-dark"
-                                value={inputValues.operation_name}
-                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                            />
-                        </div>
-                    </form>
-                    <div className="button-center mt-5">
-                        <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" onClick={handleOnClick}>
-                            Search
-                        </button>
-                    </div>
-                </div>
-            </div>
-    
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Bus Booking</h6>
-                            <form className="space-y-5 ml-2 item-center">
-                            <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking ID
-                            </label>
-                            <input
-                                id="horizontalEmail"
-                                type="text"
-                                placeholder="Booking ID"
-                                className="form-input text-white-dark"
-                                value={inputValues.reference_no}
-                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Location
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="pickup location"
-                                className="form-input text-white-dark"
-                                value={inputValues.pickup_location}
-                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Date
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="date"
-                                className="form-input text-white-dark"
-                                value={inputValues.date}
-                                onChange={(e) => handleInputChange('date', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Select Spoc
-                            </label>
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.spoc_name}
-                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                required
-                            >
-                                <option value="">Select</option>
-                                {spoc.length > 0 &&
-                                    spoc.map((Spoc) => (
-                                        <option key={Spoc.id} value={Spoc.id}>
-                                            {Spoc.user_name}
-                                        </option>
-                                    ))}
-                            </select>
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Operation Name
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="Operation Name"
-                                className="form-input text-white-dark"
-                                value={inputValues.operation_name}
-                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                            />
-                        </div>
-                            </form>
-                            <div className="button-center  mt-5">
-                                <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleONNClick()}>
-                                    Search
-                                </button>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
+                                {/* <ReactApexChart series={pieChart6.series} options={pieChart6.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                                {pieData7 && pieData7.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }} series={pieData7.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Train Booking</h6>
-                            <form className="space-y-5 ml-2 item-center">
-                            <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking ID
-                            </label>
-                            <input
-                                id="horizontalEmail"
-                                type="text"
-                                placeholder="Booking ID"
-                                className="form-input text-white-dark"
-                                value={inputValues.reference_no}
-                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                            />
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
+                                {/* <ReactApexChart series={pieChart7.series} options={pieChart7.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                                {pieData8 && pieData8.series.length > 0 ? (
+                                    <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Location
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="pickup location"
-                                className="form-input text-white-dark"
-                                value={inputValues.pickup_location}
-                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                            />
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
+                                {/* <ReactApexChart series={pieChart8.series} options={pieChart8.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                                {/* <p className="text-center get-text-middle" >No Data Found</p> */}
+                                {pieData9 && pieData9.series.length > 0 ? (
+                                    <ReactApexChart
+                                        options={{ ...pieData9.options, chart: { ...pieData9.options.chart, type: 'pie' } }}
+                                        series={pieData9.series}
+                                        type="pie"
+                                        // width="auto"
+                                        height="250"
+                                    />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Date
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="date"
-                                className="form-input text-white-dark"
-                                value={inputValues.date}
-                                onChange={(e) => handleInputChange('date', e.target.value)}
-                            />
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
+                                {/* <ReactApexChart series={pieChart9.series} options={pieChart9.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                                {pieData10 && pieData10.series.length > 0 ? (
+                                    <ReactApexChart
+                                        options={{ ...pieData10.options, chart: { ...pieData10.options.chart, type: 'pie' } }}
+                                        series={pieData10.series}
+                                        type="pie"
+                                        // width="100"
+                                        height="250"
+                                    />
+                                ) : (
+                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                        No data found
+                                    </p>
+                                )}
+                            </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Select Spoc
-                            </label>
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.spoc_name}
-                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                required
-                            >
-                                <option value="">Select</option>
-                                {spoc.length > 0 &&
-                                    spoc.map((Spoc) => (
-                                        <option key={Spoc.id} value={Spoc.id}>
-                                            {Spoc.user_name}
-                                        </option>
-                                    ))}
-                            </select>
+                    </div>
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
+                                <form className="space-y-5 ml-2 item-center">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="horizontalEmail"
+                                            type="text"
+                                            placeholder="Booking ID"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.reference_no}
+                                            onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup Location
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="pickup location"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.pickup_location}
+                                            onChange={(e) => handleInputChange('pickup_location', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup Date
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="date"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.date}
+                                            onChange={(e) => handleInputChange('date', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Select Spoc
+                                        </label>
+                                        <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name}
+                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Operation Name
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="Operation Name"
+                                            className="form-input text-white-dark"
+                                            // value={inputValues.operation_name}
+                                            // onChange={(e) => handleInputChange('operation_name', e.target.value)}
+                                        />
+                                    </div>
+                                </form>
+                                <div className="button-center mt-5">
+                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" onClick={handleOnClick}>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Operation Name
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="Operation Name"
-                                className="form-input text-white-dark"
-                                value={inputValues.operation_name}
-                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                            />
+
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Bus Booking</h6>
+                                <form className="space-y-5 ml-2 item-center">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="horizontalEmail"
+                                            type="text"
+                                            placeholder="Booking ID "
+                                            className="form-input text-white-dark"
+                                            value={inputValues.reference_no1}
+                                            onChange={(e) => handleInputChange('reference_no1', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            PRN NO
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="PRN"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.prn_no}
+                                            onChange={(e) => handleInputChange('prn_no', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            City
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="City Name"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.city}
+                                            onChange={(e) => handleInputChange('city', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Journey Date
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="date"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.date1}
+                                            onChange={(e) => handleInputChange('date1', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            SPOC Name
+                                        </label>
+                                        <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name1}
+                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select>
+                                    </div>
+                                </form>
+                                <div className="button-center  mt-5">
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleONNClick()}>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                            </form>
-                            <div className="button-center  mt-5">
-                                <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleClick()}>
-                                    Search
-                                </button>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Train Booking</h6>
+                                <form className="space-y-5 ml-2 item-center">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="horizontalEmail"
+                                            type="text"
+                                            placeholder="Booking ID "
+                                            className="form-input text-white-dark"
+                                            value={inputValues.reference_no2}
+                                            onChange={(e) => handleInputChange('reference_no2', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            PRN NO
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="PRN"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.prn_no1}
+                                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            City
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="City Name"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.city1}
+                                            onChange={(e) => handleInputChange('city1', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Journey Date
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="date"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.date2}
+                                            onChange={(e) => handleInputChange('date2', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            SPOC Name
+                                        </label>
+                                        <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name2}
+                                            onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select>
+                                    </div>
+                                </form>
+                                <div className="button-center  mt-5">
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleClick()}>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="grid grid lg:grid-cols-3">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Hotel Booking</h6>
+                                <form className="space-y-5 ml-2 item-center">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="horizontalEmail"
+                                            type="text"
+                                            placeholder="Booking ID "
+                                            className="form-input text-white-dark"
+                                            value={inputValues.reference_no3}
+                                            onChange={(e) => handleInputChange('reference_no3', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            PRN NO
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="PRN"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.prn_no2}
+                                            onChange={(e) => handleInputChange('prn_no2', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            City
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="City Name"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.city2}
+                                            onChange={(e) => handleInputChange('city2', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Check-In Date
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="date"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.date3}
+                                            onChange={(e) => handleInputChange('date3', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            SPOC Name
+                                        </label>
+                                        <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name3}
+                                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select>
+                                    </div>
+                                </form>
+                                <div className="button-center  mt-5">
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionClick()}>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Flight Booking</h6>
+                                <form className="space-y-5 ml-2 item-center">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="horizontalEmail"
+                                            type="text"
+                                            placeholder="Booking ID "
+                                            className="form-input text-white-dark"
+                                            value={inputValues.reference_no4}
+                                            onChange={(e) => handleInputChange('reference_no4', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            PRN NO
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="PRN"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.prn_no3}
+                                            onChange={(e) => handleInputChange('prn_no3', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            City
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder="City Name"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.city3}
+                                            onChange={(e) => handleInputChange('city3', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Journey Date
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="date"
+                                            className="form-input text-white-dark"
+                                            value={inputValues.date4}
+                                            onChange={(e) => handleInputChange('date4', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            SPOC Name
+                                        </label>
+                                        <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name4}
+                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select>
+                                    </div>
+                                </form>
+                                <div className="button-center mt-5">
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionsClick()}>
+                                        Search
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div className="grid grid lg:grid-cols-3">
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Hotel Booking</h6>
-                            <form className="space-y-5 ml-2 item-center">
-                            <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking ID
-                            </label>
-                            <input
-                                id="horizontalEmail"
-                                type="text"
-                                placeholder="Booking ID"
-                                className="form-input text-white-dark"
-                                value={inputValues.reference_no}
-                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Location
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="pickup location"
-                                className="form-input text-white-dark"
-                                value={inputValues.pickup_location}
-                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Date
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="date"
-                                className="form-input text-white-dark"
-                                value={inputValues.date}
-                                onChange={(e) => handleInputChange('date', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Select Spoc
-                            </label>
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.spoc_name}
-                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                required
-                            >
-                                <option value="">Select</option>
-                                {spoc.length > 0 &&
-                                    spoc.map((Spoc) => (
-                                        <option key={Spoc.id} value={Spoc.id}>
-                                            {Spoc.user_name}
-                                        </option>
-                                    ))}
-                            </select>
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Operation Name
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="Operation Name"
-                                className="form-input text-white-dark"
-                                value={inputValues.operation_name}
-                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                            />
-                        </div>
-                            </form>
-                            <div className="button-center  mt-5">
-                                <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionClick()}>
-                                    Search
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Flight Booking</h6>
-                            <form className="space-y-5 ml-2 item-center">
-                            <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking ID
-                            </label>
-                            <input
-                                id="horizontalEmail"
-                                type="text"
-                                placeholder="Booking ID"
-                                className="form-input text-white-dark"
-                                value={inputValues.reference_no}
-                                onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Location
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="pickup location"
-                                className="form-input text-white-dark"
-                                value={inputValues.pickup_location}
-                                onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Date
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="date"
-                                className="form-input text-white-dark"
-                                value={inputValues.date}
-                                onChange={(e) => handleInputChange('date', e.target.value)}
-                            />
-                        </div>
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Select Spoc
-                            </label>
-                            <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.spoc_name}
-                                onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                required
-                            >
-                                <option value="">Select</option>
-                                {spoc.length > 0 &&
-                                    spoc.map((Spoc) => (
-                                        <option key={Spoc.id} value={Spoc.id}>
-                                            {Spoc.user_name}
-                                        </option>
-                                    ))}
-                            </select>
-                        </div>
-                        <div className="flex sm:flex-row flex-col">
-                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Operation Name
-                            </label>
-                            <input
-                                id="horizontalPassword"
-                                type="text"
-                                placeholder="Operation Name"
-                                className="form-input text-white-dark"
-                                value={inputValues.operation_name}
-                                onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                            />
-                        </div>
-                            </form>
-                            <div className="button-center mt-5">
-                                <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionsClick()}>
-                                    Search
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             )}
-          
         </div>
     );
 };

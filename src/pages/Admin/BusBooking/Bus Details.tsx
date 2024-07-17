@@ -13,6 +13,7 @@ interface Passenger {
 }
 interface PackageData {
     user_email:string;
+    people_name:string;
     
 }
 
@@ -21,11 +22,13 @@ const ActiveUnassignBusDetail = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
+    const access_token = localStorage.getItem('access_token');
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
+                if(access_token){
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                 const booking_id = rowData.id;
                 //console.log(booking_id);
                 const formData = new URLSearchParams();
@@ -45,8 +48,10 @@ const ActiveUnassignBusDetail = () => {
                 }
 
                 const responseData = await response.json();
+                // console.log(responseData);
                 const data = responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
+                console.log(bookings);
                 // console.log('Passenger Data:', bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
@@ -56,7 +61,8 @@ const ActiveUnassignBusDetail = () => {
                 // } else {
                 //     console.error('Error: Response data is not an array');
                 // }
-            } catch (error) {
+            } 
+        }catch (error) {
                 console.error('Error fetching data:', error);
             }
         };
@@ -119,13 +125,17 @@ const ActiveUnassignBusDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Drop City</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                         </tr>
+                                        {passengerData.map((passenger, index) => (
+                                             <React.Fragment key={index}>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                            <td className="mb-5 mr-5 table-cell">Passenger Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                         </tr>
+                                        </React.Fragment>
+                                        ))}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>

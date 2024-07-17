@@ -236,39 +236,6 @@ const AddTaxiBookings = () => {
         assessment_city2: '',
     });
 
-    // const [errors, setErrors] = useState({
-    //     pickupCity: '',
-    //     pickupLocation: '',
-    //     pickupDateTime: '',
-    //     taxiType: '',
-    //     assessment_code: '',
-    //     assessment_city: '',
-    //     suggestedPackage: '',
-    //     selectedPackage: '',
-    //     assessmentCode: '',
-    //     assessmentCity: '',
-    //     bookingReason: '',
-    //     numberOfEmployees: '',
-    //     employee: '',
-    //     dropLocation: '',
-    //     numberOfDays: '',
-
-    //     pickupCity2: '',
-    //     pickupLocation2: '',
-    //     pickupDateTime2: '',
-    //     taxiType2: '',
-    //     suggestedPackage2: '',
-    //     selectedPackage2: '',
-    //     assessmentCode2: '',
-    //     assessmentCity2: '',
-    //     bookingReason2: '',
-    //     numberOfEmployees2: '',
-    //     employee2: '',
-    //     // dropLocation2: '',
-    //     numberOfDays2: '',
-    //     assessment_code2: '',
-    //     assessment_city2: '',
-    // });
 
     // Function to handle input field change
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -429,14 +396,14 @@ const validateContactNumber = (value:any) => {
     const [taxiType, setTaxiType] = useState<Taxi[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [code, setCode] = useState<Assessment[]>([]);
-    const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
+ 
     const [packages2, setPackage2] = useState<Package[]>([]);
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([]);
-    const [errorvalidMessage, setvalidErrorMessage] = useState('');
+   
     const onSubmit = async () => {
         // event.preventDefault();
-        // console.log('hello');
+        console.log('hello');
         const isContactValid = validateContactNumber(contactNumber);
         const isIdProofValid = handleValidSubmit();
       
@@ -477,6 +444,7 @@ const validateContactNumber = (value:any) => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
+                    console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are you sure you want to Add this booking?',

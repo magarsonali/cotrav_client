@@ -21,11 +21,13 @@ interface Spoc {
     subgroup_name: string;
 }
 interface InputState {
-    reference_no: string;
-    pickup_location: string;
-    pickup_datetime: string;
-    spoc_name:string;
-    date:string;
+    reference_no2: string;
+    // pickup_location2: string;
+    // pickup_datetime2: string;
+    spoc_name2:string;
+    prn_no1:string;
+    city1:string;
+    date2:string;
 }
 
 const SearchTrain = () => {
@@ -33,7 +35,7 @@ const SearchTrain = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Rates'));
+        dispatch(setPageTitle('Search Train'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -48,11 +50,12 @@ const SearchTrain = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
     const [inputValues, setInputValues] = useState<InputState>({
-        reference_no: '',
-        pickup_datetime: '',
-        spoc_name:'',
-        pickup_location: '',
-        date:'',
+        reference_no2: '',
+        // pickup_datetime2: '',
+        spoc_name2:'',
+        city1: '',
+        prn_no1:'',
+        date2:'',
     });
     const handleInputChange = async (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
@@ -106,10 +109,11 @@ const SearchTrain = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',inputValues.reference_no);
-                formData.append('pickup_date',inputValues.date)
-                formData.append('spoc_id',inputValues.spoc_name);
-                formData.append('pickup_location',inputValues.pickup_location);
+                formData.append('booking_id',inputValues.reference_no2);
+                formData.append('pickup_date',inputValues.date2)
+                formData.append('spoc_id',inputValues.spoc_name2);
+                formData.append('pnr_no',inputValues.prn_no1);
+                formData.append('city',inputValues.city1);
              
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
@@ -187,65 +191,74 @@ const SearchTrain = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-
-    // const handleActionClick = (rowData: RowData) => {
-    //     // Navigate to home page with data
-    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
-    // };
+    const  handleSearchDeatils = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Admin/Train/SearchTrainDetails/view/${rowData.id}`, { state: { rowData } });
+    };
+  
 
     return (
         <div>
             <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5" >
-                    <h5 className="font-semibold text-xs dark:text-white-light test" >Search Bus Bookings</h5>
+            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-sm dark:text-white-light test">Search Train Bookings</h5>
+
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
-                    <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
+                </div>
+                <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
               
-              <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
-                  <input
-                      id="horizontalCode_desc"
-                      type="text"
-                      className="form-input w-auto"
-                      placeholder="Booking ID"
-                      value={inputValues.reference_no}
-                      onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                  />
-                  <input
-                      id="horizontalCode_desc"
-                      type="text"
-                      className="form-input w-auto"
-                      placeholder="Pickup Location"
-                      value={inputValues.pickup_location}
-                      onChange={(e) => handleInputChange('pickup_location', e.target.value)}
-                  />
-                  <select
-                      id="ctnSelect1"
-                      className="form-select text-white-dark w-full"
-                      value={inputValues.spoc_name}
-                      onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                      required
-                  >
-                      <option value="">Select</option>
-                      {spoc.length > 0 &&
-                          spoc.map((Spoc) => (
-                              <option key={Spoc.id} value={Spoc.id}>
-                                  {Spoc.user_name}
-                              </option>
-                          ))}
-                  </select>
-                  <input
-                      id="horizontalCode_desc"
-                      type="date"
-                      className="form-input w-auto"
-                      value={inputValues.date}
-                      onChange={(e) => handleInputChange('date', e.target.value)}
-                  />
-                  <button className="btn btn-success" onClick={handleSearch}>Search</button>
-              </div>
-          
+            <div className="grid lg:grid-cols-6 ltr:ml-auto rtl:mr-auto gap-2">
+                <input
+                    id="horizontalCode_desc"
+                    type="text"
+                    className="form-input w-auto"
+                    placeholder="Booking ID"
+                    value={inputValues.reference_no2}
+                    onChange={(e) => handleInputChange('reference_no2', e.target.value)}
+                />
+                <input
+                    id="horizontalCode_desc"
+                    type="text"
+                    className="form-input w-auto"
+                    placeholder="PRN NO"
+                    value={inputValues.prn_no1}
+                    onChange={(e) => handleInputChange('prn_no1', e.target.value)}
+                />
+                <input
+                    id="horizontalCode_desc"
+                    type="text"
+                    className="form-input w-auto"
+                    placeholder="Pickup Location"
+                    value={inputValues.city1}
+                    onChange={(e) => handleInputChange('city1', e.target.value)}
+                />
+                <select
+                    id="ctnSelect1"
+                    className="form-select text-white-dark w-full"
+                    value={inputValues.spoc_name2}
+                    onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
+                    required
+                >
+                    <option value="">Select</option>
+                    {spoc.length > 0 &&
+                        spoc.map((Spoc) => (
+                            <option key={Spoc.id} value={Spoc.id}>
+                                {Spoc.user_name}
+                            </option>
+                        ))}
+                </select>
+                <input
+                    id="horizontalCode_desc"
+                    type="date"
+                    className="form-input w-auto"
+                    value={inputValues.date2}
+                    onChange={(e) => handleInputChange('date2', e.target.value)}
+                />
+                <button className="btn btn-success" onClick={handleSearch}>Search</button>
+            </div>
+        
                 </div>
                 <div className="datatables">
                     <DataTable 
@@ -258,22 +271,28 @@ const SearchTrain = () => {
                             { accessor: 'to_city', title: 'To City', sortable: true },
                             { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                             { accessor: 'boarding_point', title: 'Boarding Point', sortable: true},
-                            { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true },
+                            { accessor: 'time_range', title: 'Date Of Journey', sortable: true  },
                             { accessor: 'coach_type_priority_1', title: 'Train Type Requested(Assigned)', sortable: true },
                             { accessor: 'user_name', title: 'SPOC Details', sortable: true },
-                            { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true },
-                            {
-                                accessor: '',
-                                title: 'Details',
-                                sortable: true,
+                            { accessor: 'status', title: ' TaxiVaxi Status', sortable: true ,
                                 render: (rowData: RowData) => {
-                                    return (
-                                        <div>
-                                            {' '}
-                                            <IconSearch />
-                                        </div>
-                                    );
+                                    if (rowData.status === 'Approved') {
+                                        return <span style={{ color: 'blue' }}>Approved</span>;
+                                    } else if (rowData.status === 'Pending for Approval') {
+                                        return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                    }
+                                    return null; // Return null or a default value if the status is not 0 or 1
                                 },
+                            },
+                            {
+                                accessor: 'actions',
+                                title: 'Details',
+                                sortable: false,
+                                render: (rowData: RowData) => (
+                                    <div  onClick={() => handleSearchDeatils(rowData)}>
+                                       <IconSearch/>
+                                    </div>
+                                ),
                             },
                             
                         ]}
@@ -293,7 +312,7 @@ const SearchTrain = () => {
                 </div>
             </div>
         </div>
-        </div>
+       
     );
 };
 

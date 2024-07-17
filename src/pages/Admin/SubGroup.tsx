@@ -529,13 +529,13 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col center ml-2">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tour Type<span>*</span>
                                                     </label>
                                                     <div className="Row">
                                                         <div className="grid grid-cols-3 get-text-middle">
-                                                            <label className="inline-flex ml-2 ">
+                                                            <label className="inline-flex ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"

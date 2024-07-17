@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 
@@ -23,13 +23,28 @@ interface RowData {
     status_tv: string;
     booking_type: string;
 }
+interface Spoc {
+    id: number;
+    user_name: string;
+    subgroup_name: string;
+}
+interface InputState {
+    reference_no3: string;
+    // pickup_location2: string;
+    // pickup_datetime2: string;
+    spoc_name3: string;
+    prn_no2: string;
+    city2: string;
+    date3: string;
+}
+
 
 const searchHotel = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Rates'));
+        dispatch(setPageTitle('Search Hotel'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -43,59 +58,102 @@ const searchHotel = () => {
     const access_token = localStorage.getItem("access_token");
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [inputValues, setInputValues] = useState<InputState>({
+        reference_no3: '',
+        // pickup_datetime2: '',
+        spoc_name3: '',
+        city2: '',
+        prn_no2: '',
+        date3: '',
+    });
+    const handleInputChange = async (fieldName: keyof InputState, value: string) => {
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    };
+    const location = useLocation();
+    useEffect(() => {
+        if (location.state && location.state.inputValues) {
+            setInputValues(location.state.inputValues);
+        }
+    }, [location.state]);
     useEffect(() => {
         // Fetch data from API
-        fetchData();
+        fetchspocData();
     }, []);
-
-    const fetchData = async () => {
+    // console.log(access_token);
+    const fetchspocData = async () => {
         try {
-            if(access_token){
-            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-            const user ='Cadmin';
-            const booking_id='TVTEST83271';
-            const pickup_date ='27/06/2022';
-            const pickup_location='Baner,Pune Maharastra';
-            const city_id ='103';
-            const spoc_id='76';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('user', user);
-            formData.append('booking_id', booking_id);
-            formData.append('pickup_date', pickup_date);
-            formData.append('pickup_location', pickup_location);
-            formData.append('city_id', city_id);
-            formData.append('spoc_id', spoc_id);
-            // Fetch data from API
-            
-            const response = await fetch(`${API_BASE_URL}/hotels/searchHotelBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
             }
-    
-            const responseData = await response.json();
-            const data = responseData.response.Bookings;
-            // console.log(data);
-            const bookings = data;
-            
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize));
-            } else {
-                console.error('Error: Response data is not an array');
-            }
-        }
-     } catch (error) {
+        } catch (error) {
             console.error('Error fetching data');
         }
     };
+
+    const handleSearch = async () => {
+        try {
+            if (access_token) {
+                const user = 'cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('booking_id', inputValues.reference_no3);
+                formData.append('pickup_date', inputValues.date3);
+                formData.append('spoc_id', inputValues.spoc_name3);
+                formData.append('pnr_no', inputValues.prn_no2);
+                formData.append('city', inputValues.city2);
+
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/hotels/searchHotelBookings `, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                const data = responseData.response.Bookings;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
 
     useEffect(() => {
         setPage(1);
@@ -143,10 +201,10 @@ const searchHotel = () => {
         return formattedDate;
     };
 
-    // const handleActionClick = (rowData: RowData) => {
-    //     // Navigate to home page with data
-    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
-    // };
+    const  handleSearchDeatils = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Admin/Bus/SearchBusDetails/View/${rowData.id}`, { state: { rowData } });
+    };
 
     return (
         <div>
@@ -158,6 +216,53 @@ const searchHotel = () => {
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
+                <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
+                    <div className="grid lg:grid-cols-6 ltr:ml-auto rtl:mr-auto gap-2">
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Booking ID"
+                            value={inputValues.reference_no3}
+                            onChange={(e) => handleInputChange('reference_no3', e.target.value)}
+                        />
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="PRN NO"
+                            value={inputValues.prn_no2}
+                            onChange={(e) => handleInputChange('prn_no2', e.target.value)}
+                        />
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Pickup Location"
+                            value={inputValues.city2}
+                            onChange={(e) => handleInputChange('city2', e.target.value)}
+                        />
+                        <select
+                            id="ctnSelect1"
+                            className="form-select text-white-dark w-full"
+                            value={inputValues.spoc_name3}
+                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                            required
+                        >
+                            <option value="">Select</option>
+                            {spoc.length > 0 &&
+                                spoc.map((Spoc) => (
+                                    <option key={Spoc.id} value={Spoc.id}>
+                                        {Spoc.user_name}
+                                    </option>
+                                ))}
+                        </select>
+                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date3} onChange={(e) => handleInputChange('date3', e.target.value)} />
+                        <button className="btn btn-success" onClick={handleSearch}>
+                            Search
+                        </button>
+                    </div>
+                    </div>
                 <div className="datatables">
                     <DataTable 
                         highlightOnHover
@@ -165,27 +270,46 @@ const searchHotel = () => {
                         records={recordsData}
                         columns={[
                             { accessor: 'reference_no', title: 'ID', sortable: true },
-                            { accessor: 'pickup_city', title: ' City/Area', sortable: true },
-                            { accessor: 'drop_city', title: 'Preferred/Assigned Hotel', sortable: true },
-                            { accessor: 'booking_datetime', title: 'Booking Date Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                            { accessor: 'boarding_point', title: 'CheckIn DateTime', sortable: true},
-                            { accessor: 'date_of_journey', title: 'CheckOut DateTime', sortable: true },
-                            { accessor: 'bus_type_allocated', title: 'Room Type Requested', sortable: true },
-                            { accessor: 'user_name', title: 'Room Type Assigned', sortable: true },
-                            { accessor: '()', title: 'Booking Status', sortable: true },
-                            
-                            {
-                                accessor: '',
-                                title: 'Details',
-                                sortable: true,
+                         
+                            { accessor: 'city', title: 'Location', sortable: true },
+                            { accessor: 'preferred_hotel', title: 'Preferred/Assigned Hotel', sortable: true },
+                            { accessor: 'booking_date', title: 'Booking Date Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date) },
+                            { accessor: 'arrival_datetime', title: 'CheckIn DateTime', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
+                            { accessor: 'dep_datetime', title: 'CheckOut DateTime', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)  },
+                            // { accessor: 'days', title: 'Room Night', sortable: true },
+                            { accessor: 'room_type', title: 'Room Type Requested', sortable: true,
                                 render: (rowData: RowData) => {
-                                    return (
-                                        <div>
-                                            {' '}
-                                            <IconSearch />
-                                        </div>
-                                    );
+                                    if (rowData.room_type === '1') {
+                                        return <span >Bucket 1</span>;
+                                    } else if (rowData.status === '0') {
+                                        return <span >Bucket 0</span>;
+                                    }
+                                    return null; // Return null or a default value if the status is not 0 or 1
                                 },
+                                
+                            },
+                            { accessor: '', title: 'Room Type Assigned', sortable: true},
+                          
+                            { accessor: 'status', title: 'Booking Status', sortable: true,
+                                render: (rowData: RowData) => {
+                                    if (rowData.status === 'Approved') {
+                                        return <span style={{ color: 'blue' }}>Approved</span>;
+                                    } else if (rowData.status === 'Pending for Approval') {
+                                        return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                    }
+                                    return null; // Return null or a default value if the status is not 0 or 1
+                                },
+                             },
+                            
+                             {
+                                accessor: 'actions',
+                                title: 'Details',
+                                sortable: false,
+                                render: (rowData: RowData) => (
+                                    <div  onClick={() => handleSearchDeatils(rowData)}>
+                                       <IconSearch/>
+                                    </div>
+                                ),
                             },
                             
                         ]}

@@ -33,6 +33,9 @@
 .custom-footer{
     z-index: 1 !important;
 }
+.custom-hover:hover {
+    color: red;
+}
 .custom-loader
 {
     height: 80vh !important;
@@ -186,7 +189,7 @@
     border: 1px solid !important;
 }
 .datatables .mantine-Text-root {
-    font-size: 10px !important; 
+    font-size: 12px !important; 
 }
 .cards-top-border {
     padding: auto !important;
@@ -331,3 +334,6 @@ label{
 .link{
     color: blue;
 }  
+.a:hover{
+    color: red !important;
+}
