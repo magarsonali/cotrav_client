@@ -105,6 +105,7 @@ const UnbilledBusDetail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+
     // Render details using rowData...
     return (
         <div className="panel">

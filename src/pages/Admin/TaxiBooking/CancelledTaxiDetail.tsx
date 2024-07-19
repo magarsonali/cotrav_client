@@ -76,10 +76,10 @@ const CancelTaxiDetail = () => {
             }
         };
 
-        if (rowData) {
+    
             fetchData();
-        }
-    }, [rowData]);
+        
+    }, []);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {

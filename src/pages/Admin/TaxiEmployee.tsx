@@ -424,8 +424,10 @@ const TaxiEmployee = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
-        setRecordsData(filteredData.slice(0, pageSize));
+        const filteredData = initialRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
+       setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
 

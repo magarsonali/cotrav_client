@@ -262,7 +262,7 @@ const loderData = async () => {
           });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search1]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...assignedRecords].sort((a, b) => {
@@ -346,7 +346,7 @@ const loderData = async () => {
           });
         setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search2]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...archivedRecords].sort((a, b) => {
@@ -429,7 +429,7 @@ const loderData = async () => {
           });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search3]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...cancelledRecords].sort((a, b) => {
@@ -1301,7 +1301,7 @@ const loderData = async () => {
                                     </div>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search1} onChange={(e) => setSearch1(e.target.value)} />
+                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
                                     <div className="datatables">
@@ -1355,7 +1355,7 @@ const loderData = async () => {
                                     </div>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search2} onChange={(e) => setSearch2(e.target.value)} />
+                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
                                     <div className="datatables">
@@ -1429,7 +1429,7 @@ const loderData = async () => {
                                     </div>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                         <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search3} onChange={(e) => setSearch3(e.target.value)} />
+                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
                                     <div className="datatables">
