@@ -109,10 +109,10 @@ const UnpaidTaxiDetail = () => {
     // Render details using rowData...
     return (
         <div className="panel">
-            <div className="flex flex-wrap justify-center ">
-            <div className="grid  lg:grid-cols-2">
+            <div className="flex flex-wrap ">
+            <div className="grid  lg:grid-cols-2"  style={{width: '80%'}}>
                     {Data && (
-                        <div className="grid-rows-7  " style={{width: '80%'}}>
+                        <div className="grid-rows-7  ">
                              <div className="md:py-6 md:px-8  ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
