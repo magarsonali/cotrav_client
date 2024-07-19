@@ -1243,7 +1243,7 @@ const Hotel = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1251,11 +1251,11 @@ const Hotel = () => {
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data

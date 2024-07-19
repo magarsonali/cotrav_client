@@ -83,7 +83,7 @@ const AdminSpoc = lazy (() => import('../pages/Admin/Spoc'));
 const Dashborad_spoc = lazy(() => import('../pages/Spoc/Dashborad'));
 const Spoc_Taxi = lazy(() => import('../pages/Spoc/TaxiBooking/Taxi'));
 const Spoc_AssignedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ActiveAssignTaxiDetails'));
-const Spoc_UnassignedTaaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ActiveUnassignedTaxiDetails'));
+const Spoc_UnassignedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ActiveUnassignedTaxiDetails'));
 const Spoc_ArchivedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ArchiveTaxiDetails'));
 const Spoc_CancelTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/CancelTaxiDetails'));
 const Spoc_adminApproverTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PendingAdminTaxiDetails'));
@@ -431,8 +431,8 @@ const routes = [
         element: <Spoc_AssignedTaxi />,
     },
     {
-        path: '/Spoc/Taxi/ActiveUnAssigned/view/:id',
-        element: <Spoc_UnassignedTaaxi />,
+        path: '/Spoc/Taxi/view/:id',
+        element: <Spoc_UnassignedTaxi />,
     },
     {
         path: '/Spoc/Taxi/Archived/view/:id',
@@ -482,7 +482,7 @@ const routes = [
         element: <Spoc_AssignedBus />,
     },
     {
-        path: '/Spoc/Bus/ActiveUnAssigned/view/:id',
+        path: '/Spoc/Bus/view/:id',
         element: <Spoc_UnassignedBus />,
     },
     {
@@ -532,7 +532,7 @@ const routes = [
         element: <Spoc_AssignedHotel />,
     },
     {
-        path: '/Spoc/Hotel/ActiveUnAssigned/view/:id',
+        path: '/Spoc/Hotel/view/:id',
         element: <Spoc_UnassignedHotel />,
     },
     {
@@ -581,7 +581,7 @@ const routes = [
         element: <Spoc_AssignedTrain />,
     },
     {
-        path: '/Spoc/Train/ActiveUnAssigned/view/:id',
+        path: '/Spoc/Train/view/:id',
         element: <Spoc_UnassignedTrain />,
     },
     {
@@ -631,7 +631,7 @@ const routes = [
         element: <Spoc_AssignedFlight />,
     },
     {
-        path: '/Spoc/Flight/ActiveUnAssigned/view/:id',
+        path: '/Spoc/Flight/view/:id',
         element: <Spoc_UnassignedFlight />,
     },
     {

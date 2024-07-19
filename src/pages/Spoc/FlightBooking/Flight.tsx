@@ -1112,15 +1112,15 @@ const OrderSorting = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data

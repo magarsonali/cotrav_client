@@ -149,17 +149,12 @@ const dashborad = () => {
     const DashboardCards = async () => {
         try {
             if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // const year = '2024';
-                // const month = '5';
-                // const from_date = '01/05/2023';
-                // const to_date = '30/05/2023';
+               
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                // formData.append('month', month);
+              
                 formData.append('year', inputValues.year);
-                // formData.append('from_date', from_date);
-                // formData.append('to_date', to_date);
+               
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
                     method: 'POST',
@@ -492,7 +487,7 @@ const dashborad = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('year', inputValues.year);
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const response = await fetch(`${API_BASE_URL}/analytics/getBussinessAdminBookingAnalyticsDetails`, {
                     method: 'POST',
@@ -501,19 +496,19 @@ const dashborad = () => {
                     },
                     body: formData.toString(),
                 });
-                setLoading(false);
+                // setLoading(false);
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
 
                 const data = await response.json();
-                // console.log(data.response.MonthlyBookingDetails[5]);
+             
                 const taxiVolume = data.response.MonthlyBookingDetails[0];
                 const BusVolume = data.response.MonthlyBookingDetails[1];
                 const TrainVolume = data.response.MonthlyBookingDetails[2];
                 const HotelVolume = data.response.MonthlyBookingDetails[3];
                 const FlightVolume = data.response.MonthlyBookingDetails[4];
-                // console.log(data.response.MonthlyBookingDetails);
+           
 
                 const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -995,6 +990,8 @@ const dashborad = () => {
             }
         } catch (error) {
             console.error('Error fetching data:', error);
+        }finally {
+            setLoading(false);
         }
     };
 

@@ -1109,7 +1109,7 @@ const OrderSorting = () => {
    
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleActionClick = (rowData: RowData) => {
@@ -1118,11 +1118,11 @@ const OrderSorting = () => {
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data

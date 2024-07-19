@@ -1098,7 +1098,7 @@ const Bus = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1106,12 +1106,12 @@ const Bus = () => {
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data

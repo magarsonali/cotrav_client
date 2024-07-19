@@ -1246,19 +1246,19 @@ const OrderSorting = () => {
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Train/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Train/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Train/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Train/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleunbilledClick = (rowData: RowData) => {
         // Navigate to home page with data

@@ -29,8 +29,9 @@ interface InputState {
     username: string;
     status: string;
     employee_id: string;
-    gender:string;
-    subgroup_name:string;
+    gender: string;
+    user_id: string;
+    subgroup_name: string;
     group_id2: string;
     subgroup_id2: string;
     user_cid2: string;
@@ -48,7 +49,7 @@ interface RowData {
     user_contact: string;
     subgroup_name: string;
     group_name: string;
-    user_id:string;
+    user_id: string;
 }
 interface SubGroup {
     subgroup_name: string;
@@ -86,7 +87,7 @@ const OrderSorting = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
-    
+
     const closeModal2AndOpenModal3 = () => {
         setModal2(false); // Close modal2
         setModal3(true); // Open modal3
@@ -106,9 +107,9 @@ const OrderSorting = () => {
         email: '',
         user_contact: '',
         status: '',
-        user_id:'',
-        gender:'',
-        subgroup_name:'',
+        user_id: '',
+        gender: '',
+        subgroup_name: '',
     });
     const [checkboxValues, setCheckboxValues] = useState({
         is_bus: false,
@@ -132,8 +133,8 @@ const OrderSorting = () => {
             user_contact: rowData.user_contact,
             status: rowData.status,
             user_id: rowData.id,
-            gender:rowData.gender,
-            subgroup_name:rowData.subgroup_name,
+            gender: rowData.gender,
+            subgroup_name: rowData.subgroup_name,
         });
         setCheckboxValues({
             is_bus: rowData.is_bus,
@@ -148,11 +149,25 @@ const OrderSorting = () => {
         });
         setModal1(true);
     };
-    const handleInputChange = (fieldName: keyof InputState, value: string) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [fieldName]: value,
-        }));
+    const handleInputChange = (field: keyof InputState, value: string) => {
+        if (field === 'user_contact') {
+            const numericValue = value.replace(/\D/g, '');
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [field]: value,
+            });
+        }
+        setErrors({
+            ...errors,
+            [field]: '',
+        });
     };
 
     const handleCheckboxChange = (name: string, value: boolean) => {
@@ -163,7 +178,6 @@ const OrderSorting = () => {
     };
 
     const [loading, setLoading] = useState(true); // State to track loading
-  
 
     useEffect(() => {
         // Fetch data from API
@@ -190,7 +204,7 @@ const OrderSorting = () => {
                 }
 
                 const responseData = await response.json();
-                 setLoading(false);
+                setLoading(false);
                 const data = responseData.response.Employees;
                 const bookings = data;
                 const employees = bookings.map((booking: InputState) => ({
@@ -287,16 +301,17 @@ const OrderSorting = () => {
         }
     };
 
- const validateForm = () => {
+    const validateForm = () => {
         const newErrors: Partial<InputState> = {};
-        if (!inputValues.user_id) newErrors.user_cid = 'Employee ID is required';
+        if (!inputValues.user_id) newErrors.user_id = 'Employee ID is required';
         if (!inputValues.user_name) newErrors.user_name = 'Employee Name is required';
         if (!inputValues.user_contact) newErrors.user_contact = 'Contact Number is required';
         if (!inputValues.email) newErrors.email = 'Email is required';
-        // if (!inputValues.) newErrors.auth_name = 'Approver Name is required';
+        if (!inputValues.status) newErrors.status = 'Status is required';
         if (!inputValues.username) newErrors.username = 'Username is required';
+        if (!inputValues.gender) newErrors.gender = 'Gender is required';
         if (!inputValues.user_cid) newErrors.user_cid = 'ID is required';
-        if (!inputValues.subgroup_name) newErrors.subgroup_name = 'subgroup is required';
+        if (!inputValues.group_id) newErrors.group_id = 'subgroup is required';
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -369,8 +384,8 @@ const OrderSorting = () => {
         }
     };
 
-    const handleEdit = async (event:any) => {
-        event.preventDefault(); 
+    const handleEdit = async (event: any) => {
+        event.preventDefault();
         try {
             if (access_token && subgroupId && grouId) {
                 const formData = new URLSearchParams();
@@ -396,7 +411,7 @@ const OrderSorting = () => {
                 // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Updated THis Form?',
+                    text: 'Are you sure you want to Updated This Form?',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -406,30 +421,30 @@ const OrderSorting = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                const response = await fetch(`${API_BASE_URL}/editSpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData,
-                });
-                const data = await response.json();
-                console.log('Response:', response);
-                console.log('Data:', data);
+                    const response = await fetch(`${API_BASE_URL}/editSpoc`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData,
+                    });
+                    const data = await response.json();
+                    console.log('Response:', response);
+                    console.log('Data:', data);
 
-                if (response.ok && data.success === '1') {
-                    const message = data.response.message; // Corrected access to the success message
-                    // console.log('Success Message:', message);
-                    setModal1(false);
-                    window.location.reload();
-                    navigate('/Admin/Spoc', { state: { message } });
-                } else {
-                    const message2 = data.error;
-                    setModal1(false);
-                    window.location.reload();
-                    navigate('/Admin/Spoc', { state: { message2 } });
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        // console.log('Success Message:', message);
+                        setModal1(false);
+                        window.location.reload();
+                        navigate('/Admin/Spoc', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        setModal1(false);
+                        window.location.reload();
+                        navigate('/Admin/Spoc', { state: { message2 } });
+                    }
                 }
-            }
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -489,39 +504,39 @@ const OrderSorting = () => {
                     },
                     body: formData.toString(),
                 });
-    
-          const responseData = await response.json();
-          console.log(responseData);
-          return responseData.response.Employees; // Return the AssCodes array
-        }
-     } catch (error) {
-          console.error('Error fetching data', error);
-          throw error; // Ensure to throw the error to be caught in handleDownloadClick
-        }
-      };
-    
-      const handleDownloadClick = async () => {
-        try {
-          const data = await fetchDownloadData();
-          console.log('Fetched data:', data);
-          if (data && Array.isArray(data)) {
-            downloadExcel(data);
-          } else {
-            console.error('No data to download');
-          }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Employees; // Return the AssCodes array
+            }
         } catch (error) {
-          console.error('Error downloading data:', error);
+            console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
-      };
-    
-      const downloadExcel = (data: any) => {
+    };
+
+    const handleDownloadClick = async () => {
+        try {
+            const data = await fetchDownloadData();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'User_list.xlsx');
-      };
+    };
     return (
         <div>
             <div className="mb-5">
@@ -588,13 +603,11 @@ const OrderSorting = () => {
                                                                         type="text"
                                                                         placeholder="Employee id"
                                                                         className="form-input"
-                                                                        value={inputValues.user_cid}
-                                                                        onChange={(e) => handleInputChange('user_cid', e.target.value)}
+                                                                        value={inputValues.user_id}
+                                                                        onChange={(e) => handleInputChange('user_id', e.target.value)}
                                                                     />
                                                                 </div>
-                                                                <div>
-                                            {errors.user_cid && <div className="text-red-500 test2">{errors.user_cid}</div>}
-                                            </div>
+                                                                {errors.user_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_id}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Name<span>*</span>
@@ -608,9 +621,7 @@ const OrderSorting = () => {
                                                                         onChange={(e) => handleInputChange('user_name', e.target.value)}
                                                                     />
                                                                 </div>
-                                                                <div>
-                                            {errors.user_name && <div className="text-red-500 test2">{errors.user_name}</div>}
-                                            </div>
+                                                                {errors.user_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_name}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Email<span>*</span>
@@ -624,9 +635,7 @@ const OrderSorting = () => {
                                                                         onChange={(e) => handleInputChange('email', e.target.value)}
                                                                     />
                                                                 </div>
-                                                                <div>
-                                            {errors.email && <div className="text-red-500 test2">{errors.email}</div>}
-                                            </div>
+                                                                {errors.email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.email}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span>*</span>
@@ -640,9 +649,7 @@ const OrderSorting = () => {
                                                                         onChange={(e) => handleInputChange('username', e.target.value)}
                                                                     />
                                                                 </div>
-                                                                <div>
-                                            {errors.username && <div className="text-red-500 test2">{errors.username}</div>}
-                                            </div>
+                                                                {errors.username && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.username}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Contact Number<span>*</span>
@@ -653,12 +660,15 @@ const OrderSorting = () => {
                                                                         placeholder="Contact Number"
                                                                         className="form-input"
                                                                         value={inputValues.user_contact}
+                                                                        onKeyUp={(e) => {
+                                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                                            }
+                                                                        }}
                                                                         onChange={(e) => handleInputChange('user_contact', e.target.value)}
                                                                     />
                                                                 </div>
-                                                                <div>
-                                            {errors.user_contact && <div className="text-red-500 test2">{errors.user_contact}</div>}
-                                            </div>
+                                                                {errors.user_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_contact}</div>}
                                                             </form>
                                                         </div>
                                                     )}
@@ -669,21 +679,31 @@ const OrderSorting = () => {
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Gender<span>*</span>
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.gender}
+                                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                                        required
+                                                                    >
                                                                         <option>--Select--</option>
                                                                         <option value="Male">Male</option>
                                                                         <option value="Female">Female</option>
                                                                         <option value="Others">Others</option>
                                                                     </select>
                                                                 </div>
-                                                                <div>
-                                            {errors.gender && <div className="text-red-500 test2">{errors.gender}</div>}
-                                            </div>
+                                                                {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Sub Group<span>*</span>
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.group_id}
+                                                                        onChange={(e) => handleInputChange('group_id', e.target.value)}
+                                                                        required
+                                                                    >
                                                                         <option>--Select--</option>
                                                                         {subgroup.length > 0 &&
                                                                             subgroup.map((SubGroup) => (
@@ -693,15 +713,19 @@ const OrderSorting = () => {
                                                                             ))}
                                                                     </select>
                                                                 </div>
-                                                                <div>
-                                            {errors.subgroup_name && <div className="text-red-500 test2">{errors.subgroup_name}</div>}
-                                            </div>
+                                                                {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.group_id}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Acquire SPOC<span>*</span>
                                                                     </label>
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                                       <option>--Select--</option>
+                                                                    <select
+                                                                        id="ctnSelect1"
+                                                                        className="form-select text-white-dark"
+                                                                        value={inputValues.user_cid}
+                                                                        onChange={(e) => handleInputChange('user_cid', e.target.value)}
+                                                                        required
+                                                                    >
+                                                                        <option>--Select--</option>
                                                                         {employeeId.length > 0 &&
                                                                             employeeId.map((employee) => (
                                                                                 <option key={employee.user_cid} value={employee.user_cid}>
@@ -710,9 +734,7 @@ const OrderSorting = () => {
                                                                             ))}
                                                                     </select>
                                                                 </div>
-                                                                <div>
-                                            {errors.user_cid && <div className="text-red-500 test2">{errors.user_cid}</div>}
-                                            </div>
+                                                                {errors.user_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_cid}</div>}
                                                                 <div className="flex sm:flex-row flex-col">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Status<span>*</span>
@@ -729,9 +751,7 @@ const OrderSorting = () => {
                                                                         <option value="0">Deactivate</option>
                                                                     </select>
                                                                 </div>
-                                                                <div>
-                                            {errors.status && <div className="text-red-500 test2">{errors.status}</div>}
-                                            </div>
+                                                                {errors.status && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.status}</div>}
                                                                 <div className="Row">
                                                                     <div className="flex sm:flex-row flex-col center ">
                                                                         <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -866,7 +886,7 @@ const OrderSorting = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-3" >
+                                            <form className="space-y-3">
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC ID
@@ -929,7 +949,7 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Base Location City
+                                                        Base Location City
                                                     </label>
                                                     <input
                                                         id="horizontalemail"
@@ -941,7 +961,7 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Department
+                                                        Department
                                                     </label>
                                                     <input
                                                         id="horizontalemail"
@@ -953,7 +973,7 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Designation
+                                                        Designation
                                                     </label>
                                                     <input
                                                         id="horizontalemail"
@@ -965,7 +985,7 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Band
+                                                        Band
                                                     </label>
                                                     <input
                                                         id="horizontalemail"
@@ -977,7 +997,7 @@ const OrderSorting = () => {
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Cost Centre Code
+                                                        Cost Centre Code
                                                     </label>
                                                     <input
                                                         id="horizontalemail"
@@ -987,7 +1007,7 @@ const OrderSorting = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                              
+
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
@@ -1129,11 +1149,13 @@ const OrderSorting = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/> SPOC</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex">
+                            <IconUser className="w-10 h-5 px-1" /> SPOC
+                        </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        <div>
-                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
-                                Download&nbsp;User&nbsp;List
+                            <div>
+                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                                    Download&nbsp;User&nbsp;List
                                 </button>
                             </div>
                             <div>
