@@ -18,6 +18,7 @@ import IconPlus from '../../components/Icon/IconPlus';
 import { API_BASE_URL } from '../API';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import IconUser from '../../components/Icon/IconUser';
 
 interface RowData {
     [key: string]: string;
@@ -122,6 +123,7 @@ const navigate= useNavigate();
             [fieldName]: value,
         }));
     };
+    const [errors, setErrors] = useState<Partial<InputState>>({});
 
     const [spoc , setSpoc]= useState<Spoc[]>([]);
     useEffect(() => {
@@ -241,7 +243,25 @@ const navigate= useNavigate();
             console.error('Error fetching data');
         }
     };
+    const validateForm = () => {
+        const newErrors: Partial<InputState> = {};
+        if (!inputValues.id) newErrors.id = 'Employee ID is required';
+        if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
+        if (!inputValues.people_contact) newErrors.people_contact = 'Contact Number is required';
+        if (!inputValues.people_email) newErrors.people_email = 'Email is required';
+        // if (!inputValues.) newErrors.auth_name = 'Approver Name is required';
+        if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
+        if (!inputValues.gender) newErrors.gender = 'Gender is required';
+        if (!inputValues.aadhar_card_number) newErrors.aadhar_card_number = 'Adhar Card Number is required';
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+   
+        
     const handleAddEmployee = async () => {
+        if (!validateForm()) return;
         try {
             if (access_token) {
               
@@ -903,6 +923,7 @@ const navigate= useNavigate();
                                                         onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
                                                     />
                                                 </div>
+                                                
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">
@@ -938,7 +959,7 @@ const navigate= useNavigate();
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light">Employees</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/>Employees</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <div>
                                 <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>

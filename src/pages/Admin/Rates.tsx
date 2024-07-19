@@ -12,6 +12,8 @@ import { API_BASE_URL } from '../API';
 import { CSVLink } from 'react-csv';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import IconDollarSign from '../../components/Icon/IconDollarSign';
+import IconDollarSignCircle from '../../components/Icon/IconDollarSignCircle';
 
 interface RowData {
     [key: string]: string;
@@ -198,7 +200,7 @@ const Rate = () => {
             ) : (
                 <div className="panel mt-6">
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light test">Rates</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light test flex"><IconDollarSignCircle className='w-10 h-5 px-1'/>Rates</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
                                 <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">

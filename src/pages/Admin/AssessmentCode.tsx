@@ -67,6 +67,7 @@ const Assessment = () => {
     const [search, setSearch] = useState('');
     const admin_id = localStorage.getItem('admin_id');
     const user_type = localStorage.getItem('userRole');
+    const [errors, setErrors] = useState<Partial<InputState>>({});
     // console.log(admin_id);
 
     const access_token = localStorage.getItem('access_token');
@@ -111,9 +112,27 @@ const Assessment = () => {
     };
 
     const handleInputChange = async (fieldName: keyof InputState, value: string) => {
-        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+        setInputValues({
+            ...inputValues,
+            [fieldName]: value,
+        });
+        setErrors({
+            ...errors,
+            [fieldName]: '',
+        });
     };
+    const validateForm = () => {
+        const newErrors: Partial<InputState> = {};
+        if (!inputValues.Code_Desc) newErrors.Code_Desc = 'Assessment Description is required';
+        if (!inputValues.Assessment_Code) newErrors.Assessment_Code = 'Assessment Code is required';
+        if (!inputValues.From_Date) newErrors.From_Date = 'From Date is required';
+        if (!inputValues.To_Date) newErrors.To_Date = 'To Date is required';
+        if (!inputValues.Service_From) newErrors.Service_From = 'Service From Date is required';
+        if (!inputValues.Service_To) newErrors.Service_To = 'Service To Date is required';
 
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -121,6 +140,7 @@ const Assessment = () => {
 
     const handleSubmit = async (event: any) => {
         event.preventDefault();
+        if (!validateForm()) return;
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -160,11 +180,13 @@ const Assessment = () => {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
                         setModal2(false);
-                        navigate('/Admin/AssessmentCode', { state: { message } });
+                        window.location.reload();
+                        navigate('/Admin/AssessmentCode', { state: { message} });
                     } else {
                         const message2 = data.error;
                         console.log('Error Message:', message2);
                         setModal2(false);
+                        window.location.reload();
                         navigate('/Admin/AssessmentCode', { state: { message2 } });
                     }
                 }
@@ -542,132 +564,171 @@ const Assessment = () => {
     
     return (
         <div>
-            <div className="mb-5">
-                <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            <div className="fixed inset-0" />
-                        </Transition.Child>
-                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
-                                <Transition.Child
-                                    as={Fragment}
-                                    enter="ease-out duration-300"
-                                    enterFrom="opacity-0 scale-95"
-                                    enterTo="opacity-100 scale-100"
-                                    leave="ease-in duration-200"
-                                    leaveFrom="opacity-100 scale-100"
-                                    leaveTo="opacity-0 scale-95"
-                                >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
-                                                <IconX />
-                                            </button>
+             <div className="mb-5">
+            <Transition appear show={modal2} as={Fragment}>
+                <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                    <Transition.Child
+                        as={Fragment}
+                        enter="ease-out duration-300"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-200"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0" />
+                    </Transition.Child>
+                    <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                        <div className="flex min-h-screen items-start justify-center px-4">
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0 scale-95"
+                                enterTo="opacity-100 scale-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100 scale-100"
+                                leaveTo="opacity-0 scale-95"
+                            >
+                                <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                    <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                        <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code</div>
+                                        <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                            <IconX />
+                                        </button>
+                                    </div>
+                                    <div className="p-5">
+                                        <form className="space-y-2" onSubmit={handleSubmit}>
+                                        <div className="flex flex-col sm:flex-row center get-text-middle">
+                                            <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment Description<span>*</span>
+                                            </label>
+                                            <input
+                                                id="horizontalCode_desc"
+                                                type="text"
+                                                placeholder="Assessment Description"
+                                                value={inputValues.Code_Desc}
+                                                onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
+                                                className="form-input"
+                                            />
                                         </div>
-                                        <div className="p-5">
-                                            <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment Description<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="text"
-                                                        placeholder="Assessment Description"
-                                                        value={inputValues.Code_Desc}
-                                                        onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
-                                                        className="form-input"
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment Code<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="text"
-                                                        placeholder="Assessment Code"
-                                                        value={inputValues.Assessment_Code}
-                                                        onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
-                                                        className="form-input"
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Form Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.From_Date}
-                                                        onChange={(e) => handleInputChange('From_Date', e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        To Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.To_Date}
-                                                        onChange={(e) => handleInputChange('To_Date', e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Sevice From Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.Service_From}
-                                                        onChange={(e) => handleInputChange('Service_From', e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Sevice To Date<span>*</span>
-                                                    </label>
-                                                    <input
-                                                        id="horizontalCode_desc"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.Service_To}
-                                                        onChange={(e) => handleInputChange('Service_To', e.target.value)}
-                                                    />
-                                                </div>
-                                            </form>
+                                        {errors.Code_Desc && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0">
+                                                {errors.Code_Desc}
+                                            </div>
+                                        )}
 
+                                            
+                                            <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <label htmlFor="horizontalAssessment_Code" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Assessment Code<span>*</span>
+                                                </label>
+                                                <input
+                                                    id="horizontalAssessment_Code"
+                                                    type="text"
+                                                    placeholder="Assessment Code"
+                                                    value={inputValues.Assessment_Code}
+                                                    onChange={(e) => handleInputChange('Assessment_Code', e.target.value)}
+                                                    className="form-input"
+                                                />
+                                                   {/* {errors.Assessment_Code && <div className="text-red-500 test2">{errors.Assessment_Code}</div>} */}
+                                            </div>
+                                            {errors.Assessment_Code && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                {errors.Assessment_Code}
+                                            </div>
+                                        )}
+                                            <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <label htmlFor="horizontalFrom_Date" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    From Date<span>*</span>
+                                                </label>
+                                                <input
+                                                    id="horizontalFrom_Date"
+                                                    type="date"
+                                                    className="form-input"
+                                                    value={inputValues.From_Date}
+                                                    onChange={(e) => handleInputChange('From_Date', e.target.value)}
+                                                />
+                                               
+                                            </div>
+                                            {errors.From_Date && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                {errors.From_Date}
+                                            </div>
+                                        )}
+                                            <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <label htmlFor="horizontalTo_Date" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    To Date<span>*</span>
+                                                </label>
+                                                <input
+                                                    id="horizontalTo_Date"
+                                                    type="date"
+                                                    className="form-input"
+                                                    value={inputValues.To_Date}
+                                                    onChange={(e) => handleInputChange('To_Date', e.target.value)}
+                                                />
+                                               
+                                            </div>
+                                           
+                                            {errors.To_Date && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                {errors.To_Date}
+                                            </div>
+                                        )}
+                                          
+                                            
+                                            <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <label htmlFor="horizontalService_From" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Service From Date<span>*</span>
+                                                </label>
+                                                <input
+                                                    id="horizontalService_From"
+                                                    type="date"
+                                                    className="form-input"
+                                                    value={inputValues.Service_From}
+                                                    onChange={(e) => handleInputChange('Service_From', e.target.value)}
+                                                />
+                                              
+                                            </div>
+                                            {errors.Service_From && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                {errors.Service_From}
+                                            </div>
+                                        )}
+                                            <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <label htmlFor="horizontalService_To" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Service To Date<span>*</span>
+                                                </label>
+                                                <input
+                                                    id="horizontalService_To"
+                                                    type="date"
+                                                    className="form-input"
+                                                    value={inputValues.Service_To}
+                                                    onChange={(e) => handleInputChange('Service_To', e.target.value)}
+                                                />
+                                              
+                                            </div>
+                                            {errors.Service_To && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                {errors.Service_To}
+                                            </div>
+                                        )}
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
-                                                    close
+                                                    Close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
                                                     Add Code
                                                 </button>
                                             </div>
-                                        </div>
-                                    </Dialog.Panel>
-                                </Transition.Child>
-                            </div>
+                                        </form>
+                                    </div>
+                                </Dialog.Panel>
+                            </Transition.Child>
                         </div>
-                    </Dialog>
-                </Transition>
-            </div>
+                    </div>
+                </Dialog>
+            </Transition>
+        </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
@@ -898,7 +959,7 @@ const Assessment = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-lightt">Assessment Code </h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1'/> Assessment Code </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
                                 <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>

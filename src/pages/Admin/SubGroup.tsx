@@ -15,8 +15,9 @@ import { API_BASE_URL } from '../API';
 import IconDownload from '../../components/Icon/IconDownload';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import IconUsersGroup from '../../components/Icon/IconUsersGroup';
 
-interface Booking {
+interface InputState {
     budget: string;
     group_id: string;
     subgroup_name: string;
@@ -61,7 +62,7 @@ const OrderSorting = () => {
     const access_token = localStorage.getItem('access_token');
     const Admin_id = localStorage.getItem('admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-
+    const [errors, setErrors] = useState<Partial<InputState>>({});
     const [inputValues, setInputValues] = useState({
         subgroup_auth_email: '',
         subgroup_auth_contact: '',
@@ -79,13 +80,26 @@ const OrderSorting = () => {
         is_outstation: false,
         is_hotel: false,
     });
-    const handleInputChange = (fieldName: keyof Booking, value: string) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [fieldName]: value,
-        }));
+    const handleInputChange = (field: keyof InputState, value: string) => {
+        if (field === 'subgroup_auth_contact') {
+            const numericValue = value.replace(/\D/g, '');
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [field]: value,
+            });
+        }
+        setErrors({
+            ...errors,
+            [field]: '',
+        });
     };
-
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues((prevState) => ({
             ...prevState,
@@ -153,7 +167,7 @@ const OrderSorting = () => {
                 const data = responseData.response.Subgroups;
 
                 const bookings = data;
-                const groupIds = bookings.map((booking: Booking) => booking.group_id);
+                const groupIds = bookings.map((booking: InputState) => booking.group_id);
                 // console.log(groupIds); // For debugging
               
               
@@ -216,12 +230,23 @@ const OrderSorting = () => {
         return formattedDate;
     };
 
-    const handleActionClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
+    const validateForm = () => {
+        const newErrors: Partial<InputState> = {};
+        if (!inputValues.subgroup_name) newErrors.subgroup_name = 'Name is required';
+        // if (!inputValues.auth_name) newErrors.auth_name = 'Approver Name is required';
+        if (!inputValues.subgroup_auth_contact) newErrors.subgroup_auth_contact = 'Contact Number is required';
+        if (!inputValues.subgroup_auth_email) newErrors.subgroup_auth_email = 'Email is required';
+        if (!inputValues.auth_name) newErrors.auth_name = 'Approver Name is required';
+        if (!inputValues.approve_password) newErrors.approve_password = 'Password is required';
+        if (!inputValues.approve_id) newErrors.approve_id = 'Approver ID is required';
+        if (!inputValues.group_id) newErrors.group_id = 'Group is required';
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
     };
 
     const handleSubmit = async () => {
+        if (!validateForm()) return;
         try {
             if (access_token && budget && Admin_id) {
                 const formData = new URLSearchParams();
@@ -449,6 +474,11 @@ const OrderSorting = () => {
                                                     <input id="horizontalName" type="text" placeholder="Sub Group Name " className="form-input"   value={inputValues.subgroup_name}
                                                         onChange={(e) => handleInputChange('subgroup_name', e.target.value)} />
                                                 </div>
+                                                {errors.subgroup_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.subgroup_name}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Name<span>*</span>
@@ -462,6 +492,11 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                     />
                                                 </div>
+                                                {errors.auth_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.auth_name}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Email<span>*</span>
@@ -475,6 +510,11 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('subgroup_auth_email', e.target.value)}
                                                     />
                                                 </div>
+                                                {errors.subgroup_auth_email && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.subgroup_auth_email}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group
@@ -482,6 +522,7 @@ const OrderSorting = () => {
                                                     <select id="ctnSelect1" className="form-select text-white-dark"
                                                     value={inputValues.group_id}
                                                     onChange={(e) => handleInputChange('group_id', e.target.value)} required>
+                                                        <option>--Select--</option>
                                                     {group.length > 0 &&
                                                                             group.map((Group) => (
                                                                                 <option key={Group.group_id} value={Group.group_id}>
@@ -490,6 +531,11 @@ const OrderSorting = () => {
                                                                             ))}
                                                     </select>
                                                 </div>
+                                                {errors.group_id && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_id}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
@@ -501,8 +547,20 @@ const OrderSorting = () => {
                                                         className="form-input"
                                                         value={inputValues.subgroup_auth_contact}
                                                         onChange={(e) => handleInputChange('subgroup_auth_contact', e.target.value)}
-                                                    />
+                                                        // onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
+                                                        // className="form-input"
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                   />
                                                 </div>
+                                                {errors.subgroup_auth_contact && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.subgroup_auth_contact}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
@@ -516,6 +574,11 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                     />
                                                 </div>
+                                                {errors.approve_password && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.approve_password}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Empolyee ID<span>*</span>
@@ -529,6 +592,11 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                     />
                                                 </div>
+                                                {errors.approve_id && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.approve_id}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center ml-2">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tour Type<span>*</span>
@@ -624,8 +692,8 @@ const OrderSorting = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light">Sub Group</h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUsersGroup className='w-10 h-5 px-1'/>Sub Group</h5>
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2"> 
                         <div>
                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
                                   Download&nbsp;SubGroup&nbsp;List

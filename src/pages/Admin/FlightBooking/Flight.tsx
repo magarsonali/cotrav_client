@@ -1187,7 +1187,7 @@ const Flight = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="date"
@@ -1196,7 +1196,7 @@ const Flight = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="date"
@@ -1206,7 +1206,7 @@ const Flight = () => {
                                                         min={minDate}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1220,7 +1220,7 @@ const Flight = () => {
                                                     </select>
                                                 </div>
                                                
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1238,9 +1238,7 @@ const Flight = () => {
                                                 </div>
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
-                                                        Close
-                                                    </button>
+                                                    
                                                     <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
                                                         Download Report
                                                     </button>
@@ -1872,8 +1870,8 @@ const Flight = () => {
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'tour_type', title: 'Admin Comment', sortable: true },
-                                                        { accessor: 'tour_type', title: 'Correaction Requested By', sortable: true },
+                                                        { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
+                                                        { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
 
                                                         {
                                                             accessor: 'actions',

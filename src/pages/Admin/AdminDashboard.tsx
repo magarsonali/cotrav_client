@@ -10,6 +10,7 @@ import IconLoader from '../../components/Icon/IconLoader';
 import IconUser from '../../components/Icon/IconUser';
 import IconClock from '../../components/Icon/IconClock';
 import { API_BASE_URL } from '../API';
+import IconUsers from '../../components/Icon/IconUsers';
 
 interface RowData {
     [key: string]: string;
@@ -1040,7 +1041,7 @@ const dashborad = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
+                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
                                     <span className="text-lg">{card}</span>
                                 </div>
                             </div>

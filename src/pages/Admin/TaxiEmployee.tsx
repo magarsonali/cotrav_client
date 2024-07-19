@@ -19,6 +19,7 @@ import { API_BASE_URL } from '../API';
 import IconEye from '../../components/Icon/IconEye';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import IconUser from '../../components/Icon/IconUser';
 
 interface RowData {
     [key: string]: string;
@@ -1241,7 +1242,7 @@ const TaxiEmployee = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light">Taxi Employees</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/>Taxi Employees</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
                                 <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>

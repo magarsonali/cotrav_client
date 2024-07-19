@@ -92,11 +92,10 @@ const Taxi = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
-    const [invoiceStatus, setInvoiceStatus] = useState('');
     const [error, setError] = useState<string>('');
     const [one, setOne] = useState([]);
     const [downloadData, setDownloadData] = useState<Booking[]>([]);
-
+    const [invoiceStatus, setInvoiceStatus] = useState('');
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -137,7 +136,7 @@ const Taxi = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('is_invoice', is_invoice);
-                formData.append('invoice_status', invoiceStatus); // Use invoiceStatus here
+                formData.append('invoice_status', invoiceStatus); 
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
@@ -274,18 +273,10 @@ const Taxi = () => {
             setLoading(true); // Set loading state to true while fetching data
 
             if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                const year = '2023';
-                const month = '5';
-                const from_date = '01/05/2023';
-                const to_date = '30/05/2023';
+                
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('month', month);
-                formData.append('year', year);
-                formData.append('from_date', from_date);
-                formData.append('to_date', to_date);
+                
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminTaxiBookings`, {
                     method: 'POST',
@@ -1215,7 +1206,7 @@ const Taxi = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="date"
@@ -1224,7 +1215,7 @@ const Taxi = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex flex-col center">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="date"
@@ -1234,7 +1225,7 @@ const Taxi = () => {
                                                         min={minDate}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1247,7 +1238,7 @@ const Taxi = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1263,7 +1254,7 @@ const Taxi = () => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex  flex-col center">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1281,9 +1272,7 @@ const Taxi = () => {
                                                 </div>
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
-                                                        Close
-                                                    </button>
+                                                   
                                                     <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
                                                         Download Report
                                                     </button>

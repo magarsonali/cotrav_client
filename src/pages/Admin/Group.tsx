@@ -95,12 +95,27 @@ const Group = () => {
         is_meal: false,
         is_frro: false,
     });
-    const handleInputChange = (fieldName: keyof Booking, value: string) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [fieldName]: value,
-        }));
+    const handleInputChange = (field: keyof Booking, value: string) => {
+        if (field === 'group_auth_contact') {
+            const numericValue = value.replace(/\D/g, '');
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [field]: value,
+            });
+        }
+        setErrors({
+            ...errors,
+            [field]: '',
+        });
     };
+   
 
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues((prevState) => ({
@@ -202,8 +217,26 @@ const Group = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const [errors, setErrors] = useState<Partial<Booking>>({});
+    const validateForm = () => {
+        const newErrors: Partial<Booking> = {};
+        if (!inputValues.group_name) newErrors.group_name = 'Group Name is required';
+        if (!inputValues.group_name2) newErrors.group_name2 = 'Group Name is required';
+        if (!inputValues.group_auth_contact) newErrors.group_auth_contact = 'Contact Number is required';
+        if (!inputValues.group_auth_email) newErrors.group_auth_email = 'Email is required';
+        if (!inputValues.auth_name) newErrors.auth_name = 'Approver Name is required';
+        if (!inputValues.approve_password) newErrors.approve_password = 'Password is required';
+        if (!inputValues.approve_id) newErrors.approve_id = 'Approver ID is required';
+        // if (!inputValues.gro) newErrors.Service_To = 'Service To Date is required';
 
-    const handleSubmit = async () => {
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const handleSubmit = async (event:any) => {
+        event.preventDefault();
+        if (!validateForm()) return;
+        console.log('hello');
         try {
             if (access_token && budget) {
                 const formData = new URLSearchParams();
@@ -542,7 +575,7 @@ const Group = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-3">
+                                            <form className="space-y-3" onSubmit={handleSubmit}>
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Name<span>*</span>
@@ -556,6 +589,11 @@ const Group = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
+                                                {errors.group_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_name}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Name<span>*</span>
@@ -569,6 +607,11 @@ const Group = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
+                                                {errors.auth_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.auth_name}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Email<span>*</span>
@@ -582,6 +625,11 @@ const Group = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
+                                                {errors.group_auth_email && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_auth_email}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Employee ID<span>*</span>
@@ -595,6 +643,11 @@ const Group = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
+                                                {errors.approve_id && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.approve_id}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
@@ -606,8 +659,18 @@ const Group = () => {
                                                         value={inputValues.group_auth_contact}
                                                         onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         className="form-input"
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
                                                     />
                                                 </div>
+                                                {errors.group_auth_contact && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_auth_contact}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
@@ -621,6 +684,11 @@ const Group = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
+                                                {errors.approve_password && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.approve_password}
+                                                </div>
+                                            )}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tour Type<span>*</span>
@@ -685,15 +753,16 @@ const Group = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </form>
-                                            <div className="mt-8 flex items-center  justify-end">
+                                                <div className="mt-8 flex items-center  justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="submit" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4">
                                                     Save
                                                 </button>
                                             </div>
+                                            </form>
+                                           
                                         </div>
                                     </Dialog.Panel>
                                 </Transition.Child>
@@ -746,19 +815,7 @@ const Group = () => {
                                 { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
                                 { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
                                 { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
-                                // {
-                                //     accessor: '',
-                                //     title: 'Edit',
-                                //     sortable: true,
-                                //     render: (rowData: RowData) => {
-                                //         return (
-                                //             <div onClick={() => setModal1(true)}>
-                                //                 {''}
-                                //                 <IconPencil />
-                                //             </div>
-                                //         );
-                                //     },
-                                // },
+                                
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}

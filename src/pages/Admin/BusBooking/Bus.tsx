@@ -1827,8 +1827,8 @@ const Bus = () => {
                                                     { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                    { accessor: '', title: 'Admin Comment', sortable: true },
-                                                    { accessor: '', title: 'Correaction Requested By', sortable: true },
+                                                    { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
+                                                    { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
 
                                                     {
                                                         accessor: 'actions',
