@@ -111,7 +111,7 @@ const PendingSpocApproverTaxiDetail = () => {
     return (
         <div className="panel">
             <div className="flex item-center pl ">
-                <div className="grid  lg:grid-cols-2">
+                <div className="grid  lg:grid-cols-2"  style={{width: '80%'}}>
                     <div className="grid-rows-7  ">
                         <div className="md:py-6 md:px-8  ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

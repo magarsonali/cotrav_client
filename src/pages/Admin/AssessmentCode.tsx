@@ -308,11 +308,12 @@ const Assessment = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = initialRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+          });
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
-
     useEffect(() => {
         const sortedData = [...initialRecords].sort((a, b) => {
             if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {

@@ -564,8 +564,15 @@ const AddTaxiBookings = () => {
         setNumberOfEmployees(num);
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            setPreviousSelections(new Array(num).fill(null));
+            setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
             return updatedDetails;
+        });
+    
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(
+                Array.from(prevSelected).filter((name, index) => index < num)
+            );
+            return updatedSelected;
         });
     };
 
@@ -626,11 +633,18 @@ const AddTaxiBookings = () => {
   const handleNumberOfEmployeesChange2 = (value: any) => {
       const num = parseInt(value, 10);
       setNumberOfEmployees2(num);
-      setEmployeeDetails2((prevDetails) => {
-          const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-          setPreviousSelections2(new Array(num).fill(null));
-          return updatedDetails;
-      });
+      setEmployeeDetails((prevDetails) => {
+        const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+        setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
+        return updatedDetails;
+    });
+
+    setSelectedEmployees((prevSelected) => {
+        const updatedSelected = new Set(
+            Array.from(prevSelected).filter((name, index) => index < num)
+        );
+        return updatedSelected;
+    });
   };
 
   const handleEvent2 = (employeeIndex: number, people_name: string) => {
@@ -1469,23 +1483,20 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                         <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                         {[...Array(numberOfEmployees)].map((_, index) => (
                                                 <div key={index} className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                    <label htmlFor={`employee${index + 1}`} className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                                         Employee {index + 1}
                                                         <span>*</span>
                                                     </label>
-                                                    {/* <div className='input-width'> */}
                                                     <div className="grid lg:grid-cols-2 w-full">
-                                                    
                                                     <select
-                                                            id={`employee${index + 1}`}
-                                                            className="form-select text-white-dark"
-                                                            value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                                            {...register('people_name', { required: 'Select the Employee' })}
-                                                            onChange={(e) => {handleEvent(index, e.target.value);clearErrors('people_name')}}
-                                                            
-                                                        >
-                                                            <option value="">--Select--</option>
-                                                            {employee.map((emp) => (
+                                        id={`employee${index + 1}`}
+                                        className="form-select text-white-dark"
+                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                        onChange={(e) => handleEvent(index, e.target.value)}
+                                        
+                                    >
+                                        <option value="">--Select--</option>
+                                        {employee.map((emp) => (
                                             <option
                                                 key={emp.people_cid}
                                                 value={emp.people_name}
@@ -1495,20 +1506,17 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                 {emp.people_name} | {emp.people_cid}
                                             </option>
                                         ))}
-                                                        </select>
-                                                        {/* {(employeeDetails2[index] as Employee)?.people_name === '' && errors.people_name && (
-                                                            <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>
-                                                            )} */}
-                                                               {errors.people_name && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.people_name.message)}</p>}
-                                                                                                                <div className="sm:flex-row flex-col center w-full">
+                                    </select>
+
+                                                        <div className="sm:flex-row flex-col center w-full">
                                                             <input
                                                                 id={`contact_number${index + 1}`}
                                                                 type="text"
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                                {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value) }}
+                                                                onChange={(e) => { handleChange(index, 'people_contact', e.target.value);
+                                                                    handleContact(e) }}
                                                                 onKeyPress={handleKeypress}
                                                                 
                                                             />
@@ -1516,7 +1524,6 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                         {/* <div className="error test2 text-danger">{errors.employee}</div> */}
                                                     </div>
                                                 </div>
-                                                //  </div>
                                             ))}
                                         </div>
                                     </>
@@ -1849,7 +1856,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                             id={`employee2${index + 1}`}
                                                             className="form-select text-white-dark"
                                                             value={(employeeDetails2[index] as Employee)?.people_name || ''}
-                                                            {...register('people_name', { required: 'Select the Employee' })}
+                                                            // {...register('people_name', { required: 'Select the Employee' })}
                                                             onChange={(e) => {handleEvent2(index, e.target.value);clearErrors('people_name')}}
                                                             
                                                         >
@@ -1876,7 +1883,7 @@ const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
                                                                 placeholder="Contact Number"
                                                                 className="form-input"
                                                                 value={(employeeDetails2[index] as Employee)?.people_contact || ''}
-                                                                {...register(`employeeDetails2[${index}].people_contact`, { required: 'Enter the Contact No.', })}
+                                                                // {...register(`employeeDetails2[${index}].people_contact`, { required: 'Enter the Contact No.', })}
                                                                 onChange={(e) => { handleChange2(index, 'people_contact', e.target.value) }}
                                                                 onKeyPress={handleKeypress}
                                                                 

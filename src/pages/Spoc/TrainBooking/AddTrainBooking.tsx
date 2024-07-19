@@ -282,8 +282,15 @@ const AddTrainBookings = () => {
         setNumberOfEmployees(num);
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            setPreviousSelections(new Array(num).fill(null));
+            setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
             return updatedDetails;
+        });
+    
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(
+                Array.from(prevSelected).filter((name, index) => index < num)
+            );
+            return updatedSelected;
         });
     };
 
@@ -1231,7 +1238,10 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                                             {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age`)}}
                                             onKeyDown={(e) => {
-                                                if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= 2) {
+                                                const charCode = e.charCode;
+                                                if (charCode < 48 || charCode > 57) {
+                                                  e.preventDefault();
+                                                } else if ((e.target as HTMLInputElement).value.length >= 2) {
                                                   e.preventDefault();
                                                 }
                                               }}
