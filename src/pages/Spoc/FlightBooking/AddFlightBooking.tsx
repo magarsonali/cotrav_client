@@ -1120,10 +1120,13 @@ return (
                                             {...register(`employeeDetails[${index}].age` as EmployeeDetailsField, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age` as EmployeeDetailsField)}}
                                             onKeyDown={(e) => {
-                                                const charCode = e.charCode;
-                                                if (charCode < 48 || charCode > 57) {
+                                                const key = e.key;
+                                                const value = (e.target as HTMLInputElement).value;
+                                                
+                                                // Allow digits, backspace, and delete keys
+                                                if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
                                                   e.preventDefault();
-                                                } else if ((e.target as HTMLInputElement).value.length >= 2) {
+                                                } else if (/^[0-9]$/.test(key) && value.length >= 2 && (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd) {
                                                   e.preventDefault();
                                                 }
                                               }}
