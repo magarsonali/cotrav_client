@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import Dropdown from '../../components/Dropdown';
 import { setPageTitle } from '../../store/themeConfigSlice';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import IconPencilPaper from '../../components/Icon/IconPencilPaper';
 import IconCoffee from '../../components/Icon/IconCoffee';
 import IconCalendar from '../../components/Icon/IconCalendar';
@@ -18,6 +18,12 @@ import IconTag from '../../components/Icon/IconTag';
 import IconCreditCard from '../../components/Icon/IconCreditCard';
 import IconClock from '../../components/Icon/IconClock';
 import IconHorizontalDots from '../../components/Icon/IconHorizontalDots';
+import IconLaptop from '../../components/Icon/IconLaptop';
+import IconBookmark from '../../components/Icon/IconBookmark';
+import IconBook from '../../components/Icon/IconBook';
+import IconUser from '../../components/Icon/IconUser';
+import { API_BASE_URL } from '../API';
+import IconOpenBook from '../../components/Icon/IconOpenBook';
 
 const Profile = () => {
     const dispatch = useDispatch();
@@ -25,18 +31,163 @@ const Profile = () => {
         dispatch(setPageTitle('Profile'));
     });
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const access_token = localStorage.getItem('access_token');
+    const userName = localStorage.getItem('userName');
+    const userEmail = localStorage.getItem('userEmail');
+    const company = localStorage.getItem('corporate_name');
+    const contact = localStorage.getItem('contact');
+    const employee_id = localStorage.getItem('user_cid');
+    const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const [Taxi, setTaxi] = useState(0);
+    const [Train, setTrain] = useState(0);
+    const [Bus, setBus] = useState(0);
+    const [Hotel, setHotel] = useState(0);
+    const [Flight, setFlight] = useState(0);
+    const [total_uc,setTotal_uc]=useState(0);
+    const [total_tom,setTotal_tom]=useState(0);
+    const [total_pa,setTotal_pa]=useState(0);
+    const [total_user,setTotal_user]=useState(0);
+    const [total_booking,setTotal_booking]=useState(0);
+
+
+
+    useEffect(() => {
+        fetchData();
+    }, []);
+
+    const fetchData = async () => {
+        try {
+            if(UserRole2){
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/spocDashboard`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                const data = responseData.response.TotalBookings;
+                setBus(data.uc_bus_bookings_count || 0);
+            setTaxi(data.uc_taxi_bookings_count || 0);
+            setTrain(data.uc_train_bookings_count || 0);
+            setFlight(data.uc_flight_bookings_count || 0);
+            setHotel(data.uc_hotel_bookings_count || 0);
+            setTotal_uc(data.uc_total_bookings_count ||0);
+            setTotal_booking(data.total_bookings_count ||0);
+            setTotal_pa(data.pa_total_bookings_count ||0);
+            setTotal_tom(data.tom_total_bookings_count ||0);
+            setTotal_user(data.total_active_users ||0);
+            
+                // console.log(Bus);
+            }
+        }
+        else if(UserRole1){
+            if (access_token) {
+                const year = '2024';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+              
+                formData.append('year',year);
+               
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                const data = responseData.response.TotalBookings;
+                setBus(data.uc_bus_bookings_count || 0);
+                setTaxi(data.uc_taxi_bookings_count || 0);
+                setTrain(data.uc_train_bookings_count || 0);
+                setFlight(data.uc_flight_bookings_count || 0);
+                setHotel(data.uc_hotel_bookings_count || 0);
+                setTotal_uc(data.uc_total_bookings_count ||0);
+                setTotal_booking(data.total_bookings_count ||0);
+                setTotal_pa(data.pa_total_bookings_count ||0);
+                setTotal_tom(data.tom_total_bookings_count ||0);
+                setTotal_user(data.total_active_users ||0);
+            }
+
+        }
+        else if(UserRole3){
+            if (access_token) {
+                // If access_token exists, proceed with making the API call
+                //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // console.log(access_token);
+
+                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.TotalBookings;
+                setBus(data.uc_bus_bookings_count || 0);
+                setTaxi(data.uc_taxi_bookings_count || 0);
+                setTrain(data.uc_train_bookings_count || 0);
+                setFlight(data.uc_flight_bookings_count || 0);
+                setHotel(data.uc_hotel_bookings_count || 0);
+                setTotal_uc(data.uc_total_bookings_count ||0);
+                setTotal_booking(data.total_bookings_count ||0);
+                setTotal_pa(data.pa_total_bookings_count ||0);
+                setTotal_tom(data.tom_total_bookings_count ||0);
+                setTotal_user(data.total_active_users ||0);
+
+        }
+    }else if(UserRole4){
+        if (access_token) {
+            // If access_token exists, proceed with making the API call
+            //  const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+            const responseData = await response.json();
+            const data = responseData.response.TotalBookings;
+            setBus(data.uc_bus_bookings_count || 0);
+            setTaxi(data.uc_taxi_bookings_count || 0);
+            setTrain(data.uc_train_bookings_count || 0);
+            setFlight(data.uc_flight_bookings_count || 0);
+            setHotel(data.uc_hotel_bookings_count || 0);
+            setTotal_uc(data.uc_total_bookings_count ||0);
+            setTotal_booking(data.total_bookings_count ||0);
+            setTotal_pa(data.pa_total_bookings_count ||0);
+            setTotal_tom(data.tom_total_bookings_count ||0);
+            setTotal_user(data.total_active_users ||0);
+
+    }
+}
+        } catch (error) {}
+    };
+
     return (
         <div>
-            <ul className="flex space-x-2 rtl:space-x-reverse">
-                <li>
-                    <Link to="#" className="text-primary hover:underline">
-                        Users
-                    </Link>
-                </li>
-                <li className="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                    <span>Profile</span>
-                </li>
-            </ul>
             <div className="pt-5">
                 <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-5">
                     <div className="panel">
@@ -49,31 +200,33 @@ const Profile = () => {
                         <div className="mb-5">
                             <div className="flex flex-col justify-center items-center">
                                 <img src="/assets/images/profile-34.jpeg" alt="img" className="w-24 h-24 rounded-full object-cover  mb-5" />
-                                <p className="font-semibold text-primary text-xl">Jimmy Turner</p>
+                                <p className="font-semibold text-primary text-xl">{userName}</p>
                             </div>
                             <ul className="mt-5 flex flex-col max-w-[160px] m-auto space-y-4 font-semibold text-white-dark">
-                                <li className="flex items-center gap-2">
-                                    <IconCoffee className="shrink-0" />
-                                    Web Developer
-                                </li>
-                                <li className="flex items-center gap-2">
-                                    <IconCalendar className="shrink-0" />
-                                    Jan 20, 1989
-                                </li>
-                                <li className="flex items-center gap-2">
-                                    <IconMapPin className="shrink-0" />
-                                    New York, USA
-                                </li>
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconMail className="w-5 h-5 shrink-0" />
-                                        <span className="text-primary truncate">jimmy@gmail.com</span>
+                                        <span className="ytruncate">{userEmail}</span>
                                     </button>
                                 </li>
+                                <li>
+                                    <button className="flex items-center gap-2">
+                                        <IconLaptop className="w-5 h-5 shrink-0" />
+                                        <span className=" truncate">{company}</span>
+                                    </button>
+                                </li>
+                                {(UserRole2 || UserRole3 || UserRole4) && (
+                                    <li>
+                                        <button className="flex items-center gap-2">
+                                            <IconUser className="w-5 h-5 shrink-0" />
+                                            <span className=" truncate">{employee_id}</span>
+                                        </button>
+                                    </li>
+                                )}
                                 <li className="flex items-center gap-2">
                                     <IconPhone />
                                     <span className="whitespace-nowrap" dir="ltr">
-                                        +1 (530) 555-12121
+                                        {contact}
                                     </span>
                                 </li>
                             </ul>
@@ -98,90 +251,63 @@ const Profile = () => {
                     </div>
                     <div className="panel lg:col-span-2 xl:col-span-3">
                         <div className="mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Task</h5>
+                            <h5 className="font-semibold text-lg dark:text-white-light">Upcoming Bookings</h5>
                         </div>
                         <div className="mb-5">
                             <div className="table-responsive text-[#515365] dark:text-white-light font-semibold">
                                 <table className="whitespace-nowrap">
                                     <thead>
                                         <tr>
-                                            <th>Projects</th>
+                                            <th>Bookings</th>
                                             <th>Progress</th>
-                                            <th>Task Done</th>
-                                            <th className="text-center">Time</th>
+                                            <th>Upcoming</th>
                                         </tr>
                                     </thead>
                                     <tbody className="dark:text-white-dark">
                                         <tr>
-                                            <td>Figma Design</td>
+                                            <td>Taxi</td>
                                             <td>
                                                 <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-danger rounded-full w-[29.56%]"></div>
+                                                    <div className="bg-danger rounded-full" style={{ width: `${Taxi}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">29.56%</td>
-                                            <td className="text-center">2 mins ago</td>
+                                            <td className="text-danger">{Taxi}%</td>
                                         </tr>
                                         <tr>
-                                            <td>Vue Migration</td>
+                                            <td>Bus</td>
                                             <td>
                                                 <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-info rounded-full w-1/2"></div>
+                                                    <div className="bg-info rounded-full" style={{ width: `${Bus}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-success">50%</td>
-                                            <td className="text-center">4 hrs ago</td>
+                                            <td className="text-danger">{Bus}%</td>
                                         </tr>
                                         <tr>
-                                            <td>Flutter App</td>
+                                            <td>Train</td>
                                             <td>
                                                 <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-warning rounded-full  w-[39%]"></div>
+                                                    <div className="bg-warning rounded-full" style={{ width: `${Train}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">39%</td>
-                                            <td className="text-center">a min ago</td>
+                                            <td className="text-danger">{Train}%</td>
                                         </tr>
                                         <tr>
-                                            <td>API Integration</td>
+                                            <td>Hotel</td>
                                             <td>
                                                 <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-success rounded-full  w-[78.03%]"></div>
+                                                    <div className="bg-success rounded-full" style={{ width: `${Hotel}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-success">78.03%</td>
-                                            <td className="text-center">2 weeks ago</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td>Blog Update</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-secondary  rounded-full  w-full"></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-success">100%</td>
-                                            <td className="text-center">18 hrs ago</td>
+                                            <td className="text-danger">{Hotel}%</td>
                                         </tr>
                                         <tr>
-                                            <td>Landing Page</td>
+                                            <td>Flight</td>
                                             <td>
                                                 <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-danger rounded-full  w-[19.15%]"></div>
+                                                    <div className="bg-secondary rounded-full" style={{ width: `${Flight}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">19.15%</td>
-                                            <td className="text-center">5 days ago</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Shopify Dev</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-primary rounded-full w-[60.55%]"></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-success">60.55%</td>
-                                            <td className="text-center">8 days ago</td>
+                                            <td className="text-danger">{Flight}%</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -195,6 +321,7 @@ const Profile = () => {
                             <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
                         </div>
                         <div className="space-y-4">
+                            
                             <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
                                 <div className="flex items-center justify-between p-4 py-2">
                                     <div className="grid place-content-center w-9 h-9 rounded-md bg-secondary-light dark:bg-secondary text-secondary dark:text-secondary-light">
@@ -202,10 +329,24 @@ const Profile = () => {
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
                                         <h6 className="text-white-dark text-[13px] dark:text-white-dark">
-                                            Income
-                                            <span className="block text-base text-[#515365] dark:text-white-light">$92,600</span>
+                                            Total Upcoming Bookings
+                                            {/* <span className="block text-base text-[#515365] dark:text-white-light">$</span> */}
                                         </h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-secondary">90%</p>
+                                        <p className="ltr:ml-auto rtl:mr-auto text-secondary">{total_uc}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
+                                <div className="flex items-center justify-between p-4 py-2">
+                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-danger-light dark:bg-info text-danger dark:text-info-light">
+                                        <IconBook />
+                                    </div>
+                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
+                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">
+                                            Total Active Users
+                                            
+                                        </h6>
+                                        <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_user}</p>
                                     </div>
                                 </div>
                             </div>
@@ -216,10 +357,10 @@ const Profile = () => {
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
                                         <h6 className="text-white-dark text-[13px] dark:text-white-dark">
-                                            Profit
-                                            <span className="block text-base text-[#515365] dark:text-white-light">$37,515</span>
+                                            Total Pending Bookings
+                                            
                                         </h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-info">65%</p>
+                                        <p className="ltr:ml-auto rtl:mr-auto text-info">{total_pa}</p>
                                     </div>
                                 </div>
                             </div>
@@ -230,13 +371,27 @@ const Profile = () => {
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
                                         <h6 className="text-white-dark text-[13px] dark:text-white-dark">
-                                            Expenses
-                                            <span className="block text-base text-[#515365] dark:text-white-light">$55,085</span>
+                                            Total Bookings
+                                           
                                         </h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-warning">80%</p>
+                                        <p className="ltr:ml-auto rtl:mr-auto text-warning">{total_booking}</p>
                                     </div>
                                 </div>
                             </div>
+                            {/* <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
+                                <div className="flex items-center justify-between p-4 py-2">
+                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-warning-light dark:bg-warning text-danger dark:text-warning-light">
+                                        <IconBookmark />
+                                    </div>
+                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
+                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">
+                                         Today/Tomorrow Bookings
+                                            
+                                        </h6>
+                                        <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_tom}</p>
+                                    </div>
+                                </div>
+                            </div> */}
                         </div>
                     </div>
                     <div className="panel">

@@ -250,9 +250,10 @@ const Group = () => {
                         navigate('/Admin/Group', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        setModal2(false);
-                        window.location.reload();
-                        navigate('/Admin/Group', { state: { message2 } });
+                        alert(message2);
+                        // setModal2(false);
+                        // window.location.reload();
+                        // navigate('/Admin/Group', { state: { message2 } });
                     }
                 }
             }

@@ -185,9 +185,8 @@ const Assessment = () => {
                     } else {
                         const message2 = data.error;
                         console.log('Error Message:', message2);
-                        setModal2(false);
-                        window.location.reload();
-                        navigate('/Admin/AssessmentCode', { state: { message2 } });
+                        alert(message2);
+                       
                     }
                 }
             }
@@ -211,7 +210,7 @@ const Assessment = () => {
                 formData.append('service_from_date', inputValues.Service_From);
                 formData.append('service_to_date', inputValues.Service_To);
                 formData.append('is_active', inputValues.status);
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -234,18 +233,19 @@ const Assessment = () => {
                     });
 
                     const data = await response.json();
-                    console.log('Response:', response);
-                    console.log('Data:', data);
+                    // console.log('Response:', response);
+                    // console.log('Data:', data);
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
-                        setModal2(false);
+                        setModal1(false);
                         navigate('/Admin/AssessmentCode', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        setModal2(false);
-                        navigate('/Admin/AssessmentCode', { state: { message2 } });
+                        setModal1(false);
+                        alert(message2);
+                        // navigate('/Admin/AssessmentCode', { state: { message2 } });
                     }
                 }
             }
@@ -452,8 +452,8 @@ const Assessment = () => {
 
                 if (confirmation.isConfirmed) {
                     const data = await response.json();
-                    console.log('Response:', response);
-                    console.log('Data:', data);
+                    // console.log('Response:', response);
+                    // console.log('Data:', data);
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
@@ -463,8 +463,9 @@ const Assessment = () => {
                     } else {
                         const message2 = data.error;
                         console.log('Error Message:', message2);
-                        setModal3(false);
-                        navigate('/Admin/AssessmentCode', { state: { message2 } });
+                        alert(message2);
+                        // setModal3(false);
+                        // navigate('/Admin/AssessmentCode', { state: { message2 } });
                     }
                 }
             }
@@ -500,8 +501,9 @@ const Assessment = () => {
                 } else {
                     const message2 = 'Service Date Was Not Deleted!!!';
                     console.log('Error Message:', message2);
-                    setModal5(false);
-                    navigate('/Admin/AssessmentCode', { state: { message2 } });
+                    alert(message2)
+                    // setModal5(false);
+                    // navigate('/Admin/AssessmentCode', { state: { message2 } });
                 }
             }
         } catch (error) {

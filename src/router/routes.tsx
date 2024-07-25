@@ -861,7 +861,7 @@ const routes = [
         element:<AdminAssignedHotel/>
     },
     {
-        path:'/Admin/Hotel/ActiveUnassigned/view/:id',
+        path:'/Admin/Hotel/view/:id',
         element:<AdminUnassignedHotel/>
     },
     {
@@ -912,7 +912,7 @@ const routes = [
         element:<AdminAssignedFlight/>
     },
     {
-        path:'/Admin/Flight/ActiveUnassigned/view/:id',
+        path:'/Admin/Flight/view/:id',
         element:<AdminUnassignedFlight/>
     },
     {

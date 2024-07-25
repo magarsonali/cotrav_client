@@ -192,6 +192,7 @@ const ActiveUnassignedTaxiDetail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                            
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

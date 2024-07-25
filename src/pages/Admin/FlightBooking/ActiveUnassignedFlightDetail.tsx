@@ -165,32 +165,42 @@ const ActiveUnassignFlightDetail = () => {
                             <div className="py-7 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <table className="w-full table-auto table-striped">
+                                {passengerData.map((passenger, index) => (
+                                    <React.Fragment key={index}>
                                         <tbody>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Employee Id:</td>
-                                                <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Name:</td>
-                                                <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Email:</td>
-                                                <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Contact Number:</td>
-                                                <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Govt. ID Type | Number :</td>
-                                                <td className="mb-5 mr-5 table-cell">
-                                                    {passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}
-                                                </td>
-                                            </tr>
+                                        <tr>
+                                                                <th className="mb-5 mr-5 center table-background h-8 test" colSpan={2}>
+                                                                    Passenger {index + 1}
+                                                                </th>
+                                                            </tr>
+                                            
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                            <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                            <td className="mb-5 mr-5 table-cell">
+                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                            </td>
+                                        </tr>
                                         </tbody>
-                                    </table>
+                                    </React.Fragment>
+                                ))}
+                            </table>
                                 </div>
                             </div>
                         </div>

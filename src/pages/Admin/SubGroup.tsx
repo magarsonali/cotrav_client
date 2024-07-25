@@ -299,9 +299,10 @@ const OrderSorting = () => {
                         navigate('/Admin/SubGroup', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        setModal1(false);
-                        window.location.reload();
-                        navigate('/Admin/SubGroup', { state: { message2 } });
+                        alert(message2);
+                        // setModal1(false);
+                        // window.location.reload();
+                        // navigate('/Admin/SubGroup', { state: { message2 } });
                     }
                 }
             }

@@ -1388,7 +1388,7 @@ const dashborad = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Operation Name
+                                            Operator Name
                                         </label>
                                         <input
                                             id="horizontalPassword"

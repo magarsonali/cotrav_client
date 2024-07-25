@@ -948,7 +948,7 @@ function Hotel() {
     
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
-                    const response = await fetch(`${API_BASE_URL}/aprover2/rejectHotelBooking`, {
+                    const response = await fetch(`${API_BASE_URL}/approver2/rejectHotelBooking`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -1213,7 +1213,7 @@ function Hotel() {
                                                 { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'city', title: 'Location', sortable: true },
-                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date)},
                                                 { accessor: 'arrival_datetime', title: 'Check-in Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime)},
                                                 { accessor: 'dep_datetime', title: 'Check-out Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },

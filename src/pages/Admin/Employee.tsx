@@ -270,9 +270,10 @@ const navigate= useNavigate();
                     } else {
                         const message2 = data.error;
                         console.log('Error Message:', message2);
-                        setModal1(false);
-                        window.location.reload();
-                        navigate('/Admin/Employee', { state: { message2 } });
+                        alert(message2);
+                        // setModal1(false);
+                        // window.location.reload();
+                        // navigate('/Admin/Employee', { state: { message2 } });
                     }
                 console.log(data);
             }
@@ -340,10 +341,11 @@ const navigate= useNavigate();
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        console.log('Error Message:', message2);
-                        setModal2(false);
-                        // window.location.reload();
-                        navigate('/Admin/Employee', { state: { message2 } });
+                        alert(message2);
+                        // console.log('Error Message:', message2);
+                        // setModal2(false);
+                        // // window.location.reload();
+                        // navigate('/Admin/Employee', { state: { message2 } });
                     }
                 console.log(data);
             }

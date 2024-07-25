@@ -163,9 +163,11 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                        <tr>
+                                                                <th className="mb-5 mr-5 center table-background h-8 test" colSpan={2}>
+                                                                    Passenger {index + 1}
+                                                                </th>
+                                                            </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

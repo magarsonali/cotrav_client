@@ -1117,7 +1117,7 @@ const handleActionClick9 = (rowData: RowData) => {
           setAcceptIds((prevIds) => [...prevIds, id]);
   
           // Proceed with acceptance
-          const response = await fetch(`${API_BASE_URL}/approver/acceptTrainBooking`, {
+          const response = await fetch(`${API_BASE_URL}/approver2/acceptTrainBooking`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/x-www-form-urlencoded',

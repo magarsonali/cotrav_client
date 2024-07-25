@@ -263,6 +263,7 @@ const handlecomment=(e:any) =>{
                                         <table className="w-full table-auto table-striped">
                                             {Data && (
                                                 <tbody>
+                                                    
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Name </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>

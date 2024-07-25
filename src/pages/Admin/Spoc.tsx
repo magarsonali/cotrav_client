@@ -137,15 +137,15 @@ const OrderSorting = () => {
             subgroup_name: rowData.subgroup_name,
         });
         setCheckboxValues({
-            is_bus: rowData.is_bus,
-            is_train: rowData.is_train,
-            is_flight: rowData.is_flight,
-            is_local: rowData.is_local,
-            is_outstation: rowData.is_outstation,
-            is_hotel: rowData.is_hotel,
-            is_radio: rowData.is_radio,
-            is_meal: rowData.is_meal,
-            is_frro: rowData.is_frro,
+            is_bus: rowData.is_bus === 1,
+            is_train: rowData.is_train === 1,
+            is_flight: rowData.is_flight === 1,
+            is_local: rowData.is_local === 1,
+            is_outstation: rowData.is_outstation === 1,
+            is_hotel: rowData.is_hotel === 1,
+            is_radio: rowData.is_radio === 1,
+            is_meal: rowData.is_meal === 1,
+            is_frro: rowData.is_frro === 1,
         });
         setModal1(true);
     };
@@ -171,9 +171,9 @@ const OrderSorting = () => {
     };
 
     const handleCheckboxChange = (name: string, value: boolean) => {
-        setCheckboxValues((prevState) => ({
+        setCheckboxValues(prevState => ({
             ...prevState,
-            [name]: value,
+            [name]: value ? 1 : 0
         }));
     };
 
@@ -421,7 +421,7 @@ const OrderSorting = () => {
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
-
+                console.log(formData.toString());
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/editSpoc`, {
                         method: 'POST',
@@ -431,8 +431,8 @@ const OrderSorting = () => {
                         body: formData,
                     });
                     const data = await response.json();
-                    console.log('Response:', response);
-                    console.log('Data:', data);
+                    // console.log('Response:', response);
+                    // console.log('Data:', data);
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
@@ -543,7 +543,7 @@ const OrderSorting = () => {
         <div>
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1026,97 +1026,97 @@ const OrderSorting = () => {
                                                     </select>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Service Type
-                                                    </label>
-                                                    <div className="row">
-                                                        <div className="grid grid-cols-4">
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_radio}
-                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Radio</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_local}
-                                                                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Local</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_outstation}
-                                                                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Outstation</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_bus}
-                                                                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Bus</span>
-                                                            </label>
-                                                        </div>
-                                                        <div className="grid grid-cols-5">
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_train}
-                                                                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Train</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_hotel}
-                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Hotel</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_flight}
-                                                                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Flight</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_meal}
-                                                                    onChange={(e) => handleCheckboxChange('is_meal', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Meals</span>
-                                                            </label>
-                                                            <label className="inline-flex">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_frro}
-                                                                    onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
-                                                                />
-                                                                <span className="test2">FRRO</span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
+    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+        Service Type
+    </label>
+    <div className="row">
+        <div className="grid grid-cols-4">
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_radio}
+                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                />
+                <span className="test2">Radio</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_local}
+                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                />
+                <span className="test2">Local</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_outstation}
+                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                />
+                <span className="test2">Outstation</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_bus}
+                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                />
+                <span className="test2">Bus</span>
+            </label>
+        </div>
+        <div className="grid grid-cols-5">
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_train}
+                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                />
+                <span className="test2">Train</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_hotel}
+                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                />
+                <span className="test2">Hotel</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_flight}
+                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                />
+                <span className="test2">Flight</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_meal}
+                    onChange={(e) => handleCheckboxChange('is_meal', e.target.checked)}
+                />
+                <span className="test2">Meals</span>
+            </label>
+            <label className="inline-flex">
+                <input
+                    type="checkbox"
+                    className="form-checkbox w-3 h-3"
+                    checked={checkboxValues.is_frro}
+                    onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
+                />
+                <span className="test2">FRRO</span>
+            </label>
+        </div>
+    </div>
+</div>
                                                 <div className="flex justify-end items-center mt-8">
                                                     <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Cancel

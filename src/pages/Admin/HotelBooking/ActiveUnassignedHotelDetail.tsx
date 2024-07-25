@@ -187,6 +187,11 @@ const ActiveUnassignHotelDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
+                                                         <tr>
+                                                                <th className="mb-5 mr-5 center table-background h-8 test" colSpan={2}>
+                                                                    Passenger {index + 1}
+                                                                </th>
+                                                            </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
