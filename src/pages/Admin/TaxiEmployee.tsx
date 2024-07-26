@@ -245,10 +245,11 @@ const TaxiEmployee = () => {
                     navigate('/Admin/TaxiEmployee', { state: { message } });
                 } else {
                     const message2 = data.error;
-                    console.log('Error Message:', message2);
-                    setModal2(false);
-                    // window.location.reload();
-                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    alert(message2);
+                    // console.log('Error Message:', message2);
+                    // setModal2(false);
+                    // // window.location.reload();
+                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 }
                 console.log(data);
             }
@@ -324,10 +325,11 @@ const TaxiEmployee = () => {
                     navigate('/Admin/TaxiEmployee', { state: { message } });
                 } else {
                     const message2 = data.error;
-                    console.log('Error Message:', message2);
-                    setModal1(false);
-                    // window.location.reload();
-                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    alert(message2);
+                    // console.log('Error Message:', message2);
+                    // setModal1(false);
+                    // // window.location.reload();
+                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 }
                 
             }
@@ -364,9 +366,10 @@ const TaxiEmployee = () => {
                     setModal4(true);
                 } else if (responseData.success === '0') {
                     const message2 = 'No Assessment Service Date found!';
-                    console.log('Error Message:', message2);
-                    setModal4(true);
-                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    alert(message2);
+                    // console.log('Error Message:', message2);
+                    // setModal4(true);
+                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 } else {
                     console.error('Error fetching data:', responseData.error);
                 }

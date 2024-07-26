@@ -10,10 +10,10 @@ const Footer = () => {
         <a href="#" className="p-2 pl-2 custom-hover">Refer & Feedback</a>
     </div>
             <div className="text-center test pt-2">
-                <a href="#" className="p-2 link">Disclaimer</a>|
-                <a href="#" className="p-2 pl-2 link">Terms And Conditions</a>|
-                <a href="#" className="p-2 pl-2 link">Privacy Policy</a>|
-                <a href="#" className="p-2 pl-2 link">FAQ</a>
+                <a href="#" className="p-2 link custom-hover-test">Disclaimer</a>|
+                <a href="#" className="p-2 pl-2 link custom-hover-test">Terms And Conditions</a>|
+                <a href="#" className="p-2 pl-2 link custom-hover-test">Privacy Policy</a>|
+                <a href="#" className="p-2 pl-2 link custom-hover-test">FAQ</a>
               
 
             </div>

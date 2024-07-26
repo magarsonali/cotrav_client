@@ -25,6 +25,7 @@ const dashboard = () => {
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
     const access_token = localStorage.getItem('access_token');
+    const admin_id = localStorage.getItem('admin_id')=='1';
     useEffect(() => {
         loderData();
     }, []);
@@ -697,8 +698,9 @@ const dashboard = () => {
                                 </div>
                             </div>
                         </div>
-                       
+                      
                     </div>
+                    {admin_id &&(
                      <div className="grid lg:grid-cols-2">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -738,8 +740,11 @@ const dashboard = () => {
                             </div>
                         </div>
                     </div>
-
+                    )}
+                       
                 </div>
+                
+                
             )}
         </div>
     );

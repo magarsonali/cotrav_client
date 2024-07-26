@@ -131,9 +131,10 @@ const LoginWithOTP = () => {
                 localStorage.setItem('is_hotel', data.response.admin.is_hotel);
                 localStorage.setItem('admin_id', data.response.admin_id);
                 localStorage.setItem('budget',responseData.budget);
-            
-                // localStorage.setItem('',)
-                // console.log(responseData.budget);
+                localStorage.setItem('contact',responseData.contact);
+                localStorage.setItem('corporate_name',responseData.corporate_name);
+                // console.log(responseData.corporate_name);
+                // console.log(responseData.contact);
                 // localStorage.setItem('group_id', data.response.group_id);
                 localStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
                 navigate('/Admin/Dashboard');
@@ -172,10 +173,9 @@ const LoginWithOTP = () => {
                 localStorage.setItem('is_employee_self_spoc', Data.is_employee_self_spoc);
                 localStorage.setItem('has_single_employee', Data.has_single_employee);
                 localStorage.setItem('access_token', responseData.response.access_token);
-
-                localStorage.setItem('has_auth_level', Data.has_auth_level);
-
-                // console.log('spoc login');
+                localStorage.setItem('contact', Data.user_contact);
+                localStorage.setItem('user_cid', Data.user_cid);
+               
                 navigate(`/Spoc/Dashboard`);
             }
         }
@@ -202,11 +202,14 @@ const LoginWithOTP = () => {
              
                 const Data = responseData.response.user;
                 localStorage.setItem('access_token', responseData.response.access_token);
-                localStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
-                localStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
+                localStorage.setItem('userName',  Data.name); 
+                localStorage.setItem('userEmail',  Data.email);
+                localStorage.setItem('contact', Data.contact_no);
+                localStorage.setItem('user_cid', Data.cid);
+                // console.log(Data.cid);
+                // console.log(Data.contact_no);
                    navigate('/Approver1/Dashboard');
-                // console.log(Data.name);
-                // console.log(Data.email);
+               
                 // // window.location.reload();
             } else {
                 setError('Invalid Password. Please try again.');
@@ -237,6 +240,8 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', responseData.response.access_token);
                 localStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
                 localStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
+                localStorage.setItem('contact', Data.contact_no);
+                localStorage.setItem('user_cid', Data.cid);
                 navigate(`/Approver2/Dashboard`);
             }
             // else {

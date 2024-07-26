@@ -1186,17 +1186,24 @@ const OrderSorting = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex flex-col center">
+                                        <form className="space-y-2 center" onSubmit={handleDownloadClick}>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Form Date
+                                                    </label>
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="date"
                                                         value={InputValues.fromdate}
                                                         onChange={(e) => handleInputChange('fromdate', e.target.value)}
                                                         className="form-input"
+                                                        required
                                                     />
                                                 </div>
-                                                <div className="flex  flex-col center">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        To Date
+                                                    </label>
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="date"
@@ -1204,9 +1211,13 @@ const OrderSorting = () => {
                                                         value={InputValues.todate}
                                                         onChange={(e) => handleInputChange('todate', e.target.value)}
                                                         min={minDate}
+                                                        required
                                                     />
                                                 </div>
-                                                <div className="flex  flex-col center">
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Date
+                                                    </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1214,7 +1225,7 @@ const OrderSorting = () => {
                                                         onChange={(e) => handleInputChange('Data', e.target.value)}
                                                         required
                                                     >
-                                                        <option value="">--By--</option>
+                                                        <option value="">--Select By--</option>
                                                         <option value="booking_date">Booking Date</option>
                                                         <option value="service_date">Service Date</option>
                                                     </select>
@@ -1238,7 +1249,9 @@ const OrderSorting = () => {
                                                 </div> */}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                   
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Close
+                                                    </button>
                                                     <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
                                                         Download Report
                                                     </button>

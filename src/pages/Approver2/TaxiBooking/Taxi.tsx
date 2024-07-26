@@ -1029,7 +1029,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
             if (confirmation.isConfirmed) {
                 // Proceed with cancellation
-                const response = await fetch(`${API_BASE_URL}/approver2/rejectTaxiBooking`, {
+                const response = await fetch(`${API_BASE_URL}taxis/rejectAuthtwoBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -1084,7 +1084,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
        const formData = new URLSearchParams();
        formData.append('access_token', access_token);
        formData.append('booking_id', id);
- 
+ console.log(formData.toString());
        // Show confirmation dialog
        const confirmation = await Swal.fire({
          title: 'Confirm Acceptance',
@@ -1102,7 +1102,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
          setAcceptIds((prevIds) => [...prevIds, id]);
  
          // Proceed with acceptance
-         const response = await fetch(`${API_BASE_URL}/approver2/acceptTaxiBooking`, {
+         const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthtwoBooking`, {
            method: 'POST',
            headers: {
              'Content-Type': 'application/x-www-form-urlencoded',

@@ -264,8 +264,17 @@ const SerchTaxi = () => {
                             { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                             { accessor: 'booking_date', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                             { accessor: 'pickup_datetime', title: 'Pickup Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                            { accessor: 'hour_rate', title: 'Client Approval Status', sortable: true },
-                            { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true },
+                            { accessor: '', title: 'Client Approval Status', sortable: true },
+                            { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true,
+                                render: (rowData: RowData) => {
+                                    if (rowData.status_auth_taxivaxi ==='1') {
+                                        return <span style={{ color: 'blue' }}>Approved</span>;
+                                    } else if (rowData.status_auth_taxivaxi ==='0') {
+                                        return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                    }
+                                    return null; // Return null or a default value if the status is not 0 or 1
+                                },
+                             },
                             { accessor: 'base_rate', title: ' Taxi/Driver Details', sortable: true },
                             { accessor: 'spoc_name', title: 'SPOC Details', sortable: true },
                             { accessor: 'employee_name', title: 'Passenger Details', sortable: true },

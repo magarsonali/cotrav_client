@@ -1120,7 +1120,7 @@ const Hotel = () => {
     };
     return (
         <div>
-              <div className="mb-5">
+               <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
                         <Transition.Child
@@ -1154,16 +1154,23 @@ const Hotel = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col center">
+                                            <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Form Date
+                                                    </label>
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="date"
                                                         value={InputValues.fromdate}
                                                         onChange={(e) => handleInputChange('fromdate', e.target.value)}
                                                         className="form-input"
+                                                        required
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        To Date
+                                                    </label>
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="date"
@@ -1171,9 +1178,13 @@ const Hotel = () => {
                                                         value={InputValues.todate}
                                                         onChange={(e) => handleInputChange('todate', e.target.value)}
                                                         min={minDate}
+                                                        required
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Date
+                                                    </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1181,18 +1192,22 @@ const Hotel = () => {
                                                         onChange={(e) => handleInputChange('Data', e.target.value)}
                                                         required
                                                     >
-                                                        <option value="">--By--</option>
+                                                        <option value="">--Select By--</option>
                                                         <option value="booking_date">Booking Date</option>
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
                                                
                                                 <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Assessment
+                                                    </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                    required
                                                     >
                                                         <option value="">--Select Assessment--</option>
                                                         {assessment.length > 0 &&
