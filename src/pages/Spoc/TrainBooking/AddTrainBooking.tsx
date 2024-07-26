@@ -79,6 +79,7 @@ const AddTrainBookings = () => {
     const [station, setStations] = useState<Stations[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '0';
     // console.log(group_id);
     const {
         register,
@@ -586,7 +587,8 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                             navigate('/Spoc/Train', { state: { message } });
                         } else {
                             const message2 = data.error;
-                             navigate('/Spoc/Train', { state: { message2 } });
+                            alert(message2);
+                            //  navigate('/Spoc/Train', { state: { message2 } });
                         }
                         //   console.log(data);
                     
@@ -639,7 +641,8 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                         navigate('/Spoc/Train', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Train', { state: { message2 } });
+                        alert(message2);
+                        //  navigate('/Spoc/Train', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -976,47 +979,25 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                     </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Assessment City<span>*</span>
+                            Preferred Trains Name/Number <span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="assessment_city"
-                        control={control}
-                        rules={{ required: 'Select the Assessment City' }}
-                        render={({ field }) => (
-                        <Select
-                            id="assessment_city"
-                            className="Select input text-white-dark"
-                            value={options.find(option => option.value === inputValues.assessment_city) }
-                            // {...register('assessment_city', { required: 'Enter the Assessmen' })}
-                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city'),clearErrors('assessment_city'),field.onChange(selectedOption)}}
-                            options={options}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                            
+                            <input
+                                id="Preferred"
+                                type="text"
+                                placeholder="Preferred Train"
+                                className="form-input"
+                                value={inputValues.Preferred}
+                                {...register('Preferred', { required: 'Enter the Preferred Train' })}
+                                onChange={(e) => {handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
+                                // onBlur={() => handleInputBlur('Preferred')}
+                                
                             />
-                        )}
-                        />   {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                            {/* <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                value={inputValues.assessment_city}
-                                onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                // onBlur={() => handleInputBlur('assessment_city')}
-                                required
-                            >
-                                <option value=''>--Select--</option>
-                                {asseCity.length > 0 &&
-                                    asseCity.map((Assessment_city) => (
-                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                            {Assessment_city.name}
-                                        </option>
-                                    ))}
-                            </select> */}
+                               {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
+                            {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
+                    
                     
                 </div>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
@@ -1041,6 +1022,28 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Booking Reason/ Comment<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <textarea
+                                id="bookingReason"
+                                // type="text"
+                                placeholder="Reason/Comment For Booking"
+                                className="textarea"
+                                value={inputValues.bookingReason}
+                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
+                                // onBlur={() => handleInputBlur('bookingReason')}
+                            />
+                               {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                        </div>
+                    </div>
+                </div>
+                {has_assessment_codes && (
+                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+                <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code<span>*</span>
                         </label>
@@ -1083,49 +1086,53 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                             </select> */}
                         </div>
                     </div>
-                </div>
-                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                <div className="flex sm:flex-row flex-col center">
+                    <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Preferred Trains Name/Number <span>*</span>
+                            Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="Preferred"
-                                type="text"
-                                placeholder="Preferred Train"
-                                className="form-input"
-                                value={inputValues.Preferred}
-                                {...register('Preferred', { required: 'Enter the Preferred Train' })}
-                                onChange={(e) => {handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
-                                // onBlur={() => handleInputBlur('Preferred')}
-                                
+                        <Controller
+                        name="assessment_city"
+                        control={control}
+                        rules={{ required: 'Select the Assessment City' }}
+                        render={({ field }) => (
+                        <Select
+                            id="assessment_city"
+                            className="Select input text-white-dark"
+                            value={options.find(option => option.value === inputValues.assessment_city) }
+                            // {...register('assessment_city', { required: 'Enter the Assessmen' })}
+                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city'),clearErrors('assessment_city'),field.onChange(selectedOption)}}
+                            options={options}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                            
                             />
-                               {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
+                        )}
+                        />   {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                            {/* <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                value={inputValues.assessment_city}
+                                onChange={(e) => handleInputChange('assessment_city', e.target.value)}
+                                // onBlur={() => handleInputBlur('assessment_city')}
+                                required
+                            >
+                                <option value=''>--Select--</option>
+                                {asseCity.length > 0 &&
+                                    asseCity.map((Assessment_city) => (
+                                        <option key={Assessment_city.id} value={Assessment_city.name}>
+                                            {Assessment_city.name}
+                                        </option>
+                                    ))}
+                            </select> */}
                         </div>
                     </div>
 
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Booking Reason/ Comment<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <textarea
-                                id="bookingReason"
-                                // type="text"
-                                placeholder="Reason/Comment For Booking"
-                                className="textarea"
-                                value={inputValues.bookingReason}
-                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
-                                // onBlur={() => handleInputBlur('bookingReason')}
-                            />
-                               {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
-                        </div>
-                    </div>
+                   
                 </div>
+                )}
                 {hasSingleEmployee === 0 && (
                     <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                         <div className="flex sm:flex-row flex-col center ">

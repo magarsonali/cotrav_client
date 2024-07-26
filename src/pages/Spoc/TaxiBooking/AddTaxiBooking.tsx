@@ -96,7 +96,7 @@ const AddTaxiBookings = () => {
 
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '0';
     // const has_single_employee = localStorage.getItem('has_single_employee') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
@@ -324,8 +324,11 @@ const AddTaxiBookings = () => {
             valid = false;
         }
         if (!inputValues.pickupDateTime) newErrors.pickupDateTime = 'Enter Pickup Date';
-        if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
-        if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
+            if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
+        }
+
         if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
         if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
 
@@ -365,8 +368,11 @@ const AddTaxiBookings = () => {
             valid = false;
         }
         if (!inputValues.pickupDateTime2) newErrors.pickupDateTime2 = 'Enter Pickup Date';
-        if (!inputValues.assessment_city2) newErrors.assessment_city2 = 'Select Assessment City';
-        if (!inputValues.assessment_code2) newErrors.assessment_code2 = 'Select Assessment Code';
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city2) newErrors.assessment_city2 = 'Select Assessment City';
+            if (!inputValues.assessment_code2) newErrors.assessment_code2 = 'Select Assessment Code';
+        }
+
         if (!inputValues.selectedPackage2) newErrors.selectedPackage2 = 'Select Package';
         if (!inputValues.bookingReason2) newErrors.bookingReason2 = 'Enter Booking Reason';
 
@@ -1064,58 +1070,58 @@ const AddTaxiBookings = () => {
                 const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
                 const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
                 if (newPickupCity && newTaxiType) {
-                if (access_token && admin_id) {
-                    const user_type = 'spoc';
+                    if (access_token && admin_id) {
+                        const user_type = 'spoc';
 
-                    const tour_type = '1';
-                    const formData = new URLSearchParams();
-                    formData.append('city_id', newPickupCity);
-                    formData.append('taxi_type_id', newTaxiType);
-                    formData.append('tour_type', tour_type);
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('access_token', access_token);
+                        const tour_type = '1';
+                        const formData = new URLSearchParams();
+                        formData.append('city_id', newPickupCity);
+                        formData.append('taxi_type_id', newTaxiType);
+                        formData.append('tour_type', tour_type);
+                        formData.append('admin_id', admin_id);
+                        formData.append('user_type', user_type);
+                        formData.append('access_token', access_token);
 
-                    // console.log('Form Data:', formData.toString());
+                        // console.log('Form Data:', formData.toString());
 
-                    const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                        const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
 
-                    const data = await response.json();
-                    // console.log(data);
+                        const data = await response.json();
+                        // console.log(data);
 
-                    if (data.success === '1') {
-                        const data2 = data.response.Pkages;
-                        console.log(data2);
+                        if (data.success === '1') {
+                            const data2 = data.response.Pkages;
+                            console.log(data2);
 
-                        const data3 = data2[0].package_name;
-                        // console.log(dara);
-                        setSuggestedPackage(data3);
-                        console.log(data3);
-                        setPackage(data2);
+                            const data3 = data2[0].package_name;
+                            // console.log(dara);
+                            setSuggestedPackage(data3);
+                            console.log(data3);
+                            setPackage(data2);
+                        } else {
+                            setPackage([]);
+                            await showAlert(1); // Call showAlert function to display the alert
+                            // setPackage('false');
+                        }
+
+                        // console.log(inputValues.pickupCity);
+                        // console.log(inputValues.taxiType);
+                        if (!response.ok) {
+                            throw new Error('Failed to fetch data from API');
+                        }
+
+                        // Update state or do something with the response data if needed
                     } else {
-                        setPackage([]);
-                        await showAlert(1); // Call showAlert function to display the alert
-                        // setPackage('false');
+                        console.error('Access token is not defined');
                     }
-
-                    // console.log(inputValues.pickupCity);
-                    // console.log(inputValues.taxiType);
-                    if (!response.ok) {
-                        throw new Error('Failed to fetch data from API');
-                    }
-
-                    // Update state or do something with the response data if needed
-                } else {
-                    console.error('Access token is not defined');
                 }
             }
-        }
         } catch (error) {
             console.error('Error fetching:', error);
         }
@@ -1423,30 +1429,58 @@ const AddTaxiBookings = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessmet Code<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.assessment_code}
-                                                onChange={(e) => handleInputChange('assessment_code', e.target.value)}
-                                                // onBlur={() => handleInputBlur('assessment_code')}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {code.length > 0 &&
-                                                    code.map((Assessment) => (
-                                                        <option key={Assessment.id} value={Assessment.assessment_code}>
-                                                            {Assessment.assessment_code} {Assessment.code_desc}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {errors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code}</div>}
+                                {has_assessment_codes && (
+                                    <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+                                        <div className="flex sm:flex-row flex-col center">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessmet Code<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <select
+                                                    id="ctnSelect1"
+                                                    className="form-select text-white-dark"
+                                                    value={inputValues.assessment_code}
+                                                    onChange={(e) => handleInputChange('assessment_code', e.target.value)}
+                                                    // onBlur={() => handleInputBlur('assessment_code')}
+                                                >
+                                                    <option value="">--Select--</option>
+                                                    {code.length > 0 &&
+                                                        code.map((Assessment) => (
+                                                            <option key={Assessment.id} value={Assessment.assessment_code}>
+                                                                {Assessment.assessment_code} {Assessment.code_desc}
+                                                            </option>
+                                                        ))}
+                                                </select>
+                                                {/* {errors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code}</div>} */}
+                                            </div>
+                                        </div>
+                                        <div className="flex sm:flex-row flex-col center">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment City<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <select
+                                                    id="ctnSelect1"
+                                                    className="form-select text-white-dark"
+                                                    value={inputValues.assessment_city}
+                                                    onChange={(e) => handleInputChange('assessment_city', e.target.value)}
+                                                    // onBlur={() => handleInputBlur('assessment_city')}
+                                                >
+                                                    <option value="">--Select--</option>
+                                                    {asseCity.length > 0 &&
+                                                        asseCity.map((Assessment_city) => (
+                                                            <option key={Assessment_city.id} value={Assessment_city.name}>
+                                                                {Assessment_city.name}
+                                                            </option>
+                                                        ))}
+                                                </select>
+                                                {/* {errors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city}</div>} */}
+                                            </div>
                                         </div>
                                     </div>
+                                )}
+
+                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
@@ -1464,32 +1498,7 @@ const AddTaxiBookings = () => {
                                             {errors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.bookingReason}</div>}
                                         </div>
                                     </div>
-                                </div>
 
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessment City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.assessment_city}
-                                                onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                                // onBlur={() => handleInputBlur('assessment_city')}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {asseCity.length > 0 &&
-                                                    asseCity.map((Assessment_city) => (
-                                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                                            {Assessment_city.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {errors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city}</div>}
-                                        </div>
-                                    </div>
                                     {hasSingleEmployee === 0 && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1674,6 +1683,41 @@ const AddTaxiBookings = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup DateTime<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="pickupDateTime"
+                                                type="datetime-local"
+                                                // placeholder="Pickup DateTime"
+                                                className="form-input"
+                                                value={inputValues.pickupDateTime2}
+                                                onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
+                                                min={currentDateTime}
+                                                // onBlur={() => handleInputBlur('pickupDateTime2')}
+                                            />
+                                            {errors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupDateTime2}</div>}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                    <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Drop Location<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                              
+                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
+                                            />
+                                            {errors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.dropLocation}</div>}
+                                        </div>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Selected Package<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -1694,92 +1738,60 @@ const AddTaxiBookings = () => {
                                             {errors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.selectedPackage2}</div>}
                                         </div>
                                     </div>
+                                  
                                 </div>
+                                {has_assessment_codes && (
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Drop Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                // value={inputValues.dropLocation}
-                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('dropLocation', e.target.value)}
-                                                // country="country:in|country:ca"
-                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
-                                            />
-                                            {errors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.dropLocation}</div>}
+                                <div className="flex sm:flex-row flex-col center">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessmet Code<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <select
+                                                    id="ctnSelect1"
+                                                    className="form-select text-white-dark"
+                                                    value={inputValues.assessment_code2}
+                                                    onChange={(e) => handleInputChange('assessment_code2', e.target.value)}
+                                                    // onBlur={() => handleInputBlur('assessment_code')}
+                                                >
+                                                    <option value="">--Select--</option>
+                                                    {code.length > 0 &&
+                                                        code.map((Assessment) => (
+                                                            <option key={Assessment.id} value={Assessment.assessment_code}>
+                                                                {Assessment.assessment_code} {Assessment.code_desc}
+                                                            </option>
+                                                        ))}
+                                                </select>
+                                                {errors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code2}</div>}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessmet Code<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.assessment_code2}
-                                                onChange={(e) => handleInputChange('assessment_code2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('assessment_code')}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {code.length > 0 &&
-                                                    code.map((Assessment) => (
-                                                        <option key={Assessment.id} value={Assessment.assessment_code}>
-                                                            {Assessment.assessment_code} {Assessment.code_desc}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {errors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code2}</div>}
+                                 
+                                        <div className="flex sm:flex-row flex-col center">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment City<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <select
+                                                    id="ctnSelect1"
+                                                    className="form-select text-white-dark"
+                                                    value={inputValues.assessment_city2}
+                                                    onChange={(e) => handleInputChange('assessment_city2', e.target.value)}
+                                                    // onBlur={() => handleInputBlur('assessment_city2')}
+                                                >
+                                                    <option value="">--Select--</option>
+                                                    {asseCity.length > 0 &&
+                                                        asseCity.map((Assessment_city) => (
+                                                            <option key={Assessment_city.id} value={Assessment_city.name}>
+                                                                {Assessment_city.name}
+                                                            </option>
+                                                        ))}
+                                                </select>
+                                                {errors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city2}</div>}
+                                            </div>
                                         </div>
-                                    </div>
+                                   
                                 </div>
-                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="pickupDateTime"
-                                                type="datetime-local"
-                                                // placeholder="Pickup DateTime"
-                                                className="form-input"
-                                                value={inputValues.pickupDateTime2}
-                                                onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
-                                                min={currentDateTime}
-                                                // onBlur={() => handleInputBlur('pickupDateTime2')}
-                                            />
-                                            {errors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupDateTime2}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessment City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.assessment_city2}
-                                                onChange={(e) => handleInputChange('assessment_city2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('assessment_city2')}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {asseCity.length > 0 &&
-                                                    asseCity.map((Assessment_city) => (
-                                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                                            {Assessment_city.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {errors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city2}</div>}
-                                        </div>
-                                    </div>
-                                </div>
+                                 )}
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">

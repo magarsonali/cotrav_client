@@ -83,6 +83,7 @@ const AddHotelBookings = () => {
     const [cities, setCities] = useState<City[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_city') == '0';
     const Hotel = localStorage.getItem('is_hotel') == '0';
 
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
@@ -717,7 +718,8 @@ const AddHotelBookings = () => {
                         navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Hotel', { state: { message2 } });
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 
@@ -789,7 +791,8 @@ const AddHotelBookings = () => {
                         navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/Hotel', { state: { message2 } });
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 
@@ -851,7 +854,8 @@ const AddHotelBookings = () => {
                         navigate('/Spoc/Hotel', { state: { message } });
                     } else {
                         const message2 = data.error;
-                         navigate('/Spoc/', { state: { message2 } });
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                     //   console.log(data);
                 }
@@ -986,6 +990,76 @@ const AddHotelBookings = () => {
                     </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Nearby Location<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                            name="nearby_location"
+                            control={control}
+                            rules={{ required: 'Enter the Near By Location' }}
+                            render={({ field }) => (
+                            <ReactGoogleAutocomplete
+                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                id='nearby_location'
+                                language="en"
+                                className="form-input"
+                                // {...field}
+                                // componentRestrictions={{ country: ['in', 'ca'] }}
+                                // {...register('nearby_location', { required: 'Enter the Near By Location' })}
+                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect('nearby_location', place)}}
+                             onChange={()=>{ clearErrors('nearby_location');}}
+                            />
+                        )}
+                        />
+                               {errors.nearby_location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.nearby_location.message)}</p>}
+                        </div>
+                    </div>
+                </div>
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Check-Out DateTime<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <input
+                                id="check_out"
+                                type="datetime-local"
+                                placeholder="Check-Out"
+                                className="form-input"
+                                value={inputValues.check_out}
+                                {...register('check_out', { required: 'Choose the Check-Out Date' })}
+                                onChange={(e) => {handleInputChange('check_out', e.target.value);clearErrors('check_out')}}
+                                // onBlur={() => handleInputBlur('check_out')}
+                                min={currentDateTime}
+                              
+                            />
+                               {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
+                        </div>
+                    </div>
+                    <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        Preferred Hotel<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <textarea
+                                id="Preferred"
+                                // type="text"
+                                placeholder="Preferred Hotel"
+                                className="textarea"
+                                value={inputValues.Preferred}
+                                {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
+                                onChange={(e) =>{handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
+                                // onBlur={() => handleInputBlur('bookingReason')}
+                               
+                            />
+                                {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
+                        </div>
+                    </div>
+                </div>
+{has_assessment_codes && (
+                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                <div className="flex sm:flex-row flex-col center">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1029,28 +1103,6 @@ const AddHotelBookings = () => {
                         
                         </div>
                     </div>
-                </div>
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Check-Out DateTime<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="check_out"
-                                type="datetime-local"
-                                placeholder="Check-Out"
-                                className="form-input"
-                                value={inputValues.check_out}
-                                {...register('check_out', { required: 'Choose the Check-Out Date' })}
-                                onChange={(e) => {handleInputChange('check_out', e.target.value);clearErrors('check_out')}}
-                                // onBlur={() => handleInputBlur('check_out')}
-                                min={currentDateTime}
-                              
-                            />
-                               {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
-                        </div>
-                    </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code<span>*</span>
@@ -1089,56 +1141,10 @@ const AddHotelBookings = () => {
                             </select> */}
                         </div>
                     </div>
-                </div>
-
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Nearby Location<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                            name="nearby_location"
-                            control={control}
-                            rules={{ required: 'Enter the Near By Location' }}
-                            render={({ field }) => (
-                            <ReactGoogleAutocomplete
-                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                id='nearby_location'
-                                language="en"
-                                className="form-input"
-                                // {...field}
-                                // componentRestrictions={{ country: ['in', 'ca'] }}
-                                // {...register('nearby_location', { required: 'Enter the Near By Location' })}
-                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect('nearby_location', place)}}
-                             onChange={()=>{ clearErrors('nearby_location');}}
-                            />
-                        )}
-                        />
-                               {errors.nearby_location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.nearby_location.message)}</p>}
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                        Preferred Hotel<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <textarea
-                                id="Preferred"
-                                // type="text"
-                                placeholder="Preferred Hotel"
-                                className="textarea"
-                                value={inputValues.Preferred}
-                                {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
-                                onChange={(e) =>{handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
-                                // onBlur={() => handleInputBlur('bookingReason')}
-                               
-                            />
-                                {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-                        </div>
-                    </div>
+                   
                     
                 </div>
+)}
                 {admin_id_1 && (
                     <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                         <div className="flex sm:flex-row flex-col center">

@@ -11,11 +11,20 @@ import { CSVLink } from 'react-csv';
 import { API_BASE_URL } from '../../API';
 import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
+import IconX from '../../../components/Icon/IconX';
 
+interface Employee {
+    people_name: string;
+    people_cid: string;
+    id: string;
+}
 interface InputState {
     fromdate: string;
     todate: string;
     bookingtype: string;
+    people_id: string;
+    Assessment_code: string;
+    Data: string;
 }
 interface RowData {
     [key: string]: string;
@@ -48,6 +57,7 @@ function Taxi() {
     const [assignedRecords, setAssignedRecords] = useState<RowData[]>([]);
     const [unassignedRecords, setUnassignedRecords] = useState<RowData[]>([]);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
+    const [modal1, setModal1] = useState(false);
     const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
     const [spocapproRecords, setSpocapproRecords] = useState<RowData[]>([]);
     const [adminapproRecords, setAdminapproRecords] = useState<RowData[]>([]);
@@ -71,7 +81,7 @@ function Taxi() {
     const [search, setSearch] = useState('');
     const [userdata, setUserData] = useState([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-
+    const [employee, setEmployee] = useState<Employee[]>([]);
     const access_token = localStorage.getItem('access_token');
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -356,27 +366,19 @@ function Taxi() {
         navigate(`/Approver_1/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
     };
    
-
-
-
-    //DOWNLOAD BOOKING DETAILS
     const [fromDate, setFromDate] = useState([]);
     const [toDate, setToDate] = useState([]);
     const [selectedBookingType, setSelectedBookingType] = useState([]);
     const [one, setOne] = useState([]);
-    const [InputValues, setInputValues] = useState({
+    const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
         bookingtype: '',
+        people_id: '',
+        Assessment_code: '',
+        Data: '',
     });
-    const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [fieldName]: value,
-        }));
-
    
-    };
     const handleSelectChange = (event: { target: { value: any; }; }) => {
         const value = event.target.value;
         setSelectedBookingType(value);
@@ -384,6 +386,20 @@ function Taxi() {
             ...prevValues,
             bookingtype: value,
         }));
+    };
+    const [minDate, setMinDate] = useState<string>('');
+
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+
+        if (field === 'fromdate') {
+            const fromDate = new Date(value);
+
+            // Calculate min date (31 days after from date)
+            const minDate = new Date(fromDate);
+            minDate.setDate(fromDate.getDate() + 30);
+            setMinDate(minDate.toISOString().split('T')[0]);
+        }
     };
     const [DownloadData, setDownloadData] = useState([]);
     const [error, setError] = useState('');
@@ -451,8 +467,7 @@ function Taxi() {
     const fetchData4 = async () => {
         try {
             if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'rejected'; // Replace this with your actual status
+              
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('booking_type', booking_type);
@@ -520,14 +535,14 @@ function Taxi() {
     }, [sortStatus]);
 
     const handleActionClick3 = (rowData: RowData) => {
-        // Navigate to home page with data
+       
         navigate(`/Approver_1/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
     };
 
-    ///Spocaprroval
+    
 
     useEffect(() => {
-        // Fetch data from API
+    
         unbilliedData();
     }, []);
 
@@ -601,14 +616,14 @@ function Taxi() {
     }, [sortStatus]);
 
     const handleActionClick4 = (rowData: RowData) => {
-        // Navigate to home page with data
+        
         navigate(`/Approver_1/Taxi/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
     };
 
-    //ADMIN Approval
+   
 
     useEffect(() => {
-        // Fetch data from API
+       
         adminData();
     }, []);
 
@@ -1147,7 +1162,7 @@ function Taxi() {
        }
      };
      
-     // Function to render accept button with proper status
+   
      const renderAcceptButton = (rowData: RowData) => {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
@@ -1178,6 +1193,143 @@ function Taxi() {
 
     return (
         <div>
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Download Report</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-2">
+                                            <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Form Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="date"
+                                                        value={InputValues.fromdate}
+                                                        onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                                        className="form-input"
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        To Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={InputValues.todate}
+                                                        onChange={(e) => handleInputChange('todate', e.target.value)}
+                                                        min={minDate}
+                                                        required
+
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Date
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Data}
+                                                        onChange={(e) => handleInputChange('Data', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--Select By--</option>
+                                                        <option value="booking_date">Booking Date</option>
+                                                        <option value="service_date">Service Date</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Employee
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.people_id}
+                                                        onChange={(e) => handleInputChange('people_id', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--Select Employee--</option>
+                                                        {employee.length > 0 &&
+                                                            employee.map((Employee) => (
+                                                                <option key={Employee.id} value={Employee.id}>
+                                                                    {Employee.people_name}({Employee.people_cid})
+                                                                </option>
+                                                            ))}
+                                                            
+                                                    </select>
+                                                </div>
+                                                {/* <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                      Select Assessment
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Assessment_code}
+                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--Select Assessment--</option>
+                                                        {assessment.length > 0 &&
+                                                            assessment.map((Assessment_code) => (
+                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
+                                                                    {Assessment_code.assessment_code}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div> */}
+                                                {error && <div className="text-red-500">{error}</div>}
+                                                <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                        Download Report
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
