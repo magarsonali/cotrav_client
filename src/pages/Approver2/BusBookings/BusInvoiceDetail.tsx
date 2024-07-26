@@ -140,7 +140,7 @@ const PendingSpocApprovalBusDetail = () => {
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <div className="  overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
@@ -203,8 +203,8 @@ const PendingSpocApprovalBusDetail = () => {
                         <div className="py-4 px-6">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <h5 className=" overflow-x-auto text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                    {/* <div className="whitespace-nowrap table-bordered table-striped"> */}
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
@@ -221,6 +221,44 @@ const PendingSpocApprovalBusDetail = () => {
                                                 </tr>
                                             </tbody>
                                         </table>
+                                    {/* </div> */}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-5 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
+                                        {InvoiceData.map((invoice, index) => (
+                                                    <React.Fragment key={index}>
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Ticket Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Ticket</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                            {' '}
+                                                            Click To Open
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
+                                                </tr>
+                                            </tbody>
+                                            </React.Fragment>
+                                                ))}
+                                        </table>
                                     </div>
                                 </div>
                             </div>
@@ -229,8 +267,8 @@ const PendingSpocApprovalBusDetail = () => {
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
@@ -275,27 +313,7 @@ const PendingSpocApprovalBusDetail = () => {
                             </div>
                         </div>
 
-                        <div className="py-4 px-6">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                       
                     </div>
 
                     <div className=" lg:grid-rows-2">
@@ -303,7 +321,7 @@ const PendingSpocApprovalBusDetail = () => {
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
@@ -340,42 +358,20 @@ const PendingSpocApprovalBusDetail = () => {
                         </div>
                         <div className="py-4 px-6">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-5 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                        {InvoiceData.map((invoice, index) => (
-                                                    <React.Fragment key={index}>
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                    <td className="mb-5 mr-5">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
-                                                </tr>
-                                                {/* <tr>
-                                          <td className="mb-5 mr-5">Management Fees</td>
-                                          <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
-                                      </tr> */}
-
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Invoice Status</td>
-                                                    <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
+                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
                                                 </tr>
                                             </tbody>
-                                            </React.Fragment>
-                                                ))}
                                         </table>
                                     </div>
                                 </div>

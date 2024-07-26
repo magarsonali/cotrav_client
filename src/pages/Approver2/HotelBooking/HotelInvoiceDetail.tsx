@@ -106,7 +106,8 @@ const PendingSpocApprovalHotelDetail = () => {
         <div className="flex flex-wrap justify-center ">
             {Data && (
                 < div className="grid lg:grid-cols-3">
-                  <div className='grid lg:grid-rows-1'>
+                  <div className=' lg:grid-rows-2'>
+                    <div>
                     <div className="py-4 px-6">
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
@@ -170,9 +171,6 @@ const PendingSpocApprovalHotelDetail = () => {
                             </div>
                         </div>
                         </div>
-                    </div>
-
-                    <div className=" lg:grid-rows-3">
                         <div className="py-4 px-6">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -193,6 +191,49 @@ const PendingSpocApprovalHotelDetail = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                 </tr>
                                             </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div className=" lg:grid-rows-3">
+                    <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-5 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
+                                     { Data&& (
+                                        <tbody>
+                                     
+                                            
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
+                                                </tr>
+                                             
+                                               <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
+                                                            {' '}
+                                                            Click To Open
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
+                                                </tr>
+                                                </tbody>
+                                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -263,7 +304,7 @@ const PendingSpocApprovalHotelDetail = () => {
                             </div>
                         </div>
                         </div>
-                        <div className="lg:grid-rows-2">
+                        <div className="lg:grid-rows-1">
                         <div className="py-4 px-6 ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -304,45 +345,7 @@ const PendingSpocApprovalHotelDetail = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="py-4 px-6">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-5 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                     { Data&& (
-                                        <tbody>
-                                     
-                                            
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                </tr>
-                                             
-                                               <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
-                                                </tr>
-                                                </tbody>
-                                                )}
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             )}

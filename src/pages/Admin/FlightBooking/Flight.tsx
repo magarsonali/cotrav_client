@@ -1113,43 +1113,43 @@ const Flight = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/ActiveUnassigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/PendingSpoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/PendingAdmin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/ClearForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     return (
         <div>

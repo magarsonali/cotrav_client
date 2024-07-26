@@ -1098,44 +1098,44 @@ const Bus = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ActiveAssigned/view/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');

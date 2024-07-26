@@ -155,7 +155,7 @@ const Bus = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Bus/Current/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Upcoming
@@ -239,7 +239,7 @@ const Bus = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Bus/Upcoming/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     // Archived
@@ -323,7 +323,7 @@ const Bus = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -408,7 +408,7 @@ const Bus = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd =()=>{
         navigate(`/Employee/Bus/AddBusBooking`);

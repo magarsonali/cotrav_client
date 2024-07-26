@@ -194,7 +194,7 @@ function Taxi() {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ASSIGNED
@@ -272,7 +272,7 @@ function Taxi() {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Archived
@@ -330,15 +330,15 @@ function Taxi() {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) =>{
+        const filteredData = archivedRecords.filter((item) =>{
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
           });
-        setCancelledRecordsData(filteredData.slice(0, pageSize));
+        setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
 
     useEffect(() => {
-        const sortedData3 = [...cancelledRecords].sort((a, b) => {
+        const sortedData3 = [...archivedRecords].sort((a, b) => {
             if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
                 return sortStatus.direction === 'asc' ? -1 : 1;
             }
@@ -347,13 +347,13 @@ function Taxi() {
             }
             return 0;
         });
-        setCancelledRecordsData(sortedData3.slice(0, pageSize));
+        setArchivedRecordsData(sortedData3.slice(0, pageSize));
         setPage(1);
     }, [sortStatus]);
     
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
    
 
@@ -521,7 +521,7 @@ function Taxi() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     ///Spocaprroval
@@ -602,7 +602,7 @@ function Taxi() {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -684,7 +684,7 @@ function Taxi() {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -765,7 +765,7 @@ function Taxi() {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -797,7 +797,7 @@ function Taxi() {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -846,7 +846,7 @@ function Taxi() {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -926,7 +926,7 @@ function Taxi() {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1007,7 +1007,7 @@ function Taxi() {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
      //canncel Booking
      const [cancelledIds, setCancelledIds] = useState<string[]>([]);

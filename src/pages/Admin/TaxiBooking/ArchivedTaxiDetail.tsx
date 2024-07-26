@@ -33,6 +33,7 @@
         const [Data, setData] = useState<PackageData>();
         const [isLoading, setIsLoading] = useState(true);
         const access_token = localStorage.getItem("access_token");
+        
         useEffect(() => {
             const fetchData = async () => {
                 try {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
-
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -13,19 +12,6 @@ interface Passenger {
 }
 
 interface PackageData {
-    taxi_mgmt_fee: string;
-    tax: string;
-    extras: string;
-    driver: string;
-    hours_done:string;
-    drop_time: string;
-    pickup_time:string;
-    extra_kms: string;
-    kms_done: string;
-    end_km: string;
-    start_km: string;
-    extra_kms_charge:string;
-    taxi_model_name_o: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -99,6 +85,7 @@ const PendingSpocApprovalTrainDetail = () => {
             fetchData();
         }
     }, [rowData]);
+    
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -136,19 +123,20 @@ const PendingSpocApprovalTrainDetail = () => {
             });
     
             // Return formatted date and time
-            return `${formattedDate} | ${timePart}`;
+            return `${formattedDate} ${timePart}` ;
         });
     
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
+    
     // Render details using rowData...
     return (
-        <div className="panel">
+          <div className="panel">
         <div className="flex flex-wrap justify-center ">
             {Data && (
                 <div className="grid lg:grid-cols-3">
-                  <div className='grid lg:grid-rows-1'>
+                  <div className='grid lg:grid-rows-2'>
                     <div className="py-4 px-6">
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
@@ -210,9 +198,6 @@ const PendingSpocApprovalTrainDetail = () => {
                             </div>
                         </div>
                         </div>
-                    </div>
-                    <div>
-                    <div className=" lg:grid-rows-3">
                         <div className="py-4 px-6">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -233,6 +218,52 @@ const PendingSpocApprovalTrainDetail = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                 </tr>
                                             </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                    <div className=" lg:grid-rows-3">
+                    <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-5 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-autotable-striped">
+                                        {InvoiceData.map((invoice, index) => (
+                                                    <React.Fragment key={index}>
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
+                                                </tr>
+                                                {/* <tr>
+                                          <td className="mb-5 mr-5">Management Fees</td>
+                                          <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
+                                      </tr> */}
+
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                            {' '}
+                                                            Click To Open
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
+                                                </tr>
+                                            </tbody>
+                                            </React.Fragment>
+                                                ))}
                                         </table>
                                     </div>
                                 </div>
@@ -307,7 +338,7 @@ const PendingSpocApprovalTrainDetail = () => {
                         </div>
                     </div>
                     </div>
-                    <div className=" lg:grid-rows-2 ">
+                    <div className=" lg:grid-rows-1 ">
                         <div className="py-4 px-6 gap">
                             <div className=" w-full h-auto bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -347,49 +378,7 @@ const PendingSpocApprovalTrainDetail = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="py-4 px-6">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-5 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-autotable-striped">
-                                        {InvoiceData.map((invoice, index) => (
-                                                    <React.Fragment key={index}>
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
-                                                </tr>
-                                                {/* <tr>
-                                          <td className="mb-5 mr-5">Management Fees</td>
-                                          <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
-                                      </tr> */}
-
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                    <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
-                                                </tr>
-                                            </tbody>
-                                            </React.Fragment>
-                                                ))}
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             )}

@@ -1243,39 +1243,39 @@ const Hotel = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`Spoc/Hotel/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data

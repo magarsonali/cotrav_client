@@ -490,7 +490,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/" className="nav-link">
+                                <NavLink to="/Approver_2/Flight" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Flight')}</span>

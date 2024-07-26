@@ -39,7 +39,6 @@ const LoginWithOTP = () => {
         }
 
         const test = localStorage.setItem('userRole', userRole);
-
         let loginURL = '';
         switch (userRole) {
             case 'employee':
@@ -132,6 +131,8 @@ const LoginWithOTP = () => {
                 localStorage.setItem('is_hotel', data.response.admin.is_hotel);
                 localStorage.setItem('admin_id', data.response.admin_id);
                 localStorage.setItem('budget',responseData.budget);
+            
+                // localStorage.setItem('',)
                 // console.log(responseData.budget);
                 // localStorage.setItem('group_id', data.response.group_id);
                 localStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);

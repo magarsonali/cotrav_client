@@ -8,20 +8,41 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
-    seat_no: string;
     // Add other properties if needed
 }
+
 interface PackageData {
+    booking_status: string;
+    rate_name: string; // Add other properties as needed
+    kms: string; // Add other properties as needed
+    hours: string;
+    km_rate: string;
+    hour_rate: string;
+    base_rate: string;
     user_email: string;
+    total: string;
+    tax_on_room: string;
+    taxivaxi_charge: string;
+    sub_total: string;
+    invoice_status_str: string;
+    taxivaxi_tax_charge: string;
+    voucher: string;
+}
+interface Invoice{
+  total: string;
+  ticket:string;
+  invoice_status_str: string;
+
 }
 
-const ActveUnassignBustDetail = () => {
+const PendingSpocApprovalBusDetail = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
+    // const [companyData, setCompanyData] = useState<Company[]>([]);
+    const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
-
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -46,18 +67,14 @@ const ActveUnassignBustDetail = () => {
                     }
 
                     const responseData = await response.json();
-                    console.log(responseData);
                     const data = responseData.response.BookingDetail;
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
+                    const Invoice= responseData.response.BookingDetail.InvoiceDetail;
+                    // console.log(Invoice);
                     setData(data);
+                    setInvoiceData(Invoice);
                     setPassengerData(bookings);
-
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -111,25 +128,26 @@ const ActveUnassignBustDetail = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
-    
     // Render details using rowData...
     return (
         <div className="panel">
-            <div className="flex flex-wrap justify-center ">
+        <div className="flex flex-wrap justify-center ">
+            {Data && (
                 <div className="grid lg:grid-cols-3">
-                    <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                  <div className='grid lg:grid-rows-1'>
+                    <div className="py-4 px-6">
+                        <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <div className="  overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking ID</td>
+                                                <td className="mb-5 mr-5">Booking ID:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Date | Time</td>
+                                                <td className="mb-5 mr-5">Booking Date | Time :</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -137,8 +155,8 @@ const ActveUnassignBustDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5">Bus Prority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_}<br/>{rowData.bus_type_priority_1}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup City</td>
@@ -161,15 +179,15 @@ const ActveUnassignBustDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Status</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                                <td className="mb-5 mr-5">Booking Status </td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Assessment Code</td>
+                                                <td className="mb-5 mr-5">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Reason Of Booking</td>
+                                                <td className="mb-5 mr-5">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                             </tr>
                                         </tbody>
@@ -177,13 +195,15 @@ const ActveUnassignBustDetail = () => {
                                 </div>
                             </div>
                         </div>
+                        </div>
                     </div>
-                    <div className=" lg:grid-rows-2">
-                        <div className="md:py-6 md:px-8  ">
+
+                    <div className=" lg:grid-rows-3">
+                        <div className="py-4 px-6">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <h5 className=" overflow-x-auto text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                    {/* <div className="whitespace-nowrap table-bordered table-striped"> */}
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
@@ -191,35 +211,99 @@ const ActveUnassignBustDetail = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Spoc Mobile Number</td>
+                                                    <td className="mb-5 mr-5">Spoc Contact Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Spoc Contact Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                 </tr>
-                                                {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                )}
                                             </tbody>
                                         </table>
-                                    </div>
+                                    {/* </div> */}
                                 </div>
                             </div>
                         </div>
-                        <div className="md:py-6 md:px-8  ">
-                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light"> COMMENTS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-5 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
+                                        {InvoiceData.map((invoice, index) => (
+                                                    <React.Fragment key={index}>
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                    <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                    <td className="mb-5 mr-5">Ticket Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Ticket</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                            {' '}
+                                                            Click To Open
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
+                                                </tr>
+                                            </tbody>
+                                            </React.Fragment>
+                                                ))}
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="py-5 px-6 ">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Bus Type</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Operator Name</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Seat Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Ticket Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">PRN Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Operator Contact</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Boarding Point</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Boarding Date </td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -227,13 +311,16 @@ const ActveUnassignBustDetail = () => {
                                 </div>
                             </div>
                         </div>
+
+                       
                     </div>
-                    <div>
-                        <div className="md:py-6 md:px-8  ">
+
+                    <div className=" lg:grid-rows-2">
+                        <div className="py-4 px-6 ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
@@ -244,7 +331,7 @@ const ActveUnassignBustDetail = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Name</td>
-                                                            <td className="mb-5 mr-5">{passenger.people_name}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Email</td>
@@ -257,13 +344,9 @@ const ActveUnassignBustDetail = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5">Govt. ID Type | Number</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {passenger.id_proof_type}|{passenger.id_proof_no}
+                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
                                                             </td>
                                                         </tr>
-                                                        {/* <tr>
-                                                            <td className="mb-5 mr-5">Seat Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
-                                                        </tr> */}
                                                     </React.Fragment>
                                                 ))}
                                             </tbody>
@@ -272,11 +355,33 @@ const ActveUnassignBustDetail = () => {
                                 </div>
                             </div>
                         </div>
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
         </div>
+    </div>
     );
 };
 
-export default ActveUnassignBustDetail;
+export default PendingSpocApprovalBusDetail;

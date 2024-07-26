@@ -173,7 +173,7 @@ function Hotel() {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Assigned
@@ -259,7 +259,7 @@ function Hotel() {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
    
@@ -347,7 +347,7 @@ function Hotel() {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -433,7 +433,7 @@ function Hotel() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval
@@ -514,7 +514,7 @@ function Hotel() {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Pending_spoc_Approval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -594,7 +594,7 @@ function Hotel() {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Pending_Admin_Approval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -675,7 +675,7 @@ function Hotel() {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -756,7 +756,7 @@ function Hotel() {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
 
@@ -838,7 +838,7 @@ function Hotel() {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -919,7 +919,7 @@ function Hotel() {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     
