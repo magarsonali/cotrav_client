@@ -720,7 +720,7 @@ const selectStyles = {
                                 id="pickupLocation"
                                 value={inputValues.pickupLocation}
                                 // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
-                                onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('select');clearErrors('pickupLocation')}}
+                                onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation');clearErrors('pickupLocation')}}
                                 country="country:in|country:ca" // Limit to India and Canada (optional)
                                 onPlaceSelected={(place) =>{field.onChange(place);createHandleSelect('pickupLocation',place)}}
                                 // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
