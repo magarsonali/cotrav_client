@@ -690,76 +690,83 @@ const AddTaxiBookings = () => {
             console.error('Error adding booking:', error);
         }
     };
-
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
-    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const handleNumberOfEmployeesChange = (value: any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees(num);
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            setPreviousSelections(new Array(num).fill(null));
-            return updatedDetails;
+  const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const handleNumberOfEmployeesChange = (value: any) => {
+      const num = parseInt(value, 10);
+      setNumberOfEmployees(num);
+      setEmployeeDetails((prevDetails) => {
+        const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+        setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
+        return updatedDetails;
+    });
+
+    setSelectedEmployees((prevSelected) => {
+        const updatedSelected = new Set(
+            Array.from(prevSelected).filter((name, index) => index < num)
+        );
+        return updatedSelected;
+    });
+  };
+
+  const handleEvent = (employeeIndex: number, people_name: string) => {
+      if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+          setErrorMessage('Select another employee');
+          return;
+      } else {
+          setErrorMessage(null);
+      }
+
+      const selectedEmployee: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
+
+      setEmployeeDetails((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+          return updatedDetails;
+      });
+
+      setSelectedEmployees((prevSelected) => {
+          const updatedSelected = new Set(prevSelected);
+          const previousSelection = previousSelections[employeeIndex];
+
+          if (previousSelection) {
+              updatedSelected.delete(previousSelection);
+          }
+
+          if (people_name) {
+              updatedSelected.add(people_name);
+          }
+
+          const updatedSelections = [...previousSelections];
+          updatedSelections[employeeIndex] = people_name;
+          setPreviousSelections(updatedSelections);
+
+          return updatedSelected;
+      });
+      if (people_name) {
+        const employeeKey = `employee${employeeIndex + 1}` as keyof InputState;
+        setErrors((prevErrors) => {
+            const newErrors = { ...prevErrors };
+            delete newErrors[employeeKey];
+            return newErrors;
         });
-    };
+    }
+  };
 
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
-            setErrorMessage('Select another employee');
-            return;
-        } else {
-            setErrorMessage(null);
-        }
+ 
+  const handleChange = (index: number, field: string, value: string) => {
+      setEmployeeDetails((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[index] = {
+              ...updatedDetails[index],
+              [field]: value,
+          };
+          return updatedDetails;
+      });
 
-        const selectedEmployee: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
-
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
-            return updatedDetails;
-        });
-
-        setSelectedEmployees((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections[employeeIndex];
-
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
-            }
-
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
-
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections(updatedSelections);
-
-            return updatedSelected;
-        });
-
-        // Clear error if an employee is selected
-        if (people_name) {
-            const employeeKey = `employee${employeeIndex + 1}` as keyof InputState;
-            setErrors((prevErrors) => {
-                const newErrors = { ...prevErrors };
-                delete newErrors[employeeKey];
-                return newErrors;
-            });
-        }
-    };
-
-    const handleChange = (index: number, field: keyof Employee, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            return updatedDetails;
-        });
+    
 
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {
@@ -774,73 +781,151 @@ const AddTaxiBookings = () => {
 
     const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
     const [selectedEmployees2, setSelectedEmployees2] = useState<Set<string>>(new Set());
-    const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
-    const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
-    const handleNumberOfEmployeesChange2 = (value: any) => {
-        const num = parseInt(value, 10);
-        setNumberOfEmployees2(num);
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-            setPreviousSelections2(new Array(num).fill(null));
-            return updatedDetails;
-        });
-    };
+  const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
+  const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
+  const handleNumberOfEmployeesChange2 = (value: any) => {
+      const num = parseInt(value, 10);
+      setNumberOfEmployees2(num);
+      setEmployeeDetails2((prevDetails) => {
+        const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+        setPreviousSelections2((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
+        return updatedDetails;
+    });
 
-    const handleEvent2 = (employeeIndex: number, people_name: string) => {
-        if (selectedEmployees2.has(people_name) && previousSelections2[employeeIndex] !== people_name) {
-            setErrorMessage2('Select another employee');
-            return;
-        } else {
-            setErrorMessage2(null);
-        }
+    setSelectedEmployees2((prevSelected) => {
+        const updatedSelected = new Set(
+            Array.from(prevSelected).filter((name, index) => index < num)
+        );
+        return updatedSelected;
+    });
+    
+  };
 
-        const selectedEmployee2: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
+  const handleEvent2 = (employeeIndex: number, people_name: string) => {
+      if (selectedEmployees2.has(people_name) && previousSelections[employeeIndex] !== people_name) {
+          setErrorMessage2('Select another employee');
+          return;
+      } else {
+          setErrorMessage2(null);
+      }
 
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee2 };
-            return updatedDetails;
-        });
+      const selectedEmployee2: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
 
-        setSelectedEmployees2((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections2[employeeIndex];
+      setEmployeeDetails2((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee2 };
+          return updatedDetails;
+      });
 
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
+      setSelectedEmployees2((prevSelected) => {
+          const updatedSelected = new Set(prevSelected);
+          const previousSelection = previousSelections[employeeIndex];
+
+          if (previousSelection) {
+              updatedSelected.delete(previousSelection);
+          }
+
+          if (people_name) {
+              updatedSelected.add(people_name);
+          }
+
+          const updatedSelections = [...previousSelections];
+          updatedSelections[employeeIndex] = people_name;
+          setPreviousSelections2(updatedSelections);
+
+          return updatedSelected;
+      });
+             if (people_name) {
+                const employeeKey2 = `employee${employeeIndex + 1}` as keyof InputState;
+                setErrors((prevErrors) => {
+                    const newErrors = { ...prevErrors };
+                    delete newErrors[employeeKey2];
+                    return newErrors;
+                });
             }
+  };
 
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
+ 
+  const handleChange2 = (index: number, field: string, value: string) => {
+      setEmployeeDetails2((prevDetails) => {
+          const updatedDetails = [...prevDetails];
+          updatedDetails[index] = {
+              ...updatedDetails[index],
+              [field]: value,
+          };
+          return updatedDetails;
+      });
+      
 
-            const updatedSelections = [...previousSelections2];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections2(updatedSelections);
+    // const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
+    // const [selectedEmployees2, setSelectedEmployees2] = useState<Set<string>>(new Set());
+    // const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
+    // const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
+    // const handleNumberOfEmployeesChange2 = (value: any) => {
+    //     const num = parseInt(value, 10);
+    //     setNumberOfEmployees2(num);
+    //     setEmployeeDetails2((prevDetails) => {
+    //         const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+    //         setPreviousSelections2(new Array(num).fill(null));
+    //         return updatedDetails;
+    //     });
+    // };
 
-            return updatedSelected;
-        });
+    // const handleEvent2 = (employeeIndex: number, people_name: string) => {
+    //     if (selectedEmployees2.has(people_name) && previousSelections2[employeeIndex] !== people_name) {
+    //         setErrorMessage2('Select another employee');
+    //         return;
+    //     } else {
+    //         setErrorMessage2(null);
+    //     }
 
-        // Clear error if an employee is selected
-        if (people_name) {
-            const employeeKey2 = `employee${employeeIndex + 1}` as keyof InputState;
-            setErrors((prevErrors) => {
-                const newErrors = { ...prevErrors };
-                delete newErrors[employeeKey2];
-                return newErrors;
-            });
-        }
-    };
+    //     const selectedEmployee2: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
 
-    const handleChange2 = (index: number, field: keyof Employee, value: string) => {
-        setEmployeeDetails2((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            return updatedDetails;
-        });
+    //     setEmployeeDetails2((prevDetails) => {
+    //         const updatedDetails = [...prevDetails];
+    //         updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee2 };
+    //         return updatedDetails;
+    //     });
+
+    //     setSelectedEmployees2((prevSelected) => {
+    //         const updatedSelected = new Set(prevSelected);
+    //         const previousSelection = previousSelections2[employeeIndex];
+
+    //         if (previousSelection) {
+    //             updatedSelected.delete(previousSelection);
+    //         }
+
+    //         if (people_name) {
+    //             updatedSelected.add(people_name);
+    //         }
+
+    //         const updatedSelections = [...previousSelections2];
+    //         updatedSelections[employeeIndex] = people_name;
+    //         setPreviousSelections2(updatedSelections);
+
+    //         return updatedSelected;
+    //     });
+
+    //     // Clear error if an employee is selected
+    //     if (people_name) {
+    //         const employeeKey2 = `employee${employeeIndex + 1}` as keyof InputState;
+    //         setErrors((prevErrors) => {
+    //             const newErrors = { ...prevErrors };
+    //             delete newErrors[employeeKey2];
+    //             return newErrors;
+    //         });
+    //     }
+    // };
+
+    // const handleChange2 = (index: number, field: keyof Employee, value: string) => {
+    //     setEmployeeDetails2((prevDetails) => {
+    //         const updatedDetails = [...prevDetails];
+    //         updatedDetails[index] = {
+    //             ...updatedDetails[index],
+    //             [field]: value,
+    //         };
+    //         return updatedDetails;
+    //     });
 
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {

@@ -594,6 +594,7 @@ const contactNumber = (employeeDetails[index] as Employee)?.people_contact || ''
             console.error('Error adding booking:', error);
         }
     };
+    
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
   const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
