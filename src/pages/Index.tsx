@@ -176,6 +176,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', responseData.response.access_token);
                 localStorage.setItem('contact', Data.user_contact);
                 localStorage.setItem('user_cid', Data.user_cid);
+                localStorage.setItem('has_auth_level', Data.has_auth_level);
                 localStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
                
                 navigate(`/Spoc/Dashboard`);

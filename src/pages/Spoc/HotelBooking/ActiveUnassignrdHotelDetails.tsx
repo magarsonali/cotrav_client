@@ -24,6 +24,7 @@ const ActveUnassignHotelDetail = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const [Data, setData] = useState<PackageData>();
 
     useEffect(() => {
@@ -141,10 +142,12 @@ const ActveUnassignHotelDetail = () => {
                                             <td className="mb-5 mr-5">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                         </tr>
+                                        {has_assessment_codes&& (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                         </tr>
+                                        )}
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>

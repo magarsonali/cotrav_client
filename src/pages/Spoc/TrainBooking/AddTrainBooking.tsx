@@ -79,7 +79,7 @@ const AddTrainBookings = () => {
     const [station, setStations] = useState<Stations[]>([]);
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     // console.log(group_id);
     const {
         register,
@@ -744,7 +744,7 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="text-xs font-semibold dark:text-white-light text-center">ADD TRAIN BOOKINGS</h5>
+                <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD TRAIN BOOKINGS</h5>
             </div>
             <form className="space-y-2 p-0.5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
@@ -1245,10 +1245,13 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                                             {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age`)}}
                                             onKeyDown={(e) => {
-                                                const charCode = e.charCode;
-                                                if (charCode < 48 || charCode > 57) {
+                                                const key = e.key;
+                                                const value = (e.target as HTMLInputElement).value;
+                                                
+                                                // Allow digits, backspace, and delete keys
+                                                if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
                                                   e.preventDefault();
-                                                } else if ((e.target as HTMLInputElement).value.length >= 2) {
+                                                } else if (/^[0-9]$/.test(key) && value.length >= 2 && (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd) {
                                                   e.preventDefault();
                                                 }
                                               }}

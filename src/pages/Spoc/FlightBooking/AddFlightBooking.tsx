@@ -77,7 +77,7 @@ const AddTaxiBookings = () => {
     const [ToCity, setToCity] = useState<string>('');
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = localStorage.getItem('has_assessment_code') == '0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_code') == '1';
     const Flight = localStorage.getItem('is_flight') == '0';
     // const [city, setCity] = useState<string>('');
     const {
@@ -695,7 +695,7 @@ const selectStyles = {
 
 return (
         <div className="panel" id="justify_pills">
-            <h5 className="text-xs font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
+            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
 
             <form className="space-y-2 p-5 center "  onSubmit={handleSubmit(OnSubmit)} >
                 
@@ -1100,10 +1100,13 @@ return (
                                             {...register(`employeeDetails[${index}].age` as EmployeeDetailsField, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age` as EmployeeDetailsField)}}
                                             onKeyDown={(e) => {
-                                                const charCode = e.charCode;
-                                                if (charCode < 48 || charCode > 57) {
+                                                const key = e.key;
+                                                const value = (e.target as HTMLInputElement).value;
+                                                
+                                                // Allow digits, backspace, and delete keys
+                                                if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
                                                   e.preventDefault();
-                                                } else if ((e.target as HTMLInputElement).value.length >= 2) {
+                                                } else if (/^[0-9]$/.test(key) && value.length >= 2 && (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd) {
                                                   e.preventDefault();
                                                 }
                                               }}

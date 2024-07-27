@@ -21,6 +21,7 @@ const ActveUnassignFlighttDetail = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PassengerDetails[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
 
     useEffect(() => {
         const fetchData = async () => {
@@ -140,10 +141,14 @@ const ActveUnassignFlighttDetail = () => {
                                                 <td className="mb-5 mr-5">Booking Status</td>
                                                 <td className="mb-5 mr-5">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes&& (
+
+                                           
                                             <tr>
                                                 <td className="mb-5 mr-5">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5">Assessment City</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_city}</td>
