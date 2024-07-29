@@ -697,6 +697,8 @@ const selectStyles = {
     const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
     return fieldError ? (fieldError.message as string) : null;
 };
+
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -1139,7 +1141,7 @@ const selectStyles = {
                                             placeholder="Contact Number"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
+                                            // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
                                             onChange={(e) => { handleChange(index, 'people_contact', e.target.value);setContactNumber(e.target.value);clearErrors(`employeeDetails[${index}].people_contact`) ;}}
                                             onKeyPress={handleKeypress}
                                             
@@ -1157,7 +1159,7 @@ const selectStyles = {
                                             placeholder="Age Of Passenger"
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
-                                            {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
+                                            // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value);clearErrors(`employeeDetails[${index}].age`)}}
                                             onKeyDown={(e) => {
                                                 const key = e.key;
@@ -1181,7 +1183,7 @@ const selectStyles = {
                                             id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
-                                            {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
+                                            // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
                                             onChange={(e) => {handleChange(index, 'gender', e.target.value);clearErrors(`employeeDetails[${index}].gender`)}}
                                         
                                         >
@@ -1200,7 +1202,7 @@ const selectStyles = {
                                             id={`idProofType${index + 1}`}
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                            {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
+                                            // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
                                             onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value),clearErrors(`employeeDetails[${index}].id_proof_type`)}}
                                             
                                         >
@@ -1223,7 +1225,7 @@ const selectStyles = {
                                             placeholder="ID Card Number"
                                             className="form-textarea"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
-                                            {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
+                                            // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
                                             onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors(`employeeDetails[${index}].id_proof_no`)}}
                                             
                                             maxLength={maxLength}

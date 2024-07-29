@@ -105,13 +105,13 @@ const AddTaxiBookings = () => {
     const subgroup_id = localStorage.getItem('subgroup_id');
     const group_id = localStorage.getItem('group_id');
     const user_type = localStorage.getItem('userRole');
-    const [errors, setErrors] = useState<Partial<InputState>>({});
+    const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
     const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '0';
     // const has_single_employee = localStorage.getItem('has_single_employee') == '0';
-    const { register,control,clearErrors } = useForm();
+    const { register,formState: { errors },control,clearErrors } = useForm();
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -150,7 +150,7 @@ const AddTaxiBookings = () => {
             }));
         }
 
-        setErrors((prevState) => ({
+        setReqErrors((prevState) => ({
             ...prevState,
             [fieldName]: '',
         }));
@@ -201,7 +201,7 @@ const AddTaxiBookings = () => {
             }));
         }
 
-        setErrors((prevState) => ({
+        setReqErrors((prevState) => ({
             ...prevState,
             [fieldName]: '',
         }));
@@ -239,7 +239,7 @@ const AddTaxiBookings = () => {
             }));
         }
 
-        setErrors((prevState) => ({
+        setReqErrors((prevState) => ({
             ...prevState,
             [fieldName]: '',
         }));
@@ -254,9 +254,9 @@ const AddTaxiBookings = () => {
         });
 
         // Clear the error for the selectedPackage if it exists
-        if (errors.selectedPackage) {
-            setErrors({
-                ...errors,
+        if (reqerrors.selectedPackage) {
+            setReqErrors({
+                ...reqerrors,
                 selectedPackage: '',
             });
         }
@@ -268,9 +268,9 @@ const AddTaxiBookings = () => {
         });
 
         // Clear the error for the selectedPackage if it exists
-        if (errors.selectedPackage2) {
-            setErrors({
-                ...errors,
+        if (reqerrors.selectedPackage2) {
+            setReqErrors({
+                ...reqerrors,
                 selectedPackage2: '',
             });
         }
@@ -363,7 +363,7 @@ const AddTaxiBookings = () => {
             }
         }
 
-        setErrors(newErrors);
+        setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
 
@@ -408,7 +408,7 @@ const AddTaxiBookings = () => {
             }
         }
 
-        setErrors(newErrors);
+        setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
 
@@ -747,7 +747,7 @@ const AddTaxiBookings = () => {
       });
       if (people_name) {
         const employeeKey = `employee${employeeIndex + 1}` as keyof InputState;
-        setErrors((prevErrors) => {
+        setReqErrors((prevErrors) => {
             const newErrors = { ...prevErrors };
             delete newErrors[employeeKey];
             return newErrors;
@@ -771,7 +771,7 @@ const AddTaxiBookings = () => {
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {
             const contactKey = `contact_number${index + 1}` as keyof InputState;
-            setErrors((prevErrors) => {
+            setReqErrors((prevErrors) => {
                 const newErrors = { ...prevErrors };
                 delete newErrors[contactKey];
                 return newErrors;
@@ -837,7 +837,7 @@ const AddTaxiBookings = () => {
       });
              if (people_name) {
                 const employeeKey2 = `employee${employeeIndex + 1}` as keyof InputState;
-                setErrors((prevErrors) => {
+                setReqErrors((prevErrors) => {
                     const newErrors = { ...prevErrors };
                     delete newErrors[employeeKey2];
                     return newErrors;
@@ -856,81 +856,10 @@ const AddTaxiBookings = () => {
           return updatedDetails;
       });
       
-
-    // const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
-    // const [selectedEmployees2, setSelectedEmployees2] = useState<Set<string>>(new Set());
-    // const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
-    // const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
-    // const handleNumberOfEmployeesChange2 = (value: any) => {
-    //     const num = parseInt(value, 10);
-    //     setNumberOfEmployees2(num);
-    //     setEmployeeDetails2((prevDetails) => {
-    //         const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-    //         setPreviousSelections2(new Array(num).fill(null));
-    //         return updatedDetails;
-    //     });
-    // };
-
-    // const handleEvent2 = (employeeIndex: number, people_name: string) => {
-    //     if (selectedEmployees2.has(people_name) && previousSelections2[employeeIndex] !== people_name) {
-    //         setErrorMessage2('Select another employee');
-    //         return;
-    //     } else {
-    //         setErrorMessage2(null);
-    //     }
-
-    //     const selectedEmployee2: Employee | {} = employee.find((emp) => emp.people_name === people_name) || {};
-
-    //     setEmployeeDetails2((prevDetails) => {
-    //         const updatedDetails = [...prevDetails];
-    //         updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee2 };
-    //         return updatedDetails;
-    //     });
-
-    //     setSelectedEmployees2((prevSelected) => {
-    //         const updatedSelected = new Set(prevSelected);
-    //         const previousSelection = previousSelections2[employeeIndex];
-
-    //         if (previousSelection) {
-    //             updatedSelected.delete(previousSelection);
-    //         }
-
-    //         if (people_name) {
-    //             updatedSelected.add(people_name);
-    //         }
-
-    //         const updatedSelections = [...previousSelections2];
-    //         updatedSelections[employeeIndex] = people_name;
-    //         setPreviousSelections2(updatedSelections);
-
-    //         return updatedSelected;
-    //     });
-
-    //     // Clear error if an employee is selected
-    //     if (people_name) {
-    //         const employeeKey2 = `employee${employeeIndex + 1}` as keyof InputState;
-    //         setErrors((prevErrors) => {
-    //             const newErrors = { ...prevErrors };
-    //             delete newErrors[employeeKey2];
-    //             return newErrors;
-    //         });
-    //     }
-    // };
-
-    // const handleChange2 = (index: number, field: keyof Employee, value: string) => {
-    //     setEmployeeDetails2((prevDetails) => {
-    //         const updatedDetails = [...prevDetails];
-    //         updatedDetails[index] = {
-    //             ...updatedDetails[index],
-    //             [field]: value,
-    //         };
-    //         return updatedDetails;
-    //     });
-
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {
             const contactKey2 = `contact_number${index + 1}` as keyof InputState;
-            setErrors((prevErrors) => {
+            setReqErrors((prevErrors) => {
                 const newErrors = { ...prevErrors };
                 delete newErrors[contactKey2];
                 return newErrors;
@@ -979,7 +908,15 @@ const AddTaxiBookings = () => {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity: '' });
           }
+          if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors(prevErrors => ({
+                ...prevErrors,
+                [fieldName]: ''
+            }));
+        }
     };
+    
     const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
@@ -987,6 +924,14 @@ const AddTaxiBookings = () => {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity2: '' });
           }
+          if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors(prevErrors => ({
+                ...prevErrors,
+                [fieldName]: ''
+            }));
+        }
+          
     };
     useEffect(() => {
         fetchEmployee();
@@ -1222,8 +1167,8 @@ const AddTaxiBookings = () => {
                 [fieldName]: value,
             });
         }
-        setErrors({
-            ...errors,
+        setReqErrors({
+            ...reqerrors,
             [fieldName]: '',
         });
 
@@ -1462,24 +1407,7 @@ const AddTaxiBookings = () => {
                                             />
                                             )}
                                             />
-                                            {/* <select
-                                                id="pickupCity"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.pickupCity}
-                                                //  {...register('pickupCity', { required: '  required' })}
-                                                onChange={(e) => handleInputChange('pickupCity', e.target.value)}
-                                                // onBlur={() => handleInputBlur('pickupCity')}
-                                                // onChange={(e)=> handle}
-                                            >
-                                                <option value="">Select a city</option>
-                                                {cities.length > 0 &&
-                                                    cities.map((city) => (
-                                                        <option key={city.id} value={city.id}>
-                                                            {city.name}
-                                                        </option>
-                                                    ))}
-                                            </select> */}
-                                            {errors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupCity}</div>}
+                                            {reqerrors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.pickupCity)}</div>}
                                         </div>
                                     </div>
 
@@ -1518,7 +1446,7 @@ const AddTaxiBookings = () => {
                                                 }}
                                                 isSearchable={true}
                                             />
-                                            {errors.pickupLocation && <div className="error">{errors.pickupLocation}</div>}
+                                            {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1554,7 +1482,7 @@ const AddTaxiBookings = () => {
                                                 min={currentDateTime}
                                                 // onBlur={() => handleInputBlur('pickupDateTime')}
                                             />
-                                            {errors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupDateTime}</div>}
+                                            {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
                                         </div>
                                     </div>
@@ -1600,7 +1528,7 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
-                                            {errors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.taxiType}</div>}
+                                            {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1621,7 +1549,7 @@ const AddTaxiBookings = () => {
                                                     </option>
                                                 ))}
                                             </select>
-                                            {errors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.selectedPackage}</div>}
+                                            {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
                                         </div>
                                     </div>
                                 </div>
@@ -1652,7 +1580,7 @@ const AddTaxiBookings = () => {
                                                 />
                                                 )}
                                                 />
-                                                {errors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code}</div>}
+                                                {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
                                             </div>
                                         </div>
                                         <div className="flex sm:flex-row flex-col center">
@@ -1680,7 +1608,7 @@ const AddTaxiBookings = () => {
                                                 />
                                                 )}
                                                 />
-                                                {errors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city}</div>}
+                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
                                             </div>
                                         </div>
                                     </div>
@@ -1701,7 +1629,7 @@ const AddTaxiBookings = () => {
                                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason')}
                                             />
-                                            {errors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.bookingReason}</div>}
+                                            {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                         </div>
                                     </div>
 
@@ -1776,7 +1704,7 @@ const AddTaxiBookings = () => {
                                                                         </option>
                                                                     ))}
                                                                 </select>
-                                                                {errors[employeeKey] && <div className="error">{errors[employeeKey]}</div>}
+                                                                {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <input
@@ -1791,7 +1719,7 @@ const AddTaxiBookings = () => {
                                                                     }}
                                                                     onKeyPress={handleKeypress}
                                                                 />
-                                                                {errors[contactKey] && <div className="error">{errors[contactKey]}</div>}
+                                                                {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1832,7 +1760,7 @@ const AddTaxiBookings = () => {
                                         <Controller
                                             name="pickupCity2"
                                             control={control}
-                                            rules={{ required: 'Enter the Assessment Code' }}
+                                            // rules={{ required: 'Enter the Assessment Code' }}
                                             render={({ field }) => (
                                         <Select
                                             id="pickupCity2"
@@ -1849,7 +1777,7 @@ const AddTaxiBookings = () => {
                                             />
                                             )}
                                             />
-                                            {errors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupCity2}</div>}
+                                            {reqerrors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity2}</div>}
                                         </div>
                                     </div>
 
@@ -1867,7 +1795,7 @@ const AddTaxiBookings = () => {
                                                 onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('numberOfDays2')}
                                             />
-                                            {errors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.numberOfDays2}</div>}
+                                            {reqerrors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.numberOfDays2}</div>}
                                             {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
                                         </div>
                                     </div>
@@ -1887,7 +1815,7 @@ const AddTaxiBookings = () => {
                                                 // country="country:in|country:ca"
                                                 onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
                                             />
-                                            {errors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupLocation2}</div>}
+                                            {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
 
                                             {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
                                         </div>
@@ -1907,7 +1835,7 @@ const AddTaxiBookings = () => {
                                                 min={currentDateTime}
                                                 // onBlur={() => handleInputBlur('pickupDateTime2')}
                                             />
-                                            {errors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.pickupDateTime2}</div>}
+                                            {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
                                         </div>
                                     </div>
                                 </div>
@@ -1924,7 +1852,7 @@ const AddTaxiBookings = () => {
                                                 isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                             />
-                                            {errors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.dropLocation}</div>}
+                                            {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -1946,7 +1874,7 @@ const AddTaxiBookings = () => {
                                                     </option>
                                                 ))}
                                             </select>
-                                            {errors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.selectedPackage2}</div>}
+                                            {reqerrors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage2}</div>}
                                         </div>
                                     </div>
                                  
@@ -1978,7 +1906,7 @@ const AddTaxiBookings = () => {
                                                 />
                                                 )}
                                                 />
-                                                {errors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_code2}</div>}
+                                                {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                             </div>
                                         </div>
                                  
@@ -1997,7 +1925,7 @@ const AddTaxiBookings = () => {
                                                 className="Select input text-white-dark"
                                                 {...register('assessment_city2', { required: 'Select the Assessment City' })}
                                                 value={options.find(option => option.value === inputValues.assessment_city2) }
-                                                onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city2');clearErrors('assessment_city2');field.onChange(selectedOption)}}
+                                                onChange={(selectedOption)=>{handleCityChange2(selectedOption,'assessment_city2');clearErrors('assessment_city2');field.onChange(selectedOption)}}
                                                 options={options}
                                                 isClearable
                                                 placeholder="--Select--"
@@ -2007,7 +1935,7 @@ const AddTaxiBookings = () => {
                                                 />
                                                 )}
                                                 />
-                                                {errors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.assessment_city2}</div>}
+                                                {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
                                             </div>
                                         </div>
                                    
@@ -2035,7 +1963,7 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
-                                            {errors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.taxiType2}</div>}
+                                            {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -2052,7 +1980,7 @@ const AddTaxiBookings = () => {
                                                 onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
                                             />
-                                            {errors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{errors.bookingReason2}</div>}
+                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
                                         </div>
                                     </div>
                                 </div>
@@ -2123,7 +2051,7 @@ const AddTaxiBookings = () => {
                                                                         </option>
                                                                     ))}
                                                                 </select>
-                                                                {errors[employeeKey2] && <div className="error">{errors[employeeKey2]}</div>}
+                                                                {reqerrors[employeeKey2] && <div className="error">{reqerrors[employeeKey2]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <input
@@ -2138,7 +2066,7 @@ const AddTaxiBookings = () => {
                                                                     }}
                                                                     onKeyPress={handleKeypress}
                                                                 />
-                                                                {errors[contactKey2] && <div className="error">{errors[contactKey2]}</div>}
+                                                                {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>}
                                                             </div>
                                                         </div>
                                                     </div>
