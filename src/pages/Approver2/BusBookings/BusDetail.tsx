@@ -43,6 +43,7 @@ const ActiveUnassignedBusDetail = () => {
     const [Data, setData] = useState<PackageData>();
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const has_assessmebt_codes = localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
