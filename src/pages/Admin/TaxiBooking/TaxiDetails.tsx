@@ -116,10 +116,10 @@ const ActiveUnassignTaxiDetail = () => {
                                                 <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                            </tr>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -127,6 +127,15 @@ const ActiveUnassignTaxiDetail = () => {
                                             <tr>
                                                 <td className="mb-5 mr-5">Approval Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                    rowData.booking_email
+                                                ) : (
+                                                    <span style={{ color: 'red' }}>Email not attached</span>
+                                                )}
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
@@ -331,10 +340,10 @@ const ActiveUnassignTaxiDetail = () => {
                                                 <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                            </tr>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -342,6 +351,15 @@ const ActiveUnassignTaxiDetail = () => {
                                             <tr>
                                                 <td className="mb-5 mr-5">Approval Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                    rowData.booking_email
+                                                ) : (
+                                                    <span style={{ color: 'red' }}>Email not attached</span>
+                                                )}
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
@@ -559,6 +577,15 @@ const ActiveUnassignTaxiDetail = () => {
                                             <tr>
                                                 <td className="mb-5 mr-5">Approval Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                    rowData.booking_email
+                                                ) : (
+                                                    <span style={{ color: 'red' }}>Email not attached</span>
+                                                )}
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
@@ -780,9 +807,14 @@ const ActiveUnassignTaxiDetail = () => {
                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
                                                 </tr>
                                                 <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                        </tr>
+                                                    <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                        rowData.booking_email
+                                                    ) : (
+                                                        <span style={{ color: 'red' }}>Email not attached</span>
+                                                    )}
+                                                    </td>
+                                                </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Usage Type</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>

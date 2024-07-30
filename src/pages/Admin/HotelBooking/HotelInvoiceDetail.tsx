@@ -132,16 +132,25 @@ const UnbilledHotelDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Travel Request/BTA Code</td>
-                                                <td className="mb-5 mr-5 table-cell"></td>
+                                                <td className="mb-5 mr-5 table-cell">Travel Request/BTA Code</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.tr_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Email</td>
-                                                <td className="mb-5 mr-5 table-cell">Email Not Attached</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                    rowData.booking_email
+                                                ) : (
+                                                    <span style={{ color: 'red' }}>Email not attached</span>
+                                                )}
+                                                </td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Checkout Acknowledge EMail</td>
-                                                <td className="mb-5 mr-5 table-cell">Email Not Attached</td>
+                                                <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.checkout_acknowledge_mail ? (
+                                                    rowData.checkout_acknowledge_mail
+                                                ) : (
+                                                    <span style={{ color: 'red' }}>Email not attached</span>
+                                                )}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>

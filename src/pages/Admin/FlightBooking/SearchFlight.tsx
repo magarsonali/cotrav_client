@@ -203,7 +203,7 @@ const serachFlight = () => {
 
     const  handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/SearchBusDetails/View/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     return (
         <div>
