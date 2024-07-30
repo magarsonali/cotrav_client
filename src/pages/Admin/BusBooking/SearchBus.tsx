@@ -105,12 +105,17 @@ const SearhBus = () => {
             console.error('Error fetching data');
         }
     };
+    
     useEffect(() => {
-        fetchData();
-    }, []);
+        if (inputValues.reference_no1 || inputValues.prn_no || inputValues.date1 || inputValues.spoc_name1 || inputValues.city) {
+            fetchData();
+        }
+    }, [inputValues]);
+    // console.log(access_token);
     const fetchData = async () => {
         try {
             if (access_token) {
+              
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -121,7 +126,7 @@ const SearhBus = () => {
                 formData.append('pnr_no', inputValues.prn_no);
                 formData.append('city', inputValues.city);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/bus/searchBusBookings`, {
                     method: 'POST',
                     headers: {
@@ -151,7 +156,7 @@ const SearhBus = () => {
             console.error('Error fetching data');
         }
     };
-    
+
     const handleSearch = async () => {
         try {
             if (access_token) {
