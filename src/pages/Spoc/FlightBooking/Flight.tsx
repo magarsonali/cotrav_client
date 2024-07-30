@@ -1108,7 +1108,7 @@ const OrderSorting = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1124,27 +1124,27 @@ const OrderSorting = () => {
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data

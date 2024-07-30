@@ -1097,19 +1097,19 @@ const Bus = () => {
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/PendingSpoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/PendingAdmin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/ClearForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data

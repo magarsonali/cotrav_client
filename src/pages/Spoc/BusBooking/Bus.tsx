@@ -1102,7 +1102,7 @@ const Bus = () => {
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ActiveAssigned/view/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1115,27 +1115,27 @@ const Bus = () => {
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');
@@ -1262,7 +1262,7 @@ const renderCancelButton = (rowData: RowData) => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Download Report</div>
+                                            <div className="text-lg font-bold">Download Report</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>

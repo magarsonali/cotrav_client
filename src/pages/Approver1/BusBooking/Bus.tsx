@@ -10,10 +10,16 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
 import { CSVLink } from 'react-csv';
 import Swal from 'sweetalert2';
+import * as XLSX from 'xlsx';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
 interface InputState {
     fromdate: string;
     todate: string;
     bookingtype: string;
+    people_id: string;
+    Assessment_code: string;
+    Data: string;
 }
 interface RowData {
     [key: string]: string;
@@ -43,6 +49,7 @@ function Bus() {
 
     const [assignedRecords, setassignedRecords] = useState<RowData[]>([]);
     const [unassignedRecords, setUnassignedRecords] = useState<RowData[]>([]);
+    const [modal1, setModal1] = useState(false);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
     const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
     const [spocapproRecords, setSpocapproRecords] = useState<RowData[]>([]);
@@ -83,6 +90,118 @@ function Bus() {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const Reporting = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('from_date', InputValues.fromdate);
+                formData.append('to_date', InputValues.todate);
+                formData.append('date_type', InputValues.Data);
+                // formData.append('people_id', InputValues.people_id);
+                // formData.append('ass_code', InputValues.Assessment_code);
+
+                const response = await fetch(`${API_BASE_URL}/bus/getSpocBusBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+
+    const handleDownloadClick = async (e: React.FormEvent) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: InputState[]) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Bus_Report.xlsx');
+    };
+
+    const [invoiceStatus, setInvoiceStatus] = useState('');
+    useEffect(() => {
+        handleTabClick('1');
+    }, []);
+    const handleTabClick = (status:any) => {
+       
+        setInvoiceStatus(status);
+    };
+    
+    const Reporting2 = async () => {
+        try {
+            if (invoiceStatus!== 'null' && access_token) {
+                const is_invoice = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('is_invoice', is_invoice);
+                formData.append('invoice_status', invoiceStatus); // Use invoiceStatus here
+                
+                const response = await fetch(`${API_BASE_URL}/bus/getSpocBusBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                console.log(formData.toString());
+    
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+               
+            
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+    console.log(access_token);
+    const handleDownloadClick2 = async (e:any) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting2();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel2(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+    
+    const downloadExcel2 = (data:any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Bus_Report.xlsx');
+    };
+
 //LOADER
 useEffect(() => {
     loderData();
@@ -197,7 +316,7 @@ const loderData = async () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Assigned
@@ -208,14 +327,10 @@ const loderData = async () => {
     const fetchData1 = async () => {
         try {
             if(access_token){
-            // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-            // const booking_type = 'approved'; // Replace this with your actual status
-            
+           
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
-            // formData.append('booking_type', booking_type);
-
-  //console.log(JSON.stringify({ access_token, status }));
+            
   const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
     method: 'POST',
     headers: {
@@ -284,7 +399,7 @@ const loderData = async () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     
@@ -368,7 +483,7 @@ const loderData = async () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -451,7 +566,7 @@ const loderData = async () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval
@@ -532,7 +647,7 @@ const loderData = async () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -613,7 +728,7 @@ const loderData = async () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Pending_Admin/view/${rowData}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -694,7 +809,7 @@ const loderData = async () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -775,7 +890,7 @@ const loderData = async () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -855,7 +970,7 @@ const loderData = async () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Unpaid/view//${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -935,7 +1050,7 @@ const loderData = async () => {
     }, [sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
   //canncel Booking
@@ -1113,18 +1228,27 @@ const [fromDate, setFromDate] = useState([]);
 const [toDate, setToDate] = useState([]);
 const [selectedBookingType, setSelectedBookingType] = useState([]);
 const [one, setOne] = useState([]);
-const [InputValues, setInputValues] = useState({
+const [InputValues, setInputValues] = useState<InputState>({
     fromdate: '',
     todate: '',
     bookingtype: '',
+    people_id: '',
+    Assessment_code: '',
+    Data: '',
 });
-const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-    setInputValues((prevValues) => ({
-        ...prevValues,
-        [fieldName]: value,
-    }));
+const [minDate, setMinDate] = useState<string>('');
 
+const handleInputChange = (field: string, value: any) => {
+    setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
 
+    if (field === 'fromdate') {
+        const fromDate = new Date(value);
+
+        // Calculate min date (31 days after from date)
+        const minDate = new Date(fromDate);
+        minDate.setDate(fromDate.getDate() + 30);
+        setMinDate(minDate.toISOString().split('T')[0]);
+    }
 };
 const handleSelectChange = (event: { target: { value: any; }; }) => {
     const value = event.target.value;
@@ -1194,6 +1318,117 @@ const Download = () => {
 
     return (
         <div>
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Download Report</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                        <form className="space-y-2 center" onSubmit={handleDownloadClick}>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Form Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="date"
+                                                        value={InputValues.fromdate}
+                                                        onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                                        className="form-input"
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        To Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={InputValues.todate}
+                                                        onChange={(e) => handleInputChange('todate', e.target.value)}
+                                                        min={minDate}
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Date
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Data}
+                                                        onChange={(e) => handleInputChange('Data', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--Select By--</option>
+                                                        <option value="booking_date">Booking Date</option>
+                                                        <option value="service_date">Service Date</option>
+                                                    </select>
+                                                </div>
+                                                {/* <div className="flex  flex-col center">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Assessment_code}
+                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                    >
+                                                        <option value="">--Select Assessment--</option>
+                                                        {assessment.length > 0 &&
+                                                            assessment.map((Assessment_code) => (
+                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
+                                                                    {Assessment_code.assessment_code}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div> */}
+                                                {error && <div className="text-red-200">{error}</div>}
+                                                <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Close
+                                                    </button>  
+                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                        Download Report
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
     {loading ? ( // Display loader if loading state is true
         <div className="loader custom-loader item-center justify-center">
             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -1228,50 +1463,8 @@ const Download = () => {
                         </Tab.List>
                 <Tab.Panels>
                     <Tab.Panel>
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto display">
-                                                    <form className="display">
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="fromdate"
-                                                            value={InputValues.fromdate}
-                                                            onChange={(e) => handleInputChange('fromdate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="toDate"
-                                                            value={InputValues.todate}
-                                                            onChange={(e) => handleInputChange('todate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <select
-                                                            className="form-select text-white-dark"
-                                                            id="bookingType"
-                                                            required
-                                                            value={selectedBookingType}
-                                                            onChange={handleSelectChange}
-                                                               
-                                                            
-                                                            onBlur={Download}
-                                                        >
-                                                            <option>--By--</option>
-                                                            <option value={'BookingDate'}>BookingDate</option>
-                                                            <option value={'ServiceDate'}>ServiceDate</option>
-                                                        </select>&nbsp;&nbsp;
-                                                            <button className='btn btn-success' disabled={!!error}>
-                                                                {error ? (
-                                                                    'DownloadReport'
-                                                                ) : (
-                                                                    <CSVLink data={DownloadData} filename="BusBookingReport" className='btn btn-success'>
-                                                                        DownloadReport
-                                                                    </CSVLink>
-                                                                )}
-                                                            </button>
-                                                        </form>
-                                                </div>
-                                            </div>
-                                            {error && <p className=" ltr:ml-auto rtl:mr-auto error display" style={{ color: 'red' }}>{error}</p>}
+                    
+                                                
                         <Tab.Group>
                         <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
@@ -1318,11 +1511,17 @@ const Download = () => {
                             <Tab.Panels>
                                 <Tab.Panel>
                                    
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1411,11 +1610,17 @@ const Download = () => {
                                 </Tab.Panel>
                                 <Tab.Panel>
                                    
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search1} onChange={(e) => setSearch1(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1454,11 +1659,17 @@ const Download = () => {
                                 </Tab.Panel>
                                 <Tab.Panel>
                                    
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search2} onChange={(e) => setSearch2(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1517,11 +1728,17 @@ const Download = () => {
                                 </Tab.Panel>
                                 <Tab.Panel>
                                     
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search3} onChange={(e) => setSearch3(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1647,16 +1864,17 @@ const Download = () => {
                                     </Tab.List>
                             <Tab.Panels>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1696,16 +1914,17 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1746,16 +1965,17 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1797,16 +2017,17 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1848,16 +2069,17 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1897,16 +2119,17 @@ const Download = () => {
                                     </div>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                    <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                        <div className="ltr:ml-auto rtl:mr-auto ">
-                                            <button className="btn btn-success">Download Booking Report</button>
-                                        </div>
-                                    </div>
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                        <div className=" ltr:ml-auto rtl:mr-auto ">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
-                                    </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover

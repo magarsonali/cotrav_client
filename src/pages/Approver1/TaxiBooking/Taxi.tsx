@@ -12,6 +12,7 @@ import { API_BASE_URL } from '../../API';
 import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import IconX from '../../../components/Icon/IconX';
+import * as XLSX from 'xlsx';
 
 interface Employee {
     people_name: string;
@@ -82,6 +83,7 @@ function Taxi() {
     const [userdata, setUserData] = useState([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [employee, setEmployee] = useState<Employee[]>([]);
+    const [invoiceStatus, setInvoiceStatus] = useState('');
     const access_token = localStorage.getItem('access_token');
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -96,7 +98,142 @@ function Taxi() {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    //LOADER
+    const Reporting2 = async () => {
+        try {
+            if (invoiceStatus !== 'null' && access_token) {
+                const is_invoice = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('is_invoice', is_invoice);
+                formData.append('invoice_status', invoiceStatus); 
+
+                const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                console.log(formData.toString());
+
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+    const handleDownloadClick2 = async (e: any) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting2();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel2(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel2 = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
+    };
+
+    const Reporting = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('from_date', InputValues.fromdate);
+                formData.append('to_date', InputValues.todate);
+                formData.append('date_type', InputValues.Data);
+                formData.append('people_id', InputValues.people_id);
+                formData.append('ass_code', InputValues.Assessment_code);
+
+                const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                console.log(formData.toString());
+
+                const responseData = await response.json();
+                console.log(responseData);
+                return responseData.response.Bookings;
+            }
+        } catch (error) {
+            console.error('Error fetching data', error);
+            throw error;
+        }
+    };
+
+    const handleDownloadClick = async (e: any) => {
+        e.preventDefault();
+        try {
+            const data = await Reporting();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+        XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
+    };
+
+    // useEffect(() => {
+    //     EmployeeData();
+    // }, []);
+    // const EmployeeData = async () => {
+    //     try {
+    //         if (access_token) {
+    //             const user = 'cadmin';
+    //             const formData = new URLSearchParams();
+    //             formData.append('access_token', access_token);
+    //             formData.append('user', user);
+    //             // Fetch data from API
+
+    //             const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
+    //                 method: 'POST',
+    //                 headers: {
+    //                     'Content-Type': 'application/x-www-form-urlencoded',
+    //                 },
+    //                 body: formData.toString(),
+    //             });
+
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
+
+    //             const responseData = await response.json();
+    //             const data = responseData.response.People;
+    //             // console.log(data);
+    //             setEmployee(data);
+    //             // console.log(data);
+    //         }
+    //     } catch (error) {
+    //         console.error('Error fetching data');
+    //     }
+    // };
+
     useEffect(() => {
         loderData();
     }, []);
@@ -204,7 +341,7 @@ function Taxi() {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ASSIGNED
@@ -282,7 +419,7 @@ function Taxi() {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Archived
@@ -340,15 +477,15 @@ function Taxi() {
     }, [page, pageSize, archivedRecords]);
 
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) =>{
+        const filteredData = archivedRecords.filter((item) =>{
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
           });
-        setCancelledRecordsData(filteredData.slice(0, pageSize));
+        setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
 
     useEffect(() => {
-        const sortedData3 = [...cancelledRecords].sort((a, b) => {
+        const sortedData3 = [...archivedRecords].sort((a, b) => {
             if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
                 return sortStatus.direction === 'asc' ? -1 : 1;
             }
@@ -357,13 +494,13 @@ function Taxi() {
             }
             return 0;
         });
-        setCancelledRecordsData(sortedData3.slice(0, pageSize));
+        setArchivedRecordsData(sortedData3.slice(0, pageSize));
         setPage(1);
     }, [sortStatus]);
     
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
    
     const [fromDate, setFromDate] = useState([]);
@@ -535,8 +672,8 @@ function Taxi() {
     }, [sortStatus]);
 
     const handleActionClick3 = (rowData: RowData) => {
-       
-        navigate(`/Approver_1/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        // Navigate to home page with data
+        navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     
@@ -616,8 +753,8 @@ function Taxi() {
     }, [sortStatus]);
 
     const handleActionClick4 = (rowData: RowData) => {
-        
-        navigate(`/Approver_1/Taxi/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        // Navigate to home page with data
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
    
@@ -699,7 +836,7 @@ function Taxi() {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -780,7 +917,7 @@ function Taxi() {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -812,7 +949,7 @@ function Taxi() {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -861,7 +998,7 @@ function Taxi() {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -941,7 +1078,7 @@ function Taxi() {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1022,7 +1159,7 @@ function Taxi() {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
      //canncel Booking
      const [cancelledIds, setCancelledIds] = useState<string[]>([]);
@@ -1220,7 +1357,7 @@ function Taxi() {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Download Report</div>
+                                            <div className="text-lg font-bold">Download Report</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -1271,7 +1408,7 @@ function Taxi() {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                {/* <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Employee
                                                     </label>
@@ -1291,7 +1428,7 @@ function Taxi() {
                                                             ))}
                                                             
                                                     </select>
-                                                </div>
+                                                </div> */}
                                                 {/* <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                       Select Assessment
@@ -1365,50 +1502,7 @@ function Taxi() {
                         <Tab.Panels>
                             
                             <Tab.Panel>
-                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto display">
-                                                    <form className="display">
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="fromdate"
-                                                            value={InputValues.fromdate}
-                                                            onChange={(e) => handleInputChange('fromdate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <input
-                                                            type="date"
-                                                            className="form-input w-full"
-                                                            id="toDate"
-                                                            value={InputValues.todate}
-                                                            onChange={(e) => handleInputChange('todate', e.target.value)}
-                                                        />&nbsp;&nbsp;
-                                                        <select
-                                                            className="form-select text-white-dark"
-                                                            id="bookingType"
-                                                            required
-                                                            value={selectedBookingType}
-                                                            onChange={handleSelectChange}
-                                                               
-                                                            
-                                                            onBlur={Download}
-                                                        >
-                                                            <option>--By--</option>
-                                                            <option value={'BookingDate'}>BookingDate</option>
-                                                            <option value={'ServiceDate'}>ServiceDate</option>
-                                                        </select>&nbsp;&nbsp;
-                                                            <button className='btn btn-success' disabled={!!error}>
-                                                                {error ? (
-                                                                    'DownloadReport'
-                                                                ) : (
-                                                                    <CSVLink data={DownloadData} filename="TaxiBookingReport" className='btn btn-success'>
-                                                                        DownloadReport
-                                                                    </CSVLink>
-                                                                )}
-                                                            </button>
-                                                        </form>
-                                                </div>
-                                            </div>
-                                            {error && <p className=" ltr:ml-auto rtl:mr-auto error display" style={{ color: 'red' }}>{error}</p>}
+                            
                                 <Tab.Group>
                                 <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
@@ -1455,11 +1549,18 @@ function Taxi() {
                                     <Tab.Panels>
                                         <Tab.Panel>
                                            
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                           
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1548,23 +1649,19 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            {/*  <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div> 
-                                            </div> */}
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                           
+                                           
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1604,11 +1701,18 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search.." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                           
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1681,23 +1785,18 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className="grid lg:grid-cols-4 ltr:ml-auto rtl:mr-auto gap-2">
-                                                    <input id="horizontalCode_desc" type="date" className="form-input " />
-                                                    <input id="horizontalCode_desc" type="date" className="form-input " />
-                                                    <select id="ctnSelect1" className="form-select text-white-dark" required>
-                                                        <option>--By--</option>
-                                                        <option>Booking Date</option>
-                                                        <option>Service Date</option>
-                                                    </select>
-                                                    <button className="btn btn-success">Download Booking Reports</button>
-                                                </div>
-                                            </div> */}
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                           
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1824,14 +1923,15 @@ function Taxi() {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1873,14 +1973,15 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1923,14 +2024,15 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1973,14 +2075,15 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -2023,14 +2126,15 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -2072,14 +2176,15 @@ function Taxi() {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                                    <button className="btn btn-success">Download Booking Report</button>
-                                                </div>
-                                            </div>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                                <div className=" ltr:ml-auto rtl:mr-auto ">
-                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    <div>
+                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
+                                                            Download&nbsp;Booking&nbsp;Report
+                                                        </button>
+                                                    </div>
+
+                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">

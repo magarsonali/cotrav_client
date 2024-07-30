@@ -1101,27 +1101,27 @@ useEffect(() => {
     };
     const  handleunbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/PendingSpoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/PendingAdmin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/ClearForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     return (

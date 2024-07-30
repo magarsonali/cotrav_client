@@ -347,3 +347,14 @@ label{
     background-color: #8f79ff;
     color: white;
 }
+.rdtPicker table{
+    font-size: 10px !important;
+    width: 50%;
+}
+/* .rdtPicker table{
+    background-color: #785eff !important;
+    height: 50%;
+    width: 50% !important;
+} */
+
+

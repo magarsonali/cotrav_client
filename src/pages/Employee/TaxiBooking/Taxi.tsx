@@ -398,20 +398,20 @@ const Taxi = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/Current/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/Upcoming/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data

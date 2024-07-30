@@ -199,6 +199,23 @@ const TaxiEmployee = () => {
             console.error('Error fetching data');
         }
     };
+    const [errors, setErrors] = useState<Partial<InputState>>({});
+    const validateForm = () => {
+        const newErrors: Partial<InputState> = {};
+        if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
+        if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
+        if (!inputValues.people_contact) newErrors.people_contact = 'Contact Number is required';
+        if (!inputValues.people_email) newErrors.people_email = 'Email is required';
+        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
+        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
+        if (!inputValues.gender) newErrors.gender = 'Gender is required';
+        if (!inputValues.aadhar_card_number) newErrors.aadhar_card_number = 'Adhar Card Number is required';
+        if(!inputValues.tagging_end_date) newErrors.tagging_end_date ='Select the Date';
+        if(!inputValues.tagging_start_date) newErrors.tagging_start_date='Select the Date';
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -207,6 +224,7 @@ const TaxiEmployee = () => {
     const handleSubmit = async () => {
         try {
             if (access_token) {
+                if (!validateForm()) return;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);
@@ -287,6 +305,7 @@ const TaxiEmployee = () => {
 
         try {
              if (access_token) {
+                if (!validateForm()) return;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);
@@ -851,6 +870,11 @@ const TaxiEmployee = () => {
                                                                         className="form-input"
                                                                     />
                                                                 </div>
+                                                                {errors.people_cid && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.people_cid}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Name
@@ -864,6 +888,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('people_name', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.people_name && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.people_name}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Email
@@ -877,6 +906,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.people_email && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.people_email}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Mobile
@@ -890,6 +924,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.people_contact && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.people_contact}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Select Base Location City
@@ -912,6 +951,11 @@ const TaxiEmployee = () => {
                                                                             ))}
                                                                     </select>
                                                                 </div>
+                                                                {errors.Location && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.Location    }
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Date Of Birth
@@ -924,6 +968,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.date_of_birth && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.date_of_birth}
+                                                                    </div>
+                                                                )}
                                                             </form>
                                                         </div>
                                                     )}
@@ -947,7 +996,11 @@ const TaxiEmployee = () => {
                                                                         <option value="Others">Others</option>
                                                                     </select>
                                                                 </div>
-
+                                                                {errors.gender && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.gender}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Select Spoc
@@ -970,7 +1023,11 @@ const TaxiEmployee = () => {
                                                                             ))}
                                                                     </select>
                                                                 </div>
-
+                                                                {errors.spoc_name && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.spoc_name}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging Start Date<span>*</span>
@@ -984,6 +1041,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.tagging_start_date && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.tagging_start_date}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging End Date<span>*</span>
@@ -997,6 +1059,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.tagging_end_date && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.tagging_end_date}
+                                                                    </div>
+                                                                )}
                                                                 <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Adhar Card Number
@@ -1010,6 +1077,11 @@ const TaxiEmployee = () => {
                                                                         onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
                                                                     />
                                                                 </div>
+                                                                {errors.aadhar_card_number && (
+                                                                    <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                                        {errors.aadhar_card_number}
+                                                                    </div>
+                                                                )}
                                                                 {/* <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Is Active

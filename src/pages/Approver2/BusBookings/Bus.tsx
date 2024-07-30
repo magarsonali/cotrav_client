@@ -193,7 +193,7 @@ const loderData = async () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Assigned
@@ -280,7 +280,7 @@ const loderData = async () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     
@@ -364,7 +364,7 @@ const loderData = async () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -447,7 +447,7 @@ const loderData = async () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval
@@ -528,7 +528,7 @@ const loderData = async () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Pending_spoc_Approval/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -609,7 +609,7 @@ const loderData = async () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Pending_Admin_Approval/view/${rowData}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -690,7 +690,7 @@ const loderData = async () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -771,7 +771,7 @@ const loderData = async () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -851,7 +851,7 @@ const loderData = async () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -931,7 +931,7 @@ const loderData = async () => {
     }, [sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
   //canncel Booking

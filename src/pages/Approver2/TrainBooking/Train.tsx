@@ -193,7 +193,7 @@ useEffect(() => {
 
 const handleActionClick = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Unassigned
@@ -276,7 +276,7 @@ useEffect(() => {
 
 const handleActionClick1 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 const [message, setMessage] = useState('');
@@ -431,7 +431,7 @@ const onTypeChange = () => {
 
 const handleActionClick2 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Archived/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Cancelled
@@ -466,7 +466,7 @@ const fetchData3= async () => {
         const data = responseData.response;
         // const bookings = data.Bookings;
         const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-
+        console.log(rejectedbookings);
 
         if (Array.isArray(rejectedbookings)) {
             setCancelledRecords(rejectedbookings);
@@ -515,7 +515,7 @@ useEffect(() => {
 
 const handleActionClick3 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Cancelled/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Spocapproval
@@ -600,7 +600,7 @@ useEffect(() => {
 
 const handleActionClick4 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 
 //ADMIN Approval
@@ -683,7 +683,7 @@ useEffect(() => {
 
 const handleActionClick5 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Unbilled
@@ -766,7 +766,7 @@ useEffect(() => {
 
 const handleActionClick6 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 
 //PENDING
@@ -799,7 +799,7 @@ const PendingData = async () => {
 
             const responseData = await response.json();
             const data = responseData.response;
-            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correaction');
+            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
             // console.log(pendingBookings);
             if (Array.isArray(pendingBookings)) {
@@ -849,7 +849,7 @@ useEffect(() => {
 
 const handleActionClick7 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 //BilledUNpaid
 useEffect(() => {
@@ -931,7 +931,7 @@ useEffect(() => {
 
 const handleActionClick8 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Unpaid/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Billpaid
@@ -1014,7 +1014,7 @@ useEffect(() => {
 
 const handleActionClick9 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_2/Train/Paid/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_2/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
 };
 
   

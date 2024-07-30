@@ -172,7 +172,7 @@ function Flight() {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Assigned
@@ -256,7 +256,7 @@ function Flight() {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
    
@@ -342,7 +342,7 @@ function Flight() {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Cancelled
@@ -378,7 +378,7 @@ function Flight() {
             const data = responseData.response;
             // const bookings = data.Bookings;
             const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');      
-            
+            // console.log(rejectedbookings);
        
             if (Array.isArray(rejectedbookings)) {
                 setCancelledRecords(rejectedbookings);
@@ -427,7 +427,7 @@ function Flight() {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Spocapproval
@@ -508,7 +508,7 @@ function Flight() {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -588,7 +588,7 @@ function Flight() {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //clearForBilling
@@ -669,7 +669,7 @@ function Flight() {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Undercorreaction
@@ -750,7 +750,7 @@ function Flight() {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
 
@@ -833,7 +833,7 @@ function Flight() {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -914,7 +914,7 @@ function Flight() {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
       //canncel Booking

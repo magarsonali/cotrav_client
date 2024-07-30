@@ -8,6 +8,9 @@ import { useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler, Controller, FieldErrors } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
 import Assessment from '../../Admin/AssessmentCode';
+import Datetime from 'react-datetime';
+import 'react-datetime/css/react-datetime.css';
+import moment from 'moment';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -86,6 +89,7 @@ const AddTrainBookings = () => {
         handleSubmit,
         formState: { errors },
         clearErrors,
+        watch,
         control,
     } = useForm();
     const handleSelect = (place: any) => {};
@@ -116,21 +120,66 @@ const AddTrainBookings = () => {
         people_contact: '',
         numberOfEmployees: '',
     });
+    const pickupTimeFrom = watch('pickup_time_from');
+    const minDateTo = inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : new Date();
+    minDateTo.setDate(minDateTo.getDate() + 0); // Set the min date to one day after pickup_time_from
 
-    // const [errors, setErrors] = useState({
-    //     from_station: '',
-    //     to_station: '',
-    //     Preferred: '',
-    //     bookingReason: '',
-    //     pickup_time_from: '',
-    //     pickup_time_to: '',
-    //     coach_priority_1: '',
-    //     coach_priority_2: '',
-    //     coach_priority_3: '',
-    //     boarding: '',
-    //     assessment_city: '',
-    //     assessment_code: '',
-    // });
+    const handleDateChange = (newDate: moment.Moment | string | undefined) => {
+        if (!newDate) {
+            // Handle the case where newDate is undefined or null
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                pickup_time_to: '', // Default value if needed
+            }));
+            clearErrors('pickup_time_to');
+            return;
+        }
+
+        // Convert to moment object if newDate is a string
+        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+        // Round the date to the nearest 5 minutes
+        const roundedDate = date
+            .clone()
+            .minute(Math.round(date.minute() / 5) * 5)
+            .second(0);
+
+        // Update state with the rounded date in ISO 8601 format
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            pickup_time_to: roundedDate.format('YYYY-MM-DDTHH:mm'),
+        }));
+
+        clearErrors('pickup_time_to');
+    };
+    const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
+        if (!newDate) {
+            // Handle the case where newDate is undefined or null
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                pickup_time_to: '', // Default value if needed
+            }));
+            clearErrors('pickup_time_from');
+            return;
+        }
+
+        // Convert to moment object if newDate is a string
+        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+        // Round the date to the nearest 5 minutes
+        const roundedDate = date
+            .clone()
+            .minute(Math.round(date.minute() / 5) * 5)
+            .second(0);
+
+        // Update state with the rounded date in ISO 8601 format
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            pickup_time_from: roundedDate.format('YYYY-MM-DDTHH:mm'),
+        }));
+
+        clearErrors('pickup_time_from');
+    };
 
     // Function to handle input field change
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
@@ -535,11 +584,15 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
 
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    // console.log("pickupTimeFrom",pickupTimeFrom);
+                    // console.log("pickupTimeTo",pickupTimeTo);
+                  
 
-                    const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
-                    const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
-                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                    formData.append('time_range', time_range);
+                        const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
+                        const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
+
+                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                        formData.append('time_range', time_range);
 
 
                     employeeDetails.forEach((emp, index) => {
@@ -908,17 +961,25 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                             Pickup Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="pickup_time_from"
-                                type="datetime-local"
-                                placeholder="pickup_time_from"
-                                className="form-input"
-                                value={inputValues.pickup_time_from}
-                                {...register('pickup_time_from', { required: 'Choose the PickUp Time' })}
-                                onChange={(e) => {handleInputChange('pickup_time_from', e.target.value);clearErrors('pickup_time_from')}}
-                                min={currentDateTime}
-                                // onBlur={() => handleInputBlur('pickup_time_from')}
-                            
+                        <Controller
+                                name="pickup_time_from"
+                                control={control}
+                                defaultValue="" // Default value should be an empty string if the field is required
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => (
+                                    <Datetime
+                                        {...field}
+                                        value={field.value ? moment(field.value) : undefined}
+                                        onChange={(newDate) => {
+                                            handleDateChange2(newDate);
+                                            field.onChange(newDate); // Ensure react-hook-form is updated
+                                        }}
+                                        dateFormat="YYYY-MM-DD"
+                                        timeFormat="HH:mm"
+                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                    />
+                                )}
                             />
                                {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.pickup_time_from}</div> */}
@@ -961,18 +1022,34 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                             Pickup Time To<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="pickup_time_to"
-                                type="datetime-local"
-                                placeholder="Pickup Time To"
-                                className="form-input"
-                                value={inputValues.pickup_time_to}
-                                {...register('pickup_time_to', { required: 'Choose the PickUp Time' })}
-                                onChange={(e) => {handleInputChange('pickup_time_to', e.target.value),clearErrors('pickup_time_to')}}
-                                min={currentDateTime}
-                                // onBlur={() => handleInputBlur('pickup_time_to')}
-                                
-                            />
+                        <Controller
+            name="pickup_time_to"
+            control={control}
+            defaultValue="" // Default value should be an empty string if the field is required
+            rules={{ 
+                required: 'Choose the Pickup Date', 
+                validate: (value) => {
+                    const pickupTimeToDate = moment(value);
+                    const pickupTimeFromDate = moment(pickupTimeFrom);
+                    return pickupTimeToDate.isAfter(pickupTimeFromDate) || 'Pickup time must be after Pickup Time From';
+                } 
+            }}
+            render={({ field }) => (
+                <Datetime
+                    {...field}
+                    value={field.value ? moment(field.value) : undefined}
+                    onChange={(newDate) => {
+                        handleDateChange(newDate);
+                        field.onChange(newDate); // Ensure react-hook-form is updated
+                    }}
+                    dateFormat="YYYY-MM-DD"
+                    timeFormat="HH:mm"
+                    timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                    inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                    isValidDate={(current) => current.isAfter(moment(minDateTo))} // Ensure the selected date is after minDateTo
+                />
+            )}
+        />
                                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.pickup_time_to}</div> */}
                         </div>
@@ -1311,24 +1388,24 @@ const [idCardNumberError, setIdCardNumberError] = useState<string[]>([]);
                                             {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
                                             onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value);handleIdCardNumberChange(e, index);clearErrors(`employeeDetails[${index}].id_proof_no`)}}
                                             
-                                            maxLength={maxLength}
-                                            onKeyDown={(e) => {
-                                              // Prevent entering extra digits after maxLength
-                                              if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= maxLength) {
-                                                e.preventDefault();
-                                              }
-                                            }}
+                                            // maxLength={maxLength}
+                                            // onKeyDown={(e) => {
+                                            //   // Prevent entering extra digits after maxLength
+                                            //   if (e.key.match(/[0-9]/) && (e.target as HTMLInputElement).value.length >= maxLength) {
+                                            //     e.preventDefault();
+                                            //   }
+                                            // }}
                                             
                                         />
                                         <div>
                                         {/* {(employeeDetails[index] as Employee)?.id_proof_no === '' && idCardNumberError && (
                                         <div style={{ color: 'red', fontSize: '10px' }}>{idCardNumberError}</div>
                                         )} */}
-                                         {idCardNumberError[index] && (
+                                         {/* {idCardNumberError[index] && (
                                         <div style={{ color: 'red', fontSize: '10px' }}>
                                             {idCardNumberError[index]}
                                         </div>
-                                        )}
+                                        )} */}
                                          {/* {(employeeDetails[index] as Employee)?.id_proof_no === '' && errors.id_proof_no && (
                                             <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.id_proof_no.message)}</p>
                                         )} */}

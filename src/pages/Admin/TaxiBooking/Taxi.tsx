@@ -1109,27 +1109,27 @@ const Taxi = () => {
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/PendingSpoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/PendingAdmin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/UnderCorreaction/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
 
     useEffect(() => {

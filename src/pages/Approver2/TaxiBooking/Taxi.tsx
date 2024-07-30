@@ -192,7 +192,7 @@ function Taxi() {
 
     const handleActionClick= (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/ActiveUnAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ASSIGNED
@@ -270,7 +270,7 @@ function Taxi() {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Archived
@@ -357,7 +357,7 @@ function Taxi() {
     // };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Archived/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     // const [fromdate ,setFormDate] = use
     // const Download =()=>{
@@ -516,7 +516,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/approver2/Taxi/Cancelled/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     ///Spocaprroval
@@ -792,7 +792,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {

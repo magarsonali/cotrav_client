@@ -7,6 +7,9 @@ import Swal from 'sweetalert2';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler, Controller, FieldErrors } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
+import Datetime from 'react-datetime';
+import 'react-datetime/css/react-datetime.css';
+import moment from 'moment';
 
 interface InputState {
     From_city: string;
@@ -93,6 +96,7 @@ const AddHotelBookings = () => {
         formState: { errors },
         clearErrors,
         control,
+        watch,
       } = useForm();
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -202,6 +206,65 @@ const AddHotelBookings = () => {
             check_out: formattedCheckOutDate
         }));
     }, []);
+    const Check_inTimeFrom = watch('Check_in');
+    const handleDateChange = (newDate: moment.Moment | string | undefined) => {
+        if (!newDate) {
+            // Handle the case where newDate is undefined or null
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                check_out: '', // Default value if needed
+            }));
+            clearErrors('check_out');
+            return;
+        }
+
+        // Convert to moment object if newDate is a string
+        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+        // Round the date to the nearest 5 minutes
+        const roundedDate = date
+            .clone()
+            .minute(Math.round(date.minute() / 5) * 5)
+            .second(0);
+
+        // Update state with the rounded date in ISO 8601 format
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            check_out: roundedDate.format('YYYY-MM-DDTHH:mm'),
+        }));
+
+        clearErrors('check_out');
+    };
+    const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
+        if (!newDate) {
+            // Handle the case where newDate is undefined or null
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                check_in: '', // Default value if needed
+            }));
+            clearErrors('check_in');
+            return;
+        }
+
+        // Convert to moment object if newDate is a string
+        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+        // Round the date to the nearest 5 minutes
+        const roundedDate = date
+            .clone()
+            .minute(Math.round(date.minute() / 5) * 5)
+            .second(0);
+
+        // Update state with the rounded date in ISO 8601 format
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            pickup_time_from: roundedDate.format('YYYY-MM-DDTHH:mm'),
+        }));
+
+        clearErrors('check_in');
+    };
+    const minDateTo = inputValues.check_in ? new Date(inputValues.check_in) : new Date();
+    minDateTo.setDate(minDateTo.getDate() + 1); // Set the min date to one day after pickup_time_from
 
     const handleInputChange = (fieldName : string, value: string | Date) => {
         let newInputValues = { ...inputValues, [fieldName]: value };
@@ -970,20 +1033,25 @@ const AddHotelBookings = () => {
                             Check-in Datetime<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="check_in"
-                                type="datetime-local"
-                                className="form-input"
-                                value={inputValues.check_in}
-                                {...register('check_in', { required: 'Choose the Check-in Date' })}
-                                onChange={(e) =>{ handleInputChange('check_in', e.target.value);clearErrors('check_in')}}
-                                // onBlur={() => handleInputBlur('check_in')}
-                                min={currentDateTime}
-                                // onBlur={() => {
-                                //     if (inputValues.check_in) {
-                                //       clearErrors('check_in');
-                                //     }
-                                //   }}
+                        <Controller
+                                name="check_in"
+                                control={control}
+                                defaultValue="" // Default value should be an empty string if the field is required
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => (
+                                    <Datetime
+                                        {...field}
+                                        value={field.value ? moment(field.value) : undefined}
+                                        onChange={(newDate) => {
+                                            handleDateChange2(newDate);
+                                            field.onChange(newDate); // Ensure react-hook-form is updated
+                                        }}
+                                        dateFormat="YYYY-MM-DD"
+                                        timeFormat="HH:mm"
+                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                    />
+                                )}
                             />
                                {errors.check_in && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_in.message)}</p>}
                         </div>
@@ -1021,18 +1089,34 @@ const AddHotelBookings = () => {
                             Check-Out DateTime<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="check_out"
-                                type="datetime-local"
-                                placeholder="Check-Out"
-                                className="form-input"
-                                value={inputValues.check_out}
-                                {...register('check_out', { required: 'Choose the Check-Out Date' })}
-                                onChange={(e) => {handleInputChange('check_out', e.target.value);clearErrors('check_out')}}
-                                // onBlur={() => handleInputBlur('check_out')}
-                                min={currentDateTime}
-                              
-                            />
+                        <Controller
+                                name="check_out"
+                                control={control}
+            defaultValue="" // Default value should be an empty string if the field is required
+            rules={{ 
+                required: 'Choose the Check Out Date', 
+                validate: (value) => {
+                    const Check_inTimeToDate = moment(value);
+                    const Check_inFromDate = moment(Check_inTimeFrom);
+                    return Check_inTimeToDate.isAfter(Check_inFromDate) || 'Check in  time must be after Check Out Time From';
+                } 
+            }}
+            render={({ field }) => (
+                <Datetime
+                    {...field}
+                    value={field.value ? moment(field.value) : undefined}
+                    onChange={(newDate) => {
+                        handleDateChange(newDate);
+                        field.onChange(newDate); // Ensure react-hook-form is updated
+                    }}
+                    dateFormat="YYYY-MM-DD"
+                    timeFormat="HH:mm"
+                    timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                    inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                    isValidDate={(current) => current.isAfter(moment(minDateTo))} // Ensure the selected date is after minDateTo
+                />
+            )}
+        />
                                {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
                         </div>
                     </div>

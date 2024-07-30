@@ -39,7 +39,6 @@ const LoginWithOTP = () => {
         }
 
         const test = localStorage.setItem('userRole', userRole);
-
         let loginURL = '';
         switch (userRole) {
             case 'employee':
@@ -178,7 +177,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('user_cid', Data.user_cid);
                 localStorage.setItem('has_auth_level', Data.has_auth_level);
                 localStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
-               
+            //    console.log( Data.has_single_employee);
                 navigate(`/Spoc/Dashboard`);
             }
         }

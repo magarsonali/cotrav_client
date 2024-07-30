@@ -1114,7 +1114,7 @@ const OrderSorting = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/ActiveAssigned/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1126,27 +1126,27 @@ const OrderSorting = () => {
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Pending_spoc/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Pending_Admin/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/ClearedForBilling/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Undercorrelation/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         navigate('/Spoc/Taxi/AddBooking');

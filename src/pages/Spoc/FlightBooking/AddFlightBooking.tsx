@@ -7,6 +7,10 @@ import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler, Controller, FieldErrors } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
+import Datetime from 'react-datetime';
+import 'react-datetime/css/react-datetime.css';
+import moment from 'moment';
+import DateTimePicker from 'react-datetime-picker';
 // import { Form, Input, useFormState } from 'informed';
 
 interface InputState {
@@ -163,7 +167,34 @@ const AddTaxiBookings = () => {
             }
         }
     };
+    const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
+        if (!newDate) {
+            // Handle the case where newDate is undefined or null
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                departure_date: '', // Default value if needed
+            }));
+            clearErrors('departure_date');
+            return;
+        }
 
+        // Convert to moment object if newDate is a string
+        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+        // Round the date to the nearest 5 minutes
+        const roundedDate = date
+            .clone()
+            .minute(Math.round(date.minute() / 5) * 5)
+            .second(0);
+
+        // Update state with the rounded date in ISO 8601 format
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            departure_date: roundedDate.format('YYYY-MM-DDTHH:mm'),
+        }));
+
+        clearErrors('departure_date');
+    };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -725,16 +756,25 @@ return (
                             Departure Datetime<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                            <input
-                                id="departure"
-                                type="datetime-local"
-                                className="form-input"
-                                value={inputValues.departure_date}
-                                {...register('departure_date', { required: 'Choose the Departure Date' })}
-                                onChange={(e) => {handleInputChange('departure_date', e.target.value);clearErrors('departure_date')}}
-                                min={currentDateTime}
-                                // onBlur={() => handleInputBlur('departure_date')}
-                                
+                        <Controller
+                                name="departure_date"
+                                control={control}
+                                defaultValue="" // Default value should be an empty string if the field is required
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => (
+                                    <Datetime
+                                        {...field}
+                                        value={field.value ? moment(field.value) : undefined}
+                                        onChange={(newDate) => {
+                                            handleDateChange2(newDate);
+                                            field.onChange(newDate); // Ensure react-hook-form is updated
+                                        }}
+                                        dateFormat="YYYY-MM-DD"
+                                        timeFormat="HH:mm"
+                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                    />
+                                )}
                             />
                                {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                         </div>

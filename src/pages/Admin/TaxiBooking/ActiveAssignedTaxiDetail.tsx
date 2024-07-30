@@ -245,39 +245,6 @@ const ActiveAssignTaxiDetail = () => {
                         </div>
                     </div>
                 </div>
-                {/* <div className="mb-5 mr-5 flex width-adjustments newWidthAdj" style={{ flexBasis: '30%' }}>
-                        <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <div className="py-7 px-6">
-                                <h5 className="text-[#3b3f5c] test3 mb-4 dark:text-white-light">ASSIGNED VEHICAL DETAILS</h5>
-                                <div className="datatables">
-                                    <table>
-                                        <tbody>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                <td className="mb-5 mr-5">{rowData.assign_date}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Model Type</td>
-                                                <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Registration Number</td>
-                                                <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Driver Name</td>
-                                                <td className="mb-5 mr-5">{rowData.driver_name}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Driver Mobile </td>
-                                                <td className="mb-5 mr-5">{rowData.driver_contact}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
                 <div className=" md:py-2 md:px-8 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
