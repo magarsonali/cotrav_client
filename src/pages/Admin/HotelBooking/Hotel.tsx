@@ -80,7 +80,6 @@ const Hotel = () => {
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [booking, setBooking] = useState([]);
     const access_token = localStorage.getItem('access_token');
-    
 
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -335,7 +334,7 @@ const Hotel = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-                // console.log(unassignedbookings);
+                console.log(unassignedbookings);
 
                 if (Array.isArray(unassignedbookings)) {
                     setUnAssignedRecords(unassignedbookings);
@@ -349,18 +348,18 @@ const Hotel = () => {
         }
     };
     useEffect(() => {
-        // Fetch data from API
+       
         assignedData();
     }, []);
 
     const assignedData = async () => {
         try {
             if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+               
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                // Fetch data from API
+                
 
                 const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
                     method: 'POST',
@@ -1333,6 +1332,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                    {
+                                                        accessor: 'Passengers',
+                                                        title: 'Guest(s)',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                    <div key={index}>
+                                                                        <p>{passenger.people_name}</p>
+                                                                        <p>{passenger.people_contact}</p>
+                                                                    </div>
+                                                                )) : null}
+                                                            </div>
+                                                        ),
+                                                    },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1363,7 +1378,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
                                                             <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
@@ -1405,6 +1420,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date |Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1414,7 +1445,7 @@ const Hotel = () => {
 
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
                                                             <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
@@ -1456,6 +1487,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1486,7 +1533,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
                                                             <button className="btn btn-primary" onClick={() => handleOnClick(rowData)}>
@@ -1528,6 +1575,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1558,7 +1621,7 @@ const Hotel = () => {
                                                     },
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
                                                             <button className="btn btn-primary" onClick={() => handleONNClick(rowData)}>
@@ -1682,6 +1745,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                    {
+                                                        accessor: 'Passengers',
+                                                        title: 'Guest(s)',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                    <div key={index}>
+                                                                        <p>{passenger.people_name}</p>
+                                                                        <p>{passenger.people_contact}</p>
+                                                                    </div>
+                                                                )) : null}
+                                                            </div>
+                                                        ),
+                                                    },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1736,7 +1815,23 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                    { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
+                                                   
+                                                    {
+                                                        accessor: 'Passengers',
+                                                        title: 'Guest(s)',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                    <div key={index}>
+                                                                        <p>{passenger.people_name}</p>
+                                                                        <p>{passenger.people_contact}</p>
+                                                                    </div>
+                                                                )) : null}
+                                                            </div>
+                                                        ),
+                                                    },
+                                                     { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1792,7 +1887,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                    // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
+                                                    {
+                                                        accessor: 'Passengers',
+                                                        title: 'Guest(s)',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                    <div key={index}>
+                                                                        <p>{passenger.people_name}</p>
+                                                                        <p>{passenger.people_contact}</p>
+                                                                    </div>
+                                                                )) : null}
+                                                            </div>
+                                                        ),
+                                                    },
+                                                    
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                     { accessor: 'arrival_datetime', title: 'Check-In Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
@@ -1806,7 +1916,7 @@ const Hotel = () => {
 
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
                                                             <button className="btn btn-primary" onClick={() => handleClearClick(rowData)}>
@@ -1848,6 +1958,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                     { accessor: 'user_name', title: 'SPOC ID|Name	', sortable: true },
                                                     { accessor: 'city', title: 'Location', sortable: true },
@@ -1907,6 +2033,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: ' ', title: 'Bill ID', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                     { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                     { accessor: 'city', title: 'Location', sortable: true },
@@ -1964,6 +2106,22 @@ const Hotel = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: ' ', title: 'Bill ID', sortable: true },
+                                                    // {
+                                                    //     accessor: 'Passengers',
+                                                    //     title: 'Guest(s)',
+                                                    //     sortable: false,
+                                                    //     render: (rowData: RowData) => (
+                                                    //         <div>
+                                                    //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                    //                 <div key={index}>
+                                                    //                     <p>{passenger.people_name}</p>
+                                                    //                     <p>{passenger.people_contact}</p>
+                                                    //                 </div>
+                                                    //             )) : null}
+                                                    //         </div>
+                                                    //     ),
+                                                    // },
+                                                    
                                                     // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                     { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                     { accessor: 'city', title: 'Location', sortable: true },

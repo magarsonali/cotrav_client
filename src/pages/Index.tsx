@@ -209,6 +209,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('userEmail',  Data.email);
                 localStorage.setItem('contact', Data.contact_no);
                 localStorage.setItem('user_cid', Data.cid);
+                localStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
                 // console.log(Data.cid);
                 // console.log(Data.contact_no);
                    navigate('/Approver1/Dashboard');
@@ -245,6 +246,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
                 localStorage.setItem('contact', Data.contact_no);
                 localStorage.setItem('user_cid', Data.cid);
+                localStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
                 navigate(`/Approver2/Dashboard`);
             }
             // else {

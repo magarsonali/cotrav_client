@@ -175,7 +175,10 @@ const AddBusBookings: React.FC = () => {
 
         clearErrors('pickup_time_from');
     };
-
+    const validDate = (current: moment.Moment) => {
+        // Disable dates before today
+        return current.isSameOrAfter(moment(), 'day');
+    };
     const [inputValues, setInputValues] = useState({
         pickupCity: '',
         pickupLocation: '',
@@ -831,6 +834,7 @@ const OnSubmit =  async () => {
                                         timeFormat="HH:mm"
                                         timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
                                         inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                        isValidDate={validDate} // Add the isValidDate prop
                                     />
                                 )}
                             />

@@ -210,7 +210,10 @@ const AddHotelBookings = () => {
     const defaultCheckOut = moment().add(1, 'hour');
 
     const Check_inTimeFrom = watch('check_in') || defaultCheckIn.format('YYYY-MM-DDTHH:mm');
-
+    const validDate = (current: moment.Moment) => {
+        // Disable dates before today
+        return current.isSameOrAfter(moment(), 'day');
+    };
     const handleDateChange = (newDate:any) => {
         if (!newDate) {
             setInputValues((prevValues) => ({
@@ -231,7 +234,7 @@ const AddHotelBookings = () => {
         setValue('check_out', roundedDate.format('YYYY-MM-DDTHH:mm'));
         clearErrors('check_out');
     };
-
+    
     const handleDateChange2 = (newDate:any) => {
         if (!newDate) {
             setInputValues((prevValues) => ({
@@ -965,6 +968,7 @@ const clearAllErrors = (index: number) => {
                                         timeFormat="HH:mm"
                                         timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
                                         inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                        isValidDate={validDate} // Add the isValidDate prop
                                     />
                                 )}
                             />

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../../API';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -36,6 +37,7 @@ const PendingSpocApprovalFlightDetail = () => {
 
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -47,7 +49,7 @@ const PendingSpocApprovalFlightDetail = () => {
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
 
-                    const response = await fetch('https://demo.taxivaxi.com/api/flights/viewFlightBooking', {
+                    const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -154,10 +156,12 @@ const PendingSpocApprovalFlightDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                    </tr>
+                                    {has_assessment_codes && (
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            </tr>
+                                            )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
