@@ -12,6 +12,8 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    invoice_status_str: string;
+    voucher: string ;
     room_type_2_name:string;
     room_type_name:string;
     user_email:string;
@@ -993,8 +995,9 @@ const ActveUnassignHotelDetail = () => {
            
             </div>
             )}
-             {rowData.status == 'Assigned and Invoice Created' &&(
+            {rowData.status == 'Assigned and Invoice Created' &&(
         <div className='grid lg:grid-cols-3'>
+            <div>
         <div className="py-4 px-6 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
@@ -1015,10 +1018,10 @@ const ActveUnassignHotelDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1063,6 +1066,28 @@ const ActveUnassignHotelDetail = () => {
                     </div>
                 </div>
             </div>
+            <div className="md:py-6 md:px-8  ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
             <div>
             <div className="py-5 px-6 ">
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1105,6 +1130,62 @@ const ActveUnassignHotelDetail = () => {
                                     </div>
                                 </div>
                             </div>
+                            <div className="md:py-6 md:px-8 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                {Data &&(
+                                            <tbody>
+                                            
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                </tr>
+                                                {/* <tr>
+                                                    <td className="mb-5 mr-5">Room Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Tax (On Room Price)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Management Fees</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">GST</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Sub Total</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
+                                                </tr> */}
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Vouchar</td>
+                                                    <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
+                                                                {' '}
+                                                                Click To Open
+                                                            </a>
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
+                                                </tr>
+                                                        
+                                               
+                                            </tbody>
+                                )}
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+            <div>
             <div className="py-4 px-6 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
@@ -1132,8 +1213,6 @@ const ActveUnassignHotelDetail = () => {
                     </div>
                 </div>
             </div>
-            </div>
-            <div>
             <div className="py-4 px-6 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">

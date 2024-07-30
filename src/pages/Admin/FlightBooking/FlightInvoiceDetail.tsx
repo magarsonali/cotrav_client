@@ -138,6 +138,15 @@ const UnbilledFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
+                                        <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                            rowData.booking_email
+                                        ) : (
+                                            <span style={{ color: 'red' }}>Email not attached</span>
+                                        )}
+                                        </td>
+                                    </tr>
+                                            <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                             </tr>

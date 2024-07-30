@@ -41,6 +41,10 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
+interface Employee {
+    people_name: string;
+    people_contact: string;
+}
 
 const Hotel = () => {
     const dispatch = useDispatch();
@@ -548,7 +552,7 @@ const Hotel = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
+                
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
@@ -1096,27 +1100,27 @@ const Hotel = () => {
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
     return (
         <div>

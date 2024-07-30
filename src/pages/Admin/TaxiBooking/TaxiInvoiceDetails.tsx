@@ -117,8 +117,6 @@ const PendingSpocApproverTaxiDetail = () => {
     return (
         <div className="panel">
         <div className="flex flex-wrap  ">
-           
-       
                 {Data && (
                      <div className="grid  lg:grid-cols-2" style={{width: '80%'}}>
                     <div className="grid-rows-7  " >
@@ -211,7 +209,13 @@ const PendingSpocApproverTaxiDetail = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                    <td className="mb-5 mr-5" style={{color:'red'}}>No Email Attatchment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                        rowData.booking_email
+                                                    ) : (
+                                                        <span style={{ color: 'red' }}>No Email attached</span>
+                                                    )}
+                                                    </td>
+                                    
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
@@ -272,8 +276,8 @@ const PendingSpocApproverTaxiDetail = () => {
                         {/* </div> */}
                     </div>
                     </div>
-                        )}
-                         {Data.invoice_status_str == 'Cleared by SPOC' &&(
+                     )}
+                     {Data.invoice_status_str == 'Cleared by SPOC' &&(
                             <div>
                       <div className="md:py-6 md:px-8  ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -362,7 +366,13 @@ const PendingSpocApproverTaxiDetail = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                    <td className="mb-5 mr-5">No Email Attatchment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                        rowData.booking_email
+                                                    ) : (
+                                                        <span style={{ color: 'red' }}>No Email attached</span>
+                                                    )}
+                                                    </td>
+                                    
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
@@ -423,7 +433,7 @@ const PendingSpocApproverTaxiDetail = () => {
                         {/* </div> */}
                     </div>
                     </div>
-                        )}
+                    )}
                     {/* <div className="grid grid-rows-7"> */}
                         {Data.invoice_status_str == 'Cleared for Billing' &&(
                     <><div className="md:py-6 md:px-8  ">
@@ -513,9 +523,15 @@ const PendingSpocApproverTaxiDetail = () => {
                                                             <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                            <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                        </tr>
+                                                    <td className="mb-5 mr-5">Approval / Booking Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                        rowData.booking_email
+                                                    ) : (
+                                                        <span style={{ color: 'red' }}>No Email attached</span>
+                                                    )}
+                                                    </td>
+                                    
+                                                </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Duty Slip</td>
                                                             <td className="mb-5 mr-5">
@@ -602,9 +618,15 @@ const PendingSpocApproverTaxiDetail = () => {
                                                             <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                            <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                        </tr>
+                                                        <td className="mb-5 mr-5">Approval / Booking Email</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                            rowData.booking_email
+                                                        ) : (
+                                                            <span style={{ color: 'red' }}>No Email attached</span>
+                                                        )}
+                                                        </td>
+                                        
+                                                    </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Duty Slip</td>
                                                             <td className="mb-5 mr-5">
@@ -655,9 +677,15 @@ const PendingSpocApproverTaxiDetail = () => {
                                                                <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                               <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                           </tr>
+                                                                <td className="mb-5 mr-5">Approval / Booking Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                                    rowData.booking_email
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>no Email attached</span>
+                                                                )}
+                                                                </td>
+                                                
+                                                            </tr>
                                                            <tr>
                                                                <td className="mb-5 mr-5">Duty Slip</td>
                                                                <td className="mb-5 mr-5">
@@ -715,9 +743,15 @@ const PendingSpocApproverTaxiDetail = () => {
                                                                <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                               <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                           </tr>
+                                                                <td className="mb-5 mr-5">Approval / Booking Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                                    rowData.booking_email
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>no Email attached</span>
+                                                                )}
+                                                                </td>
+                                                
+                                                            </tr>
                                                            <tr>
                                                                <td className="mb-5 mr-5">Duty Slip</td>
                                                                <td className="mb-5 mr-5">
@@ -757,10 +791,10 @@ const PendingSpocApproverTaxiDetail = () => {
                                                     <td className="mb-5 mr-5">Booking ID</td>
                                                     <td className="mb-5 mr-5">{rowData.reference_no}</td>
                                                 </tr>
-                                                <tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5">Booking Reason</td>
                                                     <td className="mb-5 mr-5">{rowData.booking_type}</td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Booking Date | Time</td>
                                                     <td className="mb-5 mr-5">{formatDate(rowData.booking_date)}</td>
@@ -768,6 +802,14 @@ const PendingSpocApproverTaxiDetail = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5">Approval Date | Time</td>
                                                     <td className="mb-5 mr-5">{formatDate(rowData.approved_date)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
+                                                        rowData.booking_email
+                                                    ) : (
+                                                        <span style={{ color: 'red' }}>Email not attached</span>
+                                                    )}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Usage Type</td>
