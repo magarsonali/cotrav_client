@@ -344,7 +344,7 @@ const OrderSorting = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Add this Form?',
+                    text: 'Are You Sure You Want To Add this User',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -413,7 +413,7 @@ const OrderSorting = () => {
                 // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Updated This Form?',
+                    text: 'Are you Sure You Want To Update This Form',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',

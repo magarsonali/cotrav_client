@@ -230,6 +230,7 @@ const navigate= useNavigate();
     };
     const handleSumbit = async () => {
         try {
+            console.log('hello');
             if (access_token) {
               
                 if (!validateForm()) return;
@@ -246,9 +247,9 @@ const navigate= useNavigate();
                 formData.append('home_city',inputValues.Location);
                 formData.append('aadhar_card_number',inputValues.aadhar_card_number);
                 formData.append('is_active',inputValues.is_active);
-                formData.append('designation',inputValues.designation);
-                formData.append('department',inputValues.department);
-                formData.append('band',inputValues.band);
+                // formData.append('designation',inputValues.designation);
+                // formData.append('department',inputValues.department);
+                // formData.append('band',inputValues.band);
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
@@ -330,8 +331,18 @@ const navigate= useNavigate();
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                    // console.log('Response:', response);
-                    // console.log('Data:', data);
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are You Sure You Want To Add This Employee',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+    
+                if (confirmation.isConfirmed) {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
@@ -349,6 +360,7 @@ const navigate= useNavigate();
                     }
                 console.log(data);
             }
+        }
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -581,7 +593,7 @@ const navigate= useNavigate();
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Edit Assessment Code</div>
+                                            <div className="text-lg font-bold">Edit Assessment Code</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -843,7 +855,7 @@ const navigate= useNavigate();
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold text-center get-text-middle">Add New Employee</div>
+                                            <div className="text-lg font-bold text-center get-text-middle">Add New Employee</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>

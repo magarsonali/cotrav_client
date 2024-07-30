@@ -133,6 +133,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('budget',responseData.budget);
                 localStorage.setItem('contact',responseData.contact);
                 localStorage.setItem('corporate_name',responseData.corporate_name);
+                localStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
                 // console.log(responseData.corporate_name);
                 // console.log(responseData.contact);
                 // localStorage.setItem('group_id', data.response.group_id);

@@ -121,6 +121,16 @@ const Assessment = () => {
             [fieldName]: '',
         });
     };
+     // Min date for To_Date is one day after From_Date
+     const minToDate = inputValues.From_Date ? new Date(inputValues.From_Date) : new Date();
+     if (inputValues.From_Date) {
+         minToDate.setDate(minToDate.getDate() + 1);
+     }
+     const minToDate2 = inputValues.From_Date ? new Date(inputValues.Service_From) : new Date();
+     if (inputValues.Service_From) {
+         minToDate.setDate(minToDate.getDate() + 1);
+     }
+   
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
         if (!inputValues.Code_Desc) newErrors.Code_Desc = 'Assessment Description is required';
@@ -162,7 +172,7 @@ const Assessment = () => {
                 });
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Add Service Date',
+                    text: 'Are You Sure You Want To Add Assessment Code',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -214,7 +224,7 @@ const Assessment = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Updated This Form?',
+                    text: 'Are You Sure You Want To Submit The Changes ',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -238,8 +248,10 @@ const Assessment = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
+                         window.location.reload();
                         setModal1(false);
+                        
                         navigate('/Admin/AssessmentCode', { state: { message } });
                     } else {
                         const message2 = data.error;
@@ -441,7 +453,7 @@ const Assessment = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Add This Form?',
+                    text: 'Are You Sure You Want To Add Service Date',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -668,6 +680,7 @@ const Assessment = () => {
                                                     className="form-input"
                                                     value={inputValues.To_Date}
                                                     onChange={(e) => handleInputChange('To_Date', e.target.value)}
+                                                    min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
                                                 />
                                                
                                             </div>
@@ -707,6 +720,7 @@ const Assessment = () => {
                                                     className="form-input"
                                                     value={inputValues.Service_To}
                                                     onChange={(e) => handleInputChange('Service_To', e.target.value)}
+                                                    min={inputValues.Service_From ? new Date(minToDate2).toISOString().split('T')[0] : ''}
                                                 />
                                               
                                             </div>
@@ -812,7 +826,8 @@ const Assessment = () => {
                                                         className="form-input"
                                                         value={inputValues.To_Date}
                                                         onChange={(e) => handleInputChange('To_Date', e.target.value)}
-                                                    />
+                                                        min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
+                                                   />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -926,6 +941,7 @@ const Assessment = () => {
                                                         value={inputValues.Service_To}
                                                         onChange={(e) => handleInputChange('Service_To', e.target.value)}
                                                         className="form-input"
+                                                        min={inputValues.Service_From ? new Date(minToDate2).toISOString().split('T')[0] : ''}
                                                     />
                                                 </div>
                                             </form>

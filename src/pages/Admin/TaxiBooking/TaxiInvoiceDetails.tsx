@@ -41,6 +41,7 @@ interface PackageData {
     sub_total: string;
     taxi_model_name_o: string;
     user_email: string;
+    city: string;
 }
 
 const PendingSpocApproverTaxiDetail = () => {
@@ -49,6 +50,7 @@ const PendingSpocApproverTaxiDetail = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessmebt_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -776,9 +778,9 @@ const PendingSpocApproverTaxiDetail = () => {
                                                     <td className="mb-5 mr-5">{rowData.taxi_type_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">City</td>
-                                                    <td className="mb-5 mr-5">{rowData.assessment_city}</td>
-                                                </tr>
+                                                <td className="mb-5 mr-5">City</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                            </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Pickup Location</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
@@ -796,10 +798,13 @@ const PendingSpocApproverTaxiDetail = () => {
                                                     <td className="mb-5 mr-5">Booking Status</td>
                                                     <td className="mb-5 mr-5">{rowData.status}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Assessment Code</td>
-                                                    <td className="mb-5 mr-5">{rowData.ass_code}</td>
-                                                </tr>
+                                                
+                                                {has_assessment_codes && (
+                                            <tr>
+                                                <td className="mb-5 mr-5">Assessment Code</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                            </tr>
+                                            )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Reason For Booking</td>
                                                     <td className="mb-5 mr-5">{rowData.reason_booking}</td>
@@ -839,12 +844,13 @@ const PendingSpocApproverTaxiDetail = () => {
                         <div className="md:py-6 md:px-8  ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENEGR DETAILS</h5>
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETALS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
+                                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5">{passenger.people_cid}</td>

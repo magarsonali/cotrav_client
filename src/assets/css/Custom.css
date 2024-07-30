@@ -351,10 +351,12 @@ label{
     font-size: 10px !important;
     width: 50%;
 }
-/* .rdtPicker table{
-    background-color: #785eff !important;
+.rdtPicker table{
+    /* background-color: #785eff !important; */
     height: 50%;
     width: 50% !important;
-} */
-
+}
+.rdtdate{
+    height:50px;
+}
 
