@@ -273,7 +273,7 @@ const OrderSorting = () => {
     
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Add this Form?',
+                    text: 'Are You Sure You Want To Add This Subgroup',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -293,7 +293,7 @@ const OrderSorting = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.message;
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal1(false);
                         window.location.reload();
                         navigate('/Admin/SubGroup', { state: { message } });
@@ -589,7 +589,7 @@ const OrderSorting = () => {
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
-                                                        placeholder="Empolyee ID O f Approver"
+                                                        placeholder="Empolyee ID Of Approver"
                                                         className="form-input"
                                                         value={inputValues.approve_id}
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}

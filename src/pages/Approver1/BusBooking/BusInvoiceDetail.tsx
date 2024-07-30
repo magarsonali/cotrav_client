@@ -43,6 +43,8 @@ const PendingSpocApprovalBusDetail = () => {
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')==='1';
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -176,16 +178,18 @@ const PendingSpocApprovalBusDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Status </td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>

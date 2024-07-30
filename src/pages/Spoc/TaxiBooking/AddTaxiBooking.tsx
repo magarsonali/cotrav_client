@@ -418,7 +418,7 @@ const AddTaxiBookings = () => {
         return Object.keys(newErrors).length === 0;
     };
 
-    
+   
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!validateForm(employeeDetails)) return;
@@ -713,7 +713,7 @@ const AddTaxiBookings = () => {
         setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
         return updatedDetails;
     });
-    setReqErrors({}); 
+    setReqErrors({});
     setSelectedEmployees((prevSelected) => {
         const updatedSelected = new Set(
             Array.from(prevSelected).filter((name, index) => index < num)
@@ -775,10 +775,10 @@ const AddTaxiBookings = () => {
               [field]: value,
           };
           return updatedDetails;
-          
+         
       });
 
-    
+   
 
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {
@@ -803,14 +803,14 @@ const AddTaxiBookings = () => {
         setPreviousSelections2((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
         return updatedDetails;
     });
-    setReqErrors({}); 
+    setReqErrors({});
     setSelectedEmployees2((prevSelected) => {
         const updatedSelected = new Set(
             Array.from(prevSelected).filter((name, index) => index < num)
         );
         return updatedSelected;
     });
-    
+   
   };
 
   const handleEvent2 = (employeeIndex: number, people_name: string) => {
@@ -867,7 +867,7 @@ const AddTaxiBookings = () => {
           };
           return updatedDetails;
       });
-      
+     
         // Clear error if a contact number is entered
         if (field === 'people_contact' && value) {
             const contactKey2 = `contact_number${index + 1}` as keyof InputState;
@@ -912,7 +912,7 @@ const AddTaxiBookings = () => {
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
-    }; 
+    };
     const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity: selectedOption.value });
@@ -928,7 +928,7 @@ const AddTaxiBookings = () => {
             }));
         }
     };
-    
+   
     const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
@@ -943,7 +943,7 @@ const AddTaxiBookings = () => {
                 [fieldName]: ''
             }));
         }
-          
+         
     };
     useEffect(() => {
         fetchEmployee();
@@ -1334,7 +1334,7 @@ const AddTaxiBookings = () => {
             return;
         }
     };
-    
+   
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
           ...styles,
@@ -1403,7 +1403,7 @@ const AddTaxiBookings = () => {
                                             isClearable
                                             placeholder="--Select--"
                                             classNamePrefix="select"
-                                            
+                                           
                                             styles={selectStyles}
                                             />
                                             )}
@@ -1576,7 +1576,7 @@ const AddTaxiBookings = () => {
                                                 isClearable
                                                 placeholder="--Select--"
                                                 classNamePrefix="select"
-                                                
+                                               
                                                 styles={selectStyles}
                                                 />
                                                 )}
@@ -1613,7 +1613,7 @@ const AddTaxiBookings = () => {
                                             </div>
                                         </div>
                                     </div>
-                                 )} 
+                                 )}
 
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
@@ -1775,7 +1775,7 @@ const AddTaxiBookings = () => {
                                             isClearable
                                             placeholder="--Select--"
                                             classNamePrefix="select"
-                                            
+                                           
                                             styles={selectStyles}
                                             />
                                             )}
@@ -1904,7 +1904,7 @@ const AddTaxiBookings = () => {
                                                 isClearable
                                                 placeholder="--Select--"
                                                 classNamePrefix="select"
-                                                
+                                               
                                                 styles={selectStyles}
                                                 />
                                                 )}
@@ -1943,7 +1943,7 @@ const AddTaxiBookings = () => {
                                         </div>
                                    
                                 </div>
-                                 )} 
+                                 )}
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">

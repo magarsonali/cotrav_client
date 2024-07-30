@@ -40,6 +40,7 @@ const Detail = () => {
     const [Company, setCompany] = useState<Company[]>([]);
     const [modal1, setModal1] = useState(false);
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -267,10 +268,12 @@ const Detail = () => {
                                                         <td className="mb-5 mr-5">Booking Status</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                                     </tr>
+                                                    {has_assessment_codes && (
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assessment Code</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                                     </tr>
+                                                    )}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Reason For Booking</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -290,6 +293,7 @@ const Detail = () => {
                                                 <tbody>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
+                                                               <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Employee Id</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

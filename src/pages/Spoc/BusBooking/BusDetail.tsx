@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
+import moment from 'moment';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -23,6 +24,7 @@ const ActveUnassignBustDetail = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
 
     useEffect(() => {
         const fetchData = async () => {
@@ -83,36 +85,28 @@ const ActveUnassignBustDetail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    const formatDateTime = (dateTimeStr:string) => {
+    const formatDateTime = (dateTimeStr: string) => {
         // Split the date and time parts
         const parts = dateTimeStr.split('::');
-    
+      
         if (parts.length < 2) {
-            return ''; // Handle case where format is incorrect
+            return 'Invalid date range'; // Handle case where format is incorrect
         }
-    
+      
         // Process each part
         const formattedParts = parts.map(part => {
-            // Split the part into date and time
-            const [datePart, timePart] = part.trim().split(' ');
-    
-            // Parse the date
-            const date = new Date(datePart);
-    
-            // Format the date
-            const formattedDate = date.toLocaleDateString('en-GB', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-            });
-    
-            // Return formatted date and time
-            return `${formattedDate} | ${timePart}`;
+            // Parse the date-time string using moment
+            const dateTime = moment(part.trim(), 'YYYY-MM-DD HH:mm');
+          
+            // Format the date-time
+            return dateTime.format('DD MMM YYYY | HH:mm');
         });
     
-        // Join the formatted parts with the original delimiter
-        return formattedParts.join(' To ');
+        // Ensure the parts are in the correct order (start date first)
+        return formattedParts.reverse().join(' To ');
     };
+   
+    
     
     // Render details using rowData...
     return (
@@ -140,10 +134,10 @@ const ActveUnassignBustDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                             <td className="mb-5 mr-5">Bus Priority Requested</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -164,6 +158,11 @@ const ActveUnassignBustDetail = () => {
                                     </tr>
                                     </React.Fragment>
                                     ))}
+                                     <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                   
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
@@ -172,14 +171,21 @@ const ActveUnassignBustDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                     <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                     </tr>
+                                    
                                 </tbody>
                             </table>
                         </div>
@@ -196,6 +202,7 @@ const ActveUnassignBustDetail = () => {
                                    <tbody>
                                        {passengerData.map((passenger, index) => (
                                            <React.Fragment key={index}>
+                                               
                                                <tr>
                                                    <td className="mb-5 mr-5">Passenger Name</td>
                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
@@ -309,9 +316,7 @@ const ActveUnassignBustDetail = () => {
                                 <tbody>
                                     {passengerData.map((passenger, index) => (
                                         <React.Fragment key={index}>
-                                            {/* <tr>
-                                                <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                            </tr> */}
+                                              <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -363,10 +368,10 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
-                                         <tr>
+                                         {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                         </tr>
+                                         </tr> */}
                                          <tr>
                                                  <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -380,25 +385,36 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                          </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                         </tr>
+                                         {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
                                          </tr>
+                                        
                                      </tbody>
                                  </table>
                              </div>
@@ -468,9 +484,9 @@ const ActveUnassignBustDetail = () => {
                                  <tbody>
                                          {passengerData.map((passenger, index) => (
                                              <React.Fragment key={index}>
-                                                 {/* <tr>
-                                                     <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                 </tr> */}
+                                                 
+                                                     <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
+                                                
                                                  <tr>
                                                      <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -524,10 +540,10 @@ const ActveUnassignBustDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -541,21 +557,31 @@ const ActveUnassignBustDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                         </tr>
                                         <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                        <tr>
                                             <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                         </tr>
                                         <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                        <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                         </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                        </tr>
+                                        {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -629,9 +655,7 @@ const ActveUnassignBustDetail = () => {
                                 <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
-                                                {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                  <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -685,10 +709,10 @@ const ActveUnassignBustDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -702,21 +726,31 @@ const ActveUnassignBustDetail = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                         </tr>
                                         <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                        <tr>
                                             <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                         </tr>
                                         <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                        <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                         </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                        </tr>
+                                        {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -790,9 +824,7 @@ const ActveUnassignBustDetail = () => {
                                 <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
-                                                {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -846,10 +878,10 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
-                                         <tr>
+                                         {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                         </tr>
+                                         </tr> */}
                                          <tr>
                                                  <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -863,21 +895,31 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                          </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                         </tr>
+                                         {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -951,9 +993,7 @@ const ActveUnassignBustDetail = () => {
                                  <tbody>
                                          {passengerData.map((passenger, index) => (
                                              <React.Fragment key={index}>
-                                                 {/* <tr>
-                                                     <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                 </tr> */}
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                  <tr>
                                                      <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1007,10 +1047,10 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
-                                         <tr>
+                                         {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                         </tr>
+                                         </tr> */}
                                          <tr>
                                                  <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -1024,21 +1064,31 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                          </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                         </tr>
+                                         {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1112,9 +1162,7 @@ const ActveUnassignBustDetail = () => {
                                  <tbody>
                                          {passengerData.map((passenger, index) => (
                                              <React.Fragment key={index}>
-                                                 {/* <tr>
-                                                     <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                 </tr> */}
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                  <tr>
                                                      <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1168,10 +1216,10 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
-                                         <tr>
+                                         {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                         </tr>
+                                         </tr> */}
                                          <tr>
                                                  <td className="mb-5 mr-5">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
@@ -1185,21 +1233,31 @@ const ActveUnassignBustDetail = () => {
                                              <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
+                                        <td className="mb-5 mr-5 table-cell" >{rowData.preferred_bus}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                          </tr>
                                          <tr>
+                                        <td className="mb-5 mr-5 table-cell">Pickup Time Range</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                    </tr>
+                                         <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                          </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                         </tr>
+                                         {has_assessment_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1273,9 +1331,7 @@ const ActveUnassignBustDetail = () => {
                                  <tbody>
                                          {passengerData.map((passenger, index) => (
                                              <React.Fragment key={index}>
-                                                 {/* <tr>
-                                                     <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                 </tr> */}
+                                                    <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                  <tr>
                                                      <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                      <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

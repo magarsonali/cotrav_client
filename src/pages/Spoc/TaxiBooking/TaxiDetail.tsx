@@ -39,6 +39,7 @@ const Detail = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes = localStorage.getItem('has_assesssment_codes')=='1';
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
@@ -244,10 +245,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                         </tr>
+                                        {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                         </tr>
+                                        )}
                                         <tr>
                                             <td className="mb-5 mr-5"> Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
@@ -363,6 +366,7 @@ const handlecomment=(e:any) =>{
                                     <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
+                                                 <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Employee Id</td>
                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -458,10 +462,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                         </tr>
+                                        {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                         </tr>
+                                        )}
                                         <tr>
                                             <td className="mb-5 mr-5"> Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
@@ -577,6 +583,7 @@ const handlecomment=(e:any) =>{
                                     <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
+                                                 <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Employee Id</td>
                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -672,10 +679,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                         </tr>
+                                        {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                         </tr>
+                                        )}
                                         <tr>
                                             <td className="mb-5 mr-5"> Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
@@ -791,6 +800,7 @@ const handlecomment=(e:any) =>{
                                     <tbody>
                                         {passengerData.map((passenger, index) => (
                                             <React.Fragment key={index}>
+                                                 <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Employee Id</td>
                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -854,10 +864,10 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Approval Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                    </tr>
+                                    </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -892,10 +902,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Assessment Code</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                            </tr>
+                                            {has_assessment_codes && (
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment Code</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                        </tr>
+                                        )}
                                             <tr>
                                                 <td className="mb-5 mr-5"> Reason For Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
@@ -1045,6 +1057,7 @@ const handlecomment=(e:any) =>{
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
+                                                     <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

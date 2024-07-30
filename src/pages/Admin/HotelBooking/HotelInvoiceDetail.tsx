@@ -48,6 +48,7 @@ const UnbilledHotelDetail = () => {
 
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessmebt_codes = localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -176,10 +177,12 @@ const UnbilledHotelDetail = () => {
                                                 <td className="mb-5 mr-5">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Assessment/Project Code</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                            </tr>
+                                            {has_assessmebt_codes && (
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                    </tr>
+                                    )}
                                             <tr>
                                                 <td className="mb-5 mr-5">Reason for Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
@@ -355,6 +358,7 @@ const UnbilledHotelDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
+                                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

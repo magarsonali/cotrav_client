@@ -321,7 +321,7 @@ const Header: React.FC = () => {
                                 <NavLink to="/Spoc/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
-                                        <span className="px-1 test nav-color">{t('Dashborad')}</span>
+                                        <span className="px-1 test nav-color">{t('Dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>

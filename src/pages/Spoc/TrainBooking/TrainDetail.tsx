@@ -33,6 +33,7 @@ const Detail = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
 
     useEffect(() => {
@@ -172,17 +173,29 @@ const Detail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                  
+                                    {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
+                                
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -204,6 +217,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -307,17 +321,28 @@ const Detail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                   
+                                    {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -339,6 +364,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -442,17 +468,27 @@ const Detail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                    {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -474,6 +510,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -575,19 +612,29 @@ const Detail = () => {
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                    </tr>
+                                    </tr> 
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                    {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -609,6 +656,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -712,17 +760,28 @@ const Detail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                     {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
+                                
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -744,6 +803,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -852,11 +912,15 @@ const Detail = () => {
                                     <td className="mb-5 mr-5">Preferred Trains</td>
                                     <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                 </tr>
+                                <tr>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                    </tr>
                                 {Data && (
                                 <tr>
                                         <td className="mb-5 mr-5">Pickup Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">
-                                        {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.requested_from_time)}
+                                       {formatDateTime(rowData.time_range)}
                                         </td>
                                     </tr>
                                      )}
@@ -865,10 +929,12 @@ const Detail = () => {
                                     <td className="mb-5 mr-5">Booking Status</td>
                                     <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                 </tr>
-                                <tr>
-                                    <td className="mb-5 mr-5">Assessment Code:</td>
-                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                </tr>
+                                {has_assessment_codes &&(
+                                    <tr>
+                                        <td className="mb-5 mr-5">Assessment Code:</td>
+                                        <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                    </tr>
+                                    )}
                                 <tr>
                                     <td className="mb-5 mr-5">Reason For Booking</td>
                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -966,9 +1032,7 @@ const Detail = () => {
                             <tbody>
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
-                                         {/* <tr>
-                                            <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                        </tr> */}
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1042,17 +1106,28 @@ const Detail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                     </tr>
+                                    {Data && (
+                                <tr>
+                                        <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">
+                                       {formatDateTime(rowData.time_range)}
+                                        </td>
+                                    </tr>
+                                     )}
+                                
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
                                     </tr>
+                                    {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5">{rowData.assessment_code}</td>
                                     </tr>
+                                    )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
@@ -1074,6 +1149,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

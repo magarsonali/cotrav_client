@@ -263,7 +263,7 @@ const Group = () => {
 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you sure you want to Add this Form?',
+                    text: 'Are You Sure You Want to Add New Group',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -701,7 +701,7 @@ const Group = () => {
                                                     </label>
                                                     <div className="Row">
                                                         <div className="grid grid-cols-3 get-text-middle">
-                                                            <label className="inline-flex ml-2 ">
+                                                            <label className="inline-flex  ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
