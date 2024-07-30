@@ -1082,19 +1082,7 @@ const Bus = () => {
         // Navigate to home page with data
         navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
-    const handleActionClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleOnClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-
-    const handleONNClick = (rowData: RowData) => {
-        // Navigate to home page with data
-         navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
+   
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
@@ -1416,7 +1404,7 @@ const Bus = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1484,7 +1472,7 @@ const Bus = () => {
                                                         title: 'Action',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleOnClick(rowData)}>
+                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1552,7 +1540,7 @@ const Bus = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleONNClick(rowData)}>
+                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),

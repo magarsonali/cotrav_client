@@ -100,6 +100,56 @@ const SearchTrain = () => {
         }
     };
    
+    useEffect(() => {
+        if (inputValues.reference_no2 || inputValues.prn_no1 || inputValues.date2 || inputValues.spoc_name2 || inputValues.city1) {
+            fetchData();
+        }
+    }, [inputValues]);
+    // console.log(access_token);
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+              
+                const user ='cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('booking_id',inputValues.reference_no2);
+                formData.append('pickup_date',inputValues.date2)
+                formData.append('spoc_id',inputValues.spoc_name2);
+                formData.append('pnr_no',inputValues.prn_no1);
+                formData.append('city',inputValues.city1);
+             
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                console.log(responseData);
+                const data = responseData.response.Bookings;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
    
     const handleSearch = async () => {
         try {

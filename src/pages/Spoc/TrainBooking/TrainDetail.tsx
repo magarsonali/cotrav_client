@@ -217,8 +217,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td><tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -364,8 +363,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td><tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -510,8 +508,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td><tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -656,8 +653,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td> <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -803,8 +799,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td> <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -1032,8 +1027,7 @@ const Detail = () => {
                             <tbody>
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                       <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td><tr>
                                             <td className="mb-5 mr-5">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>
@@ -1149,8 +1143,7 @@ const Detail = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
-                                        <tr>
+                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td><tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                         </tr>

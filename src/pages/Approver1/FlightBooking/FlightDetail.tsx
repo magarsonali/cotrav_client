@@ -19,6 +19,7 @@ const ActiveUnassignedFlightDetail = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PaasengerDetails[]>([]);
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
 
     useEffect(() => {
         const fetchData = async () => {
@@ -139,10 +140,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -164,9 +167,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                         <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -288,10 +289,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -313,9 +316,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                       <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -437,10 +438,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -532,9 +535,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                         <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -626,10 +627,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -651,9 +654,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -775,10 +776,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -800,9 +803,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -924,10 +925,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -949,9 +952,7 @@ const ActiveUnassignedFlightDetail = () => {
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        {/* <tr>
-                                                    <td colSpan={2} className="mb-5 mt-5" style={{ backgroundColor: '#f5f5f5' }}>Passenger  Details</td>
-                                                </tr> */}
+                                                       <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
