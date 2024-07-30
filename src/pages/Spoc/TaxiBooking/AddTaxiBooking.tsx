@@ -325,7 +325,7 @@ const AddTaxiBookings = () => {
     const [packages2, setPackage2] = useState<Package[]>([]);
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([]);
-    const validateForm = () => {
+    const validateForm = (Details: any) => {
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
@@ -356,8 +356,11 @@ const AddTaxiBookings = () => {
                     newErrors[employeeKey] = `Select Employee ${i + 1}`;
                     valid = false;
                 }
-                if (employee && (employee.people_contact === null || employee.people_contact === undefined)) {
+                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
                     newErrors[contactKey] = `Enter Contact Number ${i + 1}`;
+                    valid = false;
+                }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                    newErrors[contactKey] = `Contact Number ${i + 1} must be exactly 10 digits`;
                     valid = false;
                 }
             }
@@ -404,6 +407,9 @@ const AddTaxiBookings = () => {
                 if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
                     newErrors[contactKey2] = `Enter Contact Number ${i + 1}`;
                     valid = false;
+                }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                    newErrors[contactKey2] = `Contact Number ${i + 1} must be exactly 10 digits`;
+                    valid = false;
                 }
             }
         }
@@ -412,9 +418,14 @@ const AddTaxiBookings = () => {
         return Object.keys(newErrors).length === 0;
     };
 
+    
     const handleSubmit = async (event: any) => {
         event.preventDefault();
-        if (!validateForm()) return;
+        if (!validateForm(employeeDetails)) return;
+        // const isvalid= handleContact();
+        // if (!isvalid){
+        //     return false;
+        // }
         // console.log('hello');
         try {
             if (hasSingleEmployee === 0) {
@@ -702,7 +713,7 @@ const AddTaxiBookings = () => {
         setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
         return updatedDetails;
     });
-
+    setReqErrors({}); 
     setSelectedEmployees((prevSelected) => {
         const updatedSelected = new Set(
             Array.from(prevSelected).filter((name, index) => index < num)
@@ -764,6 +775,7 @@ const AddTaxiBookings = () => {
               [field]: value,
           };
           return updatedDetails;
+          
       });
 
     
@@ -791,7 +803,7 @@ const AddTaxiBookings = () => {
         setPreviousSelections2((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
         return updatedDetails;
     });
-
+    setReqErrors({}); 
     setSelectedEmployees2((prevSelected) => {
         const updatedSelected = new Set(
             Array.from(prevSelected).filter((name, index) => index < num)
@@ -1303,8 +1315,7 @@ const AddTaxiBookings = () => {
         return formatDate(date);
     };
     const currentDateTime = getCurrentDateTime();
-    const [contactNumber, setContactNumber] = useState('');
-    const [emperror, setError] = useState('');
+    //ContactValidation
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const charCode = e.charCode;
 
@@ -1323,17 +1334,7 @@ const AddTaxiBookings = () => {
             return;
         }
     };
-    const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-
-        if (value.length < 10) {
-            setError('Contact number should be  10 digits');
-        } else {
-            setError('');
-        }
-
-        setContactNumber(value);
-    };
+    
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
           ...styles,
@@ -1624,7 +1625,7 @@ const AddTaxiBookings = () => {
                                                 id="bookingReason"
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
+                                                className="textarea"
                                                 value={inputValues.bookingReason}
                                                 onChange={(e) => handleInputChange('bookingReason', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason')}
@@ -1715,10 +1716,12 @@ const AddTaxiBookings = () => {
                                                                     value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                                                     onChange={(e) => {
                                                                         handleChange(index, 'people_contact', e.target.value);
-                                                                        handleContact(e);
                                                                     }}
                                                                     onKeyPress={handleKeypress}
                                                                 />
+                                                               {/* {contactErrors[index] && (
+                                                                <div style={{ color: 'red', fontSize: '10px' }}>{contactErrors[index]}</div>
+                                                                )} */}
                                                                 {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
                                                             </div>
                                                         </div>
@@ -2062,7 +2065,7 @@ const AddTaxiBookings = () => {
                                                                     value={(employeeDetails2[index] as Employee)?.people_contact || ''}
                                                                     onChange={(e) => {
                                                                         handleChange2(index, 'people_contact', e.target.value);
-                                                                        handleContact(e);
+                                                                       
                                                                     }}
                                                                     onKeyPress={handleKeypress}
                                                                 />
