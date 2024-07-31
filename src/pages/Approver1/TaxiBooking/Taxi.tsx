@@ -83,7 +83,7 @@ function Taxi() {
     const [userdata, setUserData] = useState([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [employee, setEmployee] = useState<Employee[]>([]);
-    const [invoiceStatus, setInvoiceStatus] = useState('');
+
     const access_token = localStorage.getItem('access_token');
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -98,6 +98,14 @@ function Taxi() {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const [invoiceStatus, setInvoiceStatus] = useState('');
+useEffect(() => {
+    handleTabClick('1');
+}, []);
+const handleTabClick = (status:any) => {
+   
+    setInvoiceStatus(status);
+};
     const Reporting2 = async () => {
         try {
             if (invoiceStatus !== 'null' && access_token) {
@@ -1358,7 +1366,7 @@ function Taxi() {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Download Report</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={(handleDownloadClick) => setModal1(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -1863,8 +1871,10 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
                                                 </button>
@@ -1873,8 +1883,10 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
                                                 </button>
@@ -1883,8 +1895,10 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
                                                 </button>
@@ -1893,18 +1907,23 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('3')}
                                                 >
-                                                    Pending | Under Correaction / Comments
+                                                    Pending | Under Correction / Comments
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed|Unpaid
                                                 </button>
@@ -1913,8 +1932,11 @@ function Taxi() {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`${
+                                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    }
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed|Paid
                                                 </button>

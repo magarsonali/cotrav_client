@@ -40,6 +40,7 @@ interface InputState {
     email2: string;
     username2: string;
     status2: string;
+    date_of_birth:string;
 }
 interface RowData {
     [key: string]: string;
@@ -50,6 +51,7 @@ interface RowData {
     subgroup_name: string;
     group_name: string;
     user_id: string;
+    date_of_birth:string;
 }
 interface SubGroup {
     subgroup_name: string;
@@ -110,6 +112,7 @@ const OrderSorting = () => {
         user_id: '',
         gender: '',
         subgroup_name: '',
+        date_of_birth:'',
     });
     const [checkboxValues, setCheckboxValues] = useState({
         is_bus: false,
@@ -134,6 +137,7 @@ const OrderSorting = () => {
             status: rowData.status,
             user_id: rowData.id,
             gender: rowData.gender,
+            date_of_birth:rowData.date_of_birth,
             subgroup_name: rowData.subgroup_name,
         });
         setCheckboxValues({
@@ -344,7 +348,7 @@ const OrderSorting = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Add this User',
+                    text: 'Are You Sure You Want To Add New User',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -374,9 +378,8 @@ const OrderSorting = () => {
                         navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        setModal2(false);
-                        window.location.reload();
-                        navigate('/Admin/Spoc', { state: { message2 } });
+                        
+                        alert(message2);
                     }
                 }
             }
@@ -394,6 +397,7 @@ const OrderSorting = () => {
                 formData.append('access_token', access_token);
                 formData.append('group_id', grouId);
                 formData.append('subgroup_id', subgroupId);
+                formData.append('date_of_birth', inputValues.date_of_birth);
                 formData.append('user_id', inputValues.user_id);
                 formData.append('user_cid', inputValues.user_cid);
                 formData.append('user_name', inputValues.user_name);
@@ -410,10 +414,10 @@ const OrderSorting = () => {
                 formData.append('is_train', checkboxValues.is_train.toString());
                 formData.append('is_meal', checkboxValues.is_meal.toString());
                 formData.append('is_frro', checkboxValues.is_frro.toString());
-                // console.log('Request Body:', formData.toString());
+                console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are you Sure You Want To Update This Form',
+                    text: 'Are You Sure You Want To Edit This Spoc',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -421,7 +425,7 @@ const OrderSorting = () => {
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
-                console.log(formData.toString());
+               
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/editSpoc`, {
                         method: 'POST',
@@ -442,9 +446,8 @@ const OrderSorting = () => {
                         navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        setModal1(false);
-                        window.location.reload();
-                        navigate('/Admin/Spoc', { state: { message2 } });
+                    alert(message2);    
+                    // navigate('/Admin/Spoc', { state: { message2 } });
                     }
                 }
             }
@@ -944,8 +947,8 @@ const OrderSorting = () => {
                                                     <input
                                                         id="horizontalemail"
                                                         type="date"
-                                                        // value={inputValues.birth_date}
-                                                        // onChange={(e) => handleInputChange('birth_date', e.target.value)}
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                         className="form-input"
                                                     />
                                                 </div>
