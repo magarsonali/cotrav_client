@@ -98,10 +98,10 @@ const Hotel = () => {
     const [fadeOut, setFadeOut] = useState(false);
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const admin_id = localStorage.getItem("admin_id");
-    const [modal1, setModal1] = useState(false);
+    
     const [error, setError] = useState<string>('');
 
-    
+    const [modal1, setModal1] = useState(false);
 
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
@@ -1315,7 +1315,7 @@ const Hotel = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Download Report</div>
+                                            <div className="text-lg font-bold">Download Report</div>
                                             <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
