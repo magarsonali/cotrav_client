@@ -11,21 +11,29 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
-interface PaasengerDetails{
-    user_email: string;
+interface PackageData{
+    total: string;
+    taxivaxi_charge: string;
+    taxivaxi_tax_charge: string;
+    sub_total: string;
+    voucher: string ;
+    invoice_status_str:string;
+    user_email:string;
 }
+
 const ActiveUnassignedFlightDetail = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    const [Data , setData] = useState<PaasengerDetails[]>([]);
+    const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes');
 
     useEffect(() => {
         const fetchData = async () => {
             try {
                 if(access_token){
-                // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                 const booking_id = rowData.id;
                 //console.log(booking_id);
                 const formData = new URLSearchParams();
@@ -56,8 +64,8 @@ const ActiveUnassignedFlightDetail = () => {
                 // } else {
                 //     console.error('Error: Response data is not an array');
                 // }
-            }
-         } catch (error) {
+            } 
+        }catch (error) {
                 console.error('Error fetching data:', error);
             }
         };

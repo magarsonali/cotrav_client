@@ -1072,7 +1072,7 @@ const ActiveUnassignFlightDetail = () => {
                 </div>
             </div>
            )}
-           {rowData.status== 'Invoice Created' &&(
+           {Data.invoice_status_str== 'Cleared for Billing' &&(
                <div className="panel">
                <div className="flex flex-wrap justify-center ">
                    {Data && (

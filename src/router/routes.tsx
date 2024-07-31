@@ -135,10 +135,10 @@ const Spoc_PaidTrain = lazy(() => import('../pages/Spoc/TrainBooking/PaidTrainDe
 const AddTrainBooking = lazy(()=>import('../pages/Spoc/TrainBooking/AddTrainBooking'));
 
 const Spoc_Flight = lazy(() => import('../pages/Spoc/FlightBooking/Flight'));
-const Spoc_AssignedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ActiveAssignedFlightDetails'));
+// const Spoc_AssignedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ActiveAssignedFlightDetails'));
 const Spoc_FlightDetail = lazy(() => import('../pages/Spoc/FlightBooking/FlightDetail'));
-const Spoc_ArchivedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ArchivedFlightDetails'));
-const Spoc_CancelFlight = lazy(() => import('../pages/Spoc/FlightBooking/CancelFlightDeatils'));
+// const Spoc_ArchivedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ArchivedFlightDetails'));
+// const Spoc_CancelFlight = lazy(() => import('../pages/Spoc/FlightBooking/CancelFlightDeatils'));
 const Spoc_adminApproverFlight = lazy(() => import('../pages/Spoc/FlightBooking/PendingAdminFlightDetails'));
 const Spoc_FlightInvoiceDetail = lazy(() => import('../pages/Spoc/FlightBooking/FlightInvoiceDetail'));
 const Spoc_UndercorrelationFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnderCorreationFlightDetails'));
@@ -201,8 +201,8 @@ const Approver1_PaidTrain = lazy(() => import('../pages/Approver1/TrainBooking/P
 const Approver1_Flight = lazy(() => import('../pages/Approver1/FlightBooking/Flight'));
 const Approver1_AssignedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ActiveAssignedFlightDetails'));
 const Approver1_FlightDetail = lazy(() => import('../pages/Approver1/FlightBooking/FlightDetail'));
-const Approver1_ArchivedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ArchivedFlightDetails'));
-const Approver1_CancelFlight = lazy(() => import('../pages/Approver1/FlightBooking/CancelFlightDetails'));
+// const Approver1_ArchivedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ArchivedFlightDetails'));
+// const Approver1_CancelFlight = lazy(() => import('../pages/Approver1/FlightBooking/CancelFlightDetails'));
 const Approver1_adminApproverFlight = lazy(() => import('../pages/Approver1/FlightBooking/AdminApprovedFlightDetails'));
 const Approver1_FlightInvoiceDetail = lazy(() => import('../pages/Approver1/FlightBooking/FlightInvoiceDetail'));
 const Approver1_UndercorrelationFlight = lazy(() => import('../pages/Approver1/FlightBooking/UndercorreationFlightDetails'));
@@ -302,7 +302,7 @@ const Approver2_Flight = lazy(() => import('../pages/Approver2/FlightBooking/Fli
 const Approver2_AssignedFlight = lazy(() => import('../pages/Approver2/FlightBooking/ActiveAssignedFlightDetail'));
 const Approver2_FlightDetail = lazy(() => import('../pages/Approver2/FlightBooking/FlightDetail'));
 const Approver2_ArchivedFlight = lazy(() => import('../pages/Approver2/FlightBooking/ArchivedFlightDetail'));
-const Approver2_CancelFlight = lazy(() => import('../pages/Approver2/FlightBooking/CancelledFlightDetail'));
+// const Approver2_CancelFlight = lazy(() => import('../pages/Approver2/FlightBooking/CancelledFlightDetail'));
 const Approver2_adminApproverFlight = lazy(() => import('../pages/Approver2/FlightBooking/PendingAdminApprovalFlightDetail'));
 const Approver2_FlightInvoiceDetail = lazy(() => import('../pages/Approver2/FlightBooking/FlightInvoiceDetail'));
 const Approver2_UndercorrelationFlight = lazy(() => import('../pages/Approver2/FlightBooking/UnderCorreactionFlightDetail'));
@@ -408,7 +408,7 @@ const FileUploadPreview = lazy(() => import('../pages/Forms/FileUploadPreview'))
 const QuillEditor = lazy(() => import('../pages/Forms/QuillEditor'));
 const MarkDownEditor = lazy(() => import('../pages/Forms/MarkDownEditor'));
 const DateRangePicker = lazy(() => import('../pages/Forms/DateRangePicker'));
-const Clipboard = lazy(() => import('../pages/Forms/Clipboard'));
+// const Clipboard = lazy(() => import('../pages/Forms/Clipboard'));
 
 const routes = [
     // dashboard
@@ -627,22 +627,22 @@ const routes = [
         path: '/Spoc/Flight',
         element: <Spoc_Flight />,
     },
-    {
-        path: '/Spoc/Flight/ActiveAssigned/view/:id',
-        element: <Spoc_AssignedFlight />,
-    },
+    // {
+    //     path: '/Spoc/Flight/ActiveAssigned/view/:id',
+    //     element: <Spoc_AssignedFlight />,
+    // },
     {
         path: '/Spoc/Flight/view/:id',
         element: <Spoc_FlightDetail />,
     },
-    {
-        path: '/Spoc/Flight/Archived/view/:id',
-        element: <Spoc_ArchivedFlight />,
-    },
-    {
-        path: '/Spoc/Flight/Cancelled/view/:id',
-        element: <Spoc_CancelFlight />,
-    },
+    // {
+    //     path: '/Spoc/Flight/Archived/view/:id',
+    //     element: <Spoc_ArchivedFlight />,
+    // },
+    // {
+    //     path: '/Spoc/Flight/Cancelled/view/:id',
+    //     element: <Spoc_CancelFlight />,
+    // },
     {
         path: '/Spoc/Flight/Pending_Admin/view/:id',
         element: <Spoc_adminApproverFlight />,
@@ -1187,14 +1187,14 @@ const routes = [
         path: '/Approver_1/Flight/view/:id',
         element: <Approver1_FlightDetail />,
     },
-    {
-        path: '/Approver_1/Flight/Archived/view/:id',
-        element: <Approver1_ArchivedFlight />,
-    },
-    {
-        path: '/Approver_1/Flight/Cancelled/view/:id',
-        element: <Approver1_CancelFlight />,
-    },
+    // {
+    //     path: '/Approver_1/Flight/Archived/view/:id',
+    //     element: <Approver1_ArchivedFlight />,
+    // },
+    // {
+    //     path: '/Approver_1/Flight/Cancelled/view/:id',
+    //     element: <Approver1_CancelFlight />,
+    // },
     {
         path: '/Approver_1/Flight/Pending_Admin/view/:id',
         element: <Approver1_adminApproverFlight />,
@@ -1426,10 +1426,10 @@ const routes = [
     path: '/Approver_2/Flight/Archived/view/:id',
     element: <Approver2_ArchivedFlight />,
 },
-{
-    path: '/Approver_2/Flight/Cancel/view/:id',
-    element: <Approver2_CancelFlight />,
-},
+// {
+//     path: '/Approver_2/Flight/Cancel/view/:id',
+//     element: <Approver2_CancelFlight />,
+// },
 {
     path: '/Approver_2/Flight/Pending_Admin/view/:id',
     element: <Approver2_adminApproverFlight />,
@@ -2000,10 +2000,10 @@ const routes = [
         path: '/forms/date-picker',
         element: <DateRangePicker />,
     },
-    {
-        path: '/forms/clipboard',
-        element: <Clipboard />,
-    },
+    // {
+    //     path: '/forms/clipboard',
+    //     element: <Clipboard />,
+    // },
     {
         path: '/about',
         element: <About />,

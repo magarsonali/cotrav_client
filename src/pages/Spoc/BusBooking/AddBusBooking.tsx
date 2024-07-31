@@ -704,20 +704,20 @@ const OnSubmit =  async () => {
                                         language="en"
                                         className="form-input"
                                         id="pickupLocation"
-                                        value={inputValues.pickupLocation}
+                                        // value={inputValues.pickupLocation}
                                         // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
                                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                             handleInputChange('pickupLocation', e.target.value);
                                             clearErrors('pickupLocation');
                                             clearErrors('pickupLocation');
                                         }}
-                                        country="country:in|country:ca" // Limit to India and Canada (optional)
+                                        // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
                                             field.onChange(place);
                                             createHandleSelect('pickupLocation', place);
                                         }}
                                         // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
-                                        isSearchable={true}
+                                        // isSearchable={true}
                                         // onChange={()=>{ clearErrors('pickupLocation');}}
                                     />
                                 )}
@@ -767,13 +767,13 @@ const OnSubmit =  async () => {
                                         language="en"
                                         className="form-input"
                                         id="dropLocation"
-                                        value={inputValues.dropLocation}
+                                        // value={inputValues.dropLocation}
                                         // {...register('dropLocation', { required: 'Enter the Drop Location' })}
                                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                             handleInputChange('dropLocation', e.target.value);
                                             clearErrors('dropLocation');
                                         }}
-                                        country="country:in|country:ca" // Limit to India and Canada (optional)
+                                        // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
                                             field.onChange(place);
                                             createHandleSelect('dropLocation', place);
@@ -1057,20 +1057,20 @@ const OnSubmit =  async () => {
                                         language="en"
                                         className="form-input"
                                         id="boarding"
-                                        value={inputValues.boarding}
+                                        // value={inputValues.boarding}
                                         // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
                                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                             handleInputChange('boarding', e.target.value);
                                             clearErrors('boarding');
                                             clearErrors('boarding');
                                         }}
-                                        country="country:in|country:ca" // Limit to India and Canada (optional)
+                                        // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
-                                            field.onChange(place);
+                                          field.onChange(place);
                                             createHandleSelect('boarding', place);
                                         }}
                                         // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
-                                        isSearchable={true}
+                                        // isSearchable={true}
                                         // onChange={()=>{ clearErrors('pickupLocation');}}
                                     />
                                 )}
