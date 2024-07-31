@@ -216,73 +216,73 @@ const AddBusBookings: React.FC = () => {
     };
 
     //validationfor employee details
-    const validateForm = (Details: any) => {
-        let valid = true;
-        const newErrors: Partial<InputState> = {};
+    // const validateForm = (Details: any) => {
+    //     let valid = true;
+    //     const newErrors: Partial<InputState> = {};
 
-        // Dynamic employee validation
-        if (hasSingleEmployee === 0) {
-            for (let i = 0; i < numberOfEmployees; i++) {
-                const employee = employeeDetails[i] as Employee;
-                const employeeKey = `employee${i + 1}` as keyof InputState;
-                const contactKey = `contact_number${i + 1}` as keyof InputState;
-                const ageKey = `age${i + 1}` as keyof InputState;
-                const genderKey = `gender${i + 1}` as keyof InputState;
+    //     // Dynamic employee validation
+    //     if (hasSingleEmployee === 0) {
+    //         for (let i = 0; i < numberOfEmployees; i++) {
+    //             const employee = employeeDetails[i] as Employee;
+    //             const employeeKey = `employee${i + 1}` as keyof InputState;
+    //             const contactKey = `contact_number${i + 1}` as keyof InputState;
+    //             const ageKey = `age${i + 1}` as keyof InputState;
+    //             const genderKey = `gender${i + 1}` as keyof InputState;
 
-                if (!employee || !employee.people_name) {
-                    newErrors[employeeKey] = `Select Employee`;
-                    valid = false;
-                }
-                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                    newErrors[contactKey] = `Enter Contact Number `;
-                    valid = false;
-                }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                    newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
-                    valid = false;
-                }
-                if (employee && (!employee.age || employee.age.trim() === '')) {
-                    newErrors[ageKey] = `Enter Age for Employee`;
-                    valid = false;
-                } else if (employee && employee.age && (!/^\d+$/.test(employee.age.trim()) || parseInt(employee.age.trim()) < 1 || parseInt(employee.age.trim()) > 99)) {
-                    newErrors[ageKey] = `Age  must be a number between 1 and 99`;
-                    valid = false;
-                }
-                if (employee && (!employee.gender || employee.gender.trim() === '')) {
-                    newErrors[genderKey] = `Select Gender for Employee `;
-                    valid = false;
-                }
+    //             if (!employee || !employee.people_name) {
+    //                 newErrors[employeeKey] = `Select Employee`;
+    //                 valid = false;
+    //             }
+    //             if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+    //                 newErrors[contactKey] = `Enter Contact Number `;
+    //                 valid = false;
+    //             }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+    //                 newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
+    //                 valid = false;
+    //             }
+    //             if (employee && (!employee.age || employee.age.trim() === '')) {
+    //                 newErrors[ageKey] = `Enter Age for Employee`;
+    //                 valid = false;
+    //             } else if (employee && employee.age && (!/^\d+$/.test(employee.age.trim()) || parseInt(employee.age.trim()) < 1 || parseInt(employee.age.trim()) > 99)) {
+    //                 newErrors[ageKey] = `Age  must be a number between 1 and 99`;
+    //                 valid = false;
+    //             }
+    //             if (employee && (!employee.gender || employee.gender.trim() === '')) {
+    //                 newErrors[genderKey] = `Select Gender for Employee `;
+    //                 valid = false;
+    //             }
                 
-            }
-        }
+    //         }
+    //     }
 
-        setReqErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-    const clearempErrors = (key: keyof InputState) => {
-        setReqErrors(prevErrors => {
-            const newErrors = { ...prevErrors };
-            delete newErrors[key];
-            return newErrors;
-        });
+    //     setReqErrors(newErrors);
+    //     return Object.keys(newErrors).length === 0;
+    // };
+    // const clearempErrors = (key: keyof InputState) => {
+    //     setReqErrors(prevErrors => {
+    //         const newErrors = { ...prevErrors };
+    //         delete newErrors[key];
+    //         return newErrors;
+    //     });
         
-    };
+    // };
     
-    const clearAllErrors = (index: number) => {
-         setReqErrors(prevErrors => {
-            const newErrors = { ...prevErrors };
-            const employeeKey = `employee${index + 1}` as keyof InputState;
-            const contactKey = `contact_number${index + 1}` as keyof InputState;
-            const ageKey = `age${index + 1}` as keyof InputState;
-            const genderKey = `gender${index + 1}` as keyof InputState;
+    // const clearAllErrors = (index: number) => {
+    //      setReqErrors(prevErrors => {
+    //         const newErrors = { ...prevErrors };
+    //         const employeeKey = `employee${index + 1}` as keyof InputState;
+    //         const contactKey = `contact_number${index + 1}` as keyof InputState;
+    //         const ageKey = `age${index + 1}` as keyof InputState;
+    //         const genderKey = `gender${index + 1}` as keyof InputState;
     
-            delete newErrors[employeeKey];
-            delete newErrors[contactKey];
-            delete newErrors[ageKey];
-            delete newErrors[genderKey];
+    //         delete newErrors[employeeKey];
+    //         delete newErrors[contactKey];
+    //         delete newErrors[ageKey];
+    //         delete newErrors[genderKey];
     
-            return newErrors;
-        });
-    };
+    //         return newErrors;
+    //     });
+    // };
     
    
     const minDateTo = inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : new Date();
@@ -582,7 +582,73 @@ const OnSubmit =  async () => {
             console.error('Error adding booking:', error);
         }
     };
+    const validateForm = (Details: any) => {
+        let valid = true;
+        const newErrors: Partial<InputState> = {};
 
+        // Dynamic employee validation
+        if (hasSingleEmployee === 0) {
+            for (let i = 0; i < numberOfEmployees; i++) {
+                const employee = employeeDetails[i] as Employee;
+                const employeeKey = `employee${i + 1}` as keyof InputState;
+                const contactKey = `contact_number${i + 1}` as keyof InputState;
+                const ageKey = `age${i + 1}` as keyof InputState;
+                const genderKey = `gender${i + 1}` as keyof InputState;
+
+                if (!employee || !employee.people_name) {
+                    newErrors[employeeKey] = `Select Employee`;
+                    valid = false;
+                }
+                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+                    newErrors[contactKey] = `Enter Contact Number `;
+                    valid = false;
+                }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                    newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
+                    valid = false;
+                }
+                if (employee && (!employee.age || employee.age.trim() === '')) {
+                    newErrors[ageKey] = `Enter Age for Employee`;
+                    valid = false;
+                } else if (employee && employee.age && (!/^\d+$/.test(employee.age.trim()) || parseInt(employee.age.trim()) < 1 || parseInt(employee.age.trim()) > 99)) {
+                    newErrors[ageKey] = `Age  must be a number between 1 and 99`;
+                    valid = false;
+                }
+                if (employee && (!employee.gender || employee.gender.trim() === '')) {
+                    newErrors[genderKey] = `Select Gender for Employee `;
+                    valid = false;
+                }
+                
+            }
+        }
+
+        setReqErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+    const clearempErrors = (key: keyof InputState) => {
+        setReqErrors(prevErrors => {
+            const newErrors = { ...prevErrors };
+            delete newErrors[key];
+            return newErrors;
+        });
+        
+    };
+    
+    const clearAllErrors = (index: number) => {
+         setReqErrors(prevErrors => {
+            const newErrors = { ...prevErrors };
+            const employeeKey = `employee${index + 1}` as keyof InputState;
+            const contactKey = `contact_number${index + 1}` as keyof InputState;
+            const ageKey = `age${index + 1}` as keyof InputState;
+            const genderKey = `gender${index + 1}` as keyof InputState;
+    
+            delete newErrors[employeeKey];
+            delete newErrors[contactKey];
+            delete newErrors[ageKey];
+            delete newErrors[genderKey];
+    
+            return newErrors;
+        });
+    };
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
   const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
