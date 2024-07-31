@@ -1,229 +1,232 @@
 
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { API_BASE_URL } from '../../API';
-interface Passenger {
-    people_cid: string;
-    people_name: string;
-    people_email: string;
-    people_contact: string;
-    id_proof_type: string;
-    id_proof_no: string;
-    // Add other properties if needed
-}
-interface PassengerDetails {
-    user_email: string;
-}
+// import { useLocation } from 'react-router-dom';
+// import { API_BASE_URL } from '../../API';
+// interface Passenger {
+//     people_cid: string;
+//     people_name: string;
+//     people_email: string;
+//     people_contact: string;
+//     id_proof_type: string;
+//     id_proof_no: string;
+//     // Add other properties if needed
+// }
+// interface PassengerDetails {
+//     user_email: string;
+// }
 
 const ActveAssignFlightDetail = () => {
-    const location = useLocation();
-    const rowData = location.state?.rowData;
-    const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    const access_token = localStorage.getItem('access_token');
-    const [Data, setData] = useState<PassengerDetails[]>([]);
+//     const location = useLocation();
+//     const rowData = location.state?.rowData;
+//     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
+//     const access_token = localStorage.getItem('access_token');
+//     const [Data, setData] = useState<PassengerDetails[]>([]);
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                if(access_token){
-                // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
-                const booking_id = rowData.id;
-                //console.log(booking_id);
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('booking_id', booking_id);
+//     useEffect(() => {
+//         const fetchData = async () => {
+//             try {
+//                 if(access_token){
+//                 // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
+//                 const booking_id = rowData.id;
+//                 //console.log(booking_id);
+//                 const formData = new URLSearchParams();
+//                 formData.append('access_token', access_token);
+//                 formData.append('booking_id', booking_id);
 
-                const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+//                 const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
+//                     method: 'POST',
+//                     headers: {
+//                         'Content-Type': 'application/x-www-form-urlencoded',
+//                     },
+//                     body: formData.toString(),
+//                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+//                 if (!response.ok) {
+//                     throw new Error('Network response was not ok');
+//                 }
 
-                const responseData = await response.json();
-                const data = responseData.response.BookingDetail;
-                const bookings = responseData.response.BookingDetail.People;
-                // console.log('Passenger Data:', bookings); // Add this line to debug
-                setData(data);
-                setPassengerData(bookings);
+//                 const responseData = await response.json();
+//                 const data = responseData.response.BookingDetail;
+//                 const bookings = responseData.response.BookingDetail.People;
+//                 // console.log('Passenger Data:', bookings); // Add this line to debug
+//                 setData(data);
+//                 setPassengerData(bookings);
 
-                // if (Array.isArray(bookings)) {
-                //     setPassengerData(bookings[0]?.People || []);
-                // } else {
-                //     console.error('Error: Response data is not an array');
-                // }
-            }
-         } catch (error) {
-                console.error('Error fetching data:', error);
-            }
-        };
+//                 // if (Array.isArray(bookings)) {
+//                 //     setPassengerData(bookings[0]?.People || []);
+//                 // } else {
+//                 //     console.error('Error: Response data is not an array');
+//                 // }
+//             }
+//          } catch (error) {
+//                 console.error('Error fetching data:', error);
+//             }
+//         };
 
-        if (rowData) {
-            fetchData();
-        }
-    }, [rowData]);
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
-    };
-    // Render details using rowData...
+//         if (rowData) {
+//             fetchData();
+//         }
+//     }, [rowData]);
+//     const formatDate = (dateString: string) => {
+//         const date = new Date(dateString);
+//         const options: Intl.DateTimeFormatOptions = {
+//           day: '2-digit',
+//           month: 'short',
+//           year: 'numeric',
+//           hour: '2-digit',
+//           minute: '2-digit',
+//           hour12: true,
+//         };
+//         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+//         return formattedDate;
+//     };
+//     // Render details using rowData...
     return (
-
-        <div className="panel">
-        <div className="flex flex-wrap justify-center ">
-        <div className='grid lg:grid-cols-3'>
-        <div className="md:py-6 md:px-8  ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Booking ID:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Booking Date | Time	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Approval Date | Time	</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Usage Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">From</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">To</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Flight Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Trip Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Seat Type	</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Preferred Flight</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Departure Date</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Booking Status</td>
-                                        <td className="mb-5 mr-5">{rowData.status}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Booking Reason</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div>
-            <div className="md:py-6 md:px-8  ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Employee Id:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Name:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Contact Number:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Govt. ID Type | Number	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
-                                    </tr>
-                                    
-                                </tbody>
-                            </table>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            </div>
-            <div>
-            <div className="md:py-6 md:px-8  ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Spoc Name </td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Spoc Mobile Number:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                    </tr>
-                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                )}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-            </div>
+        <div>
+            
         </div>
-    </div>
+
+//         <div className="panel">
+//         <div className="flex flex-wrap justify-center ">
+//         <div className='grid lg:grid-cols-3'>
+//         <div className="md:py-6 md:px-8  ">
+//                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+//                         <div className="py-7 px-6 cards-top-border">
+//                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+//                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+//                                 <table className="w-full table-auto table-striped">
+//                                 <tbody>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Booking ID:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Booking Date | Time	:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Approval Date | Time	</td>
+//                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Usage Type</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">From</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">To</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Flight Type</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Trip Type</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Seat Type	</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Preferred Flight</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Departure Date</td>
+//                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Booking Status</td>
+//                                         <td className="mb-5 mr-5">{rowData.status}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Assessment Code:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Booking Reason</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+//                                     </tr>
+//                                 </tbody>
+//                             </table>
+//                         </div>
+//                     </div>
+//                 </div>
+//             </div>
+//             <div>
+//             <div className="md:py-6 md:px-8  ">
+//                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+//                         <div className="py-7 px-6 cards-top-border">
+//                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+//                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+//                                 <table className="w-full table-auto table-striped">
+//                                 <tbody>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Employee Id:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_cid}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Name:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_name}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Email:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_email}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Contact Number:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{passengerData[0]?.people_contact}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Govt. ID Type | Number	:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{passengerData[0]?.id_proof_type}|{passengerData[0]?.id_proof_no}</td>
+//                                     </tr>
+                                    
+//                                 </tbody>
+//                             </table>
+//                         </div>
+
+//                     </div>
+//                 </div>
+//             </div>
+//             </div>
+//             <div>
+//             <div className="md:py-6 md:px-8  ">
+//                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+//                         <div className="py-7 px-6 cards-top-border">
+//                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+//                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+//                                 <table className="w-full table-auto table-striped">
+//                                 <tbody>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Spoc Name </td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+//                                     </tr>
+//                                     <tr>
+//                                         <td className="mb-5 mr-5">Spoc Mobile Number:</td>
+//                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+//                                     </tr>
+//                                     {Data && (
+//                                                     <tr>
+//                                                         <td className="mb-5 mr-5">Spoc Email:</td>
+//                                                         <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+//                                                     </tr>
+//                                                 )}
+//                                 </tbody>
+//                             </table>
+//                         </div>
+//                     </div>
+//                 </div>
+//             </div>
+//             </div>
+//             </div>
+//         </div>
+//     </div>
     );
 };
 

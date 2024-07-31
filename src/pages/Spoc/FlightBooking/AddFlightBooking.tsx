@@ -14,6 +14,7 @@ import DateTimePicker from 'react-datetime-picker';
 // import { Form, Input, useFormState } from 'informed';
 
 interface InputState {
+    [key: string]: string | undefined;  
     spoc_comment: string;
     bookingReason: string;
     from_city: string;
@@ -33,7 +34,7 @@ interface InputState {
     gender:string;
     id_proof_type:string;
     id_proof_no:string;
-    employeeDetails: Employee[];
+    // employeeDetails: Employee[];
 }
 interface Assessment {
     id: number;
@@ -1027,6 +1028,13 @@ return (
                                             </option>
                                         ))}
                                     </select>
+                                    {/* {reqerrors[employeeKey] && (
+                                    <div className="error">
+                                        {Array.isArray(reqerrors[employeeKey])
+                                        ? reqerrors[employeeKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
+                                        : reqerrors[employeeKey]}
+                                    </div>
+                                    )} */}
                                     {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
@@ -1042,7 +1050,13 @@ return (
                                             onKeyPress={handleKeypress}
                                             
                                         />
-                                    
+                                    {/* {reqerrors[contactKey] && (
+                                    <div className="error">
+                                        {Array.isArray(reqerrors[contactKey])
+                                        ? reqerrors[contactKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
+                                        : reqerrors[contactKey]}
+                                    </div>
+                                    )} */}
                                       {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
@@ -1066,6 +1080,13 @@ return (
                                                 }
                                               }}
                                         />
+                                        {/* {reqerrors[ageKey] && (
+                                        <div className="error">
+                                            {Array.isArray(reqerrors[ageKey])
+                                            ? reqerrors[ageKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
+                                            : reqerrors[ageKey]}
+                                        </div>
+                                        )} */}
                                          {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
@@ -1082,6 +1103,13 @@ return (
                                             <option value="Female">Female</option>
                                             <option value="Other">Other</option>
                                         </select>
+                                        {/* {reqerrors[genderKey] && (
+                                        <div className="error">
+                                            {Array.isArray(reqerrors[genderKey])
+                                            ? reqerrors[genderKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
+                                            : reqerrors[genderKey]}
+                                        </div>
+                                        )} */}
                                         {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">

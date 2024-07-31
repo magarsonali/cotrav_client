@@ -252,7 +252,7 @@ const searchHotel = () => {
 
     const  handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/SearchBusDetails/View/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     return (

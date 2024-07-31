@@ -10,54 +10,61 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
-interface PaasengerDetails {
-    user_email: string;
+interface PackageData{
+    total: string;
+    taxivaxi_charge: string;
+    taxivaxi_tax_charge: string;
+    sub_total: string;
+    voucher: string ;
+    invoice_status_str:string;
+    user_email:string;
 }
+
 const ActiveUnassignedFlightDetail = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    const [Data, setData] = useState<PaasengerDetails[]>([]);
+    const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
-    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes');
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                if (access_token) {
-                    // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
-                    const booking_id = rowData.id;
-                    //console.log(booking_id);
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('booking_id', booking_id);
+                if(access_token){
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
+                const booking_id = rowData.id;
+                //console.log(booking_id);
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
 
-                    const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-
-                    const responseData = await response.json();
-                    const data = responseData.response.BookingDetail;
-                    const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
-                    setData(data);
-                    setPassengerData(bookings);
-
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
                 }
-            } catch (error) {
+
+                const responseData = await response.json();
+                const data = responseData.response.BookingDetail;
+                const bookings = responseData.response.BookingDetail.People;
+                // console.log('Passenger Data:', bookings); // Add this line to debug
+                setData(data);
+                setPassengerData(bookings);
+
+                // if (Array.isArray(bookings)) {
+                //     setPassengerData(bookings[0]?.People || []);
+                // } else {
+                //     console.error('Error: Response data is not an array');
+                // }
+            } 
+        }catch (error) {
                 console.error('Error fetching data:', error);
             }
         };
@@ -69,17 +76,17 @@ const ActiveUnassignedFlightDetail = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
+        // Render details using rowData...
     return (
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
@@ -216,12 +223,12 @@ const ActiveUnassignedFlightDetail = () => {
                                                         <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                     </tr>
-                                                    {Data && (
+                                                    
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                     </tr>
-                                                    )}
+                                                    
                                                 </tbody>
                                             )}
                                         </table>

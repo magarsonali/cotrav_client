@@ -1516,7 +1516,7 @@ const AddTaxiBookings = () => {
                                                     types: ['(cities)'],
                                                     componentRestrictions: { country: 'in' },
                                                 }}
-                                                isSearchable={true}
+                                                // isSearchable={true}
                                             />
                                             {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                         </div>
@@ -1945,7 +1945,7 @@ const AddTaxiBookings = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
-                                                isSearchable={true}
+                                                // isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                             />
                                             {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
