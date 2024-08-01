@@ -326,7 +326,8 @@ const serachFlight = () => {
                             { accessor: 'departure_date', title: 'Date Of Journey', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)  },
                             { accessor: 'user_name', title: 'SPOC Details', sortable: true },
                             { accessor: '()', title: 'Empolyee Details', sortable: true },
-                            { accessor: 'status', title: 'Cotrav Status', sortable: true,
+                            
+                            { accessor: 'status_taxivaxi', title: 'Cotrav Status', sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status === 'Approved') {
                                         return <span style={{ color: 'blue' }}>Approved</span>;

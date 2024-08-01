@@ -5,8 +5,10 @@ import ReactApexChart from 'react-apexcharts';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../API';
 import IconLoader from '../../components/Icon/IconLoader';
+import useAuth from '../UseAuth';
 
-const dashboard = () => {
+const dashboard : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import moment from 'moment';
+import useAuth from '../../UseAuth';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -18,7 +19,8 @@ interface PackageData {
     user_email: string;
 }
 
-const ActveUnassignBustDetail = () => {
+const ActveUnassignBustDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);

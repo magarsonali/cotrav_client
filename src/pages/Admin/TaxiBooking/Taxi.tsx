@@ -12,6 +12,7 @@ import { API_BASE_URL } from '../../API';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import * as XLSX from 'xlsx';
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -47,7 +48,8 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-const Taxi = () => {
+const Taxi : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

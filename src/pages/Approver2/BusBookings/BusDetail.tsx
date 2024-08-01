@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -35,7 +36,8 @@ interface Invoice{
     invoice_status_str: string;
   
   }
-const ActiveUnassignedBusDetail = () => {
+const ActiveUnassignedBusDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);

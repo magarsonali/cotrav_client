@@ -12,6 +12,7 @@ import { API_BASE_URL } from '../../API';
 import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -46,7 +47,8 @@ interface Employee {
     people_contact: string;
 }
 
-const Hotel = () => {
+const Hotel : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

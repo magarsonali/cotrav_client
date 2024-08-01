@@ -8,6 +8,7 @@ import IconBell from '../../../components/Icon/IconBell';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
 
 
 
@@ -39,7 +40,8 @@ interface InputState {
 }
 
 
-const searchHotel = () => {
+const searchHotel : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

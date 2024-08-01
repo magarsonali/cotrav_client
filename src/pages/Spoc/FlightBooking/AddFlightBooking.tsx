@@ -997,10 +997,10 @@ return (
                         <br />
                         <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                         {[...Array(numberOfEmployees)].map((_, index) => {
-                              const employeeKey = `employee${index + 1}` as keyof InputState;
-                              const contactKey = `contact_number${index + 1}` as keyof InputState;
-                              const ageKey = `age${index + 1}` as keyof InputState;
-                              const genderKey = `gender${index + 1}` as keyof InputState;
+                            //   const employeeKey = `employee${index + 1}` as keyof InputState;
+                            //   const contactKey = `contact_number${index + 1}` as keyof InputState;
+                            //   const ageKey = `age${index + 1}` as keyof InputState;
+                            //   const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
                                  <div key={index} className="flex sm:flex-row flex-col center">
                                 <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
@@ -1035,7 +1035,7 @@ return (
                                         : reqerrors[employeeKey]}
                                     </div>
                                     )} */}
-                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                    {/* {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         
@@ -1046,7 +1046,7 @@ return (
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                             // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);clearempErrors(contactKey)}}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value)}}
                                             onKeyPress={handleKeypress}
                                             
                                         />
@@ -1057,7 +1057,7 @@ return (
                                         : reqerrors[contactKey]}
                                     </div>
                                     )} */}
-                                      {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                      {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <input
@@ -1067,7 +1067,7 @@ return (
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
+                                            onChange={(e) => {handleChange(index, 'age', e.target.value)}}
                                             onKeyDown={(e) => {
                                                 const key = e.key;
                                                 const value = (e.target as HTMLInputElement).value;
@@ -1087,7 +1087,7 @@ return (
                                             : reqerrors[ageKey]}
                                         </div>
                                         )} */}
-                                         {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                         {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1095,7 +1095,7 @@ return (
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
                                             // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
+                                            onChange={(e) => {handleChange(index, 'gender', e.target.value)}}
                                         
                                         >
                                             <option value="">Gender</option>
@@ -1110,7 +1110,7 @@ return (
                                             : reqerrors[genderKey]}
                                         </div>
                                         )} */}
-                                        {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                        {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select

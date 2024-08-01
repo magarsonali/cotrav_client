@@ -19,6 +19,7 @@ import IconDownload from '../../components/Icon/IconDownload';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
+import useAuth from '../UseAuth';
 interface InputState {
     group_id: string;
     subgroup_id: string;
@@ -61,7 +62,8 @@ interface EmployeeId {
     user_cid: string;
     user_name: string;
 }
-const OrderSorting = () => {
+const OrderSorting : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

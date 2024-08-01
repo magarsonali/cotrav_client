@@ -11,6 +11,7 @@ import IconUser from '../../components/Icon/IconUser';
 import IconClock from '../../components/Icon/IconClock';
 import { API_BASE_URL } from '../API';
 import IconUsers from '../../components/Icon/IconUsers';
+import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -54,7 +55,8 @@ interface Spoc {
     user_name: string;
     subgroup_name: string;
 }
-const dashborad = () => {
+const dashborad  : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

@@ -8,6 +8,7 @@ import IconBell from '../../../components/Icon/IconBell';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -30,7 +31,8 @@ interface InputState {
     date2:string;
 }
 
-const SearchTrain = () => {
+const SearchTrain : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
+import useAuth from '../../UseAuth';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -33,7 +34,8 @@ interface PackageData {
     rate_name: string;
 }
 
-const Detail = () => {
+const Detail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);

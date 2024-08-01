@@ -19,6 +19,7 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUsersGroup from '../../components/Icon/IconUsersGroup';
 import IconUsers from '../../components/Icon/IconUsers';
+import useAuth from '../UseAuth';
 interface Booking {
     budget: string;
     group_id: string;
@@ -56,7 +57,8 @@ interface InputState {
     auth_name2: string;
     group_name2: string;
 }
-const Group = () => {
+const Group : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     // const navigate = useNavigate();
 

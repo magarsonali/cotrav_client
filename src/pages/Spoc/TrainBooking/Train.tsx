@@ -14,6 +14,7 @@ import { access } from 'fs';
 import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -54,7 +55,8 @@ interface Booking {
     // Add other properties as needed
 }
 
-const OrderSorting = () => {
+const OrderSorting : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

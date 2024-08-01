@@ -7,6 +7,7 @@ import { API_BASE_URL } from '../../API';
 import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
+import useAuth from '../../UseAuth';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -29,7 +30,8 @@ interface PackageData {
     room_type_2_name:string;
 }
 
-const ActiveUnassignedHotelDetail = () => {
+const ActiveUnassignedHotelDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);

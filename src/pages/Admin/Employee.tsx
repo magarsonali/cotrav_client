@@ -19,6 +19,7 @@ import { API_BASE_URL } from '../API';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
+import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -67,7 +68,8 @@ interface Spoc{
 
 }
 
-const Employee = () => {
+const Employee : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     // const navigate = useNavigate();
 

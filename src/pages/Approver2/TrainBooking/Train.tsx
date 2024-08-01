@@ -14,6 +14,7 @@ import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 
 import * as XLSX from 'xlsx';
+import useAuth from '../../UseAuth';
 
 interface Assessment_code {
     id: number;
@@ -44,7 +45,8 @@ interface RowData {
     taxivaxiStatus: string;
 }
 
-function Train() {
+const Train: React.FC = () => {
+    useAuth();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   useEffect(() => {

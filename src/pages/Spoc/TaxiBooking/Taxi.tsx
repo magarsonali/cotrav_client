@@ -15,6 +15,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import * as XLSX from 'xlsx';
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -57,7 +58,8 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-const OrderSorting = () => {
+const OrderSorting : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
