@@ -7,9 +7,11 @@ import Swal from 'sweetalert2';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler, Controller, FieldErrors } from 'react-hook-form';
 import Select, { ActionMeta, SingleValue } from 'react-select';
-import Datetime from 'react-datetime';
-import 'react-datetime/css/react-datetime.css';
+import Flatpickr from 'react-flatpickr';
+import 'flatpickr/dist/flatpickr.css';
 import moment from 'moment';
+import { useSelector } from 'react-redux';
+import { IRootState } from '../../../store';
 
 interface InputState {
     From_city: string;
@@ -89,6 +91,7 @@ const AddHotelBookings = () => {
     const has_assessment_codes = localStorage.getItem('has_assessment_city') == '1';
     const Hotel = localStorage.getItem('is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const {
         register,
@@ -210,59 +213,79 @@ const AddHotelBookings = () => {
     const defaultCheckOut = moment().add(1, 'hour');
 
     const Check_inTimeFrom = watch('check_in') || defaultCheckIn.format('YYYY-MM-DDTHH:mm');
+    const computedDefaultCheckOut = moment(Check_inTimeFrom).add(1, 'hour').format('YYYY-MM-DDTHH:mm');
     const validDate = (current: moment.Moment) => {
         // Disable dates before today
         return current.isSameOrAfter(moment(), 'day');
     };
-    const handleDateChange = (newDate:any) => {
-        if (!newDate) {
-            setInputValues((prevValues) => ({
-                ...prevValues,
-                check_out: '',
-            }));
-            clearErrors('check_out');
-            return;
-        }
+    // const handleDateChange = (newDate:any) => {
+    //     if (!newDate) {
+    //         setInputValues((prevValues) => ({
+    //             ...prevValues,
+    //             check_out: '',
+    //         }));
+    //         clearErrors('check_out');
+    //         return;
+    //     }
 
-        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-        const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
+    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+    //     const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
 
-        setInputValues((prevValues) => ({
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         check_out: roundedDate.format('YYYY-MM-DDTHH:mm'),
+    //     }));
+    //     setValue('check_out', roundedDate.format('YYYY-MM-DDTHH:mm'));
+    //     clearErrors('check_out');
+    // };
+    
+    // const handleDateChange2 = (newDate:any) => {
+    //     if (!newDate) {
+    //         setInputValues((prevValues) => ({
+    //             ...prevValues,
+    //             check_in: '',
+    //             check_out: '', // Also reset check_out
+    //         }));
+    //         clearErrors('check_in');
+    //         clearErrors('check_out');
+    //         return;
+    //     }
+
+    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+    //     const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
+
+    //     const newCheckOutDate = roundedDate.clone().add(1, 'hour');
+
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         check_in: roundedDate.format('YYYY-MM-DDTHH:mm'),
+    //         check_out: newCheckOutDate.format('YYYY-MM-DDTHH:mm'),
+    //     }));
+    //     setValue('check_in', roundedDate.format('YYYY-MM-DDTHH:mm'));
+    //     setValue('check_out', newCheckOutDate.format('YYYY-MM-DDTHH:mm'));
+    //     clearErrors('check_in');
+    //     clearErrors('check_out');
+    // };
+    const handleDateChange = (field: any) => (date: any) => {
+        const formattedDate = date[0] ? moment(date[0]).format('YYYY-MM-DDTHH:mm') : '';
+        
+        // Update check-in date
+        setInputValues(prevValues => ({
             ...prevValues,
-            check_out: roundedDate.format('YYYY-MM-DDTHH:mm'),
+            check_in: formattedDate,
+            // Set check-out to be 1 hour after check-in
+            check_out: moment(formattedDate).add(1, 'hour').format('YYYY-MM-DDTHH:mm'),
         }));
-        setValue('check_out', roundedDate.format('YYYY-MM-DDTHH:mm'));
-        clearErrors('check_out');
+        setValue('check_in', formattedDate);
+        clearErrors(field);
     };
     
-    const handleDateChange2 = (newDate:any) => {
-        if (!newDate) {
-            setInputValues((prevValues) => ({
-                ...prevValues,
-                check_in: '',
-                check_out: '', // Also reset check_out
-            }));
-            clearErrors('check_in');
-            clearErrors('check_out');
-            return;
-        }
-
-        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-        const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
-
-        const newCheckOutDate = roundedDate.clone().add(1, 'hour');
-
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            check_in: roundedDate.format('YYYY-MM-DDTHH:mm'),
-            check_out: newCheckOutDate.format('YYYY-MM-DDTHH:mm'),
-        }));
-        setValue('check_in', roundedDate.format('YYYY-MM-DDTHH:mm'));
-        setValue('check_out', newCheckOutDate.format('YYYY-MM-DDTHH:mm'));
-        clearErrors('check_in');
-        clearErrors('check_out');
+    const handleDateChange2 = (field:any) => (date:any) => {
+        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+        setInputValues({ ...inputValues, check_out: formattedDate });
+        setValue(field, formattedDate);
+        clearErrors(field);
     };
-
     const minDateTo = inputValues.check_in ? new Date(inputValues.check_in) : new Date();
     minDateTo.setDate(minDateTo.getDate() + 0);
 
@@ -957,19 +980,22 @@ const clearAllErrors = (index: number) => {
                                 defaultValue={defaultCheckIn.format('YYYY-MM-DDTHH:mm')}
                                 rules={{ required: 'Choose the Pickup Date' }}
                                 render={({ field }) => (
-                                    <Datetime
-                                        {...field}
-                                        value={field.value ? moment(field.value) : moment(defaultCheckIn)}
-                                        onChange={(newDate) => {
-                                            handleDateChange2(newDate);
-                                            field.onChange(newDate);
-                                        }}
-                                        dateFormat="YYYY-MM-DD"
-                                        timeFormat="HH:mm"
-                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
-                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
-                                        isValidDate={validDate} // Add the isValidDate prop
-                                    />
+                                    <Flatpickr
+                                    data-enable-time
+                                    options={{
+                                        enableTime: true,
+                                        dateFormat: 'Y-m-d H:i',
+                                        position: isRtl ? 'auto right' : 'auto left',
+                                        minDate: getCurrentDateTime(),
+                                    }}
+                                    placeholder='yyyy-mm-dd HH:mm'
+                                    value={inputValues.check_in || ''}
+                                    className="form-input"
+                                    onChange={(date) => {
+                                        handleDateChange('check_in')(date); // Update both check-in and check-out dates
+                                        field.onChange(date); // Ensure the controller also updates
+                                    }}
+                                />
                                 )}
                             />
                             {errors.check_in && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_in.message)}</p>}
@@ -1026,19 +1052,23 @@ const clearAllErrors = (index: number) => {
                                     },
                                 }}
                                 render={({ field }) => (
-                                    <Datetime
-                                        {...field}
-                                        value={field.value ? moment(field.value) : moment(defaultCheckOut)}
-                                        onChange={(newDate) => {
-                                            handleDateChange(newDate);
-                                            field.onChange(newDate);
-                                        }}
-                                        dateFormat="YYYY-MM-DD"
-                                        timeFormat="HH:mm"
-                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
-                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
-                                        isValidDate={(current) => current.isAfter(moment(minDateTo))} // Ensure the selected date is after minDateTo
-                                    />
+                                    <Flatpickr
+                                    data-enable-time
+                                    options={{
+                                        enableTime: true,
+                                        dateFormat: 'Y-m-d H:i',
+                                        position: isRtl ? 'auto right' : 'auto left',
+                                        // minDate:minDateTo,
+                                        minDate: inputValues.check_in || undefined,
+                                    }}
+                                    // placeholder='yyyy-mm-dd HH:mm'
+                                    value={inputValues.check_out || computedDefaultCheckOut}
+                                    className="form-input"
+                                    onChange={(date) => {
+                                        handleDateChange2('check_out')(date); // Update only check-out date
+                                        field.onChange(date); // Ensure the controller also updates
+                                    }}
+                                />
                                 )}
                             />
                             {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
@@ -1098,21 +1128,7 @@ const clearAllErrors = (index: number) => {
                                     )}
                                 />
                                 {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                                {/* <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                onChange={(e) => handleInputChange('assessment_city', e.target.value)}
-                                // onBlur={() => handleInputBlur('assessment_city')}
-                                required
-                            >
-                                <option value="">--Select--</option>
-                                {asseCity.length > 0 &&
-                                    asseCity.map((Assessment_city) => (
-                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                            {Assessment_city.name}
-                                        </option>
-                                    ))}
-                            </select> */}
+                                
                             </div>
                         </div>
                         <div className="flex sm:flex-row flex-col center">
@@ -1145,15 +1161,7 @@ const clearAllErrors = (index: number) => {
                                     )}
                                 />
                                 {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                                {/* <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleInputChange('assessment_code', e.target.value)} required>
-                                <option value="">--Select--</option>
-                                {code.length > 0 &&
-                                    code.map((Assessment) => (
-                                        <option key={Assessment.id} value={Assessment.assessment_code}>
-                                            {Assessment.assessment_code} {Assessment.code_desc}
-                                        </option>
-                                    ))}
-                            </select> */}
+                                
                             </div>
                         </div>
                     </div>

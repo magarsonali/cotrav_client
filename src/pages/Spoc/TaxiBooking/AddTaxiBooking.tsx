@@ -11,9 +11,11 @@ import { useNavigate } from 'react-router-dom';
 import { useForm, SubmitHandler, Controller } from 'react-hook-form';
 import { SingleValue } from 'react-select';
 import Select from 'react-select';
-import Datetime from 'react-datetime';
-import 'react-datetime/css/react-datetime.css';
+import Flatpickr from 'react-flatpickr';
+import 'flatpickr/dist/flatpickr.css';
 import moment from 'moment';
+import { useSelector } from 'react-redux';
+import { IRootState } from '../../../store';
 interface InputState {
     [key: string]: any;
     pickupLocation: string;
@@ -114,7 +116,8 @@ const AddTaxiBookings = () => {
     const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     // const has_single_employee = localStorage.getItem('has_single_employee') == '0';
-    const { register,formState: { errors },control,clearErrors } = useForm();
+    const { register,setValue,formState: { errors },control,clearErrors } = useForm();
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -278,71 +281,99 @@ const AddTaxiBookings = () => {
             });
         }
     };
-    const handleDateChange = (newDate: moment.Moment | string | undefined) => {
-        if (!newDate) {
-            // Handle the case where newDate is undefined or null
-            setInputValues((prevValues) => ({
-                ...prevValues,
-                pickupDateTime: '', // Default value if needed
+    const getCurrentDateTime = () => new Date();
+
+    const handleDateChange = (field:any) => (date:any) => {
+        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+        setInputValues({ ...inputValues, pickupDateTime: formattedDate });
+        setValue(field, formattedDate);
+        // clearErrors(field);
+        if (date) {
+            clearErrors(field);
+            setReqErrors(prevErrors => ({
+                ...prevErrors,
+                [field]: ''
             }));
-            clearErrors('pickupDateTime');
-            return;
         }
-
-        // Convert to moment object if newDate is a string
-        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-
-        // Round the date to the nearest 5 minutes
-        const roundedDate = date
-            .clone()
-            .minute(Math.round(date.minute() / 5) * 5)
-            .second(0);
-
-        // Update state with the rounded date in ISO 8601 format
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            pickupDateTime: roundedDate.format('YYYY-MM-DDTHH:mm'),
-        }));
-
-        setReqErrors({
-            ...reqerrors,
-            pickupDateTime : '',
-        });
-
     };
-    const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
-        if (!newDate) {
-            // Handle the case where newDate is undefined or null
-            setInputValues((prevValues) => ({
-                ...prevValues,
-                pickupDateTime2: '', // Default value if needed
+    const handleDateChange2 = (field:any) => (date:any) => {
+        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+        setInputValues({ ...inputValues, pickupDateTime2: formattedDate });
+        setValue(field, formattedDate);
+        // clearErrors(field);
+        if (date) {
+            clearErrors(field);
+            setReqErrors(prevErrors => ({
+                ...prevErrors,
+                [field]: ''
             }));
-            clearErrors('pickupDateTime2');
-            return;
         }
+    };
+    // const handleDateChange = (newDate: moment.Moment | string | undefined) => {
+    //     if (!newDate) {
+    //         // Handle the case where newDate is undefined or null
+    //         setInputValues((prevValues) => ({
+    //             ...prevValues,
+    //             pickupDateTime: '', // Default value if needed
+    //         }));
+    //         clearErrors('pickupDateTime');
+    //         return;
+    //     }
 
-        // Convert to moment object if newDate is a string
-        const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+    //     // Convert to moment object if newDate is a string
+    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
 
-        // Round the date to the nearest 5 minutes
-        const roundedDate = date
-            .clone()
-            .minute(Math.round(date.minute() / 5) * 5)
-            .second(0);
+    //     // Round the date to the nearest 5 minutes
+    //     const roundedDate = date
+    //         .clone()
+    //         .minute(Math.round(date.minute() / 5) * 5)
+    //         .second(0);
 
-        // Update state with the rounded date in ISO 8601 format
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            pickupDateTime2: roundedDate.format('YYYY-MM-DDTHH:mm'),
-        }));
+    //     // Update state with the rounded date in ISO 8601 format
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         pickupDateTime: roundedDate.format('YYYY-MM-DDTHH:mm'),
+    //     }));
+
+    //     setReqErrors({
+    //         ...reqerrors,
+    //         pickupDateTime : '',
+    //     });
+
+    // };
+    // const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
+    //     if (!newDate) {
+    //         // Handle the case where newDate is undefined or null
+    //         setInputValues((prevValues) => ({
+    //             ...prevValues,
+    //             pickupDateTime2: '', // Default value if needed
+    //         }));
+    //         clearErrors('pickupDateTime2');
+    //         return;
+    //     }
+
+    //     // Convert to moment object if newDate is a string
+    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
+
+    //     // Round the date to the nearest 5 minutes
+    //     const roundedDate = date
+    //         .clone()
+    //         .minute(Math.round(date.minute() / 5) * 5)
+    //         .second(0);
+
+    //     // Update state with the rounded date in ISO 8601 format
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         pickupDateTime2: roundedDate.format('YYYY-MM-DDTHH:mm'),
+    //     }));
        
-        setReqErrors({
-            ...reqerrors,
-            pickupDateTime2: '',
-        });
+    //     setReqErrors({
+    //         ...reqerrors,
+    //         pickupDateTime2: '',
+    //     });
 
-        // clearErrors('pickupDateTime2');
-    };
+    //     // clearErrors('pickupDateTime2');
+    // };
     const validDate = (current: moment.Moment) => {
         // Disable dates before today
         return current.isSameOrAfter(moment(), 'day');
@@ -1381,11 +1412,11 @@ const AddTaxiBookings = () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day}T${hours}:${minutes}`;
     };
-    const getCurrentDateTime = () => {
-        const date = new Date();
-        return formatDate(date);
-    };
-    const currentDateTime = getCurrentDateTime();
+    // const getCurrentDateTime = () => {
+    //     const date = new Date();
+    //     return formatDate(date);
+    // };
+    // const currentDateTime = getCurrentDateTime();
     //ContactValidation
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const charCode = e.charCode;
@@ -1462,7 +1493,7 @@ const AddTaxiBookings = () => {
                                         <Controller
                                             name="pickupCity"
                                             control={control}
-                                            rules={{ required: 'Enter the Assessment Code' }}
+                                            // rules={{ required: 'Enter the Assessment Code' }}
                                             render={({ field }) => (
                                         <Select
                                             id="pickupCity"
@@ -1545,27 +1576,29 @@ const AddTaxiBookings = () => {
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                         <Controller
-                                name="pickupDateTime"
-                                control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Datetime
-                                        {...field}
-                                        value={field.value ? moment(field.value) : undefined}
-                                        onChange={(newDate) => {
-                                            handleDateChange(newDate);
-                                            field.onChange(newDate); // Ensure react-hook-form is updated
-                                        }}
-                                        dateFormat="YYYY-MM-DD"
-                                        timeFormat="HH:mm"
-                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
-                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
-                                        isValidDate={validDate} // Add the isValidDate prop
+                                        name="pickupDateTime"
+                                        control={control}
+                                        // defaultValue="" // Default value should be an empty string if the field is required
+                                        rules={{ required: 'Choose the Pickup Date' }}
+                                        render={({ field }) => (
+                                            <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'Y-m-d H:i',
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                            }}
+                                            placeholder='yyyy-mm-dd HH:mm'
+                                            value={inputValues.pickupDateTime }
+                                            className="form-input"
+                                            onChange= {handleDateChange('pickupDateTime')}
+                                            
+                                        />
+                                        )}
                                     />
-                                )}
-                            />
-                                            {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
+                                    {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
+                                            {/* {errors.pickupDateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupDateTime)}</p>} */}
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
                                         </div>
                                     </div>
@@ -1916,19 +1949,34 @@ const AddTaxiBookings = () => {
                                 defaultValue="" // Default value should be an empty string if the field is required
                                 rules={{ required: 'Choose the Pickup Date' }}
                                 render={({ field }) => (
-                                    <Datetime
-                                        {...field}
-                                        value={field.value ? moment(field.value) : undefined}
-                                        onChange={(newDate) => {
-                                            handleDateChange2(newDate);
-                                            field.onChange(newDate); // Ensure react-hook-form is updated
-                                        }}
-                                        dateFormat="YYYY-MM-DD"
-                                        timeFormat="HH:mm"
-                                        timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
-                                        inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
-                                        isValidDate={validDate} // Add the isValidDate prop
-                                    />
+                                    <Flatpickr
+                                    data-enable-time
+                                    options={{
+                                        enableTime: true,
+                                        dateFormat: 'Y-m-d H:i',
+                                        position: isRtl ? 'auto right' : 'auto left',
+                                        // minDate:minDateTo,
+                                        minDate: getCurrentDateTime(),
+                                    }}
+                                    placeholder='yyyy-mm-dd HH:mm'
+                                    value={inputValues.pickupDateTime2 || ''}
+                                    className="form-input"
+                                    onChange= {handleDateChange2('pickupDateTime2')}
+                                    
+                                />
+                                    // <Datetime
+                                    //     {...field}
+                                    //     value={field.value ? moment(field.value) : undefined}
+                                    //     onChange={(newDate) => {
+                                    //         handleDateChange2(newDate);
+                                    //         field.onChange(newDate); // Ensure react-hook-form is updated
+                                    //     }}
+                                    //     dateFormat="YYYY-MM-DD"
+                                    //     timeFormat="HH:mm"
+                                    //     timeConstraints={{ minutes: { min: 0, max: 59, step: 5 } }}
+                                    //     inputProps={{ className: 'form-input', placeholder: 'yyyy-mm-dd HH:mm' }}
+                                    //     isValidDate={validDate} // Add the isValidDate prop
+                                    // />
                                 )}
                             />
                                             {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
