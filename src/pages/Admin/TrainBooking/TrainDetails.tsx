@@ -378,73 +378,86 @@ const ActiveUnassignTrainDetail = () => {
             </div>
             )}
             {Data.booking_status== 'Assigned' &&(
-        <div className='grid  lg:grid-cols-3'>
-           <div className=" md:py-6 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
+        <div className="grid  lg:grid-cols-3">
+        <div>
+    <div className="md:py-6 md:px-8  ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
+                            <tbody>
+                                <tr>
+                                    <td className="mb-5 mr-5">Booking ID</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Booking Date | Time</td>
+                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Approval Date | Time</td>
+                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Coach Priority Requested</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Pickup City</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Drop City</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Preferred Boarding Point</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Preferred Trains</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Pickup Date | Time</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.date_of_journey}</td>
+                                </tr>
+
+                                <tr>
+                                    <td className="mb-5 mr-5">Booking Status</td>
+                                    <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
+                                </tr>
+                                {has_assessmebt_codes &&(
+                                        <tr>
+                                            <td className="mb-5 mr-5">Assessment Code</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                        </tr>
+                                        )}
+                                <tr>
+                                    <td className="mb-5 mr-5">Reason for Booking</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div className="md:py-2 md:px-8 ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
                                 <tbody>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking ID:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                        <td className="mb-5 mr-5">Company Comment</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Date | Time	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Approval Date | Time	</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
-                                    </tr>
-                                    <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                        </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Coach Priority Requested	</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}</td>
-                                    </tr>
-                                    
-                                    <tr>
-                                        <td className="mb-5 mr-5">Pickup Location</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Drop Location</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Preferred Trains</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
-                                    </tr>
-                                    {Data && (
-                                    <tr>
-                                            <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">
-                                            {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.requested_from_time)}
-                                            </td>
-                                        </tr>
-                                         )}
-                                    <tr>
-                                       
-                                        <td className="mb-5 mr-5">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                    </tr>
-                                    {has_assessmebt_codes&& (
-                                    <tr>
-                                        <td className="mb-5 mr-5">Assessment Code:</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                    </tr>
-                                    )}
-                                    <tr>
-                                        <td className="mb-5 mr-5">Reason For Booking</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -452,59 +465,111 @@ const ActiveUnassignTrainDetail = () => {
                     </div>
                 </div>
             </div>
-            <div>
-             <div className="md:py-6 md:px-8  ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED COACH DETAILS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                        <tbody>
+        </div>
+        <div className=" grid-rows-3">
+        <div className="md:py-6 md:px-8  ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
+                                <tbody>
+                                {companyData.map((Company, index) => (
+                                        <React.Fragment key={index}>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(Company.created)}</td>
+                                    </tr>
+                                    
                                             <tr>
-                                                <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                                <td className="mb-5 mr-5">Ticket Price</td>
+                                                <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Coach Type</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                                <td className="mb-5 mr-5">Payment Gateway Charge</td>
+                                                <td className="mb-5 mr-5 table-cell">{Company.surcharge}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Train Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                                <td className="mb-5 mr-5">Management Fee</td>
+                                                <td className="mb-5 mr-5 table-cell">{Company.taxivaxi_charge}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Train Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                                <td className="mb-5 mr-5">GST</td>
+                                                <td className="mb-5 mr-5 table-cell">{Company.taxivaxi_tax_charge}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Quota Used</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                                <td className="mb-5 mr-5">Sub Total</td>
+                                                <td className="mb-5 mr-5 table-cell">{Company.sub_total}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">PRN Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                <td className="mb-5 mr-5">Ticket</td>
+                                                <td className="mb-5 mr-5">  <a href={Company.ticket} target="_blank" style={{ color: 'blue' }}>Click To Open</a></td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Boarding Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Boarding Date Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                                        
+                                    <tr>
+                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                        <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
+                                    </tr>
+                                    </React.Fragment>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                    <div>
-            <div className=" md:py-6 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
+                </div>
+            </div>
+        <div className="md:py-2 md:px-8  ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Assign Date | Time</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Coach Type</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Train Name</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Train Number</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Quota Used</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">PRN Number</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Boarding Time</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Boarding Date Time </td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div className="md:py-2 md:px-8  ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
+                            
                                 <tbody>
                                     <tr>
                                         <td className="mb-5 mr-5">Spoc Name </td>
@@ -515,31 +580,33 @@ const ActiveUnassignTrainDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                     </tr>
                                     {Data && (
-                                        
-                                        <tr>
-                                            <td className="mb-5 mr-5">Spoc Email:</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                        )}
+                                
+                                <tr>
+                                    <td className="mb-5 mr-5">Spoc Email:</td>
+                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                </tr>
+                                )}
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
             </div>
-            </div>
-                    </div>
-            <div>
-            <div className=" md:py-6 md:px-8  ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
+           
+        </div>
+
+        <div className=" grid-rows-2">
+       
+            <div className="md:py-6 md:px-8  ">
+        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+            <div className="py-7 px-6 cards-top-border">
+                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                    <table className="w-full table-auto table-striped">
                                 <tbody>
                                     {passengerData.map((passenger, index) => (
                                         <React.Fragment key={index}>
-                                          <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                            <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
                                             <tr>
                                                 <td className="mb-5 mr-5">Employee Id</td>
                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -558,7 +625,9 @@ const ActiveUnassignTrainDetail = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Govt. ID Type | Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
+                                                <td className="mb-5 mr-5 table-cell">
+                                                    {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                </td>
                                             </tr>
                                         </React.Fragment>
                                     ))}
@@ -568,9 +637,9 @@ const ActiveUnassignTrainDetail = () => {
                     </div>
                 </div>
             </div>
-            </div>
-           
-            </div>
+         
+        </div>
+    </div>
             )}
             {Data.booking_status == 'Accepted By TaxiVaxi' && (
                 <div className='grid  lg:grid-cols-3'>

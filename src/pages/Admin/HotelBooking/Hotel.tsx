@@ -1345,7 +1345,7 @@ const Hotel = () => {
                                                                 {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
                                                                     <div key={index}>
                                                                         <p>{passenger.people_name}</p>
-                                                                        <p>{passenger.people_contact}</p>
+                                                                        <p>({passenger.people_contact})</p>
                                                                     </div>
                                                                 )) : null}
                                                             </div>

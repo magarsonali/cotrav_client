@@ -1085,27 +1085,27 @@ const Bus = () => {
    
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
 
@@ -1827,7 +1827,7 @@ const Bus = () => {
                                                     { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                     { accessor: 'drop_city', title: 'Drop Location', sortable: true },
                                                     { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                    { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
+                                                    { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi) },
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                     { accessor: 'comment_client', title: 'Admin Comment', sortable: true },

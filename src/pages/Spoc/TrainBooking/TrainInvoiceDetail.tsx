@@ -23,6 +23,7 @@ interface Company {
     // Add other properties if needed
 }
 interface PackageData {
+    booking_status:string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
@@ -153,11 +154,12 @@ const Detail = () => {
                                             <td className="mb-5 mr-5">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.time_range}</td>
                                         </tr>
-
+                                        {Data &&(
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.booking_status}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                         </tr>
+                                        )}
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>

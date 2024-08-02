@@ -12,6 +12,15 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData{
+    seat_type: string;
+    status: string;
+    flight_type: string;
+    trip_type: string;
+    preferred_flight:string;
+    reason_of_booking: string;
+    assessment_code:string;
+    usage_type: string;
+    departure_datetime: string;
     total: string;
     taxivaxi_charge: string;
     taxivaxi_tax_charge: string;
@@ -125,7 +134,7 @@ const ActiveUnassignFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">From</td>
@@ -137,11 +146,11 @@ const ActiveUnassignFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Flight Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Trip Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Seat Type </td>
@@ -149,7 +158,7 @@ const ActiveUnassignFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Preferred Flight</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Departure Date</td>
@@ -162,12 +171,12 @@ const ActiveUnassignFlightDetail = () => {
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                         </tr>
                                         )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -251,7 +260,7 @@ const ActiveUnassignFlightDetail = () => {
                 </div>
             </div>
            )}
-            {rowData.status == 'Rejected By Approver' &&(
+            {Data.status == 'Rejected By Approver' &&(
             <div className="grid lg:grid-cols-3">
                 <div className="py-5 px-6">
                     <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -283,7 +292,7 @@ const ActiveUnassignFlightDetail = () => {
                                     </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">From</td>
@@ -295,11 +304,11 @@ const ActiveUnassignFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Flight Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Trip Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Seat Type </td>
@@ -307,7 +316,7 @@ const ActiveUnassignFlightDetail = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Preferred Flight</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Departure Date</td>
@@ -320,12 +329,12 @@ const ActiveUnassignFlightDetail = () => {
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                         </tr>
                                         )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -409,7 +418,7 @@ const ActiveUnassignFlightDetail = () => {
                 </div>
             </div>
            )}
-           {rowData.status == 'Assigned' &&(
+           {/* {rowData.status == 'Assigned' &&(
             <div className="grid lg:grid-cols-3">
                 <div className="py-5 px-6">
                     <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -606,7 +615,7 @@ const ActiveUnassignFlightDetail = () => {
                 </div>
                 
             </div>
-           )}
+           )} */}
            {rowData.status == 'Rejected By TaxiVaxi' &&(
             <div className="grid lg:grid-cols-3">
                 <div className="py-5 px-6">
@@ -1072,7 +1081,7 @@ const ActiveUnassignFlightDetail = () => {
                 </div>
             </div>
            )}
-           {Data.invoice_status_str== 'Cleared for Billing' &&(
+           {Data.invoice_status_str== 'Cleared for Billing' && Data.status=='Invoice Created' &&(
                <div className="panel">
                <div className="flex flex-wrap justify-center ">
                    {Data && (
@@ -1108,7 +1117,7 @@ const ActiveUnassignFlightDetail = () => {
                                            </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Usage Type</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">From</td>
@@ -1120,19 +1129,19 @@ const ActiveUnassignFlightDetail = () => {
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Flight Type</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Trip Type</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Seat Type </td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Preferred Flight</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Departure Date</td>
@@ -1147,12 +1156,12 @@ const ActiveUnassignFlightDetail = () => {
                                                   
                                                    <tr>
                                                        <td className="mb-5 mr-5">Assessment Code:</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                    </tr>
                                                    )}
                                                    <tr>
                                                        <td className="mb-5 mr-5">Booking Reason</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                       <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                    </tr>
                                                </tbody>
                                            </table>
@@ -1160,6 +1169,31 @@ const ActiveUnassignFlightDetail = () => {
                                    </div>
                                </div>
                            </div>
+                           <div className="md:py-2 md:px-8  ">
+                                   <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                       <div className="py-7 px-6 cards-top-border">
+                                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                           <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                               <table className="w-full table-auto table-striped">
+                                                   <tbody>
+                                                       <tr>
+                                                           <td className="mb-5 mr-5">Spoc Name </td>
+                                                           <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                       </tr>
+                                                       <tr>
+                                                           <td className="mb-5 mr-5">Spoc Contact Email</td>
+                                                           <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                       </tr>
+                                                       <tr>
+                                                           <td className="mb-5 mr-5">Spoc Contact Number</td>
+                                                           <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                       </tr>
+                                                   </tbody>
+                                               </table>
+                                           </div>
+                                       </div>
+                                   </div>
+                               </div>
                            </div>
        
                            <div className=" grid-rows-3">
@@ -1192,7 +1226,7 @@ const ActiveUnassignFlightDetail = () => {
                                                        </tr>
                                                        <tr>
                                                            <td className="mb-5 mr-5">Boarding Time</td>
-                                                           <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime}</td>
+                                                           <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_datetime_taxivaxi)}</td>
                                                        </tr>
                                                    </tbody>
                                                </table>
@@ -1200,56 +1234,7 @@ const ActiveUnassignFlightDetail = () => {
                                        </div>
                                    </div>
                                </div>
-                               <div className="md:py-6 md:px-8  ">
-                                   <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                       <div className="py-7 px-6 cards-top-border">
-                                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                           <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                               <table className="w-full table-auto table-striped">
-                                                   <tbody>
-                                                       <tr>
-                                                           <td className="mb-5 mr-5">Spoc Name </td>
-                                                           <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                       </tr>
-                                                       <tr>
-                                                           <td className="mb-5 mr-5">Spoc Contact Email</td>
-                                                           <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                       </tr>
-                                                       <tr>
-                                                           <td className="mb-5 mr-5">Spoc Contact Number</td>
-                                                           <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                       </tr>
-                                                   </tbody>
-                                               </table>
-                                           </div>
-                                       </div>
-                                   </div>
-                               </div>
-                               <div className="md:py-6 md:px-8 ">
-                                   <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                       <div className="py-7 px-6 cards-top-border">
-                                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                           <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                               <table className="w-full table-auto table-striped">
-                                                   <tbody>
-                                                       <tr>
-                                                           <td className="mb-5 mr-5">Company Comment</td>
-                                                           <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                       </tr>
-                                                       <tr>
-                                                           <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                           <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                                       </tr>
-                                                   </tbody>
-                                               </table>
-                                           </div>
-                                       </div>
-                                   </div>
-                               </div>
-                           </div>
-       
-                           <div className=" grid-rows-2">
-                               <div className="md:py-6 md:px-8  ">
+                               <div className="md:py-2 md:px-8  ">
                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                        <div className="py-7 px-6 cards-top-border">
                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -1299,6 +1284,31 @@ const ActiveUnassignFlightDetail = () => {
                                        </div>
                                    </div>
                                </div>
+                               <div className="md:py-6 md:px-8 ">
+                                   <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                       <div className="py-7 px-6 cards-top-border">
+                                           <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                           <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                               <table className="w-full table-auto table-striped">
+                                                   <tbody>
+                                                       <tr>
+                                                           <td className="mb-5 mr-5">Company Comment</td>
+                                                           <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                       </tr>
+                                                       <tr>
+                                                           <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                           <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                       </tr>
+                                                   </tbody>
+                                               </table>
+                                           </div>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+       
+                           <div className=" grid-rows-1">
+                            
                                <div className="md:py-6 md:px-8 s">
                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                        <div className="py-7 px-6 cards-top-border">

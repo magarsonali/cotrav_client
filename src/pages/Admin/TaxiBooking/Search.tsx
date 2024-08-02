@@ -243,7 +243,10 @@ const SerchTaxi = () => {
         }));
     };
    
-
+    const  handleSearchDeatils = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+    };
     return (
         <div>
             <div className="panel mt-6">
@@ -307,34 +310,64 @@ const SerchTaxi = () => {
                         records={recordsData}
                         columns={[
                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                            { accessor: 'taxi_type_name', title: 'Tour Type (Requested Taxi)', sortable: true },
+                            { accessor: 'tour_type_name', title: 'Tour Type (Requested Taxi)', sortable: true,
+                                render:(rowData:RowData) =>{
+                                    if(rowData.tour_type == '1'){
+                                        return<span>Local({rowData.taxi_type_name})</span>
+                                    }else if(rowData.tour_type='2'){
+                                        return<span>OutStation({rowData.taxi_type_name})</span>
+                                    }
+                                },
+                            },
                             { accessor: 'city_name', title: 'City', sortable: true },
                             { accessor: 'spoc_name', title: 'Spoc Name', sortable: true },
-                            { accessor: 'pickup_location', title: 'pickup Location', sortable: true },
+                            { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                             { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                             { accessor: 'booking_date', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                             { accessor: 'pickup_datetime', title: 'Pickup Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                            { accessor: '', title: 'Client Approval Status', sortable: true },
+                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true ,
+                                render: (rowData:RowData) => {
+                                    if(rowData.status_user == '2'){
+                                        return<span style={{color:'red'}}>Cancelled | SPOC</span>
+                                    }else if(rowData.status_auth1 == '0' && rowData.status_auth2 == '0'){
+                                        return<span style={{color:'orange'}}>Pending | Approver</span>
+                                    }else if(rowData.status_auth1 == '2' || rowData.status_auth2 == '2'){
+                                        return <span style={{color:'red'}}>Rejected | Approver</span>
+                                    }else{
+                                        <span style={{color:'green'}}>Approved</span>
+                                    }
+                                },
+                            },
                             { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true,
                                 render: (rowData: RowData) => {
-                                    if (rowData.status_auth_taxivaxi ==='1') {
-                                        return <span style={{ color: 'blue' }}>Approved</span>;
-                                    } else if (rowData.status_auth_taxivaxi ==='0') {
-                                        return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                    if (rowData.status_auth_taxivaxi ==='0') {
+                                        return <span style={{ color: 'orange' }}>Pending</span>;
+                                    } else if (rowData.status_auth_taxivaxi ==='1') {
+                                        return <span style={{ color: 'blue' }}>Accepted</span>;
+                                    }else if(rowData.status_auth_taxivaxi === '2'){
+                                        return<span style={{ color:'red'}}>Rejected</span>
+                                    }else{
+                                        return<span style={{color:'green'}}>Assigned</span>
                                     }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },
                              },
-                            { accessor: 'base_rate', title: ' Taxi/Driver Details', sortable: true },
-                            { accessor: 'spoc_name', title: 'SPOC Details', sortable: true },
-                            { accessor: 'employee_name', title: 'Passenger Details', sortable: true },
+                            { accessor: 'driver', title: ' Taxi/Driver Details', sortable: true ,
+                                render: (rowData:RowData)=>{
+                                    if(rowData.is_assign == '1'){
+                                    return<span>{rowData.driver_name}<br/>({rowData.driver_contact})</span>
+                                }
+                                },
+                            },
+                            { accessor: 'spoc_name', title: 'SPOC Details', sortable: true ,render : (rowData :RowData)=><span>{rowData.spoc_name}<br/>({rowData.spoc_contact})</span>},
+                            { accessor: 'employee_name', title: 'Passenger Details', sortable: true, render: (rowData : RowData)=><span>{rowData.employee_name}<br/>({rowData.employee_contact})</span>},
                             {
                                 accessor: '',
                                 title: 'Details',
                                 sortable: true,
                                 render: (rowData: RowData) => {
                                     return (
-                                        <div>
+                                        <div onClick={() => handleSearchDeatils(rowData)}>
                                             {' '}
                                             <IconSearch />
                                         </div>
