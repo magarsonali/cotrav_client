@@ -129,10 +129,7 @@ const Hotel : React.FC = () => {
         }
     };
 
-    const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const { value } = e.target;
-        setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
-    };
+   
 
     const Reporting = async () => {
         try {
@@ -588,7 +585,7 @@ const Hotel : React.FC = () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/getAllSpocHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllSpocHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -603,6 +600,7 @@ const Hotel : React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
 
                 console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -862,15 +860,17 @@ const Hotel : React.FC = () => {
                 formData.append('rejected_by', rejected_by);
 
                 // Show confirmation dialog
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Comment Submission',
-                    text: 'Are you sure you want to submit this comment?',
+                    text: 'Are You Sure You Want To Submit The Comment',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes, submit it!',
+                    padding: '2em',
+                    customClass: 'sweet-alerts',
                 });
 
                 if (confirmation.isConfirmed) {
@@ -882,12 +882,16 @@ const Hotel : React.FC = () => {
                         body: formData.toString(),
                     });
 
+                   
                     const data = await response.json();
-                    // console.log(data);
-                    if (response.ok) {
-                        handleRejectClick(referenceNo);
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+                        window.location.reload();
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
-                        console.error('Failed to submit comment:', data.message);
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                 }
             }

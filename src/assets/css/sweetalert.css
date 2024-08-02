@@ -252,6 +252,7 @@ body.swal2-toast-shown .swal2-container.toast {
 
 .sweet-alerts .swal2-icon-content {
     font-size: 5.75rem !important;
+    
 }
 .swal2-icon-content {
     @apply !text-xl;

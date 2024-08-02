@@ -14,17 +14,28 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    invoice_status_str: string;
     assign_time: string;
     booking_status: string;
     user_email: string;
 }
 
+
+interface Company {
+    invoice_status_str: string;
+    total: string;
+    bus_mgmt_fee: string;
+    taxivaxi_tax_charge: string;
+    sub_total: string;
+    ticket: string;
+}
 const ActveUnassignBustDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
+    const [Company, setCompany] = useState<Company[]>([]);
     const access_token = localStorage.getItem('access_token');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
 
@@ -55,6 +66,8 @@ const ActveUnassignBustDetail : React.FC = () => {
                     console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     const bookings = responseData.response.BookingDetail.People;
+                    const Company = responseData.response.BookingDetail.InvoiceDetail;
+                    setCompany(Company);
                     // console.log('Passenger Data:', bookings); // Add this line to debug
                     setData(data);
                     setPassengerData(bookings);
@@ -116,6 +129,12 @@ const ActveUnassignBustDetail : React.FC = () => {
         {Data &&(
         <div className="flex flex-wrap justify-center ">
         {Data.booking_status== 'Assigned' &&(
+           <div> 
+            <div className='flex justify-center gap-2'>
+                <button type='submit' className='btn btn-outline-success'>Approver</button>
+                <button type='submit' className='btn btn-outline-danger'>Reject</button>
+
+            </div>
         <div className='grid grid-cols-3'>
         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -347,6 +366,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                     </div>
                 </div>
             </div>
+        </div>
         </div>
         )}
         {Data.booking_status == 'Pending Approval' &&(
@@ -914,7 +934,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                             <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                          </tr>
                                          {has_assessment_codes && (
                                     <tr>
@@ -961,7 +981,58 @@ const ActveUnassignBustDetail : React.FC = () => {
                          </div>
                      </div>
                  </div>
-                 
+                 <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                {Company.map((CompanyData, index) => (
+                                                        <React.Fragment key={index}>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Invoice Date</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Ticket Price</td>
+                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
+                                                    </tr>
+                                                    
+                                                    {/* <tr>
+                                                        <td className="mb-5 mr-5">Management Fee</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">GST</td>
+                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Sub Total</td>
+                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
+                                                    </tr> */}
+                                                    
+                                                    {/* <tr>
+                                                        <td className="mb-5 mr-5">Ticket</td>
+                                                        <td className="mb-5 mr-5 table-cell">
+                                                            <a href={CompanyData.ticket} target="blank">
+                                                                {' '}
+                                                                Click To Open
+                                                            </a>
+                                                        </td>
+                                                    </tr> */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
+                                                    </tr>
+                                                    </React.Fragment>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                  <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">

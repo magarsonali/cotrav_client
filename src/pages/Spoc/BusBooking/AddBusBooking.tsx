@@ -118,11 +118,7 @@ const AddBusBookings: React.FC = () => {
         }));
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
-  
-    const validDate = (current: moment.Moment) => {
-        // Disable dates before today
-        return current.isSameOrAfter(moment(), 'day');
-    };
+    const getCurrentDateTime = () => new Date();
     const handleDateChange = (field:any) => (date:any) => {
         const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
         setInputValues({ ...inputValues, pickup_time_to: formattedDate });
@@ -135,6 +131,7 @@ const AddBusBookings: React.FC = () => {
         setValue(field, formattedDate);
         clearErrors(field);
     };
+   
     const [inputValues, setInputValues] = useState({
         pickupCity: '',
         pickupLocation: '',
@@ -437,7 +434,7 @@ const OnSubmit =  async () => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Bus Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -500,7 +497,7 @@ const OnSubmit =  async () => {
                     formData.append('id_proof_no_1', '');
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Bus Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -614,11 +611,11 @@ const OnSubmit =  async () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day}T${hours}:${minutes}`;
     };
-    const getCurrentDateTime = () => {
-        const date = new Date();
-        return formatDate(date);
-    };
-    const currentDateTime = getCurrentDateTime();
+    // const getCurrentDateTime = () => {
+    //     const date = new Date();
+    //     return formatDate(date);
+    // };
+    // const currentDateTime = getCurrentDateTime();
 
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -661,7 +658,7 @@ const OnSubmit =  async () => {
                                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                             handleInputChange('pickupLocation', e.target.value);
                                             clearErrors('pickupLocation');
-                                            clearErrors('pickupLocation');
+                                          
                                         }}
                                         // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
@@ -781,11 +778,19 @@ const OnSubmit =  async () => {
                                             enableTime: true,
                                             dateFormat: 'Y-m-d H:i',
                                             position: isRtl ? 'auto right' : 'auto left',
+                                            minDate: getCurrentDateTime(),
                                         }}
-                                        placeholder='yyyy-mm-dd HH:mm'
-                                        value={inputValues.pickup_time_from}
+                                      
+                                        value={inputValues.pickup_time_from }
+                                        placeholder="YYYY-MM-DD"
                                         className="form-input"
-                                        onChange ={ handleDateChange2( 'pickup_time_from')}
+                                        onChange={(dates) => {
+                                            if (dates.length) {
+                                                const selectedDate = formatDate(dates[0]);
+                                                handleInputChange('pickup_time_from', selectedDate);
+                                                field.onChange(selectedDate);
+                                            }
+                                        }}
                                     />
                                 )}
                             />
@@ -842,10 +847,18 @@ const OnSubmit =  async () => {
                                         // minDate:minDateTo,
                                         minDate: inputValues.pickup_time_from || undefined,
                                     }}
-                                    placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.pickup_time_to || ''}
-                                    className="form-input"
-                                    onChange= {handleDateChange('pickup_time_to')}
+                                   
+                                    value={inputValues.pickup_time_to}
+                                  
+                                    placeholder="YYYY-MM-DD"
+                                                className="form-input"
+                                                onChange={(dates2) => {
+                                                    if (dates2.length) {
+                                                        const selectedDate2 = formatDate(dates2[0]);
+                                                        handleInputChange('pickup_time_to', selectedDate2);
+                                                        field.onChange(selectedDate2);
+                                                    }
+                                                }}
                                     
                                 />
                                 )}

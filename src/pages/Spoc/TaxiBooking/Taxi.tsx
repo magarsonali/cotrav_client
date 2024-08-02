@@ -1289,12 +1289,18 @@ const OrderSorting : React.FC = () => {
 
                     const data = await response.json();
                     // console.log(data);
-                    if (response.ok) {
-                        handleRejectClick(referenceNo);
-                    } else {
-                        console.error('Failed to submit comment:', data.message);
+                    
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+                            window.location.reload();
+                            navigate('/Spoc/Taxi', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        }
                     }
-                }
+                
             }
         } catch (error) {
             console.error('Error:', error);
