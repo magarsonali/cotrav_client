@@ -1561,7 +1561,7 @@ const handleComment = async (rowData: RowData) => {
                                                     },
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Canncel Booking',
+                                                        title: 'Cancel Booking',
                                                         sortable: false,
                                                         render: (rowData: RowData) => {
                                                             const id = rowData.id;

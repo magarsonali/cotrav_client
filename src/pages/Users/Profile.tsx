@@ -24,24 +24,26 @@ import IconBook from '../../components/Icon/IconBook';
 import IconUser from '../../components/Icon/IconUser';
 import { API_BASE_URL } from '../API';
 import IconOpenBook from '../../components/Icon/IconOpenBook';
+import useAuth from '../UseAuth';
 
-const Profile = () => {
+const Profile : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     useEffect(() => {
         dispatch(setPageTitle('Profile'));
     });
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-    const access_token = localStorage.getItem('access_token');
-    const userName = localStorage.getItem('userName');
-    const userEmail = localStorage.getItem('userEmail');
-    const company = localStorage.getItem('corporate_name');
-    const contact = localStorage.getItem('contact');
-    const employee_id = localStorage.getItem('user_cid');
-    const UserRole1 = localStorage.getItem('userRole') == 'admin';
-    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const access_token = sessionStorage.getItem('access_token');
+    const userName = sessionStorage.getItem('userName');
+    const userEmail = sessionStorage.getItem('userEmail');
+    const company = sessionStorage.getItem('corporate_name');
+    const contact = sessionStorage.getItem('contact');
+    const employee_id = sessionStorage.getItem('user_cid');
+    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
+    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     const [Taxi, setTaxi] = useState(0);
     const [Train, setTrain] = useState(0);
     const [Bus, setBus] = useState(0);

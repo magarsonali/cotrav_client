@@ -2006,8 +2006,9 @@ const Hotel : React.FC = () => {
                                                     { accessor: 'days', title: 'Room Nights', sortable: true },
                                                     { accessor: 'room_type_name', title: 'Room Type', sortable: true },
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
-                                                    { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                    { accessor: '', title: 'Comment', sortable: true },
+                                                    {accessor : 'admin_accept_time',title:'Admin Clearance Date|time' , sortable :true,render:(rowData:RowData) => formatDate(rowData.admin_accept_time)},
+                                                    // { accessor: 'status_company', title: 'Approve', sortable: true },
+                                                    // { accessor: '', title: 'Comment', sortable: true },
 
                                                     {
                                                         accessor: 'actions',
