@@ -325,7 +325,7 @@ const serachFlight = () => {
                             // { accessor: 'boarding_point', title: 'Boarding Point', sortable: true},
                             { accessor: 'departure_date', title: 'Date Of Journey', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)  },
                             { accessor: 'user_name', title: 'SPOC Details', sortable: true,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span> },
-                            { accessor: '()', title: 'Empolyee Details', sortable: true,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span> },
+                            { accessor: 'employee', title: 'Empolyee Details', sortable: true,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span> },
                             { accessor: 'status_auth_taxivaxi', title: 'Cotrav Status', sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status_auth_taxivaxi ==='0') {

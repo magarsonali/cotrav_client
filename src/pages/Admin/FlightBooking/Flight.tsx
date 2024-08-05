@@ -1367,7 +1367,18 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1436,7 +1447,18 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1489,7 +1511,18 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                         }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1560,7 +1593,18 @@ const Flight : React.FC = () => {
 
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1713,12 +1757,23 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'Passengers', title: 'Passenger Names', sortable: false, 
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render:(rowData:RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
@@ -1767,15 +1822,26 @@ const Flight : React.FC = () => {
 
                                                         { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                         }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render:(rowData:RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.admin_accept_time)},
                                                         { accessor: '', title: 'Approve', sortable: true },
                                                         { accessor: '', title: 'Comment', sortable: true },
 
@@ -1826,15 +1892,26 @@ const Flight : React.FC = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render:(rowData:RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.admin_accept_time)},
 
                                                         {
                                                             accessor: 'actions',
@@ -1882,12 +1959,23 @@ const Flight : React.FC = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                         }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render:(rowData:RowData) => formatDate(rowData.invoice_created)},
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
@@ -1935,9 +2023,20 @@ const Flight : React.FC = () => {
                                                     records={unpaidRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: 'user_name', title: 'Bill ID', sortable: true },
+                                                        { accessor: 'bill_reference_no', title: 'Bill ID | Date', sortable: true , render:(rowData:RowData) => <span>{rowData.bill_reference_no}|{rowData.bill_date}</span> },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                         }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1988,16 +2087,27 @@ const Flight : React.FC = () => {
                                                     records={paidRecordData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: '', title: 'Bill ID', sortable: true },
+                                                        { accessor: 'bill_reference_no', title: 'Bill ID | Date', sortable: true, render:(rowData:RowData) => <span>{rowData.bill_reference_no}|{rowData.bill_date}</span>  },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true }, // Update accessor here
+                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        <div key={index}>
+                                                                            <p>{passenger.people_name}</p>
+                                                                            <p>({passenger.people_contact})</p>
+                                                                        </div>
+                                                                    )) : null}
+                                                                </div>
+                                                            ),
+                                                        }, // Update accessor here
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         { accessor: 'departure_date', title: 'Journey Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                         // { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true,render:(rowData:RowData) => formatDate(rowData.payment_date) },
 
                                                         {
                                                             accessor: 'actions',
