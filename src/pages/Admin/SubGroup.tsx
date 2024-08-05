@@ -60,9 +60,9 @@ const OrderSorting : React.FC = () => {
     const [search, setSearch] = useState('');
     const [group_id, setGroupId] = useState('');
     const [subgroupName, setSubgroupName] = useState('');
-    const budget = localStorage.getItem('budget');
-    const access_token = localStorage.getItem('access_token');
-    const Admin_id = localStorage.getItem('admin_id');
+    const budget = sessionStorage.getItem('budget');
+    const access_token = sessionStorage.getItem('access_token');
+    const Admin_id = sessionStorage.getItem('admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const [inputValues, setInputValues] = useState({

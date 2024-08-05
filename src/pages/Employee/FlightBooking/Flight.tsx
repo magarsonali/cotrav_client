@@ -42,7 +42,7 @@ const Flight = () => {
     const [cancelledData, setCancelledData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
-    const access_token=localStorage.getItem("access_token");
+    const access_token=sessionStorage.getItem("access_token");
     const [loading, setloading]=useState(true);
     useEffect(() => {
         loderData();

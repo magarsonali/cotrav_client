@@ -73,11 +73,11 @@ interface Prediction {
 
 const AddTaxiBookings = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = localStorage.getItem('access_token');
-    const admin_id = localStorage.getItem('admin_id');
-    const subgroup_id = localStorage.getItem('subgroup_id');
-    const group_id = localStorage.getItem('group_id');
-    const user_type = localStorage.getItem('userRole');
+    const access_token = sessionStorage.getItem('access_token');
+    const admin_id = sessionStorage.getItem('admin_id');
+    const subgroup_id = sessionStorage.getItem('subgroup_id');
+    const group_id = sessionStorage.getItem('group_id');
+    const user_type = sessionStorage.getItem('userRole');
     // const [pickupLocation , setPickupLocation]=useState(['']);
     // console.log(subgroup_id);
     // console.log(access_token);

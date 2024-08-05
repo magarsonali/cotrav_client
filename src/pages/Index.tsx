@@ -20,7 +20,7 @@ const LoginWithOTP = () => {
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
         // /console.log(e);
-        localStorage.setItem('userRole', e);
+        sessionStorage.setItem('userRole', e);
     };
     const handleCheckboxChange = (e:any) => {
         setIsChecked(e.target.checked);
@@ -30,8 +30,8 @@ const LoginWithOTP = () => {
     };
     const storeToken = (token:any) => {
         const expirationTime = new Date().getTime() + 3600000; // 1 hour in milliseconds
-        localStorage.setItem('access_token', token);
-        localStorage.setItem('token_expiration', expirationTime.toString());
+        sessionStorage.setItem('access_token', token);
+        sessionStorage.setItem('token_expiration', expirationTime.toString());
         window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
       };
     const handleLogin = async (event: any) => {
@@ -92,12 +92,12 @@ const LoginWithOTP = () => {
                 if (employeeEmail === email && employeeOTP === otp) {
                     // navigate ('/Employee_dashboard');
 
-                    localStorage.setItem('access_token', responseData.response.access_token);
-                    localStorage.setItem('userName', employeeData.employee_name);
-                    localStorage.setItem('userEmail', employeeData.employee_email);
-                    localStorage.setItem('admin_id', employeeData.admin_id);
-                    localStorage.setItem('group_id', employeeData.group_id);
-                    localStorage.setItem('subgroup_id', employeeData.subgroup_id);
+                    sessionStorage.setItem('access_token', responseData.response.access_token);
+                    sessionStorage.setItem('userName', employeeData.employee_name);
+                    sessionStorage.setItem('userEmail', employeeData.employee_email);
+                    sessionStorage.setItem('admin_id', employeeData.admin_id);
+                    sessionStorage.setItem('group_id', employeeData.group_id);
+                    sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
                     // console.log(employeeData.employee_email); 
                     navigate ('/Employee/Dashboard');                   // window.location.reload();
                 } else {
@@ -108,7 +108,7 @@ const LoginWithOTP = () => {
             }
         }
         if (selectedRole === 'admin') {
-            localStorage.setItem('userRole', userRole);
+            sessionStorage.setItem('userRole', userRole);
             const formData = new URLSearchParams();
             formData.append('username', email);
             formData.append('password', password);
@@ -132,27 +132,27 @@ const LoginWithOTP = () => {
                 const responseData = data.response.admin;
                
 
-                localStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
-                localStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email
-                localStorage.setItem('access_token', data.response.access_token);
-                localStorage.setItem('is_bus', data.response.admin.is_bus);
-                localStorage.setItem('is_train', data.response.admin.is_train);
-                localStorage.setItem('is_flight', data.response.admin.is_flight);
-                localStorage.setItem('is_hotel', data.response.admin.is_hotel);
-                localStorage.setItem('admin_id', data.response.admin_id);
-                localStorage.setItem('budget',responseData.budget);
-                localStorage.setItem('contact',responseData.contact);
-                localStorage.setItem('corporate_name',responseData.corporate_name);
-                localStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
+                sessionStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
+                sessionStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email
+                sessionStorage.setItem('access_token', data.response.access_token);
+                sessionStorage.setItem('is_bus', data.response.admin.is_bus);
+                sessionStorage.setItem('is_train', data.response.admin.is_train);
+                sessionStorage.setItem('is_flight', data.response.admin.is_flight);
+                sessionStorage.setItem('is_hotel', data.response.admin.is_hotel);
+                sessionStorage.setItem('admin_id', data.response.admin_id);
+                sessionStorage.setItem('budget',responseData.budget);
+                sessionStorage.setItem('contact',responseData.contact);
+                sessionStorage.setItem('corporate_name',responseData.corporate_name);
+                sessionStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
                 // console.log(responseData.corporate_name);
                 // console.log(responseData.contact);
                 // localStorage.setItem('group_id', data.response.group_id);
-                localStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
+                sessionStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
                 navigate('/Admin/Dashboard');
             }
         }
         if (selectedRole === 'spoc') {
-            localStorage.setItem('userRole', userRole);
+            sessionStorage.setItem('userRole', userRole);
             const formData = new URLSearchParams();
             formData.append('username', email);
             formData.append('password', password);
@@ -171,23 +171,22 @@ const LoginWithOTP = () => {
                 setError(responseData.error);
             } else {
                 const Data = responseData.response.user;
-
-                localStorage.setItem('userName', Data.user_name); // Assuming responseData contains user's name
-                localStorage.setItem('userEmail', Data.email); // Assuming responseData contains user's email
-                localStorage.setItem('is_train', Data.is_train);
-                localStorage.setItem('admin_id', Data.admin_id);
-                localStorage.setItem('group_id', Data.group_id);
-                localStorage.setItem('subgroup_id', Data.subgroup_id);
-                localStorage.setItem('is_bus', Data.is_bus);
-                localStorage.setItem('is_hotel', Data.is_hotel);
-                localStorage.setItem('is_flight', Data.is_flight);
-                localStorage.setItem('is_employee_self_spoc', Data.is_employee_self_spoc);
-                localStorage.setItem('has_single_employee', Data.has_single_employee);
-                localStorage.setItem('access_token', responseData.response.access_token);
-                localStorage.setItem('contact', Data.user_contact);
-                localStorage.setItem('user_cid', Data.user_cid);
-                localStorage.setItem('has_auth_level', Data.has_auth_level);
-                localStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
+                sessionStorage.setItem('userName', Data.user_name); // Assuming responseData contains user's name
+                sessionStorage.setItem('userEmail', Data.email); // Assuming responseData contains user's email
+                sessionStorage.setItem('is_train', Data.is_train);
+                sessionStorage.setItem('admin_id', Data.admin_id);
+                sessionStorage.setItem('group_id', Data.group_id);
+                sessionStorage.setItem('subgroup_id', Data.subgroup_id);
+                sessionStorage.setItem('is_bus', Data.is_bus);
+                sessionStorage.setItem('is_hotel', Data.is_hotel);
+                sessionStorage.setItem('is_flight', Data.is_flight);
+                sessionStorage.setItem('is_employee_self_spoc', Data.is_employee_self_spoc);
+                sessionStorage.setItem('has_single_employee', Data.has_single_employee);
+                sessionStorage.setItem('access_token', responseData.response.access_token);
+                sessionStorage.setItem('contact', Data.user_contact);
+                sessionStorage.setItem('user_cid', Data.user_cid);
+                sessionStorage.setItem('has_auth_level', Data.has_auth_level);
+                sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
             //    console.log( Data.has_single_employee);
                 navigate(`/Spoc/Dashboard`);
             }

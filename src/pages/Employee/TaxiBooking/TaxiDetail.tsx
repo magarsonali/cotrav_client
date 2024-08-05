@@ -30,7 +30,7 @@ const ArchivedTaxiDetail = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData]=useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = localStorage.getItem("access_token");
+    const access_token = sessionStorage.getItem("access_token");
     //console.log(rowData);
     useEffect(() => {
         const fetchData = async () => {

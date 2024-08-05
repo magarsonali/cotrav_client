@@ -65,7 +65,7 @@ const dashborad  : React.FC = () => {
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
 
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
