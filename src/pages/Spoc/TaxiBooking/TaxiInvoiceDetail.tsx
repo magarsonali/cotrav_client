@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -118,6 +119,72 @@ const handlecomment=(e:any) =>{
             fetchData();
         }
     }, [rowData]);
+    const handlesubmit = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
+                const booking_id = rowData.id;
+                const user_type = 'spoc';
+                //console.log(booking_id);
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
+                formData.append('user_type', user_type);
+                formData.append('comment', Comment.toString());
+                formData.append('issue_type', isuueType.toString());
+
+                const confirmation = await Swal.fire({
+                    title: 'Confirm To Submit',
+                    text: 'Are you sure you want to submit the feedback form',
+                   
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!'
+                });
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+
+                if (responseData.ok) {
+                    // If the API call is successful, display the success message
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Added',
+                        text: 'The booking has been successfully Added.',
+                        icon: 'success',
+
+                    
+                    });
+                } else {
+                    // Handle other response status codes if needed
+                    // For example, display an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!',
+                        padding: '2em',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+
+                
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -134,109 +201,15 @@ const handlecomment=(e:any) =>{
     // Render details using rowData...
     return (
         <div className="panel">
-        <div className="flex flex-wrap justify-center ">
+        <div className="flex flex-wrap  ">
             {Data && (
-                <div className="grid lg:grid-cols-3">
-                  <div className='grid lg:grid-rows-2'>
-                    <div className="py-4 px-6">
-                        <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
-                                    
-                                        <tbody>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Package</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Taxi Type</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell"> City</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Status </td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
-                                            </tr>
-                                        </tbody>
-                                     
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        </div>
-                        <div className="py-4 px-6">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div className="grid lg:grid-cols-2" style={{width:'80%'}}>
+                  <div className='grid lg:grid-rows-7' >
                     <div>
-                    <div className=" lg:grid-rows-3">
-                    <div className="py-4 px-6">
+                 
                     {Data.invoice_status_str == 'Unbilled' &&(
                                 <div>
-                          
+                          <div className="py-4 px-6">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-5 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -273,19 +246,19 @@ const handlecomment=(e:any) =>{
                                                     <tr>
                                                         <td className="mb-5 mr-5">Drop Time</td>
                                                         <td className="mb-5 mr-5">
-                                                            {Data.drop_time}|{Data.drop_time}
+                                                            {Data.drop_date}|{Data.drop_time}
                                                         </td>
                                                     </tr>
     
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Days Done</td>
+                                                        <td className="mb-5 mr-5">Hours Done</td>
                                                         <td className   ="mb-5 mr-5">{Data.hours_done}</td>
                                                     </tr>
-                                                    {/* <tr>
+                                                    <tr>
                                                         <td className="mb-5 mr-5">Extra Hours</td>
                                                         <td className="mb-5 mr-5">{Data.extra_hours}</td>
-                                                    </tr> */}
-                                                    <tr>
+                                                    </tr>
+                                                    {/* <tr>
                                                         <td className="mb-5 mr-5">Base Rate</td>
                                                         <td className="mb-5 mr-5">{Data.base_rate}</td>
                                                     </tr>
@@ -333,7 +306,7 @@ const handlecomment=(e:any) =>{
                                                                 Click To Open
                                                             </a>
                                                         </td>
-                                                    </tr>
+                                                    </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Invoice Status</td>
                                                         <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
@@ -343,9 +316,9 @@ const handlecomment=(e:any) =>{
                                         </div>
                                     </div>
                                 </div>
-                            
+                          </div>  
                         
-                     
+                          {/* <div className="py-4 px-6">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -381,7 +354,7 @@ const handlecomment=(e:any) =>{
                                         </div>
                                     </div>
                                 </div>
-                            {/* </div> */}
+                            </div> */}
                         </div>
                         
                             )}
@@ -858,7 +831,99 @@ const handlecomment=(e:any) =>{
                                           </div>
                                    
                             )}
+                        
+                    <div className="py-4 px-6">
+                        <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
+                                    
+                                        <tbody>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Package</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell"> City</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Status </td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                            </tr>
+                                        </tbody>
+                                     
+                                    </table>
+                                </div>
+                            </div>
                         </div>
+                        </div>
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
                         <div className="py-4 px-6">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -894,31 +959,6 @@ const handlecomment=(e:any) =>{
                                 </div>
                             </div>
                         </div>
-    
-                        <div className="py-4 px-6">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className=" w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell ">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div className=" lg:grid-rows-1 ">
                         <div className="py-4 px-6 gap">
                             <div className=" w-full h-auto bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -958,9 +998,114 @@ const handlecomment=(e:any) =>{
                                     </div>
                                 </div>
                             </div>
+                        </div>    
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell ">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                    
+                        <div className="py-4 px-6">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell ">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="md:py-2 md:px-8  ">
+                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                     <div className="py-7 px-6 cards-top-border">
+                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                             <table className="w-full table-auto table-striped">
+                                                 <tbody>
+                                                     <tr>
+                                                         <td className="mb-5 mr-5">Rating</td>
+                                                         <td className="mb-5 mr-5">
+                                                             <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="1"  onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                             <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="2"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                             <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="3"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                             <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="4"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                             <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="5"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                         </td>
+                                                     </tr>
+                                                     <tr>
+                                                         <td className="mb-5 mr-5">Issue Type</td>
+                                                         <td className="mb-5 mr-5">
+                                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
+                                                                 <option>--Select One--</option>
+                                                                 <option value="Reporting Time">Reporting Time</option>
+                                                                 <option value="Cab Quanlity">Cab Quanlity</option>
+                                                                 <option value="Driver Quality">Driver Quality</option>
+                                                                 <option value="Travel Experience">Travel Experience</option>
+                                                                 <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                                 <option value="Others">Others</option>
+                                                             </select>
+                                                         </td>
+                                                     </tr>
+                                                     <tr>
+                                                         <td className="mb-5 mr-5">Comment</td>
+                                                         <td className="mb-5 mr-5">
+                                                             <textarea id="horizontalPassword" placeholder='Comment' className="from-textarea" onChange={(e)=>handlecomment(e.target.value)}/>
+                                                         </td>
+                                                     </tr>
+                                                     <div className="button-center">
+                                                     <div className='ltr:ml-auto rtl:mr-auto'>
+                                                         <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                             Submit Feedback
+                                                         </button>
+                                                         </div>
+                                                         
+                                                     </div>
+                                                 </tbody>
+                                             </table>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                        
                     </div>
-                </div>
+                    </div>
+                    
+                    <div className=" flex width-adjustments  newWidthAdj Height-adjustments" style={{ flexBasis: '30%' }}>
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            
+                            <iframe className='w-full h-full' src={rowData.duty_slip} ></iframe>
+                            </div>
+                    </div>
+                    </div> 
+                    
+                
             )}
         </div>
     </div>
