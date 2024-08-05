@@ -2168,7 +2168,7 @@ const handleTabClick = (status:any) => {
                                                     records={billunpaidrecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}` },
+                                                        { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${formatDate(rowData.bill_date)}` },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC ID|Name', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },

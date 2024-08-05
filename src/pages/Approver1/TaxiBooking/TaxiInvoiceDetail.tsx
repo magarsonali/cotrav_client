@@ -222,10 +222,10 @@ const Unbilled : React.FC = () => {
                 </div>
                 <div>
                 <div className=" lg:grid-rows-3">
-                <div className="py-4 px-6">
+               
                 {Data.invoice_status_str == 'Unbilled' &&(
                             <div>
-                      
+                       <div className="py-4 px-6">
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-5 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -267,14 +267,14 @@ const Unbilled : React.FC = () => {
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Days Done</td>
+                                                    <td className="mb-5 mr-5">Hours Done</td>
                                                     <td className   ="mb-5 mr-5">{Data.hours_done}</td>
                                                 </tr>
-                                                {/* <tr>
+                                                <tr>
                                                     <td className="mb-5 mr-5">Extra Hours</td>
                                                     <td className="mb-5 mr-5">{Data.extra_hours}</td>
-                                                </tr> */}
-                                                <tr>
+                                                </tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5">Base Rate</td>
                                                     <td className="mb-5 mr-5">{Data.base_rate}</td>
                                                 </tr>
@@ -305,15 +305,15 @@ const Unbilled : React.FC = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5">GST</td>
                                                     <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                </tr>
-                                                <tr>
+                                                </tr> */}
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5">Invoice Amount</td>
                                                     <td className="mb-5 mr-5">{Data.sub_total}</td>
-                                                </tr>
-                                                <tr>
+                                                </tr> */}
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5">Approval / Booking Email</td>
                                                     <td className="mb-5 mr-5" style={{color:'red'}}>No Email Attatchment</td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
                                                     <td className="mb-5 mr-5">
@@ -332,9 +332,10 @@ const Unbilled : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                        
+                        </div>
+
                     
-                 
+                        {/* <div className="py-4 px-6">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -369,14 +370,14 @@ const Unbilled : React.FC = () => {
                                         </table>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                         {/* </div> */}
+                    {/* </div> */}
                     </div>
-                    
                         )}
                          {Data.invoice_status_str == 'Cleared by SPOC' &&(
                             <div>
-                   
+                    <div className="py-4 px-6">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -483,7 +484,8 @@ const Unbilled : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                       
+                       </div>
+                       {/* <div className="py-4 px-6">
                     
                    
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -520,14 +522,14 @@ const Unbilled : React.FC = () => {
                                         </table>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                         {/* </div> */}
-                    </div>
-                  
+                    {/* </div> */}
+                  </div>
                         )}
                     {/* <div className="grid grid-rows-7"> */}
                         {Data.invoice_status_str == 'Cleared for Billing' &&(
-                    <>
+                    <> <div className="py-4 px-6">
                                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                         <div className="py-7 px-6 cards-top-border">
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -635,7 +637,8 @@ const Unbilled : React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                
+                                </div>
+                                {/* <div className="py-4 px-6">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -671,11 +674,11 @@ const Unbilled : React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        {/* </div> */}
+                                        </div> */}
                                    </>
                         )}
                         {Data.invoice_status_str =='Corection Needed' &&(
-                            
+                             <div className="py-4 px-6">
                               <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                   <div className="py-5 px-6 cards-top-border">
                                       <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -725,10 +728,10 @@ const Unbilled : React.FC = () => {
                                         </div>
                                     </div>
                                 
-                                   
+                                   </div>
                         )}
                         {Data.invoice_status_str=='Billed' && (
-                              
+                               <div className="py-4 px-6">
                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                    <div className="py-7 px-6 cards-top-border">
                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -785,10 +788,10 @@ const Unbilled : React.FC = () => {
                                                </div>
                                            </div>
                                        </div>
-                                   
+                                   </div>
                         )}
                         {Data.invoice_status_str == 'Paid' &&(
-                              
+                               <div className="py-4 px-6">
                               <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                   <div className="py-7 px-6 cards-top-border">
                                       <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -845,9 +848,9 @@ const Unbilled : React.FC = () => {
                                               </div>
                                           </div>
                                       </div>
-                               
+                               </div>
                         )}
-                    </div>
+                  
                     <div className="py-4 px-6">
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">

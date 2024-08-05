@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
+
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -30,16 +34,25 @@ interface PackageData {
     booking_status: string;
     user_email: string;
 }
-
+interface InputState{
+    Comment:string;
+}
 const ActiveUnassignHotelDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
+    const [invoice_id, setinvoice] = useState('');
+    const [status , setStatus]= useState('');
+    const navigate= useNavigate();
+    const [modal1, setModal1] = useState(false);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
-    const has_assessmebt_codes = localStorage.getItem('has_assessment_codes')=='1';
-
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
+   
+    const [InputValues, setInputValues] = useState<InputState>({
+     Comment:'',
+    });
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -65,16 +78,17 @@ const ActiveUnassignHotelDetail : React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    const  status = data.invoice_status;
+                    const  id = data.invoice_id;
+                    setStatus(status);
+                    setinvoice(id);
+                    console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
+                   
                     setData(data);
-                    setPassengerData(bookings);
 
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
+                    setPassengerData(bookings);
+                    
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -85,6 +99,112 @@ const ActiveUnassignHotelDetail : React.FC = () => {
             fetchData();
         }
     }, [rowData]);
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const Approve = async () => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id);
+
+            console.log('Form Data:', formData.toString());
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Approve This Hotel Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                // window.location.reload();
+
+                navigate('/Admin/Hotel', { state: { message } });
+            } else {
+                const message2 = data.error;
+                alert(message2);
+                //  navigate('/Spoc/Hotel', { state: { message2 } });
+            }
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id);
+            formData.append('comment', InputValues.Comment);
+
+            console.log('Form Data:', formData.toString());
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Reject This Hotel Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                // window.location.reload();
+
+                navigate('/Admin/Hotel', { state: { message } });
+            } else {
+                const message2 = data.error;
+                alert(message2);
+                //  navigate('/Spoc/Hotel', { state: { message2 } });
+            }
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -101,7 +221,76 @@ const ActiveUnassignHotelDetail : React.FC = () => {
     // Render details using rowData...
     return (
         <div className="panel">
-          
+            {status==='2'&& (
+             <div className='flex justify-center gap-2'>
+                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
+                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>Reject</button>
+                </div>
+            )}
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Comment</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                        <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                       Enter Your Comment
+                                                    </label>
+                                        <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="type"
+                                                        placeholder='Comment'
+                                                        value={InputValues.Comment}
+                                                        onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                        className="form-input"
+                                                        required
+                                                    />
+                                        
+                                        </div>
+                                        <div className="mt-8 flex items-center justify-end">
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                    Submit
+                                                    </button>
+                                                </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         <div className="flex flex-wrap justify-center ">
             {rowData.status == 'Approved' &&(
         <div className='grid lg:grid-cols-3'>
@@ -176,7 +365,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -341,7 +530,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -506,7 +695,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -671,7 +860,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -836,7 +1025,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -1001,7 +1190,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -1208,7 +1397,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -1239,7 +1428,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -1491,7 +1680,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                     </tr>
-                                    {has_assessmebt_codes && (
+                                    {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -1656,7 +1845,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                                      <td className="mb-5 mr-5">Booking Status</td>
                                                      <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                                  </tr>
-                                                 {has_assessmebt_codes && (
+                                                 {has_assessment_codes && (
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
@@ -1947,7 +2136,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                                      <td className="mb-5 mr-5">Booking Status</td>
                                                      <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                                  </tr>
-                                                 {has_assessmebt_codes && (
+                                                 {has_assessment_codes && (
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>

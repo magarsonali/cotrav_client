@@ -13,6 +13,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -46,6 +47,14 @@ interface Employee {
     people_name: string;
     people_contact: string;
 }
+interface Comments {
+    [key: string]: string;
+}
+
+interface VisibleButtons {
+    [key: string]: boolean;
+}
+
 
 const Hotel : React.FC = () => {
     useAuth();
@@ -532,38 +541,38 @@ const Hotel : React.FC = () => {
 
     const pendingData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setPendingRecords(pendingBookings);
-                    setPendingRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
+            // console.log(pendingBookings);
+            if (Array.isArray(pendingBookings)) {
+                setPendingRecords(pendingBookings);
+                setPendingRecordsData(pendingBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -770,12 +779,70 @@ const Hotel : React.FC = () => {
         }
     };
 
-     // Function to handle download button click
-     const handleDownload = () => {
-        // const workbook = XLSX.utils.book_new();
-        // const worksheet = XLSX.utils.json_to_sheet(booking);
-        // XLSX.utils.book_append_sheet(workbook, worksheet, 'Booking Report');
-        // XLSX.writeFile(workbook, 'booking_report.xlsx');
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
+
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+
+        if (!comment) return; // Ensure a comment is entered
+
+        try {
+            if (access_token) {
+                const rejected_by = 'Spoc';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+                console.log(formData.toString());
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                    
+                });
+             
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    // console.log(data);
+                    
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+                            window.location.reload();
+                            navigate('/Admin/Hotel', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        }
+                    }
+                }
+            
+        } catch (error) {
+            console.error('Error:', error);
+        }
     };
 
 
@@ -1847,8 +1914,30 @@ const Hotel : React.FC = () => {
                                                     { accessor: 'room_type_name', title: 'Room Type', sortable: true },
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
                                                     { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                    { accessor: '', title: 'Comment', sortable: true },
-
+                                                    {
+                                                        accessor: 'comments',
+                                                        title: 'Comments',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {!visibleButtons[rowData.reference_no] ? (
+                                                                    <div>
+                                                                        <textarea
+                                                                            className="form-textarea-sm mb-2"
+                                                                            value={comments[rowData.reference_no] || ''}
+                                                                            onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                            placeholder="Enter comment"
+                                                                        ></textarea>
+                                                                        <button className="btn btn-success mr-2" onClick={() => handleComment(rowData)}>
+                                                                            submit
+                                                                        </button>
+                                                                    </div>
+                                                                ) : (
+                                                                    <div>{rowData.comment_client}</div>
+                                                                )}
+                                                            </div>
+                                                        ),
+                                                    },
                                                     {
                                                         accessor: 'actions',
                                                         title: 'Details',

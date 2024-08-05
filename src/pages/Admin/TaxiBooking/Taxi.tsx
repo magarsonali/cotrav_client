@@ -13,6 +13,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import * as XLSX from 'xlsx';
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 
 interface RowData {
     [key: string]: string;
@@ -34,6 +35,13 @@ interface Employee {
 interface Assessment_code {
     id: number;
     assessment_code: string;
+}
+interface Comments {
+    [key: string]: string;
+}
+
+interface VisibleButtons {
+    [key: string]: boolean;
 }
 interface InputState {
     fromdate: string;
@@ -1092,6 +1100,71 @@ const Taxi : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
+
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+
+        if (!comment) return; // Ensure a comment is entered
+
+        try {
+            if (access_token) {
+                const rejected_by = 'Admin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+                formData.append('rejected_by', rejected_by);
+
+                // Show confirmation dialog
+                console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/taxis/adminCommentInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    // console.log(data);
+                    
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+                            window.location.reload();
+                            navigate('/Admin/Taxi', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        }
+                    }
+                
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
@@ -1829,7 +1902,30 @@ const Taxi : React.FC = () => {
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true , render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
                                                         { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                        { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
+                                                        {
+                                                            accessor: 'comments',
+                                                            title: 'Comments',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {!visibleButtons[rowData.reference_no] ? (
+                                                                        <div>
+                                                                            <textarea
+                                                                                className="form-textarea-sm mb-2"
+                                                                                value={comments[rowData.reference_no] || ''}
+                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                placeholder="Enter comment"
+                                                                            ></textarea>
+                                                                            <button className="btn btn-success mr-2" onClick={() => handleComment(rowData)}>
+                                                                                Submit
+                                                                            </button>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div>{rowData.comment_client}</div>
+                                                                    )}
+                                                                </div>
+                                                            ),
+                                                        },
 
                                                         {
                                                             accessor: 'actions',

@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -46,15 +49,43 @@ interface PackageData {
     booking_type: string;
     booking_status: string;
 }
+interface InputState {
+    Comment:string;
+}
 
-const ActiveUnassignTaxiDetail : React.FC = () => {
+const Detail : React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
+    const [isuueType, setIssueType] = useState([]);
+    const [rating, setRating] = useState(null);
+    const [Comment, setComment] = useState('');
+    const [status, setStatus]=useState('');
+    const [invoice_id, setInvoice]=useState('');
+    const navigate = useNavigate();
+    const [modal1, setModal1] = useState(false);
     const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
+    
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment:'',
+       });
+       const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const issues = (e: any) => {
+        setIssueType(e);
+        // console.log(e);
+    };
+    const handleRatingChange = (e: any) => {
+        setRating(e);
+        // console.log(e);
+    };
+const handlecomment=(e:any) =>{
+    setComment(e);
+}
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -79,23 +110,17 @@ const ActiveUnassignTaxiDetail : React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
-                    const status= data.booking_status;
-                    console.log(status);
+                    const status = data.invoice_status;
+                    const  id= data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
-                    //  console.log(data);
+                    setStatus(status);
+                    setInvoice(id);
                     setData(data);
 
                     setPassengerData(bookings);
 
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
+                  
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -119,9 +144,181 @@ const ActiveUnassignTaxiDetail : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
+    const Approve = async () => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id);
+
+            
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Approve This Taxi Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/taxis/adminClearInvoice`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                // window.location.reload();
+
+                navigate('/Admin/Taxi', { state: { message } });
+            } else {
+                const message2 = data.error;
+                alert(message2);
+                //  navigate('/Spoc/Hotel', { state: { message2 } });
+            }
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id);
+            formData.append('comment', InputValues.Comment);
+
+            console.log('Form Data:', formData.toString());
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Reject This Taxi Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/taxis/adminCommentInvoice
+`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                // window.location.reload();
+
+                navigate('/Admin/Taxi', { state: { message } });
+            } else {
+                const message2 = data.error;
+                alert(message2);
+                //  navigate('/Spoc/Hotel', { state: { message2 } });
+            }
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
     return (
         <div className="panel">
+            {status==='2'&& (
+             <div className='flex justify-center gap-2'>
+                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
+                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>Reject</button>
+                </div>
+            )}
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Comment</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col center">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Enter Your Comment
+                                                </label>
+                                                <input
+                                                    id="horizontalAssessmentCode"
+                                                    type="type"
+                                                    placeholder="Comment"
+                                                    value={InputValues.Comment}
+                                                    onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                    className="form-input"
+                                                    required
+                                                />
+                                            </div>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div className="flex flex-wrap   ">
             {Data && (
                 <div>
@@ -1947,4 +2144,4 @@ const ActiveUnassignTaxiDetail : React.FC = () => {
     );
 };
 
-export default ActiveUnassignTaxiDetail;
+export default Detail;

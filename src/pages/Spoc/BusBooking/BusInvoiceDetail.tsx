@@ -1,6 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
 import React, { Fragment, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import IconX from '../../../components/Icon/IconX';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
@@ -32,11 +32,12 @@ interface Company {
     taxivaxi_tax_charge: string;
     sub_total: string;
     ticket: string;
-    status:string;
-
+    status: string;
 }
-
-const Detail : React.FC = () => {
+interface InputState {
+    Comment: string;
+}
+const Detail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
@@ -44,9 +45,16 @@ const Detail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [Company, setCompany] = useState<Company[]>([]);
     const [modal1, setModal1] = useState(false);
-    const [invoice , setInvoice]=useState('');
+    const [invoice, setInvoice] = useState('');
+    const navigate = useNavigate();
     const access_token = localStorage.getItem('access_token');
-    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -85,8 +93,7 @@ const Detail : React.FC = () => {
 
                     setPassengerData(bookings);
 
-                     // Extract the invoice_id
-                 
+                    // Extract the invoice_id
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -98,50 +105,109 @@ const Detail : React.FC = () => {
         }
     }, [rowData]);
 
-    const Approve = async (invoice:any) => {
+    const Approve = async (invoice: any) => {
         try {
-            if(access_token){
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('invoice_id', invoice);
-            console.log('Form Data:', formData.toString());
-            const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
-                text: 'Are You Sure You Want To Confirm Bus Booking',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes!',
-                customClass: 'sweet-alerts',
-            });
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice);
+                console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are You Sure You Want To Confirm Bus Booking',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
 
-            if (confirmation.isConfirmed) {
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
 
-            const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+                        window.location.reload();
+
+                        navigate('/Spoc/Bus', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
             }
+        } catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice);
+                formData.append('comment', InputValues.Comment);
 
-            const additionalData = await response.json();
-            // Handle the additional data as needed
-            console.log(additionalData);
+                console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are You Sure You Want To Reject This Bus Booking',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
 
-        } 
-    }
-    }catch (error) {
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/bus/spocCommentBusInvoice 
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+                        window.location.reload();
+
+                        navigate('/Spoc/Bus', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
             console.error('Error fetching additional data:', error);
         }
     };
 
-    
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -156,66 +222,130 @@ const Detail : React.FC = () => {
         return formattedDate;
     };
 
-    
     return (
         <div className="panel">
-             {Company.length > 0 && Company[0].status === '1' && (
-                <div className='flex justify-center gap-2'>
-                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
-                    <button type='submit' className='btn btn-outline-danger'>Reject</button>
+            {Company.length > 0 && Company[0].status === '1' && (
+                <div className="flex justify-center gap-2">
+                    <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+                        Approver
+                    </button>
+                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                        Reject
+                    </button>
                 </div>
             )}
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Comment</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col center">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Enter Your Comment
+                                                </label>
+                                                <input
+                                                    id="horizontalAssessmentCode"
+                                                    type="type"
+                                                    placeholder="Comment"
+                                                    value={InputValues.Comment}
+                                                    onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                    className="form-input"
+                                                    required
+                                                />
+                                            </div>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div className="flex">
-           
-              
-                <div className="grid  lg:grid-cols-2" style={{width:'80%'}}>
+                <div className="grid  lg:grid-cols-2" style={{ width: '80%' }}>
                     {Data && (
                         <div className="grid-rows-7">
-                         <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                            <div className="md:py-6 md:px-8  ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
-                                                {Company.map((CompanyData, index) => (
+                                                    {Company.map((CompanyData, index) => (
                                                         <React.Fragment key={index}>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Invoice Date</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Ticket Price</td>
-                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
-                                                    </tr>
-                                                    
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Management Fee</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">GST</td>
-                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Sub Total</td>
-                                                        <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
-                                                    </tr>
-                                                    
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Ticket</td>
-                                                        <td className="mb-5 mr-5 table-cell">
-                                                            <a href={CompanyData.ticket} target="blank">
-                                                                {' '}
-                                                                Click To Open
-                                                            </a>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Invoice Status</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.invoice_status}</td>
-                                                    </tr>
-                                                    </React.Fragment>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Invoice Date</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Ticket Price</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Management Fee</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">GST</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Sub Total</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    <a href={CompanyData.ticket} target="blank">
+                                                                        {' '}
+                                                                        Click To Open
+                                                                    </a>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Invoice Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.invoice_status}</td>
+                                                            </tr>
+                                                        </React.Fragment>
                                                     ))}
                                                 </tbody>
                                             </table>
@@ -224,19 +354,19 @@ const Detail : React.FC = () => {
                                 </div>
                             </div>
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
-                                                {passengerData.map((passenger, index) => (
+                                                    {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
-                                                <tr>
-                                                        <td className="mb-5 mr-5">Passenger Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                    </tr>
-                                                    </React.Fragment>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Passenger Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                        </React.Fragment>
                                                     ))}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
@@ -281,11 +411,11 @@ const Detail : React.FC = () => {
                                 </div>
                             </div>
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Booking ID</td>
@@ -305,7 +435,9 @@ const Detail : React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Priority Requseted</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}, {rowData.bus_type_priority_2}, {rowData.bus_type_priority_3}</td>
+                                                        <td className="mb-5 mr-5 table-cell">
+                                                            {rowData.bus_type_priority_1}, {rowData.bus_type_priority_2}, {rowData.bus_type_priority_3}
+                                                        </td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Pickup City</td>
@@ -317,21 +449,21 @@ const Detail : React.FC = () => {
                                                     </tr>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
-                                                <tr>
-                                                        <td className="mb-5 mr-5">Passenger Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                    </tr>
-                                                    </React.Fragment>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5">Passenger Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                        </React.Fragment>
                                                     ))}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
                                                     </tr>
                                                     {has_assessment_codes && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5">Assessment Code</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
-                                                    </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5">Assessment Code</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                        </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Reason For Booking</td>
@@ -344,15 +476,17 @@ const Detail : React.FC = () => {
                                 </div>
                             </div>
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
-                                                              <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                Passenger {index + 1}
+                                                            </td>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Employee Id</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -383,14 +517,13 @@ const Detail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                           
-                            
+
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Spoc Name </td>
@@ -410,13 +543,13 @@ const Detail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div className="md:py-6 md:px-8  ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Company Comment</td>
@@ -435,18 +568,17 @@ const Detail : React.FC = () => {
                         </div>
                     )}
                     {/* <div className="grid grid-rows-1"> */}
-                <div className="md:py-2 md:px-8 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>
-                                <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                {Company.map((CompanyData, index) => (
-                                                        <React.Fragment key={index}>
-                                <iframe className='w-full h-full' src={CompanyData.ticket} ></iframe>
-                </React.Fragment>
-                                ))}
-                                </div>
-                </div>
+                    <div className="md:py-2 md:px-8 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>
+                        <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            {Company.map((CompanyData, index) => (
+                                <React.Fragment key={index}>
+                                    <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
+                                </React.Fragment>
+                            ))}
+                        </div>
+                    </div>
                 </div>
                 {/* </div> */}
-                
             </div>
         </div>
     );
