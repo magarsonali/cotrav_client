@@ -472,8 +472,8 @@ const OnSubmit =  async () => {
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
+                    formData.append('access_token', access_token);
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -488,6 +488,18 @@ const OnSubmit =  async () => {
                     formData.append('preferred_bus', inputValues.Preferred);
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
+                    formData.append('no_of_seats', numberOfEmployees.toString());
+                    const pickupTimeFrom = new Date(inputValues.pickup_time_from);
+                    const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    // console.log("pickupTimeFrom",pickupTimeFrom);
+                    // console.log("pickupTimeTo",pickupTimeTo);
+                  
+                    const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
+                    const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
+                    // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('time_range', time_range);
+                    
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
                     formData.append('contact_1"', '');

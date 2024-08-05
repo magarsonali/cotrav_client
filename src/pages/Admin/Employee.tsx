@@ -23,7 +23,7 @@ import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
-    id:string;
+    id: string;
     people_name: string;
     people_email: string;
     people_cid: string;
@@ -33,10 +33,10 @@ interface RowData {
     aadhar_card_number: string;
     is_active: string;
     spoc_name: string;
-    Age:string;
-    band :string;
-    department:string;
-    designation:string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
 }
 interface InputState {
     people_name: string;
@@ -48,27 +48,25 @@ interface InputState {
     aadhar_card_number: string;
     is_active: string;
     spoc_name: string;
-    Location:string;
-    Age:string;
-    band :string;
-    department:string;
-    designation:string;
-    id:string;
-
+    Location: string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
+    id: string;
 }
 interface City {
     id: number;
     name: string;
     place_id: string;
 }
-interface Spoc{
-    id:number;
-    people_name:string;
-    subgroup_name:string;
-
+interface Spoc {
+    id: number;
+    people_name: string;
+    subgroup_name: string;
 }
 
-const Employee : React.FC = () => {
+const Employee: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     // const navigate = useNavigate();
@@ -78,7 +76,7 @@ const Employee : React.FC = () => {
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
-const navigate= useNavigate();
+    const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [page, setPage] = useState(1);
@@ -90,7 +88,7 @@ const navigate= useNavigate();
     const [search, setSearch] = useState('');
     const [cities, setCities] = useState<City[]>([]);
 
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
 
@@ -104,24 +102,22 @@ const navigate= useNavigate();
         aadhar_card_number: '',
         is_active: '',
         spoc_name: '',
-        Location:'',
-        Age:'',
-        band :'',
-        department:'',
-        designation:'',
-        id:'',
-    
+        Location: '',
+        Age: '',
+        band: '',
+        department: '',
+        designation: '',
+        id: '',
     });
 
     useEffect(() => {
         // Fetch data from API
         fetchData();
     }, []);
-    
-   
+
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'aadhar_card_number') {
-            const numericValue = value.replace(/\D/g, ''); // Declare numericValue within the correct scope
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
             if (numericValue.length <= 12) {
                 setInputValues({
                     ...inputValues,
@@ -140,11 +136,22 @@ const navigate= useNavigate();
                 });
             }
         } else if (field === 'people_contact') {
-            const numericValue = value.replace(/\D/g, ''); // Declare numericValue within the correct scope
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
             if (numericValue.length <= 10) {
                 setInputValues({
                     ...inputValues,
                     [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 10) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Contact number must be 10 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
                 });
             }
         } else {
@@ -152,24 +159,21 @@ const navigate= useNavigate();
                 ...inputValues,
                 [field]: value,
             });
-        }
-    
-        if (field !== 'aadhar_card_number' && field !== 'people_contact') {
             setErrors({
                 ...errors,
                 [field]: '',
             });
         }
     };
-    
+
     const [errors, setErrors] = useState<Partial<InputState>>({});
 
-    const [spoc , setSpoc]= useState<Spoc[]>([]);
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
     useEffect(() => {
         // Fetch data from API
         fetchspocData();
     }, []);
-// console.log(access_token);
+    // console.log(access_token);
     const fetchspocData = async () => {
         try {
             if (access_token) {
@@ -190,7 +194,7 @@ const navigate= useNavigate();
                 }
 
                 const responseData = await response.json();
-                const data =responseData.response.Employees;
+                const data = responseData.response.Employees;
                 // console.log(data);
                 setSpoc(data);
             }
@@ -204,28 +208,28 @@ const navigate= useNavigate();
     }, []);
     const fetchCities = async () => {
         try {
-                const access_token='9492f96938d297bdd4fc15223e8fa26b';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
+            const access_token = '07ff2b094c6bb0a7f9be21e8beba6de5';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.Cities;
-                // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
-                //     key: city.id,
-                //     value:city.name,
-                //     label:city.name,
-                // }));
-                // setcityOptions(formatted);
-                // console.log(data2);
-                setCities(data2); // Set the fetched cities to state
-            
+            const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+            const data = await response.json();
+            const data2 = data.response.Cities;
+            console.log(data);
+            // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
+            //     key: city.id,
+            //     value:city.name,
+            //     label:city.name,
+            // }));
+            // setcityOptions(formatted);
+            // console.log(data2);
+            setCities(data2); // Set the fetched cities to state
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
@@ -234,21 +238,20 @@ const navigate= useNavigate();
         try {
             console.log('hello');
             if (access_token) {
-              
                 if (!validateForm()) return;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('people_id', inputValues.id);
-                formData.append('people_name',inputValues.people_name);
-                formData.append('people_cid',inputValues.people_cid);
-                formData.append('spoc_id',inputValues.spoc_name);
-                formData.append('people_contact',inputValues.people_contact);
-                formData.append('people_email',inputValues.people_email);
-                formData.append('date_of_birth',inputValues.date_of_birth);
-                formData.append('gender',inputValues.gender);
-                formData.append('home_city',inputValues.Location);
-                formData.append('aadhar_card_number',inputValues.aadhar_card_number);
-                formData.append('is_active',inputValues.is_active);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('spoc_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                formData.append('is_active', inputValues.is_active);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
@@ -271,10 +274,8 @@ const navigate= useNavigate();
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
-    
+
                 if (confirmation.isConfirmed) {
-
-
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
@@ -289,10 +290,10 @@ const navigate= useNavigate();
                         // window.location.reload();
                         // navigate('/Admin/Employee', { state: { message2 } });
                     }
-                console.log(data);
+                    console.log(data);
+                }
             }
-        } 
-    }catch (error) {
+        } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -312,26 +313,22 @@ const navigate= useNavigate();
         return Object.keys(newErrors).length === 0;
     };
 
-   
-        
     const handleAddEmployee = async () => {
         if (!validateForm()) return;
         try {
             if (access_token) {
-              
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);
-                formData.append('people_name',inputValues.people_name);
-                formData.append('people_cid',inputValues.people_cid);
-                formData.append('user_id',inputValues.spoc_name);
-                formData.append('people_contact',inputValues.people_contact);
-                formData.append('people_email',inputValues.people_email);
-                formData.append('date_of_birth',inputValues.date_of_birth);
-                formData.append('gender',inputValues.gender);
-                formData.append('home_city',inputValues.Location);
-                formData.append('aadhar_card_number',inputValues.aadhar_card_number);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('user_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 // formData.append('is_active',inputValues.is_active);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
@@ -355,9 +352,8 @@ const navigate= useNavigate();
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
-    
-                if (confirmation.isConfirmed) {
 
+                if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
@@ -372,9 +368,9 @@ const navigate= useNavigate();
                         // // window.location.reload();
                         // navigate('/Admin/Employee', { state: { message2 } });
                     }
-                console.log(data);
+                    console.log(data);
+                }
             }
-        }
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -390,17 +386,16 @@ const navigate= useNavigate();
             aadhar_card_number: rowData.aadhar_card_number,
             is_active: rowData.is_active,
             spoc_name: rowData.spoc_name,
-            Location:'',
-            Age:rowData.Age,
-            band :rowData.band,
-            department:rowData.department,
-            designation:rowData.designation,
-            id:rowData.id,
-        
+            Location: '',
+            Age: rowData.Age,
+            band: rowData.band,
+            department: rowData.department,
+            designation: rowData.designation,
+            id: rowData.id,
         });
         setModal1(true);
     };
-   
+
     const fetchData = async () => {
         try {
             if (access_token) {
@@ -453,7 +448,7 @@ const navigate= useNavigate();
     useEffect(() => {
         const filteredData = initialRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -523,61 +518,61 @@ const navigate= useNavigate();
     }, [location.state, navigate]);
     const fetchDownloadData = async (): Promise<any> => {
         try {
-         if(access_token){
-          const user = 'cadmin';
-          const Download = '1';
-    
-          const formData = new URLSearchParams();
-          formData.append('access_token', access_token);
-        formData.append('user', user);
-        formData.append('is_download', Download);
-    
-          const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
+            if (access_token) {
+                const user = 'cadmin';
+                const Download = '1';
 
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('is_download', Download);
 
-        const responseData = await response.json();
-        // const data = responseData.response.People;
-        //   console.log(responseData);
-          return responseData.response.People; // Return the AssCodes array
-        }
-     } catch (error) {
-          console.error('Error fetching data', error);
-          throw error; // Ensure to throw the error to be caught in handleDownloadClick
-        }
-      };
-    
-      const handleDownloadClick = async () => {
-        try {
-          const data = await fetchDownloadData();
-          console.log('Fetched data:', data);
-          if (data && Array.isArray(data)) {
-            downloadExcel(data);
-          } else {
-            console.error('No data to download');
-          }
+                const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // const data = responseData.response.People;
+                //   console.log(responseData);
+                return responseData.response.People; // Return the AssCodes array
+            }
         } catch (error) {
-          console.error('Error downloading data:', error);
+            console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
-      };
-    
-      const downloadExcel = (data: any) => {
+    };
+
+    const handleDownloadClick = async () => {
+        try {
+            const data = await fetchDownloadData();
+            console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                console.error('No data to download');
+            }
+        } catch (error) {
+            console.error('Error downloading data:', error);
+        }
+    };
+
+    const downloadExcel = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Employee.xlsx');
-      };
-    
+    };
+
     return (
         <div>
             <div className="mb-5">
@@ -626,8 +621,7 @@ const navigate= useNavigate();
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                
-                                                
+
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Name
@@ -640,7 +634,7 @@ const navigate= useNavigate();
                                                         onChange={(e) => handleInputChange('people_name', e.target.value)}
                                                     />
                                                 </div>
-                                                
+
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Email
@@ -654,11 +648,11 @@ const navigate= useNavigate();
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
                                                     <input
-                                                        id="horizontalvalidtill"
+                                                        id="people_contact"
                                                         type="text"
                                                         className="form-input"
                                                         value={inputValues.people_contact}
@@ -668,14 +662,9 @@ const navigate= useNavigate();
                                                                 e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
                                                             }
                                                         }}
-                                                        
                                                     />
                                                 </div>
-                                                {errors.people_contact && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.people_contact}
-                                                </div>
-                                            )}
+                                                {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
@@ -712,7 +701,7 @@ const navigate= useNavigate();
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                     Band
+                                                        Band
                                                     </label>
                                                     <input
                                                         id="horizontalvalidtill"
@@ -724,7 +713,7 @@ const navigate= useNavigate();
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Department
+                                                        Department
                                                     </label>
                                                     <input
                                                         id="horizontalvalidtill"
@@ -736,7 +725,7 @@ const navigate= useNavigate();
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Designation
+                                                        Designation
                                                     </label>
                                                     <input
                                                         id="horizontalvalidtill"
@@ -746,7 +735,7 @@ const navigate= useNavigate();
                                                         onChange={(e) => handleInputChange('designation', e.target.value)}
                                                     />
                                                 </div>
-                                                
+
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
@@ -765,11 +754,11 @@ const navigate= useNavigate();
                                                     </select>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Adhar Card Number
+                                                    <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Aadhar Card Number
                                                     </label>
                                                     <input
-                                                        id="horizontalvalidtill"
+                                                        id="aadhar_card_number"
                                                         type="text"
                                                         className="form-input"
                                                         value={inputValues.aadhar_card_number}
@@ -779,15 +768,9 @@ const navigate= useNavigate();
                                                                 e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
                                                             }
                                                         }}
-                                                      
                                                     />
-                                                   
                                                 </div>
-                                                {errors.aadhar_card_number && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.aadhar_card_number}
-                                                </div>
-                                            )}
+                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.aadhar_card_number}</div>}
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
@@ -830,7 +813,7 @@ const navigate= useNavigate();
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                     cancel
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"onClick={handleSumbit}>
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleSumbit}>
                                                     Save
                                                 </button>
                                             </div>
@@ -889,11 +872,7 @@ const navigate= useNavigate();
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                {errors.people_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.people_name}
-                                                </div>
-                                            )}
+                                                {errors.people_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_name}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID<span>*</span>
@@ -907,34 +886,25 @@ const navigate= useNavigate();
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                {errors.people_cid && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.people_cid}
-                                                </div>
-                                            )}
+                                                {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_cid}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Employee Mobile<span>*</span>
+                                                    <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Contact Number
                                                     </label>
                                                     <input
-                                                        id="horizontalCode_desc"
-                                                        type="test"
+                                                        id="people_contact"
+                                                        type="text"
                                                         className="form-input"
-                                                        placeholder="Employee Mobile"
                                                         value={inputValues.people_contact}
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                         onKeyUp={(e) => {
                                                             if (!/^\d*$/.test(e.currentTarget.value)) {
                                                                 e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
                                                             }
                                                         }}
-                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.people_contact && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.people_contact}
-                                                </div>
-                                            )}
+                                                {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Email<span>*</span>
@@ -948,11 +918,7 @@ const navigate= useNavigate();
                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.people_email && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.people_email}
-                                                </div>
-                                            )}
+                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_email}</div>}
 
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -962,7 +928,6 @@ const navigate= useNavigate();
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
                                                         onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                                       
                                                         value={inputValues.spoc_name}
                                                         required
                                                     >
@@ -975,11 +940,7 @@ const navigate= useNavigate();
                                                             ))}
                                                     </select>
                                                 </div>
-                                                {errors.spoc_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.spoc_name}
-                                                </div>
-                                            )}
+                                                {errors.spoc_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.spoc_name}</div>}
 
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -994,7 +955,7 @@ const navigate= useNavigate();
                                                         value={inputValues.Location}
                                                         required
                                                     >
-                                                        <option value="">   Select Base Location City</option>
+                                                        <option value=""> Select Base Location City</option>
                                                         {cities.length > 0 &&
                                                             cities.map((city) => (
                                                                 <option key={city.id} value={city.id}>
@@ -1003,11 +964,7 @@ const navigate= useNavigate();
                                                             ))}
                                                     </select>
                                                 </div>
-                                                {errors.Location && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.Location}
-                                                </div>
-                                            )}
+                                                {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.Location}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth<span>*</span>
@@ -1020,11 +977,7 @@ const navigate= useNavigate();
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.date_of_birth && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.date_of_birth}
-                                                </div>
-                                            )}
+                                                {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.date_of_birth}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
@@ -1042,20 +995,15 @@ const navigate= useNavigate();
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                                {errors.gender && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.gender}
-                                                </div>
-                                            )}
+                                                {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
                                                 <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Adhar Card Number<span>*</span>
+                                                    <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Aadhar Card Number
                                                     </label>
                                                     <input
-                                                        id="horizontalCode_desc"
+                                                        id="aadhar_card_number"
                                                         type="text"
                                                         className="form-input"
-                                                        placeholder="Adhar Card Number"
                                                         value={inputValues.aadhar_card_number}
                                                         onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
                                                         onKeyUp={(e) => {
@@ -1063,23 +1011,16 @@ const navigate= useNavigate();
                                                                 e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
                                                             }
                                                         }}
-                                                      
                                                     />
-                                                   
                                                 </div>
-                                                {errors.aadhar_card_number && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
-                                                    {errors.aadhar_card_number}
-                                                </div>
-                                            )}
-                                                
+                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.aadhar_card_number}</div>}
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"onClick={handleAddEmployee}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleAddEmployee}>
                                                     Add Employee
                                                 </button>
                                             </div>
@@ -1097,7 +1038,7 @@ const navigate= useNavigate();
                 </div>
             ) : (
                 <div className="panel mt-6">
-                      {message && (
+                    {message && (
                         <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
                             {message}
                         </div>
@@ -1108,9 +1049,12 @@ const navigate= useNavigate();
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/>Employees</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex">
+                            <IconUser className="w-10 h-5 px-1" />
+                            Employees
+                        </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        <div>
+                            <div>
                                 <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
                                     Download&nbsp;Employee&nbsp;List
                                 </button>

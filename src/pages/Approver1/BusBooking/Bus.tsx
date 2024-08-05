@@ -843,7 +843,7 @@ const loderData = async () => {
     
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
     
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -2061,8 +2061,8 @@ const Download = () => {
                                                 { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
                                                 { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'admin_comment', title: 'Admin Comment', sortable: true },
-                                                { accessor: 'correction_request', title: 'Correction Requested By', sortable: true },
+                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
+                                                { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',

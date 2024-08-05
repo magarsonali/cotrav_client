@@ -247,7 +247,7 @@ const Detail : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Boarding Time</td>
-                                                <td className="mb-5 mr-5">{formatDate(rowData.departure_datetime)}</td>
+                                                <td className="mb-5 mr-5">{formatDate(rowData.departure_date    )}</td>
                                             </tr>
                                             
                                         </tbody>

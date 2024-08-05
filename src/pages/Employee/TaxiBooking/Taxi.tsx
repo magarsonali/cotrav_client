@@ -45,7 +45,7 @@ const Taxi = () => {
     const [cancelledrecordsData, setCancelledRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     const [loading, setloading] = useState(true);
     // const API_URL='http://demo.taxivaxi.com/mapi/v2_1';
     useEffect(() => {

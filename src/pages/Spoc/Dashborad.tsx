@@ -132,7 +132,7 @@ const Dashboard : React.FC = () => {
         },
         series: [],
     });
-    const access_token = sessionStorage.getItem('access_token_spoc');
+    const access_token = sessionStorage.getItem('access_token');
     useEffect(() => {
         fetchData();
     }, []);

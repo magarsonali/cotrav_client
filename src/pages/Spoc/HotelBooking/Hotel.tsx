@@ -1691,7 +1691,7 @@ const Hotel : React.FC = () => {
                                                         },
                                                         { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                         { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
-                                                        { accessor: 'status_company', title: 'Room Nights', sortable: true },
+                                                        { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
 
                                                         {
@@ -1768,7 +1768,7 @@ const Hotel : React.FC = () => {
                                                         },
                                                         { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                         { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
-                                                        { accessor: 'status_company', title: 'Room Nights', sortable: true },
+                                                        { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
 
                                                         {

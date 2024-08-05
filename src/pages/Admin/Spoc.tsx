@@ -89,7 +89,7 @@ const OrderSorting : React.FC = () => {
     const [employeeId, setEmployeeId] = useState<EmployeeId[]>([]);
     const [subgroup, setSubgroup] = useState<SubGroup[]>([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
 
     const closeModal2AndOpenModal3 = () => {

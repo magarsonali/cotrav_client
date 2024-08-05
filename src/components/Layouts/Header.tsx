@@ -36,7 +36,7 @@ const Header: React.FC = () => {
         sessionStorage.removeItem('accessToken');
     };
 
-    const access_token_admin = sessionStorage.getItem('access_token_admin');
+    const access_token = sessionStorage.getItem('access_token');
     const Train = sessionStorage.getItem('is_train') == '1';
     const Bus = sessionStorage.getItem('is_bus') == '1';
     const Hotel = sessionStorage.getItem('is_hotel') == '1';

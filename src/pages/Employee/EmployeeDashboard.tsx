@@ -13,7 +13,7 @@ import ReactApexChart from 'react-apexcharts';
 import { colors } from 'react-select/dist/declarations/src/theme';
 import IconLoader from '../../components/Icon/IconLoader';
 
-const access_token=localStorage.getItem("access_token");
+const access_token=sessionStorage.getItem("access_token");
 const dashboard = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -23,7 +23,7 @@ const dashboard = () => {
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = localStorage.getItem("access_token");
+    const access_token = sessionStorage.getItem("access_token");
     const[card, setCard]= useState(['']);
     const[card1, setCard1]= useState(['']);
     const[card3, setCard3]= useState(['']);

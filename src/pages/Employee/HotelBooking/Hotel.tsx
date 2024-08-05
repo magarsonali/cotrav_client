@@ -45,7 +45,7 @@ const Hotel = () => {
   const [search, setSearch] = useState('');
   const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
   const[loading, setloading]=useState(true);
-  const access_token=localStorage.getItem("access_token");
+  const access_token=sessionStorage.getItem("access_token");
   useEffect(() => {
     loderData();
 }, []);
