@@ -1050,6 +1050,13 @@ const AddTaxiBookings: React.FC = () => {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, assessment_code: '' });
         }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
     };
     const handleCodeChange2 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
@@ -1057,6 +1064,13 @@ const AddTaxiBookings: React.FC = () => {
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, assessment_code2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
         }
     };
     useEffect(() => {
@@ -1102,6 +1116,13 @@ const AddTaxiBookings: React.FC = () => {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, assessment_city: '' });
         }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
     };
     const handleCityChange2 = (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
         if (selectedOption) {
@@ -1109,6 +1130,13 @@ const AddTaxiBookings: React.FC = () => {
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, assessment_city2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
         }
     };
     useEffect(() => {

@@ -568,6 +568,7 @@ const clearAllErrors = (index: number) => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
                     if (confirmation.isConfirmed) {
