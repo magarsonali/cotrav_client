@@ -545,21 +545,25 @@ const clearAllErrors = (index: number) => {
 
                     // const user_type  ='userRole';
                     const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
+                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_city);
-                    formData.append('to_city', inputValues.to_city);
+                    formData.append('from_city', FromCity);
+                    formData.append('to_city', ToCity);
                     formData.append('departure_date', inputValues.departure_date);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-
+                    formData.append('trip_type', inputValues.Trip_Type);
+                    formData.append('seat_type', selectClass);
+                    formData.append('return_date', inputValues.Return_DateTime);
+                    formData.append('no_of_seats', numberOfEmployees.toString());
+                    console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are You Sure You Want To Confirm Flight Booking',
@@ -568,6 +572,7 @@ const clearAllErrors = (index: number) => {
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#3085d6',
                         confirmButtonText: 'Yes!',
+                        customClass: 'sweet-alerts',
                     });
 
                     if (confirmation.isConfirmed) {
@@ -710,7 +715,7 @@ return (
                             >
                                 <option value="">--Select--</option>
                                 <option value="Economy">Economy</option>
-                                <option value="Premiun Economy">Premiun Economy</option>
+                                <option value="Premium Economy">Premium Economy</option>
                                 <option value="Business">Business</option>
                             </select>
                             {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
