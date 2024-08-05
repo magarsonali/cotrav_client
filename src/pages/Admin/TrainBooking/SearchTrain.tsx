@@ -245,7 +245,7 @@ const SearchTrain : React.FC = () => {
     };
     const  handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/SearchTrainDetails/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
   
 
@@ -325,7 +325,7 @@ const SearchTrain : React.FC = () => {
                             { accessor: 'boarding_point', title: 'Boarding Point', sortable: true},
                             { accessor: 'time_range', title: 'Date Of Journey', sortable: true  },
                             { accessor: 'coach_type_priority_1', title: 'Train Type Requested(Assigned)', sortable: true },
-                            { accessor: 'user_name', title: 'SPOC Details', sortable: true },
+                            { accessor: 'user_name', title: 'SPOC Details', sortable: true ,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span>},
                             { accessor: 'status', title: ' TaxiVaxi Status', sortable: true ,
                                 render: (rowData: RowData) => {
                                     if (rowData.status === 'Approved') {

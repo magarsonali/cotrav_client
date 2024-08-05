@@ -13,6 +13,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX';
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 
 
 interface RowData {
@@ -45,6 +46,13 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
+interface Comments {
+    [key: string]: string;
+}
+interface VisibleButtons {
+    [key: string]: boolean;
+}
+
 const Bus : React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
@@ -103,6 +111,7 @@ const Bus : React.FC = () => {
         people_id: '',
         Assessment_code: '',
         Data: '',
+   
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -211,7 +220,7 @@ const Bus : React.FC = () => {
             throw error;
         }
     };
-    console.log(access_token);
+    // console.log(access_token);
     const handleDownloadClick2 = async (e:any) => {
         e.preventDefault();
         try {
@@ -592,7 +601,7 @@ const Bus : React.FC = () => {
             const data = responseData.response;
             const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-            console.log(clearBookings);
+            // console.log(clearBookings);
             if (Array.isArray(clearBookings)) {
                 setClearedRecords(clearBookings);
                 setClearedRecordsData(clearBookings.slice(0, pageSize));
@@ -766,14 +775,7 @@ const Bus : React.FC = () => {
         }
     };
 
-    //  // Function to handle download button click
-     const handleDownload = () => {
-    //     const workbook = XLSX.utils.book_new();
-    //     const worksheet = XLSX.utils.json_to_sheet(booking);
-    //     XLSX.utils.book_append_sheet(workbook, worksheet, 'Booking Report');
-    //     XLSX.writeFile(workbook, 'booking_report.xlsx');
-    };
-
+   
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -1087,30 +1089,92 @@ const Bus : React.FC = () => {
    
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Unpaid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/Paid/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
-
+    const [comments, setComments] = useState<Comments>({});
+    const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+    const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+        setComments({ ...comments, [referenceNo]: e.target.value });
+    };
+    
+    const handleRejectClick = (referenceNo: string) => {
+        setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+    };
+    
+    const handleComment = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const comment = comments[referenceNo];
+    
+        if (!comment) return; // Ensure a comment is entered
+    
+        try {
+            if (access_token) {
+                const rejected_by = 'Admin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                formData.append('comment', comment);
+    
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Comment Submission',
+                    text: 'Are you sure you want to submit this comment',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, submit it!',
+                });
+    
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/bus/adminCommentBusInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+    
+                    const data = await response.json();
+                    // console.log(data);
+                    
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+                            window.location.reload();
+                            navigate('/Admin/Bus', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        }
+                    }
+                }
+            
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
 
     return (
         <div>
@@ -1724,7 +1788,31 @@ const Bus : React.FC = () => {
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
                                                     { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                    { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
+                                                    {
+                                                        accessor: 'comments',
+                                                        title: 'Comments',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {!visibleButtons[rowData.reference_no] ? (
+                                                                    <div>
+                                                                        <textarea
+                                                                            className="form-textarea-sm mb-2"
+                                                                            value={comments[rowData.reference_no] || ''}
+                                                                            onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                            placeholder="Enter comment"
+                                                                        ></textarea>
+                                                                        <button className="btn btn-success mr-2" onClick={() => handleComment(rowData)}>
+                                                                            Submit
+                                                                        </button>
+                                                                    </div>
+                                                                ) : (
+                                                                    <div>{rowData.comment_client}</div>
+                                                                )}
+                                                            </div>
+                                                        ),
+                                                    },
+                                                
 
                                                     {
                                                         accessor: 'actions',
@@ -1829,7 +1917,7 @@ const Bus : React.FC = () => {
                                                     { accessor: 'pickup_city', title: 'Pickup Location', sortable: true },
                                                     { accessor: 'drop_city', title: 'Drop Location', sortable: true },
                                                     { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                                    { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
+                                                    { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi) },
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                     { accessor: 'comment_client', title: 'Admin Comment', sortable: true },

@@ -321,7 +321,6 @@ const searchHotel : React.FC = () => {
                         records={recordsData}
                         columns={[
                             { accessor: 'reference_no', title: 'ID', sortable: true },
-                         
                             { accessor: 'city', title: 'Location', sortable: true },
                             { accessor: 'preferred_hotel', title: 'Preferred/Assigned Hotel', sortable: true },
                             { accessor: 'booking_date', title: 'Booking Date Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date) },
@@ -344,9 +343,14 @@ const searchHotel : React.FC = () => {
                             { accessor: 'status', title: 'Booking Status', sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status === 'Approved') {
-                                        return <span style={{ color: 'blue' }}>Approved</span>;
+                                        return <span style={{ color: 'green' }}>Approved</span>;
                                     } else if (rowData.status === 'Pending for Approval') {
                                         return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                    }
+                                    else if (rowData.status === 'Rejected By TaxiVaxi') {
+                                        return <span style={{ color: 'red' }}>Rejected By TaxiVaxi</span>;
+                                    }else if (rowData.status === 'Cancelled By SPOC') {
+                                        return <span style={{ color: 'red' }}>Cancelled By SPOC</span>;
                                     }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },

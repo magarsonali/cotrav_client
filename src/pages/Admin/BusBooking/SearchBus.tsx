@@ -320,16 +320,20 @@ const SearhBus : React.FC = () => {
                                 { accessor: 'drop_city', title: 'Drop City', sortable: true },
                                 { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                 { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
-                                { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true },
+                                { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true ,render : (rowData:RowData) => formatDate(rowData.date_of_journey)},
                                 { accessor: 'bus_type_priority_1', title: 'Bus Type Requested(Assigned)', sortable: true },
-                                { accessor: 'user_name', title: 'SPOC Details', sortable: true },
-                                { accessor: '()', title: 'Empolyee Details', sortable: true },
+                                { accessor: 'user_name', title: 'SPOC Details', sortable: true ,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span>},
+                                { accessor: 'employee_name', title: 'Empolyee Details', sortable: true ,render: (rowData : RowData)=><span>{rowData.people_name}<br/>({rowData.people_contact})</span>},
                                 { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true,
                                     render: (rowData: RowData) => {
-                                        if (rowData.status_auth_taxivaxi ==='1') {
-                                            return <span style={{ color: 'blue' }}>Approved</span>;
-                                        } else if (rowData.status_auth_taxivaxi ==='0') {
-                                            return <span style={{ color: 'orange' }}>Pending for Approval</span>;
+                                        if (rowData.status_auth_taxivaxi ==='0') {
+                                            return <span style={{ color: 'orange' }}>Pending</span>;
+                                        } else if (rowData.status_auth_taxivaxi ==='1') {
+                                            return <span style={{ color: 'blue' }}>Accepted</span>;
+                                        }else if(rowData.status_auth_taxivaxi === '2'){
+                                            return<span style={{ color:'red'}}>Rejected</span>
+                                        }else{
+                                            return<span style={{color:'green'}}>Assigned</span>
                                         }
                                         return null; // Return null or a default value if the status is not 0 or 1
                                     },

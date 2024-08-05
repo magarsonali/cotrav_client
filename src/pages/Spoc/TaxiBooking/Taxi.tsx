@@ -611,8 +611,8 @@ const OrderSorting : React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                setDownloadAdminApproval(pendingBookings);
-                // console.log(pendingBookings);
+                // setDownloadAdminApproval(pendingBookings);
+                console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
