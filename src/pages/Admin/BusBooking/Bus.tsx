@@ -91,7 +91,7 @@ const Bus : React.FC = () => {
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [booking, setBooking]= useState([]);
-    const access_token = localStorage.getItem("access_token");
+    const access_token = localStorage.getItem("access_token_admin");
    
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });

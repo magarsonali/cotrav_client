@@ -20,10 +20,10 @@ import { faBottleWater, faBowlFood, faBus, faBusSimple, faCab, faCircleDollarToS
 const Header: React.FC = () => {
     const location = useLocation();
 
-    const userRole = localStorage.getItem('userRole');
+    const userRole = sessionStorage.getItem('userRole');
     // console.log(userRole);
-    const userName = localStorage.getItem('userName');
-    const userEmail = localStorage.getItem('userEmail');
+    const userName = sessionStorage.getItem('userName');
+    const userEmail = sessionStorage.getItem('userEmail');
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -36,24 +36,24 @@ const Header: React.FC = () => {
         sessionStorage.removeItem('accessToken');
     };
 
-    const access_token = localStorage.getItem('access_token');
-    const Train = localStorage.getItem('is_train') == '1';
-    const Bus = localStorage.getItem('is_bus') == '1';
-    const Hotel = localStorage.getItem('is_hotel') == '1';
-    const Flight = localStorage.getItem('is_flight') == '1';
-    const Admin_id = localStorage.getItem('admin_id') == '1';
-    const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
-    const UserRole1 = localStorage.getItem('userRole') == 'admin';
-    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const access_token_admin = sessionStorage.getItem('access_token_admin');
+    const Train = sessionStorage.getItem('is_train') == '1';
+    const Bus = sessionStorage.getItem('is_bus') == '1';
+    const Hotel = sessionStorage.getItem('is_hotel') == '1';
+    const Flight = sessionStorage.getItem('is_flight') == '1';
+    const Admin_id = sessionStorage.getItem('admin_id') == '1';
+    const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
+    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
+    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-2.5 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
-                       {UserRole1 &&(
+                       {UserRole1  && (
                                 <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
                        )}
                         {UserRole2 &&(

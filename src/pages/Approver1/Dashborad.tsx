@@ -19,7 +19,7 @@ const dashboard : React.FC = () => {
     const [card4, setCard4] = useState(['']);
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     console.log(access_token);
     useEffect(() => {
         loderData();

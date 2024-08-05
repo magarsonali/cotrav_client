@@ -85,7 +85,7 @@ const Flight : React.FC = () => {
     const [loading, setloading] = useState(true);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     const [modal1, setModal1] = useState(false);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1490,13 +1490,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1581,13 +1581,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1630,13 +1630,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1698,13 +1698,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1848,13 +1848,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1898,13 +1898,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -1951,13 +1951,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -2003,13 +2003,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -2055,13 +2055,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
@@ -2110,13 +2110,13 @@ const Flight : React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
+                                                    {/* <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
-                                                    </div>
+                                                    </div> */}
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables">
