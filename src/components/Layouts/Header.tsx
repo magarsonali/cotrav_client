@@ -8,45 +8,13 @@ import i18next from 'i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Dropdown from '../Dropdown';
 import IconMenu from '../Icon/IconMenu';
-import IconCalendar from '../Icon/IconCalendar';
-import IconEdit from '../Icon/IconEdit';
-import IconChatNotification from '../Icon/IconChatNotification';
-import IconSearch from '../Icon/IconSearch';
-import IconXCircle from '../Icon/IconXCircle';
-import IconSun from '../Icon/IconSun';
-import IconMoon from '../Icon/IconMoon';
-import IconLaptop from '../Icon/IconLaptop';
-import IconMailDot from '../Icon/IconMailDot';
-import IconArrowLeft from '../Icon/IconArrowLeft';
-import IconInfoCircle from '../Icon/IconInfoCircle';
-import IconBellBing from '../Icon/IconBellBing';
+
 import IconUser from '../Icon/IconUser';
-import IconMail from '../Icon/IconMail';
-import IconLockDots from '../Icon/IconLockDots';
+
 import IconLogout from '../Icon/IconLogout';
-import IconMenuDashboard from '../Icon/Menu/IconMenuDashboard';
-import IconCaretDown from '../Icon/IconCaretDown';
-import IconMenuApps from '../Icon/Menu/IconMenuApps';
-import IconMenuComponents from '../Icon/Menu/IconMenuComponents';
-import IconMenuElements from '../Icon/Menu/IconMenuElements';
-import IconMenuDatatables from '../Icon/Menu/IconMenuDatatables';
-import IconMenuForms from '../Icon/Menu/IconMenuForms';
-import IconMenuPages from '../Icon/Menu/IconMenuPages';
-import IconMenuMore from '../Icon/Menu/IconMenuMore';
-import IconCode from '../Icon/IconCode';
-import IconUsers from '../Icon/IconUsers';
-import IconUsersGroup from '../Icon/IconUsersGroup';
-import IconFacebook from '../Icon/IconFacebook';
+
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
-import IconDesktop from '../Icon/IconDesktop';
-import IconDollarSign from '../Icon/IconDollarSign';
-import IconMenuFontIcons from '../Icon/Menu/IconMenuFontIcons';
-import IconMenuInvoice from '../Icon/Menu/IconMenuInvoice';
-import IconSave from '../Icon/IconSave';
-import IconHorizontalDots from '../Icon/IconHorizontalDots';
-import IconHome from '../Icon/IconHome';
-import IconMenuAuthentication from '../Icon/Menu/IconMenuAuthentication';
-import IconMenuCalendar from '../Icon/Menu/IconMenuCalendar';
+
 import { faBottleWater, faBowlFood, faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faHotel, faMoneyBill, faPeopleGroup, faPlane, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup, faUtensils } from '@fortawesome/free-solid-svg-icons';
 
 const Header: React.FC = () => {
@@ -504,7 +472,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
                             <li className="menu nav-item relative">
-                                <NavLink to="/Approver_2/Flight" className="nav-link">
+                                <NavLink to="/" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className="nav-icon-color shrink-0 " />
                                         <span className="px-1 nav-color">{t('Flight')}</span>

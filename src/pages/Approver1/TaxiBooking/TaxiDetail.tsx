@@ -8,6 +8,7 @@ import { API_BASE_URL } from '../../API';
 import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
+import useAuth from '../../UseAuth';
 
 interface Passenger {
     people_cid: string;
@@ -33,7 +34,8 @@ interface PackageData {
     
 }
 
-const ActiveUnassignedTaxiDetail = () => {
+const ActiveUnassignedTaxiDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);

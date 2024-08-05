@@ -14,6 +14,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -42,7 +43,8 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-function Hotel() {
+const Hotel: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {

@@ -13,6 +13,7 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import IconX from '../../../components/Icon/IconX';
 import * as XLSX from 'xlsx';
+import useAuth from '../../UseAuth';
 
 interface Employee {
     people_name: string;
@@ -42,7 +43,8 @@ interface InputValuesType{
     todate:string;
     bookingtype:string;
 }
-function Taxi() {
+const Taxi: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {

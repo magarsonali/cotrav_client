@@ -18,6 +18,7 @@ import { API_BASE_URL } from '../API';
 import IconTrash from '../../components/Icon/IconTrash';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -44,7 +45,9 @@ interface ServiceView {
     valid_till: string;
     is_deleted: string;
 }
-const Assessment = () => {
+const Assessment : React.FC = () => {
+    useAuth();
+
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

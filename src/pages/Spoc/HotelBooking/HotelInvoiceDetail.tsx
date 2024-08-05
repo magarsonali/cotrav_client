@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -10,18 +12,7 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
-// interface Company {
-//     total_ex_surcharge: string;
-//     surcharge: string;
-//     assign_time:string;
-//     taxivaxi_charge: string;
-//     taxivaxi_tax_charge: string;
-//     ticket: string;
-//     sub_total: string;
-//     invoice_status_str : string;
 
-//     // Add other properties if needed
-// }
 interface PackageData {
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -40,12 +31,14 @@ interface PackageData {
 
 }
 
-const UnbilledHotelDetail = () => {
+const UnbilledHotelDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    // const [companyData, setCompanyData] = useState<Company[]>([]);
-
+    const [invoice_id, setinvoice] = useState('');
+    const [status , setStatus]= useState('');
+    const navigate= useNavigate();
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('access_token');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
@@ -74,21 +67,17 @@ const UnbilledHotelDetail = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    const  status = data.invoice_status;
+                    const  id = data.invoice_id;
+                    setStatus(status);
+                    setinvoice(id);
                     console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
-                    // const company = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(company);
+                   
                     setData(data);
 
                     setPassengerData(bookings);
-                    // setCompanyData(company);
-
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
+                    
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -99,6 +88,57 @@ const UnbilledHotelDetail = () => {
             fetchData();
         }
     }, [rowData]);
+
+    const Approve = async () => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id);
+
+            // console.log('Form Data:', formData.toString());
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Approve This Hotel Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                // customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/hotels/spocClearHotelInvoice`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+            if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+
+                navigate('/Spoc/Hotel', { state: { message } });
+            } else {
+                const message2 = data.error;
+                alert(message2);
+                //  navigate('/Spoc/Hotel', { state: { message2 } });
+            }
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -115,6 +155,12 @@ const UnbilledHotelDetail = () => {
     // Render details using rowData...
     return (
         <div className="panel">
+            {status==='1'&& (
+             <div className='flex justify-center gap-2'>
+                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
+                    <button type='submit' className='btn btn-outline-danger'>Reject</button>
+                </div>
+            )}
             <div className="flex flex-wrap justify-center ">
                 {Data && ( 
                 <div className="grid lg:grid-cols-3">

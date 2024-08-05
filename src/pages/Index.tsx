@@ -28,9 +28,17 @@ const LoginWithOTP = () => {
             setError('');
         }
     };
+    const storeToken = (token:any) => {
+        const expirationTime = new Date().getTime() + 3600000; // 1 hour in milliseconds
+        localStorage.setItem('access_token', token);
+        localStorage.setItem('token_expiration', expirationTime.toString());
+        window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
+      };
     const handleLogin = async (event: any) => {
         event.preventDefault();
-        const userRole = selectedRole; // Replace with actual role fetched from the backend
+        const userRole = selectedRole;
+        window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
+        // Replace with actual role fetched from the backend
         //console.log(userRole);
         // Store the user role in local storage
         if (!isChecked) {
@@ -120,7 +128,9 @@ const LoginWithOTP = () => {
             if (data.error) {
                 setError(data.error);
             } else {
+                
                 const responseData = data.response.admin;
+               
 
                 localStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
                 localStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email

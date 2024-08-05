@@ -14,6 +14,7 @@ import { access } from 'fs';
 import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -54,7 +55,8 @@ interface Booking {
     // Add other properties as needed
 }
 
-const OrderSorting = () => {
+const OrderSorting : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -1232,13 +1234,19 @@ const OrderSorting = () => {
 
                     const data = await response.json();
                     // console.log(data);
-                    if (response.ok) {
-                        handleRejectClick(referenceNo);
-                    } else {
-                        console.error('Failed to submit comment:', data.message);
+                    
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+                            window.location.reload();
+                            navigate('/Spoc/Train', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        }
                     }
                 }
-            }
+            
         } catch (error) {
             console.error('Error:', error);
         }
@@ -1897,7 +1905,7 @@ const OrderSorting = () => {
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
                                                         { accessor: 'date_of_journey', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Approve',
@@ -1982,9 +1990,9 @@ const OrderSorting = () => {
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
                                                         { accessor: 'date_of_journey', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                         // { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         // { accessor: '', title: 'Comment', sortable: true },
 
@@ -2042,10 +2050,10 @@ const OrderSorting = () => {
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
                                                         { accessor: 'date_of_journey', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
 
                                                         {
                                                             accessor: 'actions',
@@ -2102,7 +2110,7 @@ const OrderSorting = () => {
                                                             render: (rowData: RowData) => formatDate(rowData.booking_datetime),
                                                         },
                                                         { accessor: 'date_of_journey', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         // { accessor: 't', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
@@ -2150,7 +2158,7 @@ const OrderSorting = () => {
                                                     records={unpaidRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: '', title: 'Bill ID', sortable: true },
+                                                        { accessor: '', title: 'Bill ID', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
 
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
@@ -2207,7 +2215,7 @@ const OrderSorting = () => {
                                                     records={paidRecordData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: '', title: 'Bill ID', sortable: true },
+                                                        { accessor: '', title: 'Bill ID', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
 
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
@@ -2220,7 +2228,7 @@ const OrderSorting = () => {
                                                         },
                                                         { accessor: 'date_of_jounery', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_jounery) },
 
-                                                        { accessor: 'payment_date', title: 'Payment Mode', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.payment_date) },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',

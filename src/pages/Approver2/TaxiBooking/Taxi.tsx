@@ -14,6 +14,7 @@ import Swal from 'sweetalert2';
 
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 
 
 interface RowData {
@@ -43,7 +44,8 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-function Taxi() {
+const Taxi: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {

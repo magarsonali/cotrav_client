@@ -14,6 +14,7 @@ import { CSVLink } from 'react-csv';
 import Swal from 'sweetalert2';
 
 import * as XLSX from 'xlsx';
+import useAuth from '../../UseAuth';
 
 interface InputState {
     fromdate: string;
@@ -39,7 +40,8 @@ interface Booking {
     // Add other properties as needed
 }
 
-function Train() {
+const Train: React.FC = () => {
+    useAuth();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   useEffect(() => {

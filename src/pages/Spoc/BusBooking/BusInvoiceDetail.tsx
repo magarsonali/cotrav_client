@@ -3,6 +3,8 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import IconX from '../../../components/Icon/IconX';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -30,15 +32,19 @@ interface Company {
     taxivaxi_tax_charge: string;
     sub_total: string;
     ticket: string;
+    status:string;
+
 }
 
-const Detail = () => {
+const Detail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [Company, setCompany] = useState<Company[]>([]);
     const [modal1, setModal1] = useState(false);
+    const [invoice , setInvoice]=useState('');
     const access_token = localStorage.getItem('access_token');
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
@@ -69,6 +75,8 @@ const Detail = () => {
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = responseData.response.BookingDetail.InvoiceDetail;
+                    const invoice = Company.invoice_id;
+                    setInvoice(invoice);
                     setCompany(Company);
 
                     // console.log('Passenger Data:', bookings); // Add this line to debug
@@ -77,11 +85,8 @@ const Detail = () => {
 
                     setPassengerData(bookings);
 
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
-                    // }
+                     // Extract the invoice_id
+                 
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -92,6 +97,51 @@ const Detail = () => {
             fetchData();
         }
     }, [rowData]);
+
+    const Approve = async (invoice:any) => {
+        try {
+            if(access_token){
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice);
+            console.log('Form Data:', formData.toString());
+            const confirmation = await Swal.fire({
+                title: 'Confirm Booking',
+                text: 'Are You Sure You Want To Confirm Bus Booking',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+
+            const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const additionalData = await response.json();
+            // Handle the additional data as needed
+            console.log(additionalData);
+
+        } 
+    }
+    }catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+
+    
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -105,11 +155,20 @@ const Detail = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
+
+    
     return (
         <div className="panel">
-            <div className="flex  item-center center mb-5 pl">
-                <div className="grid  lg:grid-cols-2">
+             {Company.length > 0 && Company[0].status === '1' && (
+                <div className='flex justify-center gap-2'>
+                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
+                    <button type='submit' className='btn btn-outline-danger'>Reject</button>
+                </div>
+            )}
+            <div className="flex">
+           
+              
+                <div className="grid  lg:grid-cols-2" style={{width:'80%'}}>
                     {Data && (
                         <div className="grid-rows-7">
                          <div className="md:py-6 md:px-8  ">

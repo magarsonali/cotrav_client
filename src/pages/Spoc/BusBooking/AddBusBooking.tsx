@@ -17,6 +17,7 @@ import { Value } from 'react-quill';
 import IconCalendar from '../../../components/Icon/IconCalendar';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
+import useAuth from '../../UseAuth';
 
 interface InputState {
     pickupLocation: string;
@@ -79,6 +80,7 @@ interface Employee {
     people_name: string;
 }
 const AddBusBookings: React.FC = () => {
+    useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('access_token');
@@ -129,6 +131,7 @@ const AddBusBookings: React.FC = () => {
         setValue(field, formattedDate);
         clearErrors(field);
     };
+   
     const [inputValues, setInputValues] = useState({
         pickupCity: '',
         pickupLocation: '',
@@ -431,7 +434,7 @@ const OnSubmit =  async () => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Bus Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -494,7 +497,7 @@ const OnSubmit =  async () => {
                     formData.append('id_proof_no_1', '');
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Bus Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -777,10 +780,17 @@ const OnSubmit =  async () => {
                                             position: isRtl ? 'auto right' : 'auto left',
                                             minDate: getCurrentDateTime(),
                                         }}
-                                        placeholder='yyyy-mm-dd HH:mm'
+                                      
                                         value={inputValues.pickup_time_from }
+                                        placeholder="YYYY-MM-DD"
                                         className="form-input"
-                                        onChange ={ handleDateChange2( 'pickup_time_from')}
+                                        onChange={(dates) => {
+                                            if (dates.length) {
+                                                const selectedDate = formatDate(dates[0]);
+                                                handleInputChange('pickup_time_from', selectedDate);
+                                                field.onChange(selectedDate);
+                                            }
+                                        }}
                                     />
                                 )}
                             />
@@ -837,10 +847,18 @@ const OnSubmit =  async () => {
                                         // minDate:minDateTo,
                                         minDate: inputValues.pickup_time_from || undefined,
                                     }}
-                                    placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.pickup_time_to || ''}
-                                    className="form-input"
-                                    onChange= {handleDateChange('pickup_time_to')}
+                                   
+                                    value={inputValues.pickup_time_to}
+                                  
+                                    placeholder="YYYY-MM-DD"
+                                                className="form-input"
+                                                onChange={(dates2) => {
+                                                    if (dates2.length) {
+                                                        const selectedDate2 = formatDate(dates2[0]);
+                                                        handleInputChange('pickup_time_to', selectedDate2);
+                                                        field.onChange(selectedDate2);
+                                                    }
+                                                }}
                                     
                                 />
                                 )}

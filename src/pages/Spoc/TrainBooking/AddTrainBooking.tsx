@@ -13,6 +13,7 @@ import 'flatpickr/dist/flatpickr.css';
 import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
+import useAuth from '../../UseAuth';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -70,7 +71,8 @@ interface StationOption{
     label:string;
 }
 
-const AddTrainBookings = () => {
+const AddTrainBookings : React.FC = () => {
+    useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('admin_id');
@@ -499,7 +501,7 @@ const clearAllErrors = (index: number) => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Train Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -564,28 +566,44 @@ const clearAllErrors = (index: number) => {
                     formData.append('id_proof_no_1', '');
                     
                    
-                   
-                    const response = await fetch(`${API_BASE_URL}/trains/addTrainBooking`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
+                    console.log('Form Data:', formData.toString());
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are You Sure You Want To Confirm Train Booking',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!',
+                        customClass:'sweet-alerts',
                     });
 
-                    const data = await response.json();
-                    if (response.ok && data.success === "1") {
+                    // console.log(inputValues.pickupDateTime);
+                  
+                    if (confirmation.isConfirmed) {
+                        const response = await fetch(`${API_BASE_URL}/trains/addTrainBooking`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
+
+                        const data = await response.json();
+                        if (response.ok && data.success === "1") {
                            
-                        const message = data.response.Message;
-            
-                       
-                        navigate('/Spoc/Train', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Train', { state: { message2 } });
+                            const message = data.response.Message;
+                
+                           
+                            navigate('/Spoc/Train', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            //  navigate('/Spoc/Train', { state: { message2 } });
+                        }
+                        //   console.log(data);
+                    
                     }
-                    //   console.log(data);
                 }
             }
         } 
@@ -649,9 +667,6 @@ const clearAllErrors = (index: number) => {
           }
     };
 
-
-   
-    
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -731,7 +746,7 @@ const clearAllErrors = (index: number) => {
                             >
                                <option value=''>--Select--</option>
                                 <option value='First AC (1A)'>First AC (1A)</option>
-                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
                                 <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
@@ -792,7 +807,7 @@ const clearAllErrors = (index: number) => {
                             >
                                 <option value=''>--Select--</option>
                                 <option value='First AC (1A)'>First AC (1A)</option>
-                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
                                 <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
@@ -828,10 +843,17 @@ const clearAllErrors = (index: number) => {
                                         position: isRtl ? 'auto right' : 'auto left',
                                         minDate: getCurrentDateTime(),
                                     }}
-                                    placeholder='yyyy-mm-dd HH:mm'
+                                    // placeholder='yyyy-mm-dd HH:mm'
                                     value={inputValues.pickup_time_from}
+                                    placeholder="YYYY-MM-DD"
                                     className="form-input"
-                                    onChange= {handleDateChange2('pickup_time_from')}
+                                    onChange={(dates) => {
+                                        if (dates.length) {
+                                            const selectedDate = formatDate(dates[0]);
+                                            handleInputChange('pickup_time_from', selectedDate);
+                                            field.onChange(selectedDate);
+                                        }
+                                    }}
                                     
                                 />
                                     
@@ -858,7 +880,7 @@ const clearAllErrors = (index: number) => {
                               
                                 <option value=''>--Select--</option>
                                 <option value='First AC (1A)'>First AC (1A)</option>
-                                <option value='Executive Class(EC)'>Executive Class(EC)</option>
+                                <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
                                 <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
@@ -895,10 +917,17 @@ const clearAllErrors = (index: number) => {
                                         // minDate:minDateTo,
                                         minDate: inputValues.pickup_time_from || undefined,
                                     }}
-                                    placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.pickup_time_to || ''}
+                                    // placeholder='yyyy-mm-dd HH:mm'
+                                    value={inputValues.pickup_time_to}
+                                    placeholder="YYYY-MM-DD"
                                     className="form-input"
-                                    onChange= {handleDateChange('pickup_time_to')}
+                                    onChange={(dates2) => {
+                                        if (dates2.length) {
+                                            const selectedDate2 = formatDate(dates2[0]);
+                                            handleInputChange('pickup_time_to', selectedDate2);
+                                            field.onChange(selectedDate2);
+                                        }
+                                    }}
                                     
                                 />
                                 )}

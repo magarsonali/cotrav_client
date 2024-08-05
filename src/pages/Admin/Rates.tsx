@@ -14,6 +14,7 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconDollarSign from '../../components/Icon/IconDollarSign';
 import IconDollarSignCircle from '../../components/Icon/IconDollarSignCircle';
+import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -28,7 +29,8 @@ interface RowData {
     booking_type: string;
 }
 
-const Rate = () => {
+const Rate : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

@@ -11,6 +11,7 @@ import { formatDate } from '@fullcalendar/core';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
+import useAuth from '../../UseAuth';
 
 
 interface RowData {
@@ -43,11 +44,12 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-function Bus() {
+const Bus: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {
-        dispatch(setPageTitle('Taxi Booking'));
+        dispatch(setPageTitle('Bus Booking'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');

@@ -12,6 +12,7 @@ import 'flatpickr/dist/flatpickr.css';
 import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
+import useAuth from '../../UseAuth';
 
 interface InputState {
     From_city: string;
@@ -73,7 +74,8 @@ interface CityOption {
     value: string;
     label: string;
 }
-const AddHotelBookings = () => {
+const AddHotelBookings : React.FC = () => {
+    useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('access_token');
@@ -700,7 +702,7 @@ const clearAllErrors = (index: number) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Hotel Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -770,7 +772,7 @@ const clearAllErrors = (index: number) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Hotel Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -988,13 +990,17 @@ const clearAllErrors = (index: number) => {
                                         position: isRtl ? 'auto right' : 'auto left',
                                         minDate: getCurrentDateTime(),
                                     }}
-                                    placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.check_in || ''}
-                                    className="form-input"
-                                    onChange={(date) => {
-                                        handleDateChange('check_in')(date); // Update both check-in and check-out dates
-                                        field.onChange(date); // Ensure the controller also updates
-                                    }}
+                                    // placeholder='yyyy-mm-dd HH:mm'
+                                    value={inputValues.check_in}
+                                    placeholder="YYYY-MM-DD"
+                                                className="form-input"
+                                                onChange={(dates) => {
+                                                    if (dates.length) {
+                                                        const selectedDate = formatDate(dates[0]);
+                                                        handleInputChange('check_in', selectedDate);
+                                                        field.onChange(selectedDate);
+                                                    }
+                                                }}
                                 />
                                 )}
                             />
@@ -1063,10 +1069,14 @@ const clearAllErrors = (index: number) => {
                                     }}
                                     // placeholder='yyyy-mm-dd HH:mm'
                                     value={inputValues.check_out || computedDefaultCheckOut}
+                                    placeholder="YYYY-MM-DD"
                                     className="form-input"
-                                    onChange={(date) => {
-                                        handleDateChange2('check_out')(date); // Update only check-out date
-                                        field.onChange(date); // Ensure the controller also updates
+                                    onChange={(dates2) => {
+                                        if (dates2.length) {
+                                            const selectedDate2 = formatDate(dates2[0]);
+                                            handleInputChange('check_out', selectedDate2);
+                                            field.onChange(selectedDate2);
+                                        }
                                     }}
                                 />
                                 )}

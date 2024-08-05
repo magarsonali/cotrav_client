@@ -14,6 +14,7 @@ import IconInfoCircle from '../../components/Icon/IconInfoCircle';
 import IconHome from '../../components/Icon/IconHome';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import useAuth from '../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -28,7 +29,8 @@ interface RowData {
     booking_type: string;
 }
 
-const Bills = () => {
+const Bills: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

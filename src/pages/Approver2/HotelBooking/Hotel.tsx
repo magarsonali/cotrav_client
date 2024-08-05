@@ -13,6 +13,7 @@ import IconX from '../../../components/Icon/IconX'
 import { sortBy } from 'lodash';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -41,11 +42,12 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-function Hotel() {
+const Hotel: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {
-        dispatch(setPageTitle('Taxi Booking'));
+        dispatch(setPageTitle('Hotel Booking'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');

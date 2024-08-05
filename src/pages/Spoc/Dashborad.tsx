@@ -11,13 +11,15 @@ import { bottom } from '@popperjs/core';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import IconClock from '../../components/Icon/IconClock';
+import useAuth from '../UseAuth';
 
 interface ChartData {
     series: number[];
     options: ApexCharts.ApexOptions;
 }
 
-const Dashboard = () => {
+const Dashboard : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const [Card1, setCard1] = useState([]);
     const [Card2, setCard2] = useState([]);

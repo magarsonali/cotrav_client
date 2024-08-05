@@ -16,6 +16,7 @@ import IconDownload from '../../components/Icon/IconDownload';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUsersGroup from '../../components/Icon/IconUsersGroup';
+import useAuth from '../UseAuth';
 
 interface InputState {
     budget: string;
@@ -40,7 +41,8 @@ interface Group{
     group_name: string;
     group_id: string;
 }
-const OrderSorting = () => {
+const OrderSorting : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

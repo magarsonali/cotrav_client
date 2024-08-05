@@ -13,6 +13,7 @@ import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import useAuth from '../../UseAuth';
 interface InputState {
     fromdate: string;
     todate: string;
@@ -34,7 +35,8 @@ interface RowData {
     status_company:string;
     status_taxivaxi:string;    
 }
-function Bus() {
+const Bus: React.FC = () => {
+    useAuth(); {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {
@@ -2193,5 +2195,5 @@ const Download = () => {
         </div>
     );
 }
-
+}
 export default Bus;

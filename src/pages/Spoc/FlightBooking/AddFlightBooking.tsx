@@ -12,6 +12,7 @@ import 'flatpickr/dist/flatpickr.css';
 import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
+import useAuth from '../../UseAuth';
 
 // import { Form, Input, useFormState } from 'informed';
 
@@ -66,7 +67,8 @@ interface codeOption{
     label:string;
 }
 
-const AddTaxiBookings = () => {
+const AddTaxiBookings: React.FC = () => {
+    useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const navigate = useNavigate();
     // const formState = useFormState();
@@ -175,50 +177,7 @@ const AddTaxiBookings = () => {
     };
     const getCurrentDateTime = () => new Date();
 
-    const handleDateChange2 = (field:any) => (date:any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, departure_date: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
-    };
-    const handleDateChange = (field:any) => (date:any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, Return_DateTime: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
-    };
-    // const handleDateChange2 = (newDate: moment.Moment | string | undefined) => {
-    //     if (!newDate) {
-    //         // Handle the case where newDate is undefined or null
-    //         setInputValues((prevValues) => ({
-    //             ...prevValues,
-    //             departure_date: '', // Default value if needed
-    //         }));
-    //         clearErrors('departure_date');
-    //         return;
-    //     }
-
-    //     // Convert to moment object if newDate is a string
-    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-
-    //     // Round the date to the nearest 5 minutes
-    //     const roundedDate = date
-    //         .clone()
-    //         .minute(Math.round(date.minute() / 5) * 5)
-    //         .second(0);
-
-    //     // Update state with the rounded date in ISO 8601 format
-    //     setInputValues((prevValues) => ({
-    //         ...prevValues,
-    //         departure_date: roundedDate.format('YYYY-MM-DDTHH:mm'),
-    //     }));
-
-    //     clearErrors('departure_date');
-    // };
-    const validDate = (current: moment.Moment) => {
-        // Disable dates before today
-        return current.isSameOrAfter(moment(), 'day');
-    };
+   
     useEffect(() => {
         fetchCode();
     }, []);
@@ -546,7 +505,7 @@ const clearAllErrors = (index: number) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Flight Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -603,7 +562,7 @@ const clearAllErrors = (index: number) => {
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
+                        text: 'Are You Sure You Want To Confirm Flight Booking',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
@@ -718,10 +677,17 @@ return (
                                         position: isRtl ? 'auto right' : 'auto left',
                                         minDate: getCurrentDateTime(),
                                     }}
-                                    placeholder='yyyy-mm-dd '
-                                    value={inputValues.departure_date || ''}
-                                    className="form-input"
-                                    onChange= {handleDateChange2('departure_date')}
+                                    // placeholder='yyyy-mm-dd '
+                                    value={inputValues.departure_date}
+                                    placeholder="YYYY-MM-DD"
+                                                className="form-input"
+                                                onChange={(dates) => {
+                                                    if (dates.length) {
+                                                        const selectedDate = formatDate(dates[0]);
+                                                        handleInputChange('departure_date', selectedDate);
+                                                        field.onChange(selectedDate);
+                                                    }
+                                                }}
                                     
                                 />
                                    
@@ -957,10 +923,17 @@ return (
                                         // minDate: getCurrentDateTime(),
                                         minDate: inputValues.departure_date || undefined,
                                     }}
-                                    placeholder='yyyy-mm-dd '
-                                    value={inputValues.Return_DateTime || ''}
+                                    // placeholder='yyyy-mm-dd '
+                                    value={inputValues.Return_DateTime}
+                                    placeholder="YYYY-MM-DD"
                                     className="form-input"
-                                    onChange= {handleDateChange('Return_DateTime')}
+                                    onChange={(dates2) => {
+                                        if (dates2.length) {
+                                            const selectedDate2 = formatDate(dates2[0]);
+                                            handleInputChange('Return_DateTime', selectedDate2);
+                                            field.onChange(selectedDate2);
+                                        }
+                                    }}
                                     
                                 />
                                    
@@ -1015,10 +988,10 @@ return (
                         <br />
                         <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                         {[...Array(numberOfEmployees)].map((_, index) => {
-                              const employeeKey = `employee${index + 1}` as keyof InputState;
-                              const contactKey = `contact_number${index + 1}` as keyof InputState;
-                              const ageKey = `age${index + 1}` as keyof InputState;
-                              const genderKey = `gender${index + 1}` as keyof InputState;
+                            //   const employeeKey = `employee${index + 1}` as keyof InputState;
+                            //   const contactKey = `contact_number${index + 1}` as keyof InputState;
+                            //   const ageKey = `age${index + 1}` as keyof InputState;
+                            //   const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
                                  <div key={index} className="flex sm:flex-row flex-col center">
                                 <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
@@ -1053,7 +1026,7 @@ return (
                                         : reqerrors[employeeKey]}
                                     </div>
                                     )} */}
-                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                    {/* {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         
@@ -1064,7 +1037,7 @@ return (
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                             // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);clearempErrors(contactKey)}}
+                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value)}}
                                             onKeyPress={handleKeypress}
                                             
                                         />
@@ -1075,7 +1048,7 @@ return (
                                         : reqerrors[contactKey]}
                                     </div>
                                     )} */}
-                                      {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                      {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <input
@@ -1085,7 +1058,7 @@ return (
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
+                                            onChange={(e) => {handleChange(index, 'age', e.target.value)}}
                                             onKeyDown={(e) => {
                                                 const key = e.key;
                                                 const value = (e.target as HTMLInputElement).value;
@@ -1105,7 +1078,7 @@ return (
                                             : reqerrors[ageKey]}
                                         </div>
                                         )} */}
-                                         {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                         {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1113,7 +1086,7 @@ return (
                                             className="form-select text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
                                             // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
+                                            onChange={(e) => {handleChange(index, 'gender', e.target.value)}}
                                         
                                         >
                                             <option value="">Gender</option>
@@ -1128,7 +1101,7 @@ return (
                                             : reqerrors[genderKey]}
                                         </div>
                                         )} */}
-                                        {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                        {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select

@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
 
 interface Passenger {
     people_cid: string;
@@ -34,7 +35,8 @@ interface PackageData {
     
 }
 
-const ActiveUnassignedTaxiDetail = () => {
+const ActiveUnassignedTaxiDetail : React.FC = () => {
+    useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
@@ -187,7 +189,7 @@ const ActiveUnassignedTaxiDetail = () => {
             {/* // <div className=" grid-rows-2"> */}
         
         <div>
-        <div className=" md:py-6 md:px-8 ">
+        {/* <div className=" md:py-6 md:px-8 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -225,8 +227,8 @@ const ActiveUnassignedTaxiDetail = () => {
                             </div>
                         </div>
                     </div>
-                </div>
-            <div className=" md:py-2 md:px-8 ">
+                </div> */}
+            <div className=" md:py-6 md:px-8 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -253,27 +255,39 @@ const ActiveUnassignedTaxiDetail = () => {
                     </div>
                 </div>
             </div>
-            <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+            <div className=" md:py-6 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Registration Number</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Name</td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Mobile </td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div>
                 {Data && (
@@ -404,7 +418,7 @@ const ActiveUnassignedTaxiDetail = () => {
             {/* // <div className=" grid-rows-2"> */}
         
         <div>
-        <div className=" md:py-6 md:px-8 ">
+        {/* <div className=" md:py-6 md:px-8 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -442,8 +456,8 @@ const ActiveUnassignedTaxiDetail = () => {
                             </div>
                         </div>
                     </div>
-                </div>
-            <div className=" md:py-2 md:px-8 ">
+                </div> */}
+            <div className=" md:py-6 md:px-8 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -470,27 +484,39 @@ const ActiveUnassignedTaxiDetail = () => {
                     </div>
                 </div>
             </div>
-            <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+            <div className=" md:py-6 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Registration Number</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Name</td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Mobile </td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div>
                 {Data && (
@@ -621,7 +647,7 @@ const ActiveUnassignedTaxiDetail = () => {
             {/* // <div className=" grid-rows-2"> */}
         
         <div>
-        <div className=" md:py-6 md:px-8 ">
+        {/* <div className=" md:py-6 md:px-8 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -659,8 +685,8 @@ const ActiveUnassignedTaxiDetail = () => {
                             </div>
                         </div>
                     </div>
-                </div>
-            <div className=" md:py-2 md:px-8 ">
+                </div> */}
+            <div className=" md:py-6 md:px-8 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -687,27 +713,39 @@ const ActiveUnassignedTaxiDetail = () => {
                     </div>
                 </div>
             </div>
-            <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+            <div className=" md:py-6 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Registration Number</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Name</td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Mobile </td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div>
                 {Data && (
@@ -839,34 +877,46 @@ const ActiveUnassignedTaxiDetail = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-2 md:px-8 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Company Comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Cotrav Reply</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                <div className=" md:py-6 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Registration Number</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Name</td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Mobile </td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
                
                 </div>
         
                 {/* // <div className=" grid-rows-2"> */}
             
             <div>
-            <div className=" md:py-6 md:px-8 ">
+            {/* <div className=" md:py-6 md:px-8 ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
@@ -904,8 +954,8 @@ const ActiveUnassignedTaxiDetail = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div className=" md:py-2 md:px-8 ">
+                    </div> */}
+                    <div className=" md:py-6 md:px-8 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>

@@ -14,6 +14,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -50,7 +51,8 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-const Hotel = () => {
+const Hotel : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -127,10 +129,7 @@ const Hotel = () => {
         }
     };
 
-    const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const { value } = e.target;
-        setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
-    };
+   
 
     const Reporting = async () => {
         try {
@@ -586,7 +585,7 @@ const Hotel = () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/getAllSpocHotelBookings`, {
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllSpocHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -601,6 +600,7 @@ const Hotel = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
 
                 console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -860,15 +860,17 @@ const Hotel = () => {
                 formData.append('rejected_by', rejected_by);
 
                 // Show confirmation dialog
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Comment Submission',
-                    text: 'Are you sure you want to submit this comment?',
+                    text: 'Are You Sure You Want To Submit The Comment',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes, submit it!',
+                    padding: '2em',
+                    customClass: 'sweet-alerts',
                 });
 
                 if (confirmation.isConfirmed) {
@@ -880,12 +882,16 @@ const Hotel = () => {
                         body: formData.toString(),
                     });
 
+                   
                     const data = await response.json();
-                    // console.log(data);
-                    if (response.ok) {
-                        handleRejectClick(referenceNo);
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+                        window.location.reload();
+                        navigate('/Spoc/Hotel', { state: { message } });
                     } else {
-                        console.error('Failed to submit comment:', data.message);
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                 }
             }
@@ -1923,7 +1929,7 @@ const Hotel = () => {
                                                         // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Approve',
@@ -2013,8 +2019,8 @@ const Hotel = () => {
                                                         // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
 
                                                         // { accessor: '', title: 'Comment', sortable: true },
 
@@ -2075,9 +2081,9 @@ const Hotel = () => {
                                                         // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true },
-                                                        { accessor: 'auth_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        { accessor: 'auth_accept_time', title: 'Admin Clearance Date|time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
                                                         // { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         // { accessor: '', title: 'Comment', sortable: true },
 
@@ -2140,7 +2146,7 @@ const Hotel = () => {
                                                         // { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
@@ -2188,7 +2194,7 @@ const Hotel = () => {
                                                     records={unpaidRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: ' ', title: 'Bill ID', sortable: true },
+                                                        { accessor: ' ', title: 'Bill ID | Date ', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'city', title: 'Location', sortable: true },
@@ -2250,7 +2256,7 @@ const Hotel = () => {
                                                     records={paidRecordData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: ' ', title: 'Bill ID | Date', sortable: true },
+                                                        { accessor: ' ', title: 'Bill ID | Date', sortable: true,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span> },
                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'city', title: 'Location', sortable: true },
@@ -2269,7 +2275,7 @@ const Hotel = () => {
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
-                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true,render: (rowData: RowData) => formatDate(rowData.payment_date) },
 
                                                         {
                                                             accessor: 'actions',
