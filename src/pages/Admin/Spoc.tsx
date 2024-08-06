@@ -350,12 +350,12 @@ const OrderSorting : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Add New User',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add New User ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
 
@@ -419,12 +419,12 @@ const OrderSorting : React.FC = () => {
                 console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Edit This Spoc',
-                    icon: 'warning',
+                    text: 'Are you sure you want to edit Spoc Details ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Edit',
                     customClass: 'sweet-alerts',
                 });
                

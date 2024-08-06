@@ -266,12 +266,12 @@ const Employee: React.FC = () => {
                 const data = await response.json();
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Edit This Employee',
-                    icon: 'warning',
+                    text: 'Are you sure you Want to edit Employee Details ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Edit',
                     customClass: 'sweet-alerts',
                 });
 
@@ -344,12 +344,12 @@ const Employee: React.FC = () => {
                 const data = await response.json();
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Add New Employee',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add New Employee ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
 
