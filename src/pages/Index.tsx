@@ -93,6 +93,7 @@ const LoginWithOTP = () => {
                     // navigate ('/Employee_dashboard');
 
                     sessionStorage.setItem('access_token', responseData.response.access_token);
+                    sessionStorage.setItem('token_timestamp', Date.now().toString());
                     sessionStorage.setItem('userName', employeeData.employee_name);
                     sessionStorage.setItem('userEmail', employeeData.employee_email);
                     sessionStorage.setItem('admin_id', employeeData.admin_id);
@@ -135,6 +136,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email
                 sessionStorage.setItem('access_token', data.response.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
                 sessionStorage.setItem('is_bus', data.response.admin.is_bus);
                 sessionStorage.setItem('is_train', data.response.admin.is_train);
                 sessionStorage.setItem('is_flight', data.response.admin.is_flight);
@@ -183,6 +185,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('is_employee_self_spoc', Data.is_employee_self_spoc);
                 sessionStorage.setItem('has_single_employee', Data.has_single_employee);
                 sessionStorage.setItem('access_token', responseData.response.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
                 sessionStorage.setItem('contact', Data.user_contact);
                 sessionStorage.setItem('user_cid', Data.user_cid);
                 sessionStorage.setItem('has_auth_level', Data.has_auth_level);
@@ -214,6 +217,7 @@ const LoginWithOTP = () => {
              
                 const Data = responseData.response.user;
             sessionStorage.setItem('access_token', responseData.response.access_token);
+            sessionStorage.setItem('token_timestamp', Date.now().toString());
             sessionStorage.setItem('userName',  Data.name); 
             sessionStorage.setItem('userEmail',  Data.email);
             sessionStorage.setItem('contact', Data.contact_no);
@@ -251,6 +255,7 @@ const LoginWithOTP = () => {
                 
                 const Data = responseData.response.user;
                 sessionStorage.setItem('access_token', responseData.response.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
                 sessionStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
                 sessionStorage.setItem('contact', Data.contact_no);
