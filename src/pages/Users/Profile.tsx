@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import Dropdown from '../../components/Dropdown';
@@ -25,6 +25,11 @@ import IconUser from '../../components/Icon/IconUser';
 import { API_BASE_URL } from '../API';
 import IconOpenBook from '../../components/Icon/IconOpenBook';
 import useAuth from '../UseAuth';
+interface InputState{
+    Current:string;
+    New:string;
+    Confirm:string;
+}
 
 const Profile : React.FC = () => {
     useAuth();
@@ -44,6 +49,8 @@ const Profile : React.FC = () => {
     const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
     const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
+    const Role = localStorage.getItem('userRole');
+    const navigate = useNavigate();
     const [Taxi, setTaxi] = useState(0);
     const [Train, setTrain] = useState(0);
     const [Bus, setBus] = useState(0);
@@ -54,9 +61,129 @@ const Profile : React.FC = () => {
     const [total_pa,setTotal_pa]=useState(0);
     const [total_user,setTotal_user]=useState(0);
     const [total_booking,setTotal_booking]=useState(0);
+    const [InputValues, setInputValues] = useState<InputState>({
+       Current:'',
+       New:'',
+       Confirm:'',
+    });
 
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
 
+    };
 
+    const handlesubmit = async (event:any) => {
+        event.preventDefault();
+        try{
+            if(access_token){
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('current_password',InputValues.Current);
+                formData.append('new_password',InputValues.New);
+                formData.append('confirm_new_password',InputValues.Confirm);
+                console.log(formData.toString());
+                if(UserRole1){
+                    const response = await fetch(`${API_BASE_URL}/adminChangePassword`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success === '1') {
+                        const profile = data.response.user;
+                        console.log(profile);
+                        const message = profile.message;
+                        console.log(message);
+                        window.location.reload();
+                        navigate('/users/profile', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                    }
+                }
+                else if(UserRole2){
+                    const response = await fetch(`${API_BASE_URL}/spocChangePassword`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+                    console.log(data);
+
+                    // const message = data.response.Message;
+                    if (response.ok && data.success === '1') {
+                        const profile = data.response.user;
+                        console.log(profile);
+                        const message = profile.message;
+                        console.log(message);
+                        window.location.reload();
+
+                        navigate('/users/profile', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                    }
+                }
+                else if(UserRole3){
+                    const response = await fetch(`${API_BASE_URL}/authoneChangePassword`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success === '1') {
+                        const profile = data.response.user;
+                        console.log(profile);
+                        const message = profile.message;
+                        console.log(message);
+                        window.location.reload();
+                        navigate('/users/profile', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                    }
+                }
+                else if(UserRole4){
+                    const response = await fetch(`${API_BASE_URL}/authtwoChangePassword`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                
+                const data = await response.json();
+
+                if (response.ok && data.success === '1') {
+                    const profile = data.response.user;
+                    console.log(profile);
+                    const message = profile.message;
+                    console.log(message);
+                    window.location.reload();
+                    navigate('/users/profile', { state: { message } });
+                } else {
+                    const message2 = data.error;
+                    alert(message2);
+                    //  navigate('/Spoc/Bus', { state: { message2 } });
+                }
+                    }
+            }
+
+        }catch (error) {
+            console.error('Error cancelling booking:', error);
+        }
+    }
     useEffect(() => {
         fetchData();
     }, []);
@@ -187,10 +314,56 @@ const Profile : React.FC = () => {
 }
         } catch (error) {}
     };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
 
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     return (
         <div>
+             
             <div className="pt-5">
+            {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
                 <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-5">
                     <div className="panel">
                         <div className="flex items-center justify-between mb-5">
@@ -232,23 +405,7 @@ const Profile : React.FC = () => {
                                     </span>
                                 </li>
                             </ul>
-                            <ul className="mt-7 flex items-center justify-center gap-2">
-                                <li>
-                                    <button className="btn btn-info flex items-center justify-center rounded-full w-10 h-10 p-0">
-                                        <IconTwitter className="w-5 h-5" />
-                                    </button>
-                                </li>
-                                <li>
-                                    <button className="btn btn-danger flex items-center justify-center rounded-full w-10 h-10 p-0">
-                                        <IconDribbble />
-                                    </button>
-                                </li>
-                                <li>
-                                    <button className="btn btn-dark flex items-center justify-center rounded-full w-10 h-10 p-0">
-                                        <IconGithub />
-                                    </button>
-                                </li>
-                            </ul>
+                           
                         </div>
                     </div>
                     <div className="panel lg:col-span-2 xl:col-span-3">
@@ -398,25 +555,55 @@ const Profile : React.FC = () => {
                     </div>
                     <div className="panel">
                         <div className="flex items-center justify-between mb-10">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Pro Plan</h5>
-                            <button className="btn btn-primary">Renew Now</button>
+                            <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
+                            
                         </div>
-                        <div className="group">
-                            <ul className="list-inside list-disc text-white-dark font-semibold mb-7 space-y-2">
-                                <li>10,000 Monthly Visitors</li>
-                                <li>Unlimited Reports</li>
-                                <li>2 Years Data Storage</li>
-                            </ul>
-                            <div className="flex items-center justify-between mb-4 font-semibold">
-                                <p className="flex items-center rounded-full bg-dark px-2 py-1 text-xs text-white-light font-semibold">
-                                    <IconClock className="w-3 h-3 ltr:mr-1 rtl:ml-1" />5 Days Left
-                                </p>
-                                <p className="text-info">$25 / month</p>
-                            </div>
-                            <div className="rounded-full h-2.5 p-0.5 bg-dark-light overflow-hidden mb-5 dark:bg-dark-light/10">
-                                <div className="bg-gradient-to-r from-[#f67062] to-[#fc5296] w-full h-full rounded-full relative" style={{ width: '65%' }}></div>
-                            </div>
-                        </div>
+                     
+                            <form className='space-y-5'onSubmit={handlesubmit} >
+                        <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                                                       Current Password
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="password"
+                                                        placeholder='Current Password'
+                                                        value={InputValues.Current}
+                                                        onChange={(e) => handleInputChange('Current', e.target.value)}
+                                                        className="form-inputs"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font ">
+                                                       New Password
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="password"
+                                                        placeholder='New Password'
+                                                        value={InputValues.New}
+                                                        onChange={(e) => handleInputChange('New', e.target.value)}
+                                                        className="form-inputs"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                                                       Confirm Password
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="password"
+                                                        placeholder='Confirm Password'
+                                                        value={InputValues.Confirm}
+                                                        onChange={(e) => handleInputChange('Confirm', e.target.value)}
+                                                        className="form-inputs"
+                                                    />
+                                                </div>
+                                                <div className='flex justify-center'>
+                                                    <button type='submit' className='btn btn-success btn-lg justify-center'>Update</button>
+                                                </div>
+                                                </form>
+                       
                     </div>
                     <div className="panel">
                         <div className="flex items-center justify-between mb-5">

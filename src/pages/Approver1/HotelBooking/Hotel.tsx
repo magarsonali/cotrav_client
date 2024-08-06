@@ -2102,7 +2102,7 @@ const Download = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-inputw-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                     <div className="datatables">

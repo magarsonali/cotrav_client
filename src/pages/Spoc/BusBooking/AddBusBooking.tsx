@@ -434,12 +434,13 @@ const OnSubmit =  async () => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Bus Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the bus booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
+                        confirmButtonColor: '#008000',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonText: 'Yes, confirm',
+                        cancelButtonText: 'No, cancel!',
                         customClass: 'sweet-alerts',
                     });
 
@@ -509,12 +510,13 @@ const OnSubmit =  async () => {
                     formData.append('id_proof_no_1', '');
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Bus Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the bus booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
+                        confirmButtonColor: '#008000',
                         cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonText: 'Yes, confirm',
+                        cancelButtonText: 'No, cancel!',
                         customClass: 'sweet-alerts',
                     });
 

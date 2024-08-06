@@ -369,6 +369,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .form-input,
     .form-textarea,
     .form-select,
+    .form-inputs,
     .form-multiselect {
         @apply rounded-md border border-white-light bg-white px-2 py-2 text-sm font-semibold text-black !outline-none focus:border-primary focus:ring-transparent dark:border-[#17263c] dark:bg-[#121e32] dark:text-white-dark dark:focus:border-primary;
     }
@@ -384,6 +385,14 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         font-size: 10px;
         width: 70%;
         height: 25px;
+        /* float: right; */
+        align-items:center;
+
+    }
+    .form-inputs{
+        font-size: 10px;
+        width: 50%;
+        height: 30px;
         /* float: right; */
         align-items:center;
 
@@ -422,6 +431,9 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     }
     label{
         font-size: 12px;
+    }
+    .label-font{
+        font-size: 13px;
     }
     .form-input-lg,
     .form-textarea-lg,

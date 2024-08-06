@@ -1175,7 +1175,8 @@ const Flight : React.FC = () => {
                         },
                         body: formData.toString(),
                     });
-
+                    const data = await response.json();
+                    console.log(data);
                     if (response.ok) {
                         // Display success message
 
@@ -1531,12 +1532,12 @@ const Flight : React.FC = () => {
                                                                 </span>
                                                             ),
                                                         },
-                                                        {
-                                                            accessor: 'actions',
-                                                            title: 'Approve Booking',
-                                                            sortable: false,
-                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
-                                                        },
+                                                        // {
+                                                        //     accessor: 'actions',
+                                                        //     title: 'Approve Booking',
+                                                        //     sortable: false,
+                                                        //     render: (rowData: RowData) => renderAcceptButton(rowData),
+                                                        // },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Reject Booking',

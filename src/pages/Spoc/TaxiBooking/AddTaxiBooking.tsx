@@ -484,14 +484,16 @@ const AddTaxiBookings: React.FC = () => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Taxi Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add local taxi booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
                   
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -544,17 +546,18 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('pickup_location', inputValues.pickupLocation);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
-                formData.append('employee_contact_1', '');
-                const confirmation = await Swal.fire({
+                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are You Sure You Want To Confirm Taxi Booking',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add local taxi booking?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText:'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
+             
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -621,14 +624,16 @@ const AddTaxiBookings: React.FC = () => {
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Taxi Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add outstation taxi booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
 
                     // console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
@@ -686,14 +691,16 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are You Sure You Want To Confirm Taxi Booking',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add outstation taxi booking?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
-                    customClass: 'sweet-alerts ',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText:'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
                 });
+             
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -1175,7 +1182,7 @@ const AddTaxiBookings: React.FC = () => {
         if (type === 1) {
             await Swal.fire({
                 // icon: 'success',
-                title: 'demo.taxivaxi.com says',
+                title: 'demo.cotrav.co says',
                 text: 'No Package of this city found. Please select another',
                 padding: '2em',
                 customClass: 'sweet-alerts',

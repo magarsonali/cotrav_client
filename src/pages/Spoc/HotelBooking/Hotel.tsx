@@ -151,7 +151,9 @@ const Hotel : React.FC = () => {
                 });
                 console.log(formData.toString());
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -209,7 +211,9 @@ const Hotel : React.FC = () => {
                 console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
                
@@ -763,11 +767,13 @@ const Hotel : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
                     text: 'Are you sure you want to cancel this booking?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, cancel it!'
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    // cancelButtonText:'No',
+                    confirmButtonText: 'Yes, cancel it!',
+                    customClass: 'sweet-alerts',
                 });
     
                 if (confirmation.isConfirmed) {
@@ -862,14 +868,14 @@ const Hotel : React.FC = () => {
                 // Show confirmation dialog
                 console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment Submission',
-                    text: 'Are You Sure You Want To Submit The Comment',
-                    icon: 'warning',
+                    title: 'Confirm Cancellation',
+                    text: 'Are you sure you want to submit this comment ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, submit it!',
-                    padding: '2em',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    // cancelButtonText:'No',
+                    confirmButtonText: 'Yes, submit',
                     customClass: 'sweet-alerts',
                 });
 
