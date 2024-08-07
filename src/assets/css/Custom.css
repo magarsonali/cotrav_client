@@ -352,4 +352,18 @@ label{
     color: white;
 }
 
+.booking-status-approved {
+    color: green;
+}
 
+.booking-status-pending {
+    color: orange;
+}
+
+.booking-status-rejected {
+    color: red;
+}
+
+.booking-status-accepted {
+    color: blue;
+}
