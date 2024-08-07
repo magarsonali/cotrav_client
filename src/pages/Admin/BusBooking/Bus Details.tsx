@@ -86,12 +86,20 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 // console.log(responseData);
                 const data = responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
-                const Company = responseData.response.BookingDetail.InvoiceDetail;
-                const invoice_id = Company[0].id;
-                console.log(invoice_id);
+                const Company = data.InvoiceDetail || [];
+                // const invoice_id = Company[0].id;
+                const status = data.invoice_status;
+                if (Company.length > 0 && Company[0].id) {
+                    const invoice_id = Company[0].id;
+                    const status = data.invoice_status;
+                    console.log(invoice_id);
+                    setInvoice(invoice_id);
+                    setStatus(status);}
+                // console.log(invoice_id);
                 // const invoice = Company.invoice_id;
-                setInvoice(invoice_id);
+                // setInvoice(invoice_id);
                 // console.log(invoice);
+                // setStatus(status);
                     setCompany(Company);
                 setData(data);
                 setPassengerData(bookings);
@@ -302,7 +310,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
         {Data &&(
         <div className="flex flex-wrap center ">
        
-        {Data.is_invoice == 0 &&(
+        {Data.is_invoice == 0 && Data.booking_status== "Pending Approval" &&(
              <div className='grid grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -345,7 +353,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -465,6 +473,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
         )}
         {Data.booking_status == 'Approved' &&(
             <div className='grid grid-cols-3'>
+                <div>
             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -506,7 +515,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -527,6 +536,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                             </div>
                         </div>
                     </div>
+                </div>
                 </div>
                 <div>
                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -667,7 +677,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -828,7 +838,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -989,7 +999,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>

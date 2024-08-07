@@ -6,6 +6,9 @@ import IconInstagram from '../components/Icon/IconInstagram';
 import IconFacebookCircle from '../components/Icon/IconFacebookCircle';
 import IconTwitter from '../components/Icon/IconTwitter';
 import IconGoogle from '../components/Icon/IconGoogle';
+import IconLinkedin from '../components/Icon/IconLinkedin';
+import IconEye from '../components/Icon/IconEye';
+import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';
 
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
@@ -52,7 +55,12 @@ const LoginWithOTP = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
+    
+    const [showPassword, setShowPassword] = useState(false);
 
+    const togglePasswordVisibility = () => {
+        setShowPassword((prevState) => !prevState);
+    };
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
         // /console.log(e);
@@ -226,6 +234,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('user_cid', Data.user_cid);
                 sessionStorage.setItem('has_auth_level', Data.has_auth_level);
                 sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
+                sessionStorage.setItem('corporate_name', Data.corporate_name);
             //    console.log( Data.has_single_employee);
                 navigate(`/Spoc/Dashboard`);
             }
@@ -377,7 +386,8 @@ const LoginWithOTP = () => {
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="Password"
-                                                type="password"
+                                                // type="password"
+                                                type={showPassword ? 'text' : 'password'}
                                                 placeholder="Enter Password"
                                                 className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                 value={password}
@@ -386,6 +396,13 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
+                                            <button
+                                                type="button"
+                                                className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                onClick={togglePasswordVisibility}
+                                            >
+                                                {showPassword ? <IconEye/> : <IconEye />}
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -397,7 +414,8 @@ const LoginWithOTP = () => {
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="OTP"
-                                                type="text"
+                                                type={showPassword ? 'text' : 'password'}
+                                                // type="text"
                                                 placeholder="Enter OTP"
                                                 className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                 value={otp}
@@ -406,6 +424,13 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
+                                            <button
+                                                type="button"
+                                                className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                onClick={togglePasswordVisibility}
+                                            >
+                                                {showPassword ? <IconEye/> : <IconEye />}
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -417,7 +442,8 @@ const LoginWithOTP = () => {
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="Password"
-                                                type="password"
+                                                type={showPassword ? 'text' : 'password'}
+                                                // type="password"
                                                 placeholder="Enter Password"
                                                 className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                 value={password}
@@ -426,6 +452,13 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
+                                            <button
+                                            type="button"
+                                            className="absolute end-4 top-1/2 -translate-y-1/2"
+                                            onClick={togglePasswordVisibility}
+                                        >
+                                            {showPassword ? <IconEye/> : <IconEye />}
+                                        </button>
                                         </div>
                                     </div>
                                 )}
@@ -437,7 +470,8 @@ const LoginWithOTP = () => {
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="Password"
-                                                type="password"
+                                                type={showPassword ? 'text' : 'password'}
+                                                // type="password"
                                                 placeholder="Enter Password"
                                                 className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                 value={password}
@@ -446,6 +480,13 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
+                                            <button
+                                                type="button"
+                                                className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                onClick={togglePasswordVisibility}
+                                            >
+                                                {showPassword ? <IconEye/> : <IconEye />}
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -457,7 +498,8 @@ const LoginWithOTP = () => {
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="Password"
-                                                type="password"
+                                                // type="password"
+                                                type={showPassword ? 'text' : 'password'}
                                                 placeholder="Enter Password"
                                                 className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                 value={password}
@@ -466,6 +508,13 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
+                                            <button
+                                                type="button"
+                                                className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                onClick={togglePasswordVisibility}
+                                            >
+                                                {showPassword ? <IconEye/> : <IconEye />}
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -513,17 +562,21 @@ const LoginWithOTP = () => {
                                 <ul className="flex justify-center gap-3.5 text-white">
                                     <li>
                                         <Link
-                                            to="#"
+                                            to="https://www.instagram.com/cotravofficial/"
                                             className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
                                             // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
+                                            target="_blank"
+                                             rel="noopener noreferrer"
                                         >
                                             <IconInstagram />
                                         </Link>
                                     </li>
                                     <li>
                                         <Link
-                                            to="#"
+                                            to="https://www.facebook.com/Cotravofficial/"
                                             className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                            target='_blank'
+                                            rel='noopener noreferrer'
                                             // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
                                         >
                                             <IconFacebookCircle />
@@ -531,8 +584,10 @@ const LoginWithOTP = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            to="#"
+                                            to="https://x.com/cotravofficial"
                                             className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                            target='_blank'
+                                            
                                             // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
                                         >
                                             <IconTwitter fill={true} />
@@ -540,11 +595,12 @@ const LoginWithOTP = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            to="#"
+                                            to="https://www.linkedin.com/company/cotravofficial"
                                             className="inline-flex h-8 w-8 items-center justify-center rounded-full p-0 transition hover:scale-110  btn-gradient"
+                                            target='_blank'                                           
                                             // style={{ background: 'linear-gradient(135deg, rgba(239, 18, 98, 1) 0%, rgba(67, 97, 238, 1) 100%)' }}
                                         >
-                                            <IconGoogle />
+                                            <IconLinkedin fill={true} />
                                         </Link>
                                     </li>
                                 </ul>

@@ -354,5 +354,19 @@ label{
     background-color: #8f79ff;
     color: white;
 }
+/* styles.css */
+.green-text {
+    color: green;
+}
 
+.blue-text {
+    color: blue;
+}
+
+.orange-text {
+    color: orange;
+}
+.red-text{
+    color: red;
+}
 

@@ -175,12 +175,12 @@ const Assessment : React.FC = () => {
                 });
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Add Assessment Code',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add Assessment Code ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
 
@@ -227,12 +227,12 @@ const Assessment : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Edit  This Assessment',
-                    icon: 'warning',
+                    text: 'Are you sure you want to edit  this Assessment Code?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#fe2712 ',
+                    confirmButtonText: 'Edit',
                     customClass: 'sweet-alerts',
                 });
 
@@ -456,12 +456,12 @@ const Assessment : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want To Add Service Date',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add Service Date ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
 

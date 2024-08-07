@@ -265,12 +265,12 @@ const Group : React.FC = () => {
 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
-                    text: 'Are You Sure You Want to Add New Group',
-                    icon: 'warning',
+                    text: 'Are you sure you want to add New Group ?',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
     

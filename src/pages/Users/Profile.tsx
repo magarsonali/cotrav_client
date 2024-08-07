@@ -368,9 +368,7 @@ const Profile : React.FC = () => {
                     <div className="panel">
                         <div className="flex items-center justify-between mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Profile</h5>
-                            <Link to="/users/user-account-settings" className="ltr:ml-auto rtl:mr-auto btn btn-primary p-2 rounded-full">
-                                <IconPencilPaper />
-                            </Link>
+                           
                         </div>
                         <div className="mb-5">
                             <div className="flex flex-col justify-center items-center">
@@ -384,12 +382,17 @@ const Profile : React.FC = () => {
                                         <span className="ytruncate">{userEmail}</span>
                                     </button>
                                 </li>
+                              
+
+                                {UserRole1 && (
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconLaptop className="w-5 h-5 shrink-0" />
                                         <span className=" truncate">{company}</span>
                                     </button>
                                 </li>
+                                )}
+                                
                                 {(UserRole2 || UserRole3 || UserRole4) && (
                                     <li>
                                         <button className="flex items-center gap-2">

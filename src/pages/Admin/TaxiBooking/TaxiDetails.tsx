@@ -117,7 +117,7 @@ const handlecomment=(e:any) =>{
                     setStatus(status);
                     setInvoice(id);
                     setData(data);
-
+                    console.log(id)
                     setPassengerData(bookings);
 
                   
@@ -1266,7 +1266,7 @@ const handlecomment=(e:any) =>{
             {rowData.is_invoice == 1 &&(
                 <div>
                 {Data &&(
-                    <div className="grid  lg:grid-cols-2" style={{width: '80%'}}>
+                    <div className="grid  lg:grid-cols-2" style={{width: '100%'}}>
                     <div className="grid-rows-7  " >
                     {Data.invoice_status_str == 'Unbilled' &&(
                             <div>
