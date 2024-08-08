@@ -143,7 +143,7 @@ const TaxiEmployee : React.FC = () => {
     }, []);
     const fetchCities = async () => {
         try {
-            const access_token = '9492f96938d297bdd4fc15223e8fa26b';
+            const access_token = '07ff2b094c6bb0a7f9be21e8beba6de5';
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
 

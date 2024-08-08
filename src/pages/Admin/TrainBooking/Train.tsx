@@ -152,7 +152,9 @@ const Train : React.FC = () => {
                 });
                 console.log(formData.toString());
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -210,7 +212,9 @@ const Train : React.FC = () => {
                 console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
                
@@ -515,6 +519,7 @@ const Train : React.FC = () => {
             const responseData = await response.json();
             const data = responseData.response;
             const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+            // const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
 
             // console.log(unbilledBookings);
             if (Array.isArray(unbilledBookings)) {

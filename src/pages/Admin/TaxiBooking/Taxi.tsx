@@ -158,7 +158,9 @@ const Taxi : React.FC = () => {
                 console.log(formData.toString());
 
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -208,9 +210,13 @@ const Taxi : React.FC = () => {
                 });
                 console.log(formData.toString());
 
-                const responseData = await response.json();
-                console.log(responseData);
-                return responseData.response.Bookings;
+                const data = await response.json();
+                if (response.ok && data.success === '0') {
+                   alert('No Data Found');
+                }
+                console.log(data);
+
+                return data.response.Bookings;
             }
         } catch (error) {
             console.error('Error fetching data', error);

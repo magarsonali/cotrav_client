@@ -151,7 +151,9 @@ const Bus : React.FC = () => {
                 });
 
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -210,7 +212,9 @@ const Bus : React.FC = () => {
                 console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
                

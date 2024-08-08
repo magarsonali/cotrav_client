@@ -249,7 +249,7 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>)}
-                                         {Employee &&(
+                                         {/* {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Meals" className="nav-link">
                         <div className="flex items-center">
@@ -259,7 +259,7 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
             )}
-            {Employee &&(
+            {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Water-Bottel-Booking" className="nav-link">
                         <div className="flex items-center">
@@ -268,7 +268,7 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-            )}
+            )} */}
             
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Bills" className="nav-link">
@@ -294,7 +294,7 @@ const Header: React.FC = () => {
                                 </NavLink>
                             </li>
 
-                            {Admin_id && (
+                            {/* {Admin_id && (
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Employee" className="nav-link">
                                         <div className="flex items-center">
@@ -303,8 +303,8 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
-                            {Employee && (
+                            )} */}
+                            {Admin_id && (
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/TaxiEmployee" className="nav-link">
                                         <div className="flex items-center">

@@ -649,7 +649,7 @@ const OrderSorting : React.FC = () => {
                                                                     </label>
                                                                     <input
                                                                         id="horizontalUserName"
-                                                                        type="text"
+                                                                        type="email"
                                                                         placeholder="Username for Login"
                                                                         className="form-input"
                                                                         value={inputValues.username}

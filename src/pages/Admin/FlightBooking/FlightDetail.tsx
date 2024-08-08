@@ -13,6 +13,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData{
+    booking_status: any;
     seat_type: string;
     status: string;
     flight_type: string;
@@ -98,6 +99,28 @@ const ActiveUnassignFlightDetail : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+           case 'Invoice Created':  
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+            return 'text-blue-500'; // blue color class
+          case 'Pending for Approval':
+          case 'Approved':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case 'Cancelled':
+            
+            case'Cancelled By SPOC':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     // Render details using rowData...
     return (
 
@@ -168,7 +191,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                         </tr>
                                         {has_assessment_codes && (
                                         <tr>
@@ -326,7 +349,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                         </tr>
                                         {has_assessment_codes && (
                                         <tr>
@@ -673,7 +696,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                         </tr>
                                         {has_assessment_codes && (
                                         <tr>
@@ -831,7 +854,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                         </tr>
                                         {has_assessment_codes && (
                                         <tr>
@@ -989,7 +1012,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                         </tr>
                                         {has_assessment_codes && (
                                         <tr>
@@ -1151,7 +1174,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                                    </tr>
                                                    <tr>
                                                        <td className="mb-5 mr-5">Booking Status</td>
-                                                       <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                                       <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                                    </tr>
                                                    {has_assessment_codes&& (
        

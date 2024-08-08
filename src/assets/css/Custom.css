@@ -13,6 +13,9 @@
     font-size: 8px;
     
 }
+.forget-pb-16{
+    padding-bottom: 11rem;
+}
 
 .swal2-popup{
 
@@ -351,19 +354,19 @@ label{
     background-color: #8f79ff;
     color: white;
 }
-
-.booking-status-approved {
+/* styles.css */
+.green-text {
     color: green;
 }
 
-.booking-status-pending {
-    color: orange;
+.blue-text {
+    color: blue;
 }
 
-.booking-status-rejected {
+.orange-text {
+    color: orange;
+}
+.red-text{
     color: red;
 }
 
-.booking-status-accepted {
-    color: blue;
-}

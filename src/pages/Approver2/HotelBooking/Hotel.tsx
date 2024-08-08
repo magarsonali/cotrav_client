@@ -1140,7 +1140,7 @@ const Hotel: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
                     text: 'Are you sure you want to cancel this booking?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1209,7 +1209,7 @@ const Hotel: React.FC = () => {
             const confirmation = await Swal.fire({
               title: 'Confirm Acceptance',
               text: 'Are you sure you want to accept this booking?',
-              icon: 'warning',
+            //   icon: 'warning',
               showCancelButton: true,
               confirmButtonColor: '#3085d6',
               cancelButtonColor: '#d33',

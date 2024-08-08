@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import IconMail from '../components/Icon/IconMail';
 import IconLockDots from '../components/Icon/IconLockDots';
 import IconInstagram from '../components/Icon/IconInstagram';
@@ -9,6 +9,8 @@ import IconGoogle from '../components/Icon/IconGoogle';
 import IconLinkedin from '../components/Icon/IconLinkedin';
 import IconEye from '../components/Icon/IconEye';
 import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
@@ -19,6 +21,42 @@ const LoginWithOTP = () => {
     const navigate = useNavigate();
     const [isOtpSent, setIsOtpSent] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     
     const [showPassword, setShowPassword] = useState(false);
 
@@ -157,7 +195,7 @@ const LoginWithOTP = () => {
                 // console.log(responseData.corporate_name);
                 // console.log(responseData.contact);
                 // localStorage.setItem('group_id', data.response.group_id);
-                sessionStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
+                // sessionStorage.setItem('is_employee_self_spoc', data.response.admin.is_employee_self_spoc);
                 navigate('/Admin/Dashboard');
             }
         }
@@ -198,6 +236,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('user_cid', Data.user_cid);
                 sessionStorage.setItem('has_auth_level', Data.has_auth_level);
                 sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
+                sessionStorage.setItem('corporate_name', Data.corporate_name);
             //    console.log( Data.has_single_employee);
                 navigate(`/Spoc/Dashboard`);
             }
@@ -364,7 +403,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                                {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -392,7 +435,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -420,7 +467,11 @@ const LoginWithOTP = () => {
                                             className="absolute end-4 top-1/2 -translate-y-1/2"
                                             onClick={togglePasswordVisibility}
                                         >
-                                            {showPassword ? <IconEye/> : <IconEye />}
+                                          {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                         </button>
                                         </div>
                                     </div>
@@ -448,7 +499,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -476,7 +531,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -492,6 +551,12 @@ const LoginWithOTP = () => {
                     Terms & Conditions
                 </a>
             </p>
+            {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                   
             <button
                 type="submit"
                 className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
@@ -499,7 +564,17 @@ const LoginWithOTP = () => {
             >
                 Login
             </button>
+            
             {error && <div className="text-red-500 text-xs">{error}</div>}
+            <div className="text-center dark:text-white">
+                              
+                                <Link to="/Forgot" className="text-primary underline transition hover:text-black dark:hover:text-white">
+                                   Forgot Password
+                                </Link> | Support
+                                
+                            </div>
+                          
+                            
                             </form>
                             <div className="relative my-7 text-center md:mb-9">
                                 <span className="absolute inset-x-0 top-1/2 h-px w-full -translate-y-1/2 bg-white-light dark:bg-white-dark"></span>
@@ -553,6 +628,7 @@ const LoginWithOTP = () => {
                                 </ul>
                                 
                             </div>
+                           
                         </div>
                     </div>
                 </div>

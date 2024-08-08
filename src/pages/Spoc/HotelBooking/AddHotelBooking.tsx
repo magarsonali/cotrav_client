@@ -702,14 +702,16 @@ const clearAllErrors = (index: number) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Hotel Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the hotel booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                             method: 'POST',
@@ -772,14 +774,16 @@ const clearAllErrors = (index: number) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Hotel Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the hotel booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                             method: 'POST',
@@ -829,14 +833,16 @@ const clearAllErrors = (index: number) => {
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to Add this booking?',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the hotel booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
 
                     // console.log(inputValues.pickupDateTime);
 

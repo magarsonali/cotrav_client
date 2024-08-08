@@ -1086,7 +1086,7 @@ const Flight : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
                     text: 'Are you sure you want to cancel this booking?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1155,7 +1155,7 @@ const Flight : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Acceptance',
                     text: 'Are you sure you want to accept this booking?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#228B22',
                     cancelButtonColor: '#d33',
@@ -1175,7 +1175,8 @@ const Flight : React.FC = () => {
                         },
                         body: formData.toString(),
                     });
-
+                    const data = await response.json();
+                    console.log(data);
                     if (response.ok) {
                         // Display success message
 
@@ -1531,12 +1532,12 @@ const Flight : React.FC = () => {
                                                                 </span>
                                                             ),
                                                         },
-                                                        {
-                                                            accessor: 'actions',
-                                                            title: 'Approve Booking',
-                                                            sortable: false,
-                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
-                                                        },
+                                                        // {
+                                                        //     accessor: 'actions',
+                                                        //     title: 'Approve Booking',
+                                                        //     sortable: false,
+                                                        //     render: (rowData: RowData) => renderAcceptButton(rowData),
+                                                        // },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Reject Booking',

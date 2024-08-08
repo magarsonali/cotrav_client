@@ -372,6 +372,7 @@ const RangeSearch = lazy(() => import('../pages/DataTables/RangeSearch'));
 const Export = lazy(() => import('../pages/DataTables/Export'));
 const ColumnChooser = lazy(() => import('../pages/DataTables/ColumnChooser'));
 const Profile = lazy(() => import('../pages/Users/Profile'));
+const Forgot = lazy(() => import('../pages/forgot'));
 const AccountSetting = lazy(() => import('../pages/Users/AccountSetting'));
 const KnowledgeBase = lazy(() => import('../pages/Pages/KnowledgeBase'));
 const ContactUsBoxed = lazy(() => import('../pages/Pages/ContactUsBoxed'));
@@ -1848,6 +1849,11 @@ const routes = [
     {
         path: '/users/profile',
         element: <Profile />,
+    },
+    {
+        path: '/Forgot',
+        element: <Forgot />,
+        layout: 'blank',
     },
     {
         path: '/users/user-account-settings',

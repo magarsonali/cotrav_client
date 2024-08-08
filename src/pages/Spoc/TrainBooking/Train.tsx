@@ -93,7 +93,7 @@ const OrderSorting : React.FC = () => {
     const [unpaidRecordsData, setUnpaidRecordsData] = useState<RowData[]>([]);
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
 
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -158,7 +158,9 @@ const OrderSorting : React.FC = () => {
                 });
                 console.log(formData.toString());
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -216,7 +218,9 @@ const OrderSorting : React.FC = () => {
                 console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                if (response.ok && responseData.success === '0') {
+                    alert('No Data Found');
+                 }
                 return responseData.response.Bookings;
             }
                
@@ -1119,11 +1123,13 @@ const OrderSorting : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
                     text: 'Are you sure you want to cancel this booking?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    // cancelButtonText:'No',
                     confirmButtonText: 'Yes, cancel it!',
+                    customClass: 'sweet-alerts',
                 });
 
                 if (confirmation.isConfirmed) {
@@ -1212,15 +1218,16 @@ const OrderSorting : React.FC = () => {
                 formData.append('invoice_id', invoiceId);
                 formData.append('comment', comment);
 
-                // Show confirmation dialog
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment Submission',
+                    title: 'Confirm',
                     text: 'Are you sure you want to submit this comment?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, submit it!',
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    // cancelButtonText:'No',
+                    confirmButtonText: 'Yes, cancel it!',
+                    customClass: 'sweet-alerts',
                 });
 
                 if (confirmation.isConfirmed) {
@@ -1254,7 +1261,7 @@ const OrderSorting : React.FC = () => {
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data

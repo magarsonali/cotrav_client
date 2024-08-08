@@ -503,16 +503,19 @@ const clearAllErrors = (index: number) => {
                     });
                     console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
+                    
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Flight Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the flight booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
+                 
 
                     if (confirmation.isConfirmed) {
                         // console.log(inputValues.pickupDateTime);
@@ -566,14 +569,16 @@ const clearAllErrors = (index: number) => {
                     console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are You Sure You Want To Confirm Flight Booking',
-                        icon: 'warning',
+                        text: 'Are you sure you want to add the flight booking?',
+                        // icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
-                        customClass:'sweet-alerts',
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
+                        customClass: 'sweet-alerts',
                     });
+                 
 
                     if (confirmation.isConfirmed) {
                         // console.log(inputValues.pickupDateTime);
