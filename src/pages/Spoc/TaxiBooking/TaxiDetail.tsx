@@ -185,12 +185,15 @@ const handlecomment=(e:any) =>{
         switch (status) {
           case 'Approved':
           case 'Assigned':
+            case'Invoice Created':
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
+                
             return 'text-blue-500'; // blue color class
           case 'Pending Approval':
           case 'Approved':
+            case 'Pending for Approval':
             return 'text-orange-500'; // orange color class
           case 'Rejected By Approver':
             case 'Rejected By TaxiVaxi':

@@ -49,8 +49,8 @@ const Detail : React.FC = () => {
     // const [companyData, setCompanyData] = useState<Company[]>([]);
 
     const [Data, setData] = useState<PackageData>();
-    const access_token = localStorage.getItem('access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
+    const access_token = sessionStorage.getItem('access_token');
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -114,7 +114,29 @@ const Detail : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+            case'Invoice Created':
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+                
+            return 'text-blue-500'; // blue color class
+          case 'Pending Approval':
+          case 'Approved':
+            case 'Pending for Approval':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case 'Cancelled':
+            case'Cancelled By SPOC':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     return (
         <div className="panel">
         <div className="flex flex-wrap justify-center ">
@@ -172,9 +194,9 @@ const Detail : React.FC = () => {
                                         <td className="mb-5 mr-5">{formatDate(rowData.departure_date)}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5">Booking Status</td>
-                                        <td className="mb-5 mr-5">{rowData.status}</td>
-                                    </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                    </tr>
                                     {has_assessment_codes&& (
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>

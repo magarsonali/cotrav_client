@@ -145,7 +145,30 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
-    // Render details using rowData...
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+            case'Invoice Created':
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+                
+            return 'text-blue-500'; // blue color class
+          case 'Pending Approval':
+          case 'Approved':
+            case 'Pending for Approval':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case 'Cancelled':
+            case'Cancelled By SPOC':
+            case 'Rejected | Approver':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     return (
         <div className="panel">
         <div className="flex flex-wrap justify-center ">
@@ -196,9 +219,9 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Status </td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                            </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                             {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>

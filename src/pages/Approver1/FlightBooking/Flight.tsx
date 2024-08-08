@@ -1189,25 +1189,26 @@ const Flight : React.FC = () => {
                                 return newHiddenIds;
                             });
                         }, 2000);
-                    } else {
-                        // Handle error or display error message
-                        Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to accept booking. Please try again later.',
-                            icon: 'error',
-                            customClass:'sweet-alerts',
-                        });
-                    }
+                    } 
+                    // else {
+                    //     // Handle error or display error message
+                    //     Swal.fire({
+                    //         title: 'Error',
+                    //         text: 'Failed to accept booking. Please try again later.',
+                    //         icon: 'error',
+                    //         customClass:'sweet-alerts',
+                    //     });
+                    // }
                 }
             }
         } catch (error) {
             console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
-            Swal.fire({
-                title: 'Error',
-                text: 'An error occurred while processing your request. Please try again later.',
-                icon: 'error',
-            });
+            // Swal.fire({
+            //     title: 'Error',
+            //     text: 'An error occurred while processing your request. Please try again later.',
+            //     icon: 'error',
+            // });
         }
     };
 
@@ -1532,12 +1533,12 @@ const Flight : React.FC = () => {
                                                                 </span>
                                                             ),
                                                         },
-                                                        // {
-                                                        //     accessor: 'actions',
-                                                        //     title: 'Approve Booking',
-                                                        //     sortable: false,
-                                                        //     render: (rowData: RowData) => renderAcceptButton(rowData),
-                                                        // },
+                                                        {
+                                                            accessor: 'actions',
+                                                            title: 'Approve Booking',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => renderAcceptButton(rowData),
+                                                        },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Reject Booking',
