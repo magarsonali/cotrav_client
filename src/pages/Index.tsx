@@ -9,6 +9,8 @@ import IconGoogle from '../components/Icon/IconGoogle';
 import IconLinkedin from '../components/Icon/IconLinkedin';
 import IconEye from '../components/Icon/IconEye';
 import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
@@ -401,7 +403,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                                {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -429,7 +435,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -457,7 +467,11 @@ const LoginWithOTP = () => {
                                             className="absolute end-4 top-1/2 -translate-y-1/2"
                                             onClick={togglePasswordVisibility}
                                         >
-                                            {showPassword ? <IconEye/> : <IconEye />}
+                                          {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                         </button>
                                         </div>
                                     </div>
@@ -485,7 +499,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>
@@ -513,7 +531,11 @@ const LoginWithOTP = () => {
                                                 className="absolute end-4 top-1/2 -translate-y-1/2"
                                                 onClick={togglePasswordVisibility}
                                             >
-                                                {showPassword ? <IconEye/> : <IconEye />}
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
                                             </button>
                                         </div>
                                     </div>

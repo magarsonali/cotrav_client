@@ -25,6 +25,9 @@ import IconUser from '../../components/Icon/IconUser';
 import { API_BASE_URL } from '../API';
 import IconOpenBook from '../../components/Icon/IconOpenBook';
 import useAuth from '../UseAuth';
+import IconEye from '../../components/Icon/IconEye';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 interface InputState{
     Current:string;
     New:string;
@@ -61,6 +64,24 @@ const Profile : React.FC = () => {
     const [total_pa,setTotal_pa]=useState(0);
     const [total_user,setTotal_user]=useState(0);
     const [total_booking,setTotal_booking]=useState(0);
+    const [currentPassword, setCurrentPassword] = useState(false);
+    const [newPassword, setNewPassword] = useState(false);
+    const [confirmPassword, setConfirmPassword] = useState(false);
+    const togglePasswordVisibility = (field : any,show:any) => {
+        switch (field) {
+          case "Current":
+            setCurrentPassword(show);
+            break;
+          case "New":
+            setNewPassword(show);
+            break;
+          case "Confirm":
+            setConfirmPassword(show);
+            break;
+          default:
+            break;
+        }
+      };
     const [InputValues, setInputValues] = useState<InputState>({
        Current:'',
        New:'',
@@ -563,44 +584,90 @@ const Profile : React.FC = () => {
                         </div>
                      
                             <form className='space-y-5'onSubmit={handlesubmit} >
-                        <div className="flex sm:flex-row flex-col center">
+                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
                                                        Current Password
                                                     </label>
+                                                    <div className='relative'>
                                                     <input
                                                         id="horizontalAssessmentCode"
-                                                        type="password"
+                                                        // type="password" 
+                                                        type={currentPassword ? 'text' : 'password'}
                                                         placeholder='Current Password'
                                                         value={InputValues.Current}
                                                         onChange={(e) => handleInputChange('Current', e.target.value)}
                                                         className="form-inputs"
                                                     />
+                                                    <button
+                                                        type="button"
+                                                        className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                        onMouseOver={() => togglePasswordVisibility("Current", true)}
+                                                        onMouseOut={() => togglePasswordVisibility("Current", false)}
+                                                    >
+                                                        {currentPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
+                                                    </button>
+                                                    </div>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font ">
                                                        New Password
                                                     </label>
+                                                    <div className='relative'>
                                                     <input
                                                         id="horizontalAssessmentCode"
-                                                        type="password"
+                                                        // type="password"
+                                                        type={newPassword ? 'text' : 'password'}
                                                         placeholder='New Password'
                                                         value={InputValues.New}
                                                         onChange={(e) => handleInputChange('New', e.target.value)}
                                                         className="form-inputs"
                                                     />
+                                                    <button
+                                                        type="button"
+                                                        className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                        onMouseOver={() => togglePasswordVisibility("New", true)}
+                                                        onMouseOut={() => togglePasswordVisibility("New", false)}
+                                                    >
+                                                        {newPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
+                                                    </button>
+                                                    </div>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
                                                        Confirm Password
                                                     </label>
+                                                    <div className='relative'>
                                                     <input
                                                         id="horizontalAssessmentCode"
-                                                        type="password"
+                                                        // type="password"
+                                                        type={confirmPassword ? 'text' : 'password'}
                                                         placeholder='Confirm Password'
                                                         value={InputValues.Confirm}
                                                         onChange={(e) => handleInputChange('Confirm', e.target.value)}
-                                                        className="form-inputs"
+                                                        className="form-inputs "
+                                                        
                                                     />
+                                                    <button
+                                                        type="button"
+                                                        className="absolute end-4 top-1/2 -translate-y-1/2 right"
+                                                        onMouseOver={() => togglePasswordVisibility("Confirm", true)}
+                                                        onMouseOut={() => togglePasswordVisibility("Confirm", false)}
+                                                    >
+                                                        {confirmPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
+                                                    </button>
+                                                </div>
                                                 </div>
                                                 <div className='flex justify-center'>
                                                     <button type='submit' className='btn btn-success btn-lg justify-center'>Update</button>
@@ -608,7 +675,7 @@ const Profile : React.FC = () => {
                                                 </form>
                        
                     </div>
-                    <div className="panel">
+                    {/* <div className="panel">
                         <div className="flex items-center justify-between mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Payment History</h5>
                         </div>
@@ -735,7 +802,7 @@ const Profile : React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>
