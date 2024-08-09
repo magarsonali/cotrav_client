@@ -376,8 +376,8 @@ const OrderSorting : React.FC = () => {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
                         setModal2(false);
-                        window.location.reload();
-                        navigate('/Admin/Spoc', { state: { message } });
+                        // window.location.reload();
+                        // navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
                         

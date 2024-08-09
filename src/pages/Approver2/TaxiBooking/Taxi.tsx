@@ -291,7 +291,7 @@ const Taxi: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 
-                const response = await fetch(`${API_BASE_URL}/getAllTaxiBookings`, {
+                const response = await fetch(`${API_BASE_URL}/approver2/getAllTaxiBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

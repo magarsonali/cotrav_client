@@ -538,7 +538,8 @@ const Assessment : React.FC = () => {
           formData.append('user_type', user_type);
           formData.append('is_download', Download);
           formData.append('show_all_assessment_codes', show_all_assessment_codes);
-    
+    console.log('Request Body:', formData.toString());
+
           const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
             method: 'POST',
             headers: {
