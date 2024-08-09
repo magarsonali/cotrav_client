@@ -91,7 +91,8 @@ const AddHotelBookings : React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const Hotel = sessionStorage.getItem('is_hotel') == '0';
+    const is_hotel = sessionStorage.getItem('is_hotel') == '1';
+    const is_hotel_0 = sessionStorage.getItem('is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
@@ -1460,7 +1461,9 @@ const clearAllErrors = (index: number) => {
                         </>
                     )}
                 </div>
-                {has_auth_level && (
+                {is_hotel_0 && <h6 className="red-text text-center">You do not have access to request Hotel Booking.</h6>}
+
+                {has_auth_level && is_hotel && (
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}>
@@ -1469,7 +1472,7 @@ const clearAllErrors = (index: number) => {
                         </div>
                     </div>
                 )}
-                {has_auth_level2 && (
+                {has_auth_level2  && is_hotel&& (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2">

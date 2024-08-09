@@ -50,7 +50,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = localStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('access_token');
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {

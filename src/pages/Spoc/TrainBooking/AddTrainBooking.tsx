@@ -86,6 +86,8 @@ const AddTrainBookings : React.FC = () => {
     const [station, setStations] = useState<Stations[]>([]);
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    const is_train = sessionStorage.getItem('is_train')=='1';
+    const is_train_0 = sessionStorage.getItem('is_train')=='0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
@@ -1277,8 +1279,10 @@ const clearAllErrors = (index: number) => {
                     </>
                 )}
                 </div>
+                {is_train_0 && <h6 className="red-text text-center">You do not have access to request Train Booking.</h6>}
 
-                {has_auth_level && (
+
+                {has_auth_level && is_train && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} >
@@ -1287,7 +1291,7 @@ const clearAllErrors = (index: number) => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && (
+                                {has_auth_level2 && is_train && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2">

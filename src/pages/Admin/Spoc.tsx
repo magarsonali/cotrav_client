@@ -117,15 +117,15 @@ const OrderSorting : React.FC = () => {
         date_of_birth:'',
     });
     const [checkboxValues, setCheckboxValues] = useState({
-        is_bus: false,
-        is_train: false,
-        is_flight: false,
-        is_local: false,
-        is_outstation: false,
-        is_hotel: false,
-        is_radio: false,
-        is_meal: false,
-        is_frro: false,
+        is_bus: true,
+        is_train: true,
+        is_flight: true,
+        is_local: true,
+        is_outstation: true,
+        is_hotel: true,
+        is_radio: true,
+        is_meal: true,
+        is_frro: true,
     });
     const handleEditClick = (rowData: any) => {
         setInputValues({
@@ -143,15 +143,15 @@ const OrderSorting : React.FC = () => {
             subgroup_name: rowData.subgroup_name,
         });
         setCheckboxValues({
-            is_bus: rowData.is_bus === 1,
-            is_train: rowData.is_train === 1,
-            is_flight: rowData.is_flight === 1,
-            is_local: rowData.is_local === 1,
-            is_outstation: rowData.is_outstation === 1,
-            is_hotel: rowData.is_hotel === 1,
-            is_radio: rowData.is_radio === 1,
-            is_meal: rowData.is_meal === 1,
-            is_frro: rowData.is_frro === 1,
+            is_bus: rowData.is_bus == true,
+            is_train: rowData.is_train == true,
+            is_flight: rowData.is_flight == true,
+            is_local: rowData.is_local == true,
+            is_outstation: rowData.is_outstation == true,
+            is_hotel: rowData.is_hotel == true,
+            is_radio: rowData.is_radio == true,
+            is_meal: rowData.is_meal == true,
+            is_frro: rowData.is_frro == true,
         });
         setModal1(true);
     };
@@ -179,7 +179,7 @@ const OrderSorting : React.FC = () => {
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues(prevState => ({
             ...prevState,
-            [name]: value ? 1 : 0
+            [name]: value ? 1 :0
         }));
     };
 
@@ -406,16 +406,15 @@ const OrderSorting : React.FC = () => {
                 formData.append('email', inputValues.email);
                 formData.append('user_contact', inputValues.user_contact);
                 formData.append('status', inputValues.status);
-                formData.append('is_radio', checkboxValues.is_radio.toString());
-                formData.append('is_outstation ', checkboxValues.is_outstation.toString());
-                formData.append('is_bus', checkboxValues.is_bus.toString());
-                formData.append('is_flight', checkboxValues.is_flight.toString());
-                formData.append('is_hotel', checkboxValues.is_hotel.toString());
-                formData.append('is_local', checkboxValues.is_local.toString());
-                formData.append('is_train', checkboxValues.is_train.toString());
-                formData.append('is_train', checkboxValues.is_train.toString());
-                formData.append('is_meal', checkboxValues.is_meal.toString());
-                formData.append('is_frro', checkboxValues.is_frro.toString());
+                formData.append('is_radio', checkboxValues.is_radio ? '1' : '0');
+                formData.append('is_outstation',checkboxValues.is_outstation ? '1' : '0')
+                formData.append('is_bus',checkboxValues.is_bus ? '1' : '0');
+                formData.append('is_flight', checkboxValues.is_flight ? '1' : '0');
+                formData.append('is_hotel', checkboxValues.is_hotel ? '1' : '0');
+                formData.append('is_local', checkboxValues.is_local ? '1' : '0');
+                formData.append('is_train', checkboxValues.is_train ? '1' : '0');
+                formData.append('is_meal', checkboxValues.is_meal ? '1' : '0');
+                formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
                 console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -1066,7 +1065,7 @@ const OrderSorting : React.FC = () => {
             <label className="inline-flex">
                 <input
                     type="checkbox"
-                    className="form-checkbox w-3 h-3"
+                    className="form-checkbox w-3 h-3 ml-2"
                     checked={checkboxValues.is_bus}
                     onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
                 />
@@ -1110,7 +1109,7 @@ const OrderSorting : React.FC = () => {
                 />
                 <span className="test2">Meals</span>
             </label>
-            <label className="inline-flex">
+            {/* <label className="inline-flex">
                 <input
                     type="checkbox"
                     className="form-checkbox w-3 h-3"
@@ -1118,7 +1117,7 @@ const OrderSorting : React.FC = () => {
                     onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
                 />
                 <span className="test2">FRRO</span>
-            </label>
+            </label> */}
         </div>
     </div>
 </div>

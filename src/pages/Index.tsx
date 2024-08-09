@@ -222,6 +222,8 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('userName', Data.user_name); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail', Data.email); // Assuming responseData contains user's email
                 sessionStorage.setItem('is_train', Data.is_train);
+                sessionStorage.setItem('is_local', Data.is_local);
+                sessionStorage.setItem('is_outstation', Data.is_outstation);
                 sessionStorage.setItem('admin_id', Data.admin_id);
                 sessionStorage.setItem('group_id', Data.group_id);
                 sessionStorage.setItem('subgroup_id', Data.subgroup_id);

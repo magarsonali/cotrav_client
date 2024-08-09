@@ -94,7 +94,8 @@ const AddBusBookings: React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const Bus = sessionStorage.getItem('is_bus') == '0';
+    const is_bus = sessionStorage.getItem('is_bus') == '1';
+    const is_bus_0 = sessionStorage.getItem('is_bus') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -1196,8 +1197,10 @@ const OnSubmit =  async () => {
                 </>
             )}
                 </div>
+                {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-                {has_auth_level && (
+
+                {has_auth_level  && is_bus && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} >
@@ -1206,7 +1209,7 @@ const OnSubmit =  async () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && (
+                                {has_auth_level2 && is_bus && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2">

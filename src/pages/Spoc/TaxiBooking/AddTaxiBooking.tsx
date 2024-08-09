@@ -117,7 +117,11 @@ const AddTaxiBookings: React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    // const has_single_employee = localStorage.getItem('has_single_employee') == '0';
+    const is_local = sessionStorage.getItem('is_local') == '1';
+    const is_local_0 = sessionStorage.getItem('is_local') == '0';
+    const is_outstation = sessionStorage.getItem('is_outstation') == '1';
+    const is_outstation_0 = sessionStorage.getItem('is_outstation') == '0';
+
     const {
         register,
         setValue,
@@ -290,7 +294,7 @@ const AddTaxiBookings: React.FC = () => {
             });
         }
     };
-    
+
     const currentDate = new Date(); // Get the current date and time
     const validDate = (current: moment.Moment) => {
         // Disable dates before today
@@ -489,12 +493,11 @@ const AddTaxiBookings: React.FC = () => {
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText:'No, cancel!',
+                        cancelButtonText: 'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
-                 
-                  
+
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
@@ -546,18 +549,18 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('pickup_location', inputValues.pickupLocation);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
-                 const confirmation = await Swal.fire({
+                const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     text: 'Are you sure you want to add local taxi booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
-             
+
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -629,11 +632,10 @@ const AddTaxiBookings: React.FC = () => {
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText:'No, cancel!',
+                        cancelButtonText: 'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
-                 
 
                     // console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
@@ -666,25 +668,25 @@ const AddTaxiBookings: React.FC = () => {
                 const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
-                    formData.append('access_token', access_token);
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('group_id', group_id);
-                    formData.append('subgroup_id', subgroup_id);
-                    formData.append('tour_type', tour_type);
-                    formData.append('city_id', inputValues.pickupCity2);
-                    formData.append('days', inputValues.numberOfDays2);
-                    formData.append('taxi_type_id', inputValues.taxiType2);
-                    formData.append('ass_code', inputValues.assessment_code2);
-                    formData.append('assessment_city', inputValues.assessment_city2);
-                    formData.append('suggested_package', inputValues.selectedPackage2);
-                    formData.append('booking_type', inputValues.taxiType2);
-                    formData.append('reason_booking', inputValues.bookingReason2);
-                    formData.append('pickup_location', pickUpLocation2);
-                    formData.append('drop_location', dropLocation);
-                    formData.append('rate_id', selectedPackage2);
-                    formData.append('pickup_datetime', inputValues.pickupDateTime2);
-                    formData.append('no_of_seats', numberOfEmployees2.toString());
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+                formData.append('group_id', group_id);
+                formData.append('subgroup_id', subgroup_id);
+                formData.append('tour_type', tour_type);
+                formData.append('city_id', inputValues.pickupCity2);
+                formData.append('days', inputValues.numberOfDays2);
+                formData.append('taxi_type_id', inputValues.taxiType2);
+                formData.append('ass_code', inputValues.assessment_code2);
+                formData.append('assessment_city', inputValues.assessment_city2);
+                formData.append('suggested_package', inputValues.selectedPackage2);
+                formData.append('booking_type', inputValues.taxiType2);
+                formData.append('reason_booking', inputValues.bookingReason2);
+                formData.append('pickup_location', pickUpLocation2);
+                formData.append('drop_location', dropLocation);
+                formData.append('rate_id', selectedPackage2);
+                formData.append('pickup_datetime', inputValues.pickupDateTime2);
+                formData.append('no_of_seats', numberOfEmployees2.toString());
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
 
@@ -696,11 +698,11 @@ const AddTaxiBookings: React.FC = () => {
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
-             
+
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -1345,7 +1347,6 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching:', error);
         }
     };
-    
 
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
@@ -1355,7 +1356,7 @@ const AddTaxiBookings: React.FC = () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day}T${hours}:${minutes}`;
     };
-   
+
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const charCode = e.charCode;
 
@@ -1516,33 +1517,33 @@ const AddTaxiBookings: React.FC = () => {
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
+                                            <Controller
                                                 name="pickupDateTime"
                                                 control={control}
                                                 defaultValue="" // Default value should be an empty string if the field is required
                                                 rules={{ required: 'Choose the Pickup Date' }}
                                                 render={({ field }) => (
-                                            <Flatpickr
-                                                data-enable-time
-                                                options={{
-                                                    enableTime: true,
-                                                    dateFormat: 'Y-m-d H:i',
-                                                    position: isRtl ? 'auto right' : 'auto left',
-                                                    minDate: currentDate, // Set the minimum date to the current date and time
-                                                }}
-                                                value={inputValues.pickupDateTime}
-                                                placeholder="YYYY-MM-DD"
-                                                className="form-input"
-                                                onChange={(dates) => {
-                                                    if (dates.length) {
-                                                        const selectedDate = formatDate(dates[0]);
-                                                        handleInputChange('pickupDateTime', selectedDate);
-                                                        field.onChange(selectedDate);
-                                                    }
-                                                }}
-                                            />
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: true,
+                                                            dateFormat: 'Y-m-d H:i',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: currentDate, // Set the minimum date to the current date and time
+                                                        }}
+                                                        value={inputValues.pickupDateTime}
+                                                        placeholder="YYYY-MM-DD"
+                                                        className="form-input"
+                                                        onChange={(dates) => {
+                                                            if (dates.length) {
+                                                                const selectedDate = formatDate(dates[0]);
+                                                                handleInputChange('pickupDateTime', selectedDate);
+                                                                field.onChange(selectedDate);
+                                                            }
+                                                        }}
+                                                    />
                                                 )}
-                                                />
+                                            />
                                             {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
                                         </div>
@@ -1798,8 +1799,9 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </>
                                 )}
+                                {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
 
-                                {has_auth_level && (
+                                {has_auth_level && is_local && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
@@ -1808,7 +1810,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && (
+                                {has_auth_level2 && is_local && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
@@ -1898,33 +1900,33 @@ const AddTaxiBookings: React.FC = () => {
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
+                                            <Controller
                                                 name="pickupDateTime2"
                                                 control={control}
                                                 defaultValue="" // Default value should be an empty string if the field is required
                                                 rules={{ required: 'Choose the Pickup Date' }}
                                                 render={({ field }) => (
-                                            <Flatpickr
-                                                data-enable-time
-                                                options={{
-                                                    enableTime: true,
-                                                    dateFormat: 'Y-m-d H:i',
-                                                    position: isRtl ? 'auto right' : 'auto left',
-                                                    minDate: currentDate, // Set the minimum date to the current date and time
-                                                }}
-                                                value={inputValues.pickupDateTime2}
-                                                placeholder="YYYY-MM-DD"
-                                                className="form-input"
-                                                onChange={(dates2) => {
-                                                    if (dates2.length) {
-                                                        const selectedDate2 = formatDate(dates2[0]);
-                                                        handleInputChange('pickupDateTime2', selectedDate2);
-                                                        field.onChange(selectedDate2);
-                                                    }
-                                                }}
-                                            />
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: true,
+                                                            dateFormat: 'Y-m-d H:i',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: currentDate, // Set the minimum date to the current date and time
+                                                        }}
+                                                        value={inputValues.pickupDateTime2}
+                                                        placeholder="YYYY-MM-DD"
+                                                        className="form-input"
+                                                        onChange={(dates2) => {
+                                                            if (dates2.length) {
+                                                                const selectedDate2 = formatDate(dates2[0]);
+                                                                handleInputChange('pickupDateTime2', selectedDate2);
+                                                                field.onChange(selectedDate2);
+                                                            }
+                                                        }}
+                                                    />
                                                 )}
-                                                />
+                                            />
                                             {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
                                         </div>
                                     </div>
@@ -2169,8 +2171,9 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </>
                                 )}
+                                {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {has_auth_level && (
+                                {has_auth_level && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2">
@@ -2179,15 +2182,16 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && (
-                                    <div className="flex justify-center">
-                                        <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
-                                                Book Now
-                                            </button>
+                                {has_auth_level2 &&
+                                    is_outstation && (
+                                        <div className="flex justify-center">
+                                            <div>
+                                                <button type="submit" className="btn btn-primary mr-2">
+                                                    Book Now
+                                                </button>
+                                            </div>
                                         </div>
-                                    </div>
-                                )}
+                                    )}
                             </form>
                         </Tab.Panel>
                     </Tab.Panels>

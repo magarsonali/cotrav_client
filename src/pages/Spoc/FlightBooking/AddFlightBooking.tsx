@@ -87,7 +87,8 @@ const AddTaxiBookings: React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const Flight = sessionStorage.getItem('is_flight') == '0';
+    const is_flight= sessionStorage.getItem('is_flight') == '1';
+    const is_flight_0= sessionStorage.getItem('is_flight') == '0';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -1154,8 +1155,9 @@ return (
                     <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
                 </>
             )}
+  {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
 
-                {has_auth_level && (
+                {has_auth_level && is_flight && (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}>
@@ -1164,7 +1166,7 @@ return (
                         </div>
                     </div>
                 )}
-                {has_auth_level2 && (
+                {has_auth_level2  && is_flight && (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2">
