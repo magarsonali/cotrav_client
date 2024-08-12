@@ -119,7 +119,7 @@ const AddBusBookings: React.FC = () => {
         }));
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
-    const getCurrentDateTime = () => new Date();
+    // const getCurrentDateTime = () => new Date();
     const handleDateChange = (field:any) => (date:any) => {
         const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
         setInputValues({ ...inputValues, pickup_time_to: formattedDate });
@@ -618,19 +618,36 @@ const OnSubmit =  async () => {
         });
     };
 
-    const formatDate = (date: Date) => {
+    // const formatDate = (date: Date) => {
+    //     const year = date.getFullYear();
+    //     const month = String(date.getMonth() + 1).padStart(2, '0');
+    //     const day = String(date.getDate()).padStart(2, '0');
+    //     const hours = String(date.getHours()).padStart(2, '0');
+    //     const minutes = String(date.getMinutes()).padStart(2, '0');
+    //     return `${year}-${month}-${day}T${hours}:${minutes}`;
+    // };
+    const getCurrentDateTime = () => {
+        const currentDate = new Date();
+        const currentDateFormatted = formatDate(currentDate);
+        return currentDateFormatted;
+    };
+
+    const getMinDateTime = () => {
+        const currentDate = new Date();
+        const minDate = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // Add 6 hours
+        return minDate;
+    };
+
+    const formatDate = (date:any) => {
+        // Function to format date as 'Y-m-d H:i'
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
+        return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
-    // const getCurrentDateTime = () => {
-    //     const date = new Date();
-    //     return formatDate(date);
-    // };
-    // const currentDateTime = getCurrentDateTime();
+
 
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -782,33 +799,62 @@ const OnSubmit =  async () => {
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller
-                                name="pickup_time_from"
-                                control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                        data-enable-time
-                                        options={{
-                                            enableTime: true,
-                                            dateFormat: 'Y-m-d H:i',
-                                            position: isRtl ? 'auto right' : 'auto left',
-                                            minDate: getCurrentDateTime(),
-                                        }}
-                                      
-                                        value={inputValues.pickup_time_from }
-                                        placeholder="YYYY-MM-DD"
-                                        className="form-input"
-                                        onChange={(dates) => {
-                                            if (dates.length) {
-                                                const selectedDate = formatDate(dates[0]);
-                                                handleInputChange('pickup_time_from', selectedDate);
-                                                field.onChange(selectedDate);
-                                            }
-                                        }}
-                                    />
-                                )}
-                            />
+    name="pickup_time_from"
+    control={control}
+    defaultValue="" // Default value should be an empty string if the field is required
+    rules={{ required: 'Choose the Pickup Date' }}
+    render={({ field }) => (
+        <Flatpickr
+            data-enable-time
+            options={{
+                enableTime: true,
+                dateFormat: 'Y-m-d H:i',
+                position: isRtl ? 'auto right' : 'auto left',
+                minDate: getCurrentDateTime(), // Set the minimum selectable date to today
+                onChange: (dates, dateStr, instance) => {
+                    if (dates.length) {
+                        const selectedDate = dates[0];
+                        const currentDate = new Date();
+
+                        // Check if the selected date is today
+                        const isToday =
+                            selectedDate.getDate() === currentDate.getDate() &&
+                            selectedDate.getMonth() === currentDate.getMonth() &&
+                            selectedDate.getFullYear() === currentDate.getFullYear();
+
+                        if (isToday) {
+                            const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                            // Update Flatpickr options to reflect the new minTime for today
+                            instance.set('minTime', minTimeString);
+
+                            // If the selected time is earlier than 6 hours from now, update the time to minTime
+                            if (selectedDate.getTime() < minTime.getTime()) {
+                                instance.setDate(minTime, false); // Update to the minTime without triggering onChange
+                                selectedDate.setTime(minTime.getTime());
+                            }
+                        } else {
+                            // For future dates, allow any time and remove minTime restriction
+                            instance.set('minTime', '00:00');
+                        }
+
+                        const formattedDate = formatDate(selectedDate);
+                        handleInputChange('pickup_time_from', formattedDate);
+                        field.onChange(formattedDate);
+                    }
+                },
+            }}
+            value={inputValues.pickup_time_from}
+            placeholder="YYYY-MM-DD"
+            className="form-input"
+        />
+    )}
+/>
+
+
+   
+
                             {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                         </div>
                     </div>

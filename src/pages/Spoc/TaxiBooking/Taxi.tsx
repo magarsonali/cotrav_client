@@ -1254,7 +1254,7 @@ const OrderSorting : React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/taxis/spocCommentInvoice`, {
+                    const response = await fetch(`${API_BASE_URL}/taxis/spocClearInvoice`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
