@@ -1493,7 +1493,7 @@ const Download = () => {
         <div className="panel">
             {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
             <Tab.Group>
-            <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+            <Tab.List className="mt-3 font-bold flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -1520,7 +1520,7 @@ const Download = () => {
                 <Tab.Panels>
                     <Tab.Panel>
                     <Tab.Group>
-                        <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                        <Tab.List className="mt-3 font-bold flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
@@ -1860,7 +1860,7 @@ const Download = () => {
                     </Tab.Panel>
                     <Tab.Panel>
                         <Tab.Group>
-                        <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                        <Tab.List className="mt-3 font-bold flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
