@@ -243,7 +243,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                <table className="w-full table-auto table-striped">
                                    <tbody>
-                                       {passengerData.map((passenger, index) => (
+                                       {/* {passengerData.map((passenger, index) => (
                                            <React.Fragment key={index}>
                                                
                                                <tr>
@@ -251,7 +251,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                </tr>
                                            </React.Fragment>
-                                       ))}
+                                       ))} */}
                                        {Data &&(
                                        <tr>
                                            <td className="mb-5 mr-5">Assign Date | Time</td>

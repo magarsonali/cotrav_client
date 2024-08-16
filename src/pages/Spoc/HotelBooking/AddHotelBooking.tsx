@@ -663,6 +663,8 @@ const clearAllErrors = (index: number) => {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id_1 && subgroup_id && group_id && user_type) {
                     const admin_id_1 = '1';
+                    const send_sms='1';
+                    const send_email ='1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
@@ -685,6 +687,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
@@ -737,6 +741,8 @@ const clearAllErrors = (index: number) => {
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
+                    const send_sms='1';
+                    const send_email ='1';
 
                     // const user_type  ='userRole';
                     const formData = new URLSearchParams();
@@ -758,6 +764,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
                     formData.append('preferred_hotel', inputValues.Preferred);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
                     employeeDetails.forEach((emp, index) => {
@@ -810,6 +818,8 @@ const clearAllErrors = (index: number) => {
             } else if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
+                    const send_sms='1';
+                    const send_email ='1';
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -831,6 +841,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',

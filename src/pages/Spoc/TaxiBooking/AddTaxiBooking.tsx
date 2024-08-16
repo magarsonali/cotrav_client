@@ -455,6 +455,8 @@ const AddTaxiBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '1';
                     const days = '0';
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -477,6 +479,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('rate_id', selectedPackage);
                     formData.append('pickup_datetime', inputValues.pickupDateTime);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -525,6 +529,8 @@ const AddTaxiBookings: React.FC = () => {
             } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const tour_type = '1';
                 const days = '0';
+                const send_sms='1';
+                const send_email ='1';
                 // const user_type  ='userRole';
                 const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
@@ -549,6 +555,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('pickup_location', inputValues.pickupLocation);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     text: 'Are you sure you want to add local taxi booking?',
@@ -595,6 +603,8 @@ const AddTaxiBookings: React.FC = () => {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '2';
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -615,6 +625,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('drop_location', dropLocation);
                     formData.append('rate_id', selectedPackage2);
                     formData.append('pickup_datetime', inputValues.pickupDateTime2);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees2.toString());
 
                     employeeDetails2.forEach((emp, index) => {
@@ -665,6 +677,8 @@ const AddTaxiBookings: React.FC = () => {
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
+                const send_sms='1';
+                const send_email ='1';
                 const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -689,6 +703,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees2.toString());
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
 
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({

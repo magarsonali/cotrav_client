@@ -169,6 +169,15 @@
 }
 .nav-color{
     color:white;
+    /* text-decoration: solid; */
+}
+.active-text-color{
+    text-decoration:solid;
+    color:#785eff !important;
+}
+
+.active-icon-color {
+    color:#785eff !important; /* Icon color when active (selected) */
 }
 .nav-color2{
     color:white;
@@ -176,12 +185,17 @@
 }
 .nav-icon-color
 {
-    color: white !important;
+    color: white ;
+}
+.nav-item:hover .nav-color, 
+.nav-item:hover .nav-icon-color {
+    color: #785eff; /* Change this to your desired hover color */
+    font-weight: bold; /* Makes the text bold */
 }
 
-.nav-item:hover .nav-icon-color,.nav-item:hover .nav-color{
+/* .nav-item:hover .nav-item:hover {
     color: rgb(194, 194, 194) !important;
-}
+} */
 .white-icon{
     fill:white !important;
 }
@@ -344,6 +358,16 @@ label{
     text-decoration: underline;
     color: white;
   }
+  .nav-item:hover {
+    background-color:aliceblue !important; 
+    color:#785eff !important;/* Change this to your desired hover color */
+    
+}
+
+.active-nav-item {
+    background-color:#f6f5ff!important; /* Color when the item is active (selected) */
+    color:#785eff !important;
+}
 .link{
     color: blue;
 }  

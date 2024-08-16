@@ -455,6 +455,8 @@ const clearAllErrors = (index: number) => {
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -476,6 +478,8 @@ const clearAllErrors = (index: number) => {
 
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   
@@ -545,6 +549,8 @@ const clearAllErrors = (index: number) => {
              if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
+                    const send_sms='1';
+                    const send_email ='1';
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -565,6 +571,8 @@ const clearAllErrors = (index: number) => {
 
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   

@@ -1179,9 +1179,13 @@ const handleTabClick = (status:any) => {
             if (access_token) {
                 const id = rowData.id;
                 const formData = new URLSearchParams();
+                const send_sms='1';
+            const send_email ='1';
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
     
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
@@ -1247,8 +1251,12 @@ const handleTabClick = (status:any) => {
          if (access_token) {
            const id = rowData.id;
            const formData = new URLSearchParams();
+           const send_sms='1';
+           const send_email ='1';
            formData.append('access_token', access_token);
            formData.append('booking_id', id);
+           formData.append('send_sms',send_sms);
+           formData.append('send_email',send_email);
      
            // Show confirmation dialog
            const confirmation = await Swal.fire({
@@ -1485,7 +1493,7 @@ const handleTabClick = (status:any) => {
                 <div className="panel">
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <Tab.Group>
-                    <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+                    <Tab.List className="font-bold mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -1514,7 +1522,7 @@ const handleTabClick = (status:any) => {
                             <Tab.Panel>
                             
                                 <Tab.Group>
-                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
@@ -1869,7 +1877,7 @@ const handleTabClick = (status:any) => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button

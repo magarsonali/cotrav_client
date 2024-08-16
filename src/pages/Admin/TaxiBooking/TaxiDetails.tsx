@@ -1440,10 +1440,12 @@ const handlecomment=(e:any) =>{
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
                                                     <td className="mb-5 mr-5">{rowData.assign_date}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5">Model Type</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
                                                 </tr>
+                                                )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Registration Number</td>
                                                     <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>

@@ -96,7 +96,7 @@ const LoginWithOTP = () => {
         let loginURL = '';
         switch (userRole) {
             case 'employee':
-                loginURL = 'https://demo.taxivaxi.com/mapi/v2_1/employeeLogin';
+                loginURL = 'https://demo.taxivaxi.com/api/employee/employeeLogin';
                 break;
             case 'admin':
                 loginURL = 'https://demo.taxivaxi.com/api/login';

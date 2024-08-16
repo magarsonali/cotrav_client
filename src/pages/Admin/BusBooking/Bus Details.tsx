@@ -1180,7 +1180,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>

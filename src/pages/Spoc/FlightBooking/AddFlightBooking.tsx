@@ -472,6 +472,8 @@ const clearAllErrors = (index: number) => {
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -490,6 +492,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('trip_type', inputValues.Trip_Type);
                     formData.append('seat_type', selectClass);
                     formData.append('return_date', inputValues.Return_DateTime);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -548,6 +552,8 @@ const clearAllErrors = (index: number) => {
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                      formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -566,6 +572,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('trip_type', inputValues.Trip_Type);
                     formData.append('seat_type', selectClass);
                     formData.append('return_date', inputValues.Return_DateTime);
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     console.log(formData.toString());
                     const confirmation = await Swal.fire({

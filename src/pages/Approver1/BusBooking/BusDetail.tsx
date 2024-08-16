@@ -345,9 +345,9 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Status</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_status}</td>
-                                            </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                             {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5">Assessment Code</td>
@@ -363,8 +363,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    
-                    </div>
+                </div>
                     <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">

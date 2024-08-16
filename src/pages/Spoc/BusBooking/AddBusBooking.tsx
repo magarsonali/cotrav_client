@@ -391,6 +391,8 @@ const OnSubmit =  async () => {
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -409,8 +411,11 @@ const OnSubmit =  async () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   
@@ -473,6 +478,8 @@ const OnSubmit =  async () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -499,6 +506,8 @@ const OnSubmit =  async () => {
                     const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
                     const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
                     // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                         const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     formData.append('time_range', time_range);
                     

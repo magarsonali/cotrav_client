@@ -117,7 +117,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
-                
+                case'Assigned and Invoice Created':
             return 'text-blue-500'; // blue color class
           case 'Pending Approval':
           case 'Approved':
