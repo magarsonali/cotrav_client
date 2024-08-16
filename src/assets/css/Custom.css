@@ -171,14 +171,14 @@
     color:white;
     /* text-decoration: solid; */
 }
-.active-text-color{
+/* .active-text-color{
     text-decoration:solid;
     color:#785eff !important;
-}
+} */
 
-.active-icon-color {
-    color:#785eff !important; /* Icon color when active (selected) */
-}
+/* .active-icon-color {
+    color:#785eff !important; 
+} */
 .nav-color2{
     color:white;
     background-color:#8f79ff;
@@ -354,18 +354,22 @@ label{
     margin-top: -3px !important;
 }
 
-/* .nav-link.active {
-    text-decoration: underline;
-    color: white;
-  } */
+.nav-link.active {
+    /* text-decoration: underline; */
+    /* color: white; */
+    background-color: #4b3ae7; 
+    color: #ffffff; 
+   border-radius: 5px; 
+  }
   .nav-item:hover {
-    background-color:aliceblue !important; 
-    color:#785eff !important;/* Change this to your desired hover color */
+    /* background-color:aliceblue !important;  */
+    background-color:#281aad!important;
+    color:#ffffff !important;/* Change this to your desired hover color */
     
 }
 
 .active-nav-item {
-    background-color:#f6f5ff!important; /* Color when the item is active (selected) */
+    background-color:#281aad!important;
     color:#785eff !important;
 }
 .link{
@@ -394,3 +398,9 @@ label{
     color: red;
 }
 
+.active-nav-link { 
+    background-color: #4b3ae7; 
+    color: #ffffff; 
+   border-radius: 5px; 
+     /* padding: 5px;  */
+     } 
