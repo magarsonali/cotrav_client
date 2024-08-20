@@ -317,10 +317,10 @@ const Detail: React.FC = () => {
                 </Transition>
             </div>
             <div className="flex">
-                <div className="grid  lg:grid-cols-2" style={{ width: '80%' }}>
+                <div className="grid  lg:grid-cols-2 md:grid-cols-2 grid-cols-1 " style={{ width: '80%' }}>
                     {Data && (
                         <div className="grid-rows-7">
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -372,7 +372,7 @@ const Detail: React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
@@ -429,7 +429,7 @@ const Detail: React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -494,7 +494,7 @@ const Detail: React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -537,7 +537,7 @@ const Detail: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -563,7 +563,7 @@ const Detail: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="md:py-6 md:px-8  ">
+                            <div className="md:py-6 md:px-8 mb-4 lg:mb-0 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
@@ -587,7 +587,7 @@ const Detail: React.FC = () => {
                         </div>
                     )}
                     {/* <div className="grid grid-rows-1"> */}
-                    <div className="md:py-2 md:px-8 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>
+                    <div className=" md:py-2 md:px-8 flex width-adjustments  newWidthAdj  Height-adjustments" >
                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             {Company.map((CompanyData, index) => (
                                 <React.Fragment key={index}>

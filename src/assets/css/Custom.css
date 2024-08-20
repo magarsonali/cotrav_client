@@ -367,7 +367,10 @@ label{
     color:#ffffff !important;/* Change this to your desired hover color */
     
 }
-
+.nav-item.active{
+    background-color:#281aad!important;
+    color:#785eff !important;
+}
 .active-nav-item {
     background-color:#281aad!important;
     color:#785eff !important;
@@ -397,10 +400,27 @@ label{
 .red-text{
     color: red;
 }
-
 .active-nav-link { 
     background-color: #4b3ae7; 
     color: #ffffff; 
    border-radius: 5px; 
      /* padding: 5px;  */
      } 
+     
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
