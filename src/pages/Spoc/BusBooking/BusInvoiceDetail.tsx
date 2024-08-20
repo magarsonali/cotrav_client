@@ -27,6 +27,7 @@ interface PackageData {
     user_email: string;
 }
 interface Company {
+    invoice_status_str: string;
     total: string;
     bus_mgmt_fee: string;
     taxivaxi_tax_charge: string;
@@ -358,16 +359,18 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Ticket</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    <a href={CompanyData.ticket} target="blank">
+                                                                    <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
                                                                         {' '}
                                                                         Click To Open
                                                                     </a>
                                                                 </td>
                                                             </tr>
+                                                            
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Invoice Status</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.invoice_status}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
                                                             </tr>
+                                                           
                                                         </React.Fragment>
                                                     ))}
                                                 </tbody>

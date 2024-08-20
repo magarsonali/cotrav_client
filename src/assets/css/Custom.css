@@ -363,11 +363,11 @@ label{
 }
 
 .nav-link.active {
-    text-decoration: underline; 
- color: white;
-    /* background-color: #4b3ae7; 
-    color: #ffffff;  */
-   border-radius: 5px; 
+    /* text-decoration: underline;  */
+ /* color: white; */
+    background-color: #4b3ae7; 
+    color: #ffffff; 
+   /* border-radius:    5px;  */
   }
   .nav-item:hover {
     /* background-color:aliceblue !important;  */
