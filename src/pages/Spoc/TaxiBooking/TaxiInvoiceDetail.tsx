@@ -65,6 +65,7 @@ const Detail : React.FC = () => {
     const [Comment, setComment] = useState('');
     const [status, setStatus]=useState('');
     const [invoice_id, setInvoice]=useState('');
+    const [Package, setPackage]=useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -111,11 +112,15 @@ const handlecomment=(e:any) =>{
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    const Packages= data.tour_type_name;
+                    setPackage(Packages);
                     const status = data.invoice_status;
                     const  id= data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
                     setInvoice(id);
+                    setData(data);
+                    console.log(id)
                     setData(data);
 
                     setPassengerData(bookings);
@@ -1072,6 +1077,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
                                             </tr>
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell"> City</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>

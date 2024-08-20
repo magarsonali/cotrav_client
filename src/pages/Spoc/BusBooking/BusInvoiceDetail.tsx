@@ -83,7 +83,8 @@ const Detail: React.FC = () => {
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = responseData.response.BookingDetail.InvoiceDetail;
-                    const invoice = Company.invoice_id;
+                    const invoice = data.invoice_id;
+                    console.log(invoice);
                     setInvoice(invoice);
                     setCompany(Company);
 
@@ -105,7 +106,7 @@ const Detail: React.FC = () => {
         }
     }, [rowData]);
 
-    const Approve = async (invoice: any) => {
+    const Approve = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -138,10 +139,10 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                        // const message = data.response.Message;
                         window.location.reload();
 
-                        navigate('/Spoc/Bus', { state: { message } });
+                        navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -192,10 +193,10 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                        // const message = data.response.Message;
                         window.location.reload();
 
-                        navigate('/Spoc/Bus', { state: { message } });
+                        navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -382,14 +383,14 @@ const Detail: React.FC = () => {
                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                             <table className="w-full table-auto table-striped">
                                                 <tbody>
-                                                    {passengerData.map((passenger, index) => (
+                                                    {/* {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Passenger Name</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                             </tr>
                                                         </React.Fragment>
-                                                    ))}
+                                                    ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>

@@ -267,31 +267,35 @@ const AddTaxiBookings: React.FC = () => {
     const [selectedPackage2, setSelectedPackage2] = useState('');
 
     const handleselected = (e: any) => {
-        setInputValues({
-            ...inputValues,
-            selectedPackage: e,
-        });
+        const selectedId = e.target.value;
+        setSelectedPackage(selectedId);
 
-        // Clear the error for the selectedPackage if it exists
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            selectedPackage: selectedId,
+        }));
+
         if (reqerrors.selectedPackage) {
-            setReqErrors({
-                ...reqerrors,
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
                 selectedPackage: '',
-            });
+            }));
         }
     };
     const handleselected2 = (e: any) => {
-        setInputValues({
-            ...inputValues,
-            selectedPackage2: e,
-        });
+        const selectedId2 = e.target.value;
+        setSelectedPackage2(selectedId2);
 
-        // Clear the error for the selectedPackage if it exists
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            selectedPackage2: selectedId2,
+        }));
+
         if (reqerrors.selectedPackage2) {
-            setReqErrors({
-                ...reqerrors,
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
                 selectedPackage2: '',
-            });
+            }));
         }
     };
 
@@ -455,8 +459,8 @@ const AddTaxiBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '1';
                     const days = '0';
-                    const send_sms='1';
-                    const send_email ='1';
+                    const send_sms = '1';
+                    const send_email = '1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -479,8 +483,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('rate_id', selectedPackage);
                     formData.append('pickup_datetime', inputValues.pickupDateTime);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    formData.append('send_sms',send_sms);
-                    formData.append('send_email',send_email);
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -529,8 +533,8 @@ const AddTaxiBookings: React.FC = () => {
             } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const tour_type = '1';
                 const days = '0';
-                const send_sms='1';
-                const send_email ='1';
+                const send_sms = '1';
+                const send_email = '1';
                 // const user_type  ='userRole';
                 const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
@@ -555,8 +559,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('pickup_location', inputValues.pickupLocation);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
-                formData.append('send_sms',send_sms);
-                formData.append('send_email',send_email);
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     text: 'Are you sure you want to add local taxi booking?',
@@ -603,8 +607,8 @@ const AddTaxiBookings: React.FC = () => {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '2';
-                    const send_sms='1';
-                    const send_email ='1';
+                    const send_sms = '1';
+                    const send_email = '1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -625,8 +629,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('drop_location', dropLocation);
                     formData.append('rate_id', selectedPackage2);
                     formData.append('pickup_datetime', inputValues.pickupDateTime2);
-                    formData.append('send_sms',send_sms);
-                    formData.append('send_email',send_email);
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees2.toString());
 
                     employeeDetails2.forEach((emp, index) => {
@@ -636,7 +640,7 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
-
+                    console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are you sure you want to add outstation taxi booking?',
@@ -677,8 +681,8 @@ const AddTaxiBookings: React.FC = () => {
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
-                const send_sms='1';
-                const send_email ='1';
+                const send_sms = '1';
+                const send_email = '1';
                 const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -703,8 +707,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees2.toString());
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
-                formData.append('send_sms',send_sms);
-                formData.append('send_email',send_email);
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
 
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
@@ -1006,33 +1010,7 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching :', error);
         }
     };
-    useEffect(() => {
-        fetchPackage();
-    }, []);
 
-    // Function to fetch cities
-    const fetchPackage = async () => {
-        try {
-            if (access_token && admin_id) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                // const data2 = data.response.People;
-                // console.log(data2);
-                // setPackage(data); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
-        }
-    };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -1540,51 +1518,50 @@ const AddTaxiBookings: React.FC = () => {
                                                 rules={{ required: 'Choose the Pickup Date' }}
                                                 render={({ field }) => (
                                                     <Flatpickr
-                                                    data-enable-time
-                                                    options={{
-                                                        enableTime: true,
-                                                        dateFormat: 'Y-m-d H:i',
-                                                        position: isRtl ? 'auto right' : 'auto left',
-                                                        minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                                                        onChange: (dates, dateStr, instance) => {
-                                                            if (dates.length) {
-                                                                const selectedDate = dates[0];
-                                                                const currentDate = new Date();
-                                        
-                                                                // Check if the selected date is today
-                                                                const isToday =
-                                                                    selectedDate.getDate() === currentDate.getDate() &&
-                                                                    selectedDate.getMonth() === currentDate.getMonth() &&
-                                                                    selectedDate.getFullYear() === currentDate.getFullYear();
-                                        
-                                                                if (isToday) {
-                                                                    const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                                                                    const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-                                        
-                                                                    // Update Flatpickr options to reflect the new minTime for today
-                                                                    instance.set('minTime', minTimeString);
-                                        
-                                                                    // If the selected time is earlier than 6 hours from now, update the time to minTime
-                                                                    if (selectedDate.getTime() < minTime.getTime()) {
-                                                                        instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                                                        selectedDate.setTime(minTime.getTime());
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: true,
+                                                            dateFormat: 'Y-m-d H:i',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: getCurrentDateTime(), // Set the minimum selectable date to today
+                                                            onChange: (dates, dateStr, instance) => {
+                                                                if (dates.length) {
+                                                                    const selectedDate = dates[0];
+                                                                    const currentDate = new Date();
+
+                                                                    // Check if the selected date is today
+                                                                    const isToday =
+                                                                        selectedDate.getDate() === currentDate.getDate() &&
+                                                                        selectedDate.getMonth() === currentDate.getMonth() &&
+                                                                        selectedDate.getFullYear() === currentDate.getFullYear();
+
+                                                                    if (isToday) {
+                                                                        const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                                                                        const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                                                                        // Update Flatpickr options to reflect the new minTime for today
+                                                                        instance.set('minTime', minTimeString);
+
+                                                                        // If the selected time is earlier than 6 hours from now, update the time to minTime
+                                                                        if (selectedDate.getTime() < minTime.getTime()) {
+                                                                            instance.setDate(minTime, false); // Update to the minTime without triggering onChange
+                                                                            selectedDate.setTime(minTime.getTime());
+                                                                        }
+                                                                    } else {
+                                                                        // For future dates, allow any time and remove minTime restriction
+                                                                        instance.set('minTime', '00:00');
                                                                     }
-                                                                } else {
-                                                                    // For future dates, allow any time and remove minTime restriction
-                                                                    instance.set('minTime', '00:00');
+
+                                                                    const formattedDate = formatDate(selectedDate);
+                                                                    handleInputChange('pickupDateTime', formattedDate);
+                                                                    field.onChange(formattedDate);
                                                                 }
-                                        
-                                                                const formattedDate = formatDate(selectedDate);
-                                                                handleInputChange('pickupDateTime', formattedDate);
-                                                                field.onChange(formattedDate);
-                                                            }
-                                                        },
-                                                    }}
-                                                    value={inputValues.pickupDateTime}
-                                                    placeholder="YYYY-MM-DD"
-                                                    className="form-input"
-                                                />
-                                                   
+                                                            },
+                                                        }}
+                                                        value={inputValues.pickupDateTime}
+                                                        placeholder="YYYY-MM-DD"
+                                                        className="form-input"
+                                                    />
                                                 )}
                                             />
                                             {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
@@ -1641,12 +1618,7 @@ const AddTaxiBookings: React.FC = () => {
                                             Selected Package<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleselected(e.target.value)}
-                                                // onBlur={() => handleInputBlur('selectedPackage')}
-                                            >
+                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
                                                 <option value="">--Select--</option>
                                                 {packages.map((pkg) => (
                                                     <option key={pkg.id} value={pkg.id}>
@@ -1950,50 +1922,50 @@ const AddTaxiBookings: React.FC = () => {
                                                 rules={{ required: 'Choose the Pickup Date' }}
                                                 render={({ field }) => (
                                                     <Flatpickr
-                                                    data-enable-time
-                                                    options={{
-                                                        enableTime: true,
-                                                        dateFormat: 'Y-m-d H:i',
-                                                        position: isRtl ? 'auto right' : 'auto left',
-                                                        minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                                                        onChange: (dates, dateStr, instance) => {
-                                                            if (dates.length) {
-                                                                const selectedDate = dates[0];
-                                                                const currentDate = new Date();
-                                        
-                                                                // Check if the selected date is today
-                                                                const isToday =
-                                                                    selectedDate.getDate() === currentDate.getDate() &&
-                                                                    selectedDate.getMonth() === currentDate.getMonth() &&
-                                                                    selectedDate.getFullYear() === currentDate.getFullYear();
-                                        
-                                                                if (isToday) {
-                                                                    const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                                                                    const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-                                        
-                                                                    // Update Flatpickr options to reflect the new minTime for today
-                                                                    instance.set('minTime', minTimeString);
-                                        
-                                                                    // If the selected time is earlier than 6 hours from now, update the time to minTime
-                                                                    if (selectedDate.getTime() < minTime.getTime()) {
-                                                                        instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                                                        selectedDate.setTime(minTime.getTime());
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: true,
+                                                            dateFormat: 'Y-m-d H:i',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: getCurrentDateTime(), // Set the minimum selectable date to today
+                                                            onChange: (dates, dateStr, instance) => {
+                                                                if (dates.length) {
+                                                                    const selectedDate = dates[0];
+                                                                    const currentDate = new Date();
+
+                                                                    // Check if the selected date is today
+                                                                    const isToday =
+                                                                        selectedDate.getDate() === currentDate.getDate() &&
+                                                                        selectedDate.getMonth() === currentDate.getMonth() &&
+                                                                        selectedDate.getFullYear() === currentDate.getFullYear();
+
+                                                                    if (isToday) {
+                                                                        const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                                                                        const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                                                                        // Update Flatpickr options to reflect the new minTime for today
+                                                                        instance.set('minTime', minTimeString);
+
+                                                                        // If the selected time is earlier than 6 hours from now, update the time to minTime
+                                                                        if (selectedDate.getTime() < minTime.getTime()) {
+                                                                            instance.setDate(minTime, false); // Update to the minTime without triggering onChange
+                                                                            selectedDate.setTime(minTime.getTime());
+                                                                        }
+                                                                    } else {
+                                                                        // For future dates, allow any time and remove minTime restriction
+                                                                        instance.set('minTime', '00:00');
                                                                     }
-                                                                } else {
-                                                                    // For future dates, allow any time and remove minTime restriction
-                                                                    instance.set('minTime', '00:00');
+
+                                                                    const formattedDate = formatDate(selectedDate);
+                                                                    handleInputChange('pickupDateTime2', formattedDate);
+                                                                    field.onChange(formattedDate);
                                                                 }
-                                        
-                                                                const formattedDate = formatDate(selectedDate);
-                                                                handleInputChange('pickupDateTime2', formattedDate);
-                                                                field.onChange(formattedDate);
-                                                            }
-                                                        },
-                                                    }}
-                                                    value={inputValues.pickupDateTime2}
-                                                    placeholder="YYYY-MM-DD"
-                                                    className="form-input"
-                                                />
+                                                            },
+                                                        }}
+                                                        value={inputValues.pickupDateTime2}
+                                                        placeholder="YYYY-MM-DD"
+                                                        className="form-input"
+                                                    />
                                                 )}
                                             />
                                             {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
@@ -2021,14 +1993,8 @@ const AddTaxiBookings: React.FC = () => {
                                             Selected Package<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                // value={inputValues.selectedPackage2}
-                                                onChange={(e) => handleselected2(e.target.value)}
-                                                // onBlur={() => handleInputBlur('selectedPackage2')}
-                                            >
-                                                <option value="">--Select--</option>
+                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
+                                            <option value="">--Select--</option>
                                                 {packages2.map((Package2) => (
                                                     <option key={Package2.id} value={Package2.id}>
                                                         {Package2.package_name}
@@ -2251,16 +2217,15 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 &&
-                                    is_outstation && (
-                                        <div className="flex justify-center">
-                                            <div>
-                                                <button type="submit" className="btn btn-primary mr-2">
-                                                    Book Now
-                                                </button>
-                                            </div>
+                                {has_auth_level2 && is_outstation && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2">
+                                                Book Now
+                                            </button>
                                         </div>
-                                    )}
+                                    </div>
+                                )}
                             </form>
                         </Tab.Panel>
                     </Tab.Panels>

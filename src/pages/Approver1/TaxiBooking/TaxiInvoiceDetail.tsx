@@ -62,6 +62,7 @@ const Unbilled : React.FC = () => {
   const [Data, setData] = useState<PackageData>();
   const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
   const access_token = sessionStorage.getItem('access_token');
+  const [Package, setPackage]=useState('');
   const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
   useEffect(() => {
       const fetchData = async () => {
@@ -88,6 +89,8 @@ const Unbilled : React.FC = () => {
 
                   const responseData = await response.json();
                   const data = responseData.response.BookingDetail;
+                  const Packages= data.tour_type_name;
+                  setPackage(Packages);
                   const unbilledbookings = responseData.response.BookingDetail.People;
                   const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                   setData(data);
@@ -180,6 +183,12 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
                                         </tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell"> City</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.city}</td>

@@ -45,6 +45,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const [Package, setPackage]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -71,6 +72,8 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     console.log(data);
+                    const Packages= data.tour_type_name;
+                    setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -174,10 +177,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -391,10 +396,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -622,10 +629,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -853,10 +862,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -1090,10 +1101,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>

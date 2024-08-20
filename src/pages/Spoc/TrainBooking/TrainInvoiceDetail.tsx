@@ -92,7 +92,7 @@ const Detail : React.FC = () => {
                     const status= company[0].status;
                     setStatus(status);
                     // console.log(status);
-                    const id = company.invoice_id;
+                    const id = data.invoice_id;
                     setInvoice(id);
                     setData(data);
 
@@ -130,7 +130,7 @@ const Detail : React.FC = () => {
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
 
-            // console.log('Form Data:', formData.toString());
+            console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
                 title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Train Booking',
@@ -178,8 +178,10 @@ const Detail : React.FC = () => {
         try {
             if(access_token){
             const formData = new URLSearchParams();
+            const rejected_by='spoc';
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());

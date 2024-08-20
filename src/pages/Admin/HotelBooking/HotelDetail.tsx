@@ -111,11 +111,11 @@ const ActiveUnassignHotelDetail : React.FC = () => {
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Hotel Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
+                confirmButtonColor: '#008000',
                 cancelButtonColor: '#3085d6',
                 confirmButtonText: 'Yes!',
                 customClass: 'sweet-alerts',
@@ -137,10 +137,10 @@ const ActiveUnassignHotelDetail : React.FC = () => {
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
+                // const message = data.response.Message;
                 // window.location.reload();
 
-                navigate('/Admin/Hotel', { state: { message } });
+                navigate('/Admin/Hotel');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -163,9 +163,9 @@ const ActiveUnassignHotelDetail : React.FC = () => {
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Reject Booking',
                 text: 'Are You Sure You Want To Reject This Hotel Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',

@@ -128,9 +128,9 @@ const ActiveUnassignTrainDetail : React.FC = () => {
 
             // console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Train Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
@@ -180,9 +180,9 @@ const ActiveUnassignTrainDetail : React.FC = () => {
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Reject Booking',
                 text: 'Are You Sure You Want To Reject This Train Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',

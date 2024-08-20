@@ -65,6 +65,7 @@ const Detail : React.FC = () => {
     const [Comment, setComment] = useState('');
     const [status, setStatus]=useState('');
     const [invoice_id, setInvoice]=useState('');
+    const [Package, setPackage]=useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -112,6 +113,8 @@ const handlecomment=(e:any) =>{
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     const status = data.invoice_status;
+                    const Packages = data.tour_type_name;
+                    setPackage(Packages);
                     const  id= data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
@@ -153,9 +156,9 @@ const handlecomment=(e:any) =>{
 
             
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Taxi Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
@@ -205,9 +208,9 @@ const handlecomment=(e:any) =>{
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Reject Booking',
                 text: 'Are You Sure You Want To Reject This Taxi Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
@@ -388,7 +391,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                          
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -611,10 +619,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -837,10 +847,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -1063,10 +1075,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -1293,10 +1307,12 @@ const handlecomment=(e:any) =>{
                                                     <td className="mb-5 mr-5">Taxi Type</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                 </tr>
-                                                {/* <tr>
-                                            <td className="mb-5 mr-5">Package</td>
-                                            <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                        </tr> */}
+                                                {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                                 <tr>
                                                     <td className="mb-5 mr-5">City</td>
@@ -2217,6 +2233,12 @@ const handlecomment=(e:any) =>{
                                                     <td className="mb-5 mr-5">Taxi Type</td>
                                                     <td className="mb-5 mr-5">{rowData.taxi_type_name}</td>
                                                 </tr>
+                                                {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                                 <tr>
                                                 <td className="mb-5 mr-5">City</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>

@@ -303,14 +303,14 @@ const ClearedBusDetail = () => {
                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
-                                                {passengerData.map((passenger, index) => (
+                                                {/* {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Passenger Name</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                         </tr>
                                                     </React.Fragment>
-                                                ))}
+                                                ))} */}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>

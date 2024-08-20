@@ -62,6 +62,7 @@ const SpocAppro : React.FC = () => {
   const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
   const access_token = sessionStorage.getItem('access_token');
   const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+  const [Package, setPackage]=useState('');
   useEffect(() => {
       const fetchData = async () => {
           try {
@@ -87,6 +88,8 @@ const SpocAppro : React.FC = () => {
 
                   const responseData = await response.json();
                   const data = responseData.response.BookingDetail;
+                  const Packages= data.tour_type_name;
+                  setPackage(Packages);
                   const unbilledbookings = responseData.response.BookingDetail.People;
                   const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                   setData(data);
@@ -171,10 +174,12 @@ const SpocAppro : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                         </tr>
+                                        {Package==='Local' &&  (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Package</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
-                                        </tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>

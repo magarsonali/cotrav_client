@@ -44,6 +44,7 @@ const Detail : React.FC = () => {
     const has_assessment_codes = sessionStorage.getItem('has_assesssment_codes')=='1';
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
+    const [Package, setPackage] = useState('');
     const [Comment, setComment] = useState('');
     
    
@@ -84,7 +85,8 @@ const handlecomment=(e:any) =>{
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    const packages = data.tour_type_name;
+                    setPackage(packages);
                     const bookings = responseData.response.BookingDetail.People;
 
                     setData(data);
@@ -254,10 +256,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -471,10 +475,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -724,10 +730,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -977,10 +985,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -1235,10 +1245,12 @@ const handlecomment=(e:any) =>{
                                                  <td className="mb-5 mr-5">Taxi Type</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                              </tr>
-                                             {/* <tr>
-                                         <td className="mb-5 mr-5">Package</td>
-                                         <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                     </tr> */}
+                                             {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
      
                                              <tr>
                                                  <td className="mb-5 mr-5">City</td>

@@ -41,6 +41,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
+    const [Package, setPackage]=useState('');
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
 
@@ -70,6 +71,8 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     console.log(data);
+                    const Packages= data.tour_type_name;
+                    setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -172,10 +175,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -286,27 +291,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-2 md:px-8 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Company Comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Cotrav Reply</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               
             </div>
             <div>
                     {Data && (
@@ -389,10 +374,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -503,27 +490,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-2 md:px-8 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Company Comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Cotrav Reply</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
             <div>
                     {Data && (
@@ -606,10 +573,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -720,27 +689,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-2 md:px-8 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Company Comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Cotrav Reply</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
             <div>
                     {Data && (
@@ -823,10 +772,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -937,27 +888,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-2 md:px-8 ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Company Comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5">Cotrav Reply</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               
             </div>
             <div>
                     {Data && (
@@ -1046,11 +977,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Taxi Type</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                 </tr>
-                                                {/* <tr>
-                                            <td className="mb-5 mr-5">Package</td>
-                                            <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                        </tr> */}
-
+                                                {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">City</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.city}</td>
@@ -1089,27 +1021,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className=" md:py-6 md:px-8 ">
-                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                            <div className="py-7 px-6 cards-top-border">
-                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                    <table className="w-full table-auto table-striped">
-                                        <tbody>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Company Comment</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    
                    
                     </div>
             
