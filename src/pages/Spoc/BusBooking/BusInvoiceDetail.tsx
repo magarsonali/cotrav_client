@@ -83,7 +83,8 @@ const Detail: React.FC = () => {
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = responseData.response.BookingDetail.InvoiceDetail;
-                    const invoice = Company.invoice_id;
+                    const invoice = data.invoice_id;
+                    console.log(invoice);
                     setInvoice(invoice);
                     setCompany(Company);
 
@@ -105,7 +106,7 @@ const Detail: React.FC = () => {
         }
     }, [rowData]);
 
-    const Approve = async (invoice: any) => {
+    const Approve = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -113,11 +114,11 @@ const Detail: React.FC = () => {
                 formData.append('invoice_id', invoice);
                 console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
-                    text: 'Are You Sure You Want To Confirm Bus Booking',
-                    icon: 'warning',
+                    title: 'Approve Booking',
+                    text: 'Are You Sure You Want To Approve Bus Booking',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
@@ -138,10 +139,10 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                        // const message = data.response.Message;
                         window.location.reload();
 
-                        navigate('/Spoc/Bus', { state: { message } });
+                        navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -163,9 +164,9 @@ const Detail: React.FC = () => {
 
                 console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
+                    title: 'Reject Booking',
                     text: 'Are You Sure You Want To Reject This Bus Booking',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -192,10 +193,10 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                        // const message = data.response.Message;
                         window.location.reload();
 
-                        navigate('/Spoc/Bus', { state: { message } });
+                        navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -225,12 +226,15 @@ const Detail: React.FC = () => {
         switch (status) {
           case 'Approved':
           case 'Assigned':
+            case'Invoice Created':
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
+                
             return 'text-blue-500'; // blue color class
           case 'Pending Approval':
           case 'Approved':
+            case 'Pending for Approval':
             return 'text-orange-500'; // orange color class
           case 'Rejected By Approver':
             case 'Rejected By TaxiVaxi':
@@ -379,14 +383,14 @@ const Detail: React.FC = () => {
                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                             <table className="w-full table-auto table-striped">
                                                 <tbody>
-                                                    {passengerData.map((passenger, index) => (
+                                                    {/* {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Passenger Name</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                             </tr>
                                                         </React.Fragment>
-                                                    ))}
+                                                    ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>

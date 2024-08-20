@@ -90,7 +90,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 // const invoice_id = Company[0].id;
                 const status = data.invoice_status;
                 if (Company.length > 0 && Company[0].id) {
-                    const invoice_id = Company[0].id;
+                    const invoice_id = data.invoice_id;
                     const status = data.invoice_status;
                     console.log(invoice_id);
                     setInvoice(invoice_id);
@@ -129,7 +129,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    const Approve = async (invoice: any) => {
+    const Approve = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -137,11 +137,11 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 formData.append('invoice_id', invoice);
                 console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
+                    title: 'Approve Booking',
                     text: 'Are You Sure You Want To Confirm Bus Booking',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
@@ -162,9 +162,9 @@ const ActiveUnassignBusDetail : React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                        // const message = data.response.Message;
                        
-                        navigate('/Admin/Bus', { state: { message } });
+                        navigate('/Admin/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -184,12 +184,13 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice);
                 formData.append('comment', InputValues.Comment);
+                formData.append('rejected_by',rejected_by);
 
                 console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
+                    title: 'Reject Booking',
                     text: 'Are You Sure You Want To Reject This Bus Booking',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1363,14 +1364,14 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                             <table className="w-full table-auto table-striped">
                                                 <tbody>
-                                                    {passengerData.map((passenger, index) => (
+                                                    {/* {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Passenger Name</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                             </tr>
                                                         </React.Fragment>
-                                                    ))}
+                                                    ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>

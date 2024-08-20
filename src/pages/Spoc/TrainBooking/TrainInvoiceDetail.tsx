@@ -89,9 +89,10 @@ const Detail : React.FC = () => {
                     // console.log('Passenger Data:', bookings); // Add this line to debug
                     const company = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(company);
-                    const status= company.status;
+                    const status= company[0].status;
                     setStatus(status);
-                    const id = company.invoice_id;
+                    // console.log(status);
+                    const id = data.invoice_id;
                     setInvoice(id);
                     setData(data);
 
@@ -129,16 +130,16 @@ const Detail : React.FC = () => {
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
 
-            // console.log('Form Data:', formData.toString());
+            console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Train Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
+                confirmButtonColor: '#008000',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes!',
-                // customClass: 'sweet-alerts',
+                confirmButtonText: 'Yes Approve!',
+                customClass: 'sweet-alerts',
             });
 
             if (confirmation.isConfirmed) {
@@ -177,15 +178,17 @@ const Detail : React.FC = () => {
         try {
             if(access_token){
             const formData = new URLSearchParams();
+            const rejected_by='spoc';
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Reject Booking',
                 text: 'Are You Sure You Want To Reject This Train Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
@@ -226,6 +229,30 @@ const Detail : React.FC = () => {
             console.error('Error fetching additional data:', error);
         }
     };
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+            case'Invoice Created':
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+                
+            return 'text-blue-500'; // blue color class
+          case 'Pending Approval':
+          case 'Approved':
+            case 'Pending for Approval':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case 'Cancelled':
+            case'Cancelled By SPOC':
+            case 'Rejected | Approver':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     return (
         <div className="panel">
             {status==='1'&& (
@@ -345,9 +372,9 @@ const Detail : React.FC = () => {
                                         </tr>
                                         {Data &&(
                                         <tr>
-                                            <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                        </tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                    </tr>
                                         )}
                                         {has_assessment_codes && (
                                         <tr>

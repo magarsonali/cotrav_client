@@ -62,7 +62,7 @@ interface City {
 }
 interface Spoc {
     id: number;
-    people_name: string;
+    user_name: string;
     subgroup_name: string;
 }
 
@@ -194,6 +194,7 @@ const Employee: React.FC = () => {
                 }
 
                 const responseData = await response.json();
+                console.log(responseData);
                 const data = responseData.response.Employees;
                 // console.log(data);
                 setSpoc(data);
@@ -788,7 +789,7 @@ const Employee: React.FC = () => {
                                                         {spoc.length > 0 &&
                                                             spoc.map((Spoc) => (
                                                                 <option key={Spoc.id} value={Spoc.id}>
-                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                                    {Spoc.user_name}({Spoc.subgroup_name})
                                                                 </option>
                                                             ))}
                                                     </select>
@@ -935,7 +936,7 @@ const Employee: React.FC = () => {
                                                         {spoc.length > 0 &&
                                                             spoc.map((Spoc) => (
                                                                 <option key={Spoc.id} value={Spoc.id}>
-                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                                    {Spoc.user_name}(Subgroup- {Spoc.subgroup_name})
                                                                 </option>
                                                             ))}
                                                     </select>

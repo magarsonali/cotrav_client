@@ -65,6 +65,7 @@ const Detail : React.FC = () => {
     const [Comment, setComment] = useState('');
     const [status, setStatus]=useState('');
     const [invoice_id, setInvoice]=useState('');
+    const [Package, setPackage]=useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -111,11 +112,15 @@ const handlecomment=(e:any) =>{
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    const Packages= data.tour_type_name;
+                    setPackage(Packages);
                     const status = data.invoice_status;
                     const  id= data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
                     setInvoice(id);
+                    setData(data);
+                    console.log(id)
                     setData(data);
 
                     setPassengerData(bookings);
@@ -219,11 +224,11 @@ const handlecomment=(e:any) =>{
 
             
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Approve Booking',
                 text: 'Are You Sure You Want To Approve This Taxi Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
+                confirmButtonColor: '#008000',
                 cancelButtonColor: '#3085d6',
                 confirmButtonText: 'Yes!',
                 // customClass: 'sweet-alerts',
@@ -271,9 +276,9 @@ const handlecomment=(e:any) =>{
 
             console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
-                title: 'Confirm Booking',
+                title: 'Reject Booking',
                 text: 'Are You Sure You Want To Reject This Taxi Booking',
-                icon: 'warning',
+                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
@@ -318,12 +323,15 @@ const handlecomment=(e:any) =>{
         switch (status) {
           case 'Approved':
           case 'Assigned':
+            case'Invoice Created':
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
+                
             return 'text-blue-500'; // blue color class
           case 'Pending Approval':
           case 'Approved':
+            case 'Pending for Approval':
             return 'text-orange-500'; // orange color class
           case 'Rejected By Approver':
             case 'Rejected By TaxiVaxi':
@@ -1069,6 +1077,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
                                             </tr>
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell"> City</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>

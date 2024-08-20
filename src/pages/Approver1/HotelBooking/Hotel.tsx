@@ -1147,6 +1147,10 @@ const Hotel: React.FC = () => {
             if (access_token) {
                 const id = rowData.id;
                 const formData = new URLSearchParams();
+                const send_sms='1';
+            const send_email ='1';
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
     
@@ -1216,8 +1220,12 @@ const Hotel: React.FC = () => {
           if (access_token) {
             const id = rowData.id;
             const formData = new URLSearchParams();
+            const send_sms='1';
+            const send_email ='1';
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
+            formData.append('send_sms',send_sms);
+            formData.append('send_email',send_email);
       
             // Show confirmation dialog
             const confirmation = await Swal.fire({

@@ -1,3 +1,11 @@
+.myComponent {
+    background-color: lightblue;
+  }
+@media (max-width: 600px) {
+    .myComponent {
+      background-color: lightcoral;
+    }
+  }
 .form-select 
 {
     height: 25px !important;
@@ -355,10 +363,10 @@ label{
 }
 
 .nav-link.active {
-    /* text-decoration: underline; */
-    /* color: white; */
-    background-color: #4b3ae7; 
-    color: #ffffff; 
+    text-decoration: underline; 
+ color: white;
+    /* background-color: #4b3ae7; 
+    color: #ffffff;  */
    border-radius: 5px; 
   }
   .nav-item:hover {

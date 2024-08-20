@@ -124,7 +124,7 @@ const AddHotelBooking = lazy(()=> import('../pages/Spoc/HotelBooking/AddHotelBoo
 const Spoc_Train = lazy(() => import('../pages/Spoc/TrainBooking/Train'));
 const Spoc_AssignedTrain = lazy(() => import('../pages/Spoc/TrainBooking/ActiveAssigneTrainDetails'));
 const Spoc_TrainDetail = lazy(() => import('../pages/Spoc/TrainBooking/TrainDetail'));
-const Spoc_ArchivedTrain = lazy(() => import('../pages/Spoc/TrainBooking/ArchiveTrainDetails'));
+const Spoc_ArchivedTrain = lazy(() => import('../pages/Spoc/TrainBooking/TrainInvoiceDetail'));
 const Spoc_CancelTrain = lazy(() => import('../pages/Spoc/TrainBooking/CancelTrainDetails'));
 const Spoc_adminApproverTrain = lazy(() => import('../pages/Spoc/TrainBooking/PendingAdminTrainDetails'));
 const Spoc_TrainInvoiceDetail = lazy(() => import('../pages/Spoc/TrainBooking/TrainInvoiceDetail'));
@@ -373,7 +373,7 @@ const Export = lazy(() => import('../pages/DataTables/Export'));
 const ColumnChooser = lazy(() => import('../pages/DataTables/ColumnChooser'));
 const Profile = lazy(() => import('../pages/Users/Profile'));
 const Forgot = lazy(() => import('../pages/forgot'));
-const AccountSetting = lazy(() => import('../pages/Users/AccountSetting'));
+
 const KnowledgeBase = lazy(() => import('../pages/Pages/KnowledgeBase'));
 const ContactUsBoxed = lazy(() => import('../pages/Pages/ContactUsBoxed'));
 const ContactUsCover = lazy(() => import('../pages/Pages/ContactUsCover'));
@@ -587,7 +587,7 @@ const routes = [
         element: <Spoc_TrainDetail />,
     },
     {
-        path: '/Spoc/Train/Archived/view/:id',
+        path: '/Spoc/Train/Invoice/view/:id',
         element: <Spoc_ArchivedTrain />,
     },
     {
@@ -1855,10 +1855,7 @@ const routes = [
         element: <Forgot />,
         layout: 'blank',
     },
-    {
-        path: '/users/user-account-settings',
-        element: <AccountSetting />,
-    },
+   
     // pages
     {
         path: '/pages/knowledge-base',

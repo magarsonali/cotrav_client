@@ -30,8 +30,8 @@ interface PackageData {
     city: string;
     booking_type: string;
     booking_status: string;
-    taxi_model_name_o: string;
     rate_name: string;
+    taxi_model_name_o:string;
 }
 
 const Detail : React.FC = () => {
@@ -44,6 +44,7 @@ const Detail : React.FC = () => {
     const has_assessment_codes = sessionStorage.getItem('has_assesssment_codes')=='1';
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
+    const [Package, setPackage] = useState('');
     const [Comment, setComment] = useState('');
     
    
@@ -84,7 +85,8 @@ const handlecomment=(e:any) =>{
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    const packages = data.tour_type_name;
+                    setPackage(packages);
                     const bookings = responseData.response.BookingDetail.People;
 
                     setData(data);
@@ -185,12 +187,15 @@ const handlecomment=(e:any) =>{
         switch (status) {
           case 'Approved':
           case 'Assigned':
+            case'Invoice Created':
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
+                
             return 'text-blue-500'; // blue color class
           case 'Pending Approval':
           case 'Approved':
+            case 'Pending for Approval':
             return 'text-orange-500'; // orange color class
           case 'Rejected By Approver':
             case 'Rejected By TaxiVaxi':
@@ -251,10 +256,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -448,10 +455,10 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Booking ID</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                             <td className="mb-5 mr-5">Booking Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -468,10 +475,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -721,10 +730,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -974,10 +985,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -1212,10 +1225,10 @@ const handlecomment=(e:any) =>{
                                                  <td className="mb-5 mr-5">Booking ID</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                              </tr>
-                                             <tr>
+                                             {/* <tr>
                                                  <td className="mb-5 mr-5">Booking Reason</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                             </tr>
+                                             </tr> */}
                                              <tr>
                                                  <td className="mb-5 mr-5">Booking Date | Time</td>
                                                  <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -1232,10 +1245,12 @@ const handlecomment=(e:any) =>{
                                                  <td className="mb-5 mr-5">Taxi Type</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                              </tr>
-                                             {/* <tr>
-                                         <td className="mb-5 mr-5">Package</td>
-                                         <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                     </tr> */}
+                                             {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
      
                                              <tr>
                                                  <td className="mb-5 mr-5">City</td>
@@ -1329,7 +1344,62 @@ const handlecomment=(e:any) =>{
                          </div>
                      </div>
                  </div>
-                 
+                 <div className=" md:py-6 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                    <td className="mb-5 mr-5">{formatDate(rowData.assign_date)}</td>
+                                                </tr>
+                                                {Data && (
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
+                                                </tr>
+                                                )}
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Registration Number</td>
+                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Name</td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Driver Mobile </td>
+                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className=" md:py-2 md:px-8 ">
+                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                         <div className="py-7 px-6 cards-top-border">
+                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                 <table className="w-full table-auto table-striped">
+                                     <tbody>
+                                         <tr>
+                                             <td className="mb-5 mr-5">Company Comment</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                         </tr>
+                                         <tr>
+                                             <td className="mb-5 mr-5">Cotrav Reply</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                         </tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
                          <div className="md:py-2 md:px-8  ">
                                  <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                      <div className="py-7 px-6 cards-top-border">
@@ -1381,27 +1451,7 @@ const handlecomment=(e:any) =>{
                                      </div>
                                  </div>
                              </div>
-                             <div className=" md:py-2 md:px-8 ">
-                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                         <div className="py-7 px-6 cards-top-border">
-                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                 <table className="w-full table-auto table-striped">
-                                     <tbody>
-                                         <tr>
-                                             <td className="mb-5 mr-5">Company Comment</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                         </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5">Cotrav Reply</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                         </tr>
-                                     </tbody>
-                                 </table>
-                             </div>
-                         </div>
-                     </div>
-                 </div>
+                            
                  
              </div>
              

@@ -62,6 +62,7 @@ const Unbilled : React.FC = () => {
   const [Data, setData] = useState<PackageData>();
   const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
   const access_token = sessionStorage.getItem('access_token');
+  const [Package, setPackage]=useState('');
   const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
   useEffect(() => {
       const fetchData = async () => {
@@ -88,6 +89,8 @@ const Unbilled : React.FC = () => {
 
                   const responseData = await response.json();
                   const data = responseData.response.BookingDetail;
+                  const Packages= data.tour_type_name;
+                  setPackage(Packages);
                   const unbilledbookings = responseData.response.BookingDetail.People;
                   const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                   setData(data);
@@ -118,7 +121,30 @@ const Unbilled : React.FC = () => {
       const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
       return formattedDate;
   };
-
+  const getStatusClass = (status:any) => {
+    switch (status) {
+      case 'Approved':
+      case 'Assigned':
+        case'Invoice Created':
+        return 'text-green-500'; // green color class
+      case 'Active':
+        case 'Accepted By TaxiVaxi':
+            
+        return 'text-blue-500'; // blue color class
+      case 'Pending Approval':
+      case 'Approved':
+        case 'Pending for Approval':
+        return 'text-orange-500'; // orange color class
+      case 'Rejected By Approver':
+        case 'Rejected By TaxiVaxi':
+            case 'Cancelled':
+        case'Cancelled By SPOC':
+        case 'Rejected | Approver':
+        return 'text-red-500'; // red color class
+      default:
+        return 'text-black'; // default color
+    }
+  };
   return (
     <div className="panel">
     <div className="flex flex-wrap justify-center ">
@@ -157,6 +183,12 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
                                         </tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell"> City</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.city}</td>
@@ -174,9 +206,9 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Status </td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                        </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                         {has_assessment_codes && (
                                             <tr>
                                                 <td className="mb-5 mr-5">Assessment Code</td>

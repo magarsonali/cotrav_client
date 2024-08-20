@@ -32,6 +32,7 @@ interface PackageData {
     hour_rate: string;
     base_rate: string;
     user_email: string;
+    taxi_model_name_o:string;
     
 }
 
@@ -44,6 +45,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const [Package, setPackage]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -70,6 +72,8 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     console.log(data);
+                    const Packages= data.tour_type_name;
+                    setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -98,7 +102,30 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    // Render details using rowData...
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+            case'Invoice Created':
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+                case'Assigned and Invoice Created':
+            return 'text-blue-500'; // blue color class
+          case 'Pending Approval':
+          case 'Approved':
+            case 'Pending for Approval':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case 'Cancelled':
+            case'Cancelled By SPOC':
+            case 'Rejected | Approver':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     
     return (
 
@@ -150,10 +177,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -367,10 +396,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -390,9 +421,9 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                        </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
@@ -492,10 +523,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
                                                     <td className="mb-5 mr-5">{rowData.assign_date}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5">Model Type</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
                                                 </tr>
+                                                )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Registration Number</td>
                                                     <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
@@ -596,10 +629,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -619,9 +654,9 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                        </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
@@ -721,10 +756,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
                                                     <td className="mb-5 mr-5">{rowData.assign_date}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5">Model Type</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
                                                 </tr>
+                                                )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Registration Number</td>
                                                     <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
@@ -825,10 +862,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                         </tr>
-                                        {/* <tr>
+                                        {Package==='Local' &&  (
+                                        <tr>
                                     <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                </tr> */}
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                         <tr>
                                             <td className="mb-5 mr-5">City</td>
@@ -848,9 +887,9 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                        </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
@@ -950,10 +989,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
                                                     <td className="mb-5 mr-5">{rowData.assign_date}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5">Model Type</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
                                                 </tr>
+                                                )}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Registration Number</td>
                                                     <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
@@ -1060,10 +1101,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Taxi Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                             </tr>
-                                            {/* <tr>
-                                        <td className="mb-5 mr-5">Package</td>
-                                        <td className="mb-5 mr-5">{rowData.operator_package}</td>
-                                    </tr> */}
+                                            {Package==='Local' &&  (
+                                        <tr>
+                                    <td className="mb-5 mr-5">Package</td>
+                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                </tr>
+                                 )}
 
                                             <tr>
                                                 <td className="mb-5 mr-5">City</td>
@@ -1083,9 +1126,9 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Status</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                            </tr>
+                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
                                             {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5">Assessment Code</td>
@@ -1103,39 +1146,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className=" md:py-6 md:px-8 ">
-                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                         <div className="py-7 px-6 cards-top-border">
-                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
-                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                 <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Model Type</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Registration Number</td>
-                                                    <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Driver Name</td>
-                                                    <td className="mb-5 mr-5">{rowData.driver_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Driver Mobile </td>
-                                                    <td className="mb-5 mr-5">{rowData.driver_contact}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                
                
                 </div>
         
@@ -1219,10 +1230,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Assign Date | Time</td>
                                                 <td className="mb-5 mr-5">{rowData.assign_date}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5">Model Type</td>
-                                                <td className="mb-5 mr-5">{rowData.taxi_model_name_o}</td>
-                                            </tr>
+                                            {Data && (
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Model Type</td>
+                                                    <td className="mb-5 mr-5">{Data.taxi_model_name_o}</td>
+                                                </tr>
+                                                )}
                                             <tr>
                                                 <td className="mb-5 mr-5">Registration Number</td>
                                                 <td className="mb-5 mr-5">{rowData.taxi_reg_no}</td>

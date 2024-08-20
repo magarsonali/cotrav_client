@@ -1118,39 +1118,8 @@ const OrderSorting : React.FC = () => {
         navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
-    const handleActionClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleOnClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleONNClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleUnbilliedClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handlePendingClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleClearClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleUnderClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handleUnpaidClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
-    const handlePaidClick = (rowData: RowData) => {
+    
+    const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
@@ -1274,18 +1243,18 @@ const OrderSorting : React.FC = () => {
                 // Show confirmation dialog
                 console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to submit this comment?',
+                    title: 'Reject',
+                    text: 'Are you sure you want to submit this comment and reject the booking?',
                     // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
+                    confirmButtonColor: '#d33',
                     cancelButtonColor: '#d33',
                     // cancelButtonText:'No',
-                    confirmButtonText: 'Yes, submit',
+                    confirmButtonText: 'Yes, Reject It!',
                     customClass: 'sweet-alerts',
                 });
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/taxis/spocCommentInvoice`, {
+                    const response = await fetch(`${API_BASE_URL}/taxis/spocClearInvoice`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -1679,7 +1648,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1757,7 +1726,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleOnClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1819,7 +1788,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleONNClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1981,7 +1950,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnbilliedClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2037,7 +2006,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handlePendingClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2091,7 +2060,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleClearClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2146,7 +2115,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnderClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2197,7 +2166,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnpaidClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2249,7 +2218,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handlePaidClick(rowData)}>
+                                                                <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

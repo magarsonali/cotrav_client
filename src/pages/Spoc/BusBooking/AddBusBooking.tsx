@@ -94,7 +94,8 @@ const AddBusBookings: React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const Bus = sessionStorage.getItem('is_bus') == '0';
+    const is_bus = sessionStorage.getItem('is_bus') == '1';
+    const is_bus_0 = sessionStorage.getItem('is_bus') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -118,7 +119,7 @@ const AddBusBookings: React.FC = () => {
         }));
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
-    const getCurrentDateTime = () => new Date();
+    // const getCurrentDateTime = () => new Date();
     const handleDateChange = (field:any) => (date:any) => {
         const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
         setInputValues({ ...inputValues, pickup_time_to: formattedDate });
@@ -390,6 +391,8 @@ const OnSubmit =  async () => {
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -408,8 +411,11 @@ const OnSubmit =  async () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                    
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   
@@ -472,6 +478,8 @@ const OnSubmit =  async () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const send_sms='1';
+                    const send_email ='1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -498,6 +506,8 @@ const OnSubmit =  async () => {
                     const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
                     const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
                     // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('send_sms',send_sms);
+                    formData.append('send_email',send_email);
                         const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     formData.append('time_range', time_range);
                     
@@ -617,19 +627,36 @@ const OnSubmit =  async () => {
         });
     };
 
-    const formatDate = (date: Date) => {
+    // const formatDate = (date: Date) => {
+    //     const year = date.getFullYear();
+    //     const month = String(date.getMonth() + 1).padStart(2, '0');
+    //     const day = String(date.getDate()).padStart(2, '0');
+    //     const hours = String(date.getHours()).padStart(2, '0');
+    //     const minutes = String(date.getMinutes()).padStart(2, '0');
+    //     return `${year}-${month}-${day}T${hours}:${minutes}`;
+    // };
+    const getCurrentDateTime = () => {
+        const currentDate = new Date();
+        const currentDateFormatted = formatDate(currentDate);
+        return currentDateFormatted;
+    };
+
+    const getMinDateTime = () => {
+        const currentDate = new Date();
+        const minDate = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // Add 6 hours
+        return minDate;
+    };
+
+    const formatDate = (date:any) => {
+        // Function to format date as 'Y-m-d H:i'
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
+        return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
-    // const getCurrentDateTime = () => {
-    //     const date = new Date();
-    //     return formatDate(date);
-    // };
-    // const currentDateTime = getCurrentDateTime();
+
 
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -781,33 +808,62 @@ const OnSubmit =  async () => {
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller
-                                name="pickup_time_from"
-                                control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                        data-enable-time
-                                        options={{
-                                            enableTime: true,
-                                            dateFormat: 'Y-m-d H:i',
-                                            position: isRtl ? 'auto right' : 'auto left',
-                                            minDate: getCurrentDateTime(),
-                                        }}
-                                      
-                                        value={inputValues.pickup_time_from }
-                                        placeholder="YYYY-MM-DD"
-                                        className="form-input"
-                                        onChange={(dates) => {
-                                            if (dates.length) {
-                                                const selectedDate = formatDate(dates[0]);
-                                                handleInputChange('pickup_time_from', selectedDate);
-                                                field.onChange(selectedDate);
-                                            }
-                                        }}
-                                    />
-                                )}
-                            />
+    name="pickup_time_from"
+    control={control}
+    defaultValue="" // Default value should be an empty string if the field is required
+    rules={{ required: 'Choose the Pickup Date' }}
+    render={({ field }) => (
+        <Flatpickr
+            data-enable-time
+            options={{
+                enableTime: true,
+                dateFormat: 'Y-m-d H:i',
+                position: isRtl ? 'auto right' : 'auto left',
+                minDate: getCurrentDateTime(), // Set the minimum selectable date to today
+                onChange: (dates, dateStr, instance) => {
+                    if (dates.length) {
+                        const selectedDate = dates[0];
+                        const currentDate = new Date();
+
+                        // Check if the selected date is today
+                        const isToday =
+                            selectedDate.getDate() === currentDate.getDate() &&
+                            selectedDate.getMonth() === currentDate.getMonth() &&
+                            selectedDate.getFullYear() === currentDate.getFullYear();
+
+                        if (isToday) {
+                            const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                            // Update Flatpickr options to reflect the new minTime for today
+                            instance.set('minTime', minTimeString);
+
+                            // If the selected time is earlier than 6 hours from now, update the time to minTime
+                            if (selectedDate.getTime() < minTime.getTime()) {
+                                instance.setDate(minTime, false); // Update to the minTime without triggering onChange
+                                selectedDate.setTime(minTime.getTime());
+                            }
+                        } else {
+                            // For future dates, allow any time and remove minTime restriction
+                            instance.set('minTime', '00:00');
+                        }
+
+                        const formattedDate = formatDate(selectedDate);
+                        handleInputChange('pickup_time_from', formattedDate);
+                        field.onChange(formattedDate);
+                    }
+                },
+            }}
+            value={inputValues.pickup_time_from}
+            placeholder="YYYY-MM-DD"
+            className="form-input"
+        />
+    )}
+/>
+
+
+   
+
                             {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                         </div>
                     </div>
@@ -1196,8 +1252,10 @@ const OnSubmit =  async () => {
                 </>
             )}
                 </div>
+                {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-                {has_auth_level && (
+
+                {has_auth_level  && is_bus && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} >
@@ -1206,7 +1264,7 @@ const OnSubmit =  async () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && (
+                                {has_auth_level2 && is_bus && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2">

@@ -119,7 +119,31 @@ const Detail: React.FC = () => {
         return formattedParts.reverse().join(' To ');
     };
     
-    // Render details using rowData...
+    const getStatusClass = (status:any) => {
+        switch (status) {
+          case 'Approved':
+          case 'Assigned':
+            case'Invoice Created':
+            return 'text-green-500'; // green color class
+          case 'Active':
+            case 'Accepted By TaxiVaxi':
+                
+            return 'text-blue-500'; // blue color class
+          case 'Pending Approval':
+          case 'Approved':
+            case 'Pending for Approval':
+                case 'Pending | Approver':
+            return 'text-orange-500'; // orange color class
+          case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+                case'Rejected | Approver':
+                case 'Cancelled':
+            case'Cancelled By SPOC':
+            return 'text-red-500'; // red color class
+          default:
+            return 'text-black'; // default color
+        }
+      };
     return (
 
         <div className="panel">
@@ -179,9 +203,9 @@ const Detail: React.FC = () => {
                                     </tr>
                                      )}
                                 
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>
@@ -326,8 +350,8 @@ const Detail: React.FC = () => {
                                     </tr>
                                      )}
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>
@@ -470,9 +494,9 @@ const Detail: React.FC = () => {
                                         </td>
                                     </tr>
                                      )}
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                   <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>
@@ -615,9 +639,9 @@ const Detail: React.FC = () => {
                                         </td>
                                     </tr>
                                      )}
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                  <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>
@@ -761,9 +785,9 @@ const Detail: React.FC = () => {
                                     </tr>
                                      )}
                                 
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>
@@ -912,11 +936,10 @@ const Detail: React.FC = () => {
                                         </td>
                                     </tr>
                                      )}
-                                <tr>
-                                   
-                                    <td className="mb-5 mr-5">Booking Status</td>
-                                    <td className="mb-5 mr-5 table-cell">{Data.booking_status}</td>
-                                </tr>
+                               <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                    </tr>
                                 {has_assessment_codes &&(
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
@@ -937,7 +960,7 @@ const Detail: React.FC = () => {
          <div className="md:py-6 md:px-8  ">
             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                 <div className="py-7 px-6 cards-top-border">
-                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED COACH DETAILS</h5>
+                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED TRAIN DETAILS</h5>
                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                         <table className="w-full table-auto table-striped">
                                     <tbody>
@@ -1105,9 +1128,9 @@ const Detail: React.FC = () => {
                                     </tr>
                                      )}
                                 
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
+                                <tr>
+                                        <td className="mb-5 mr-5">Booking Status</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                     </tr>
                                     {has_assessment_codes &&(
                                     <tr>

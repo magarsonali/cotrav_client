@@ -584,7 +584,7 @@ const Profile : React.FC = () => {
                         </div>
                      
                             <form className='space-y-5'onSubmit={handlesubmit} >
-                                                 <div className="flex sm:flex-row flex-col center">
+                                                 <div className="flex sm:flex-row flex-col justify-center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
                                                        Current Password
                                                     </label>
@@ -612,7 +612,7 @@ const Profile : React.FC = () => {
                                                     </button>
                                                     </div>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col justify-center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font ">
                                                        New Password
                                                     </label>
@@ -640,7 +640,7 @@ const Profile : React.FC = () => {
                                                     </button>
                                                     </div>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col justify-center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
                                                        Confirm Password
                                                     </label>
