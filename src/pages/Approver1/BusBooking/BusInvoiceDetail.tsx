@@ -272,12 +272,15 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
-                                                    </td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
+                                                                  <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Invoice Status</td>
