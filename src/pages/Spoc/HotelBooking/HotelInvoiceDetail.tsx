@@ -223,6 +223,7 @@ const UnbilledHotelDetail : React.FC = () => {
           case 'Approved':
           case 'Assigned':
             case'Invoice Created':
+            case 'Assigned and Invoice Created':
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':

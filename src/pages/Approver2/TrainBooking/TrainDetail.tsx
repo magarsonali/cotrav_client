@@ -842,10 +842,10 @@ const ActiveUnassignedTrainDetail : React.FC = () => {
                                     <td className="mb-5 mr-5">Approval Date | Time	</td>
                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                 </tr>
-                                <tr>
+                                {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                    </tr>
+                                    </tr> */}
                                 <tr>
                                     <td className="mb-5 mr-5">Coach Priority Requested	</td>
                                     <td className="mb-5 mr-5 table-cell">{rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}</td>
@@ -933,7 +933,7 @@ const ActiveUnassignedTrainDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Boarding Date Time </td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                         </tr>
                                     </tbody>
                                 </table>
