@@ -1336,11 +1336,14 @@ const ActiveUnassignBusDetail : React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Ticket</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <a href={CompanyData.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                        {' '}
-                                                                        Click To Open
-                                                                    </a>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.ticket ? (
+                                                                  <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
                                                                 </td>
                                                             </tr>
                                                             <tr>
