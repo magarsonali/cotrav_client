@@ -16,6 +16,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    taxivaxi_assign_time:string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
@@ -358,12 +359,21 @@ const Detail: React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Ticket</td>
-                                                                <td className="mb-5 mr-5 table-cell">
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.ticket ? (
+                                                                  <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                                {/* <td className="mb-5 mr-5 table-cell">
                                                                     <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
                                                                         {' '}
                                                                         Click To Open
                                                                     </a>
-                                                                </td>
+                                                                </td> */}
                                                             </tr>
                                                             
                                                             <tr>
@@ -396,7 +406,7 @@ const Detail: React.FC = () => {
                                                     ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Type</td>

@@ -29,6 +29,18 @@ interface PackageData {
     taxi_model_name_o:string;
 
 }
+interface Company {
+    total_ex_surcharge: string;
+    surcharge: string;
+    created: string;
+    taxivaxi_charge: string;
+    taxivaxi_tax_charge: string;
+    ticket: string;
+    sub_total: string;
+    invoice_status_str: string;
+
+    // Add other properties if needed
+}
 
 const Detail: React.FC = () => {
     useAuth();
@@ -36,6 +48,7 @@ const Detail: React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = sessionStorage.getItem('access_token');
+    const [companyData, setCompanyData] = useState<Company[]>([]);
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
 
@@ -65,9 +78,11 @@ const Detail: React.FC = () => {
                 const responseData = await response.json();
                 const data =responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
+                const company = responseData.response.BookingDetail.InvoiceDetail;
                 console.log( bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
+                setCompanyData(company);
 
                 // if (Array.isArray(bookings)) {
                 //     setPassengerData(bookings[0]?.People || []);
@@ -124,6 +139,7 @@ const Detail: React.FC = () => {
           case 'Approved':
           case 'Assigned':
             case'Invoice Created':
+            
             return 'text-green-500'; // green color class
           case 'Active':
             case 'Accepted By TaxiVaxi':
@@ -880,6 +896,7 @@ const Detail: React.FC = () => {
             )}
             {Data.booking_status== 'Assigned' &&(
     <div className='grid  lg:grid-cols-3'>
+        <div>
        <div className=" md:py-6 md:px-8 ">
             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                 <div className="py-7 px-6 cards-top-border">
@@ -899,10 +916,10 @@ const Detail: React.FC = () => {
                                     <td className="mb-5 mr-5">Approval Date | Time	</td>
                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                 </tr>
-                                <tr>
+                                {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                    </tr>
+                                    </tr> */}
                                 <tr>
                                     <td className="mb-5 mr-5">Coach Priority Requested	</td>
                                     <td className="mb-5 mr-5 table-cell">{rowData.coach_type_priority_1}<br/>{rowData.coach_type_priority_2}<br/>{rowData.coach_type_priority_3}</td>
@@ -956,6 +973,35 @@ const Detail: React.FC = () => {
                 </div>
             </div>
         </div>
+        <div className=" md:py-6 md:px-8 ">
+            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                <div className="py-7 px-6 cards-top-border">
+                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                        <table className="w-full table-auto table-striped">
+                            <tbody>
+                                <tr>
+                                    <td className="mb-5 mr-5">Spoc Name </td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                </tr>
+                                <tr>
+                                    <td className="mb-5 mr-5">Spoc Mobile Number</td>
+                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                </tr>
+                                {Data && (
+                                    
+                                    <tr>
+                                        <td className="mb-5 mr-5">Spoc Email:</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                    </tr>
+                                    )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
         <div>
          <div className="md:py-6 md:px-8  ">
             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1003,34 +1049,71 @@ const Detail: React.FC = () => {
                     </div>
                 </div>
                 <div>
-        <div className=" md:py-6 md:px-8 ">
-            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                <div className="py-7 px-6 cards-top-border">
-                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                        <table className="w-full table-auto table-striped">
-                            <tbody>
-                                <tr>
-                                    <td className="mb-5 mr-5">Spoc Name </td>
-                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                </tr>
-                                <tr>
-                                    <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                </tr>
-                                {Data && (
-                                    
-                                    <tr>
-                                        <td className="mb-5 mr-5">Spoc Email:</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                    </tr>
-                                    )}
-                            </tbody>
-                        </table>
+                <div className="md:py-2 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
+                                        <tbody>
+                                            {companyData.map((Company, index) => (
+                                                <React.Fragment key={index}>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Company.created)}</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Ticket Price</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Ticket</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Company.ticket ? (
+                                                                  <a href={Company.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
+                                                    </tr>
+                                                </React.Fragment>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
+                <div className="md:py-6 md:px-8  ">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                            <div className="py-7 px-6 cards-top-border">
+                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                    <table className="w-full table-auto table-striped">
+                                        <tbody>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Company Comment</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">TaxiVaxi Reply</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+      
         </div>
                 </div>
         <div>
