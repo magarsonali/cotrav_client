@@ -113,6 +113,7 @@ const LoginWithOTP = () => {
             default:
                 console.error(`Unknown user role: ${userRole}`); // Handle invalid roles
         }
+        sessionStorage.setItem('selectedRoute', '');    
         if (selectedRole === 'employee') {
             const formData = new URLSearchParams();
             formData.append('email', email);
