@@ -211,7 +211,7 @@ const SpocAppro : React.FC = () => {
                                             </tr>
                                             )}
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                            <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                         </tr>
                                     </tbody>

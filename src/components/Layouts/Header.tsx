@@ -235,7 +235,7 @@ const Header: React.FC = () => {
                     <NavLink to="/Admin/Taxi" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`}  />
-                            <span className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} >{t('Taxi')}</span>
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} >{t('Taxi')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -271,7 +271,7 @@ const Header: React.FC = () => {
                     <NavLink to="/Admin/Hotel" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faHotel} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`}  />
-                            <span className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} >{t('Hotel')}</span>
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} >{t('Hotel')}</span>
                         </div>
                     </NavLink>
                 </li>

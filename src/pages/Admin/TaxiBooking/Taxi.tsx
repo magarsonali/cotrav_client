@@ -1134,12 +1134,13 @@ const Taxi : React.FC = () => {
                 // Show confirmation dialog
                 console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment Submission',
+                    title: 'Confirm Comment',
                     text: 'Are you sure you want to submit this comment?',
-                    icon: 'warning',
+                    // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
+                    customClass: 'sweet-alerts',
                     confirmButtonText: 'Yes, submit it!',
                 });
 

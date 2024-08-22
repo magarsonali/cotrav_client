@@ -231,7 +231,7 @@ const handlecomment=(e:any) =>{
                 confirmButtonColor: '#008000',
                 cancelButtonColor: '#3085d6',
                 confirmButtonText: 'Yes!',
-                // customClass: 'sweet-alerts',
+                customClass: 'sweet-alerts',
             });
 
             if (confirmation.isConfirmed) {
@@ -270,8 +270,10 @@ const handlecomment=(e:any) =>{
         try {
             if(access_token){
             const formData = new URLSearchParams();
+            const rejected_by='Spoc';
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());

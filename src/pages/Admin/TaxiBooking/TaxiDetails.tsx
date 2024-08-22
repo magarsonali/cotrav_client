@@ -1454,7 +1454,7 @@ const handlecomment=(e:any) =>{
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                    <td className="mb-5 mr-5">{formatDate(rowData.assign_date)}</td>
                                                 </tr>
                                                 {Data && (
                                                 <tr>
@@ -1633,11 +1633,15 @@ const handlecomment=(e:any) =>{
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
-                                                    <td className="mb-5 mr-5">
-                                                        <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -1790,11 +1794,15 @@ const handlecomment=(e:any) =>{
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
-                                                    <td className="mb-5 mr-5">
-                                                        <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -1946,15 +1954,19 @@ const handlecomment=(e:any) =>{
                                                     </td>
                                     
                                                 </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Duty Slip</td>
-                                                            <td className="mb-5 mr-5">
-                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                    {' '}
-                                                                    Click To Open
-                                                                </a>
-                                                            </td>
-                                                        </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
+                                                    </td>
+                                                </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Invoice Status</td>
                                                             <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
@@ -2041,15 +2053,19 @@ const handlecomment=(e:any) =>{
                                                         </td>
                                         
                                                     </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Duty Slip</td>
-                                                            <td className="mb-5 mr-5">
-                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                    {' '}
-                                                                    Click To Open
-                                                                </a>
-                                                            </td>
-                                                        </tr>
+                                                    <tr>
+                                                    <td className="mb-5 mr-5">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
+                                                    </td>
+                                                </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Invoice Status</td>
                                                             <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
@@ -2100,15 +2116,19 @@ const handlecomment=(e:any) =>{
                                                                 </td>
                                                 
                                                             </tr>
-                                                           <tr>
-                                                               <td className="mb-5 mr-5">Duty Slip</td>
-                                                               <td className="mb-5 mr-5">
-                                                                   <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                       {' '}
-                                                                       Click To Open
-                                                                   </a>
-                                                               </td>
-                                                           </tr>
+                                                            <tr>
+                                                    <td className="mb-5 mr-5">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
+                                                    </td>
+                                                </tr>
                                                            <tr>
                                                                <td className="mb-5 mr-5">Invoice Status</td>
                                                                <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
@@ -2166,15 +2186,19 @@ const handlecomment=(e:any) =>{
                                                                 </td>
                                                 
                                                             </tr>
-                                                           <tr>
-                                                               <td className="mb-5 mr-5">Duty Slip</td>
-                                                               <td className="mb-5 mr-5">
-                                                                   <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                       {' '}
-                                                                       Click To Open
-                                                                   </a>
-                                                               </td>
-                                                           </tr>
+                                                            <tr>
+                                                    <td className="mb-5 mr-5">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.duty_slip ? (
+                                                                  <a href={rowData.duty_slip} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                )}
+                                                    
+                                                    </td>
+                                                </tr>
                                                            <tr>
                                                                <td className="mb-5 mr-5">Invoice Status</td>
                                                                <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
@@ -2352,7 +2376,7 @@ const handlecomment=(e:any) =>{
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                    <td className="mb-5 mr-5">{rowData.assign_date}</td>
+                                                    <td className="mb-5 mr-5">{formatDate(rowData.assign_date)}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Model Type</td>

@@ -216,7 +216,7 @@ const Unbilled : React.FC = () => {
                                             </tr>
                                             )}
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                            <td className="mb-5 mr-5 table-cell">Reaason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                         </tr>
                                     </tbody>
