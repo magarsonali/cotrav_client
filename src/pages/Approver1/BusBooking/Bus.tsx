@@ -73,9 +73,7 @@ const Bus: React.FC = () => {
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [loading, setloading] = useState(true);
     const [search, setSearch] = useState('');
-    const [search1, setSearch1] = useState('');
-    const [search2, setSearch2] = useState('');
-    const [search3, setSearch3] = useState('');
+    
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = sessionStorage.getItem('access_token');
 
@@ -383,7 +381,7 @@ const loderData = async () => {
           });
         setAssignedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search1]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...assignedRecords].sort((a, b) => {
@@ -467,7 +465,7 @@ const loderData = async () => {
           });
         setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search2]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...archivedRecords].sort((a, b) => {
@@ -550,7 +548,7 @@ const loderData = async () => {
           });
         setCancelledRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
-    }, [search3]);
+    }, [search]);
 
     useEffect(() => {
         const sortedData = [...cancelledRecords].sort((a, b) => {

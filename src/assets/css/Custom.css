@@ -231,7 +231,7 @@
     height: auto !important;
     width: auto !important;
     box-sizing: border-box !important;
-    border-top: 3px solid #785eff !important;
+    border-top: 3px solid #8f79ff !important;
     border-radius: 10px;
 }
 .form-select 
@@ -365,22 +365,22 @@ label{
 .nav-link.active {
     /* text-decoration: underline;  */
  /* color: white; */
-    background-color: #4b3ae7; 
+    background-color: #503faa; 
     color: #ffffff; 
    /* border-radius:    5px;  */
   }
   .nav-item:hover {
     /* background-color:aliceblue !important;  */
-    background-color:#281aad!important;
+    background-color:#503faa!important;
     color:#ffffff !important;/* Change this to your desired hover color */
     
 }
 .nav-item.active{
-    background-color:#281aad!important;
+    background-color:#503faa!important;
     color:#785eff !important;
 }
 .active-nav-item {
-    background-color:#281aad!important;
+    background-color:#503faa!important;
     color:#785eff !important;
 }
 .link{
@@ -390,7 +390,7 @@ label{
     color: red !important;
 }
 .table-background{
-    background-color: #8f79ff;
+    background-color: #785eff;
     color: white;
 }
 /* styles.css */

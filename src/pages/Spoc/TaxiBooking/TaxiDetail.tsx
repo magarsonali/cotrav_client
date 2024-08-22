@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -47,7 +48,7 @@ const Detail : React.FC = () => {
     const [Package, setPackage] = useState('');
     const [Comment, setComment] = useState('');
     
-   
+    const [loading, setloading] = useState(true);
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
@@ -59,6 +60,35 @@ const Detail : React.FC = () => {
 const handlecomment=(e:any) =>{
     setComment(e);
 }
+
+//LOADER
+useEffect(() => {
+    loaderData();
+}, []);
+const loaderData = async () => {
+    try {
+        setloading(true); // Set loading state to true while fetching data
+
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            setloading(false); // Set loading state to false when data fetching is complete
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        setloading(false); // Ensure loading state is set to false in case of error
+    }
+};
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -209,6 +239,11 @@ const handlecomment=(e:any) =>{
       };
     return (
         <div className="panel">
+        {loading ? ( // Display loader if loading state is true
+        <div className="loader custom-loader item-center justify-center">
+            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+        </div>
+    ) : (
         <div className="flex flex-wrap justify-center  ">
         {Data && (
             <div>
@@ -520,27 +555,7 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            <div className="md:py-2 md:px-8  ">
-                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+          
             </div>
     
             {/* // <div className=" grid-rows-2"> */}
@@ -574,7 +589,27 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            
+            <div className=" md:py-2 md:px-8 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Company Comment</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
                     <div className="md:py-2 md:px-8  ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -626,27 +661,7 @@ const handlecomment=(e:any) =>{
                                 </div>
                             </div>
                         </div>
-                        <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+              
             
         </div>
         
@@ -775,27 +790,7 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            <div className="md:py-2 md:px-8  ">
-                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+          
             </div>
     
             {/* // <div className=" grid-rows-2"> */}
@@ -829,7 +824,27 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            
+            <div className=" md:py-2 md:px-8 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Company Comment</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
                     <div className="md:py-2 md:px-8  ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -881,27 +896,7 @@ const handlecomment=(e:any) =>{
                                 </div>
                             </div>
                         </div>
-                        <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                 
             
         </div>
         
@@ -1030,27 +1025,7 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            <div className="md:py-2 md:px-8  ">
-                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+       
             </div>
     
             {/* // <div className=" grid-rows-2"> */}
@@ -1084,7 +1059,27 @@ const handlecomment=(e:any) =>{
                     </div>
                 </div>
             </div>
-            
+            <div className=" md:py-2 md:px-8 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Company Comment</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
                     <div className="md:py-2 md:px-8  ">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -1136,27 +1131,7 @@ const handlecomment=(e:any) =>{
                                 </div>
                             </div>
                         </div>
-                        <div className=" md:py-2 md:px-8 ">
-                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                    <div className="py-7 px-6 cards-top-border">
-                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Company Comment</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Cotrav Reply</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                  
             
         </div>
         
@@ -1217,7 +1192,7 @@ const handlecomment=(e:any) =>{
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">
                              <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
-                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                             <div className="overflow-x-auto  table-bordered table-striped">
                                  <table className="w-full table-auto table-striped">
                                      
                                          <tbody>
@@ -1290,27 +1265,27 @@ const handlecomment=(e:any) =>{
                          </div>
                      </div>
                  </div>
-                 <div className="md:py-2 md:px-8  ">
-                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                     <div className="py-7 px-6 cards-top-border">
-                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                             <table className="w-full table-auto table-striped">
-                                                 <tbody>
-                                                     <tr>
-                                                         <td className="mb-5 mr-5">Company Comment</td>
-                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                     </tr>
-                                                     <tr>
-                                                         <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                                     </tr>
-                                                 </tbody>
-                                             </table>
-                                         </div>
-                                     </div>
-                                 </div>
-                             </div>
+                 <div className=" md:py-2 md:px-8 ">
+                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                    <div className="py-7 px-6 cards-top-border">
+                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                            <table className="w-full table-auto table-striped">
+                                <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Company Comment</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
                  </div>
          
                  {/* // <div className=" grid-rows-2"> */}
@@ -1379,27 +1354,7 @@ const handlecomment=(e:any) =>{
                                 </div>
                             </div>
                         </div>
-                        <div className=" md:py-2 md:px-8 ">
-                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                         <div className="py-7 px-6 cards-top-border">
-                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                 <table className="w-full table-auto table-striped">
-                                     <tbody>
-                                         <tr>
-                                             <td className="mb-5 mr-5">Company Comment</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                         </tr>
-                                         <tr>
-                                             <td className="mb-5 mr-5">Cotrav Reply</td>
-                                             <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
-                                         </tr>
-                                     </tbody>
-                                 </table>
-                             </div>
-                         </div>
-                     </div>
-                 </div>
+                
                          <div className="md:py-2 md:px-8  ">
                                  <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                      <div className="py-7 px-6 cards-top-border">
@@ -1503,6 +1458,7 @@ const handlecomment=(e:any) =>{
          </div>
         )}
     </div>
+    )}
  </div>
     );
 };

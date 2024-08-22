@@ -230,7 +230,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories3,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -269,7 +269,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories2,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -308,7 +308,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
