@@ -379,8 +379,8 @@ const LoginWithOTP = () => {
                                         <option value="admin">Admin</option>
                                         <option value="employee">Employee</option>
                                         <option value="spoc">Spoc</option>
-                                        <option value="approver1">Approver1-rom</option>
-                                        <option value="approver2">Approver2-zom</option>
+                                        <option value="approver1">Approver1(ROM)</option>
+                                        <option value="approver2">Approver2(ZOM)</option>
                                     </select>
                                 </div>
                                 {selectedRole === 'admin' && (

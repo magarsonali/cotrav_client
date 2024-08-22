@@ -53,7 +53,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -81,7 +81,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -169,7 +169,7 @@ const [chartData, setChartData] = useState<{
     series: {
         name: string;
         data: number[];
-        color?: string;
+        
     }[];
 }>({
     options: {
@@ -182,6 +182,7 @@ const [chartData, setChartData] = useState<{
         },
     },
     series: [],
+    
 });
 
 useEffect(() => {
@@ -195,7 +196,7 @@ const fetchData1 = async () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
         
-            const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+            const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -209,18 +210,18 @@ const fetchData1 = async () => {
 
             const data = await response.json();
             // console.log(data.response.MonthlyBookingDetails[5]);
-            const monthly = data.response.TotalBookings;
-            // console.log(monthly);
+            const taximonthly = data.response.TotalBookings;
+            console.log(taximonthly);
             // console.log(data.response.MonthlyBookingDetails);
 
             const categories = ['Total','Taxi','Bus','Train','Flight','Hotel'];
-           const colors =['#757575','#ff5722','ffff00','#E74C3C','#2ECC71','#F7DC6F ']
+       
 
             const seriesData = [
                 {
                     name: 'Total',
-                    data: Object.values(monthly).map((value: any) => parseInt(value)),
-                    colors:"colors[0]",
+                    data: Object.values(taximonthly).map((value: any) => parseInt(value)),
+                    
                 },
                 
             ];
@@ -233,14 +234,24 @@ const fetchData1 = async () => {
                     
                     xaxis: {
                         categories: categories,
-                                            },
+                             },
                 },
                 
                 series: seriesData,
-                datasets: [{
-                    backgroundColor: colors,
-        
-                  }]
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'light',
+                        type: 'vertical', // 'vertical' or 'horizontal'
+                        shadeIntensity: 0.5,
+                        gradientToColors: ['#8f79ff'], // End color
+                        inverseColors: false,
+                        opacityFrom: 1,
+                        opacityTo: 1,
+                        stops: [0, 100], // Control the gradient stops
+                    },
+                }
+               
             };
 
             setChartData(chartData);
@@ -249,6 +260,15 @@ const fetchData1 = async () => {
             console.error('Error fetching data:', error);
         }
     };
+
+
+
+
+
+
+
+
+    
     //pie
     const [pieData, setPieData] = useState<{
         options: {
@@ -319,7 +339,7 @@ const fetchData1 = async () => {
                         type: 'pie',
                     },
                     labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
-                    colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                    colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                     responsive: [
                         {
                             breakpoint: 480,
@@ -507,11 +527,17 @@ const fetchData1 = async () => {
                                             xaxis: {
                                                 categories: chartData.options.xaxis.categories,
                                             },
+                                            plotOptions: {
+                                                bar: {
+                                                    distributed: true, // Ensure each bar gets a different color
+                                                }
+                                            },
+                                            colors: ['#785eff', '#a594ff', '#503faa', '#bcafff', '#644ed4','#d2c9ff'],
                                         }}
                                         series={chartData.series.map(series => ({
                                             name: series.name,
                                             data: series.data,
-                                            color: series.color, // Assign color from series data
+                                            color:'#644ed4', // Assign color from series data
                                         }))}
                                         // series={chartData.series}
                                         type="bar"
