@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import moment from 'moment';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -49,12 +50,14 @@ const Detail: React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = sessionStorage.getItem('access_token');
     const [companyData, setCompanyData] = useState<Company[]>([]);
+    const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
 
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if(access_token){
                 // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
                 const booking_id = rowData.id;
@@ -83,6 +86,7 @@ const Detail: React.FC = () => {
                 setData(data);
                 setPassengerData(bookings);
                 setCompanyData(company);
+                setLoading(false); // Set loading state to true while fetching data
 
                 // if (Array.isArray(bookings)) {
                 //     setPassengerData(bookings[0]?.People || []);
@@ -93,6 +97,7 @@ const Detail: React.FC = () => {
          }
           catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -164,7 +169,13 @@ const Detail: React.FC = () => {
 
         <div className="panel">
         {Data &&(
+            <div>   {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
+            
             {Data.booking_status == 'Pending Approval' &&(
             <div className='grid lg:grid-cols-3'>
         <div className="py-4 px-6 ">
@@ -1012,7 +1023,7 @@ const Detail: React.FC = () => {
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5">Assign Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Coach Type</td>
@@ -1305,6 +1316,8 @@ const Detail: React.FC = () => {
             </div>
             )}
         </div>
+            )}
+            </div>
         )}
     </div>
     );

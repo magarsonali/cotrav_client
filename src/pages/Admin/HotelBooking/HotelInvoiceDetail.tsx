@@ -117,6 +117,7 @@ const UnbilledHotelDetail : React.FC = () => {
     // Render details using rowData...
     return (
         <div className="panel">
+            
             <div className="flex flex-wrap justify-center ">
                 {Data && ( 
                     

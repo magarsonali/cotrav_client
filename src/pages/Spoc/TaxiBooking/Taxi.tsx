@@ -1266,9 +1266,9 @@ const OrderSorting : React.FC = () => {
                     // console.log(data);
                     
                         if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
+                          
                             window.location.reload();
-                            navigate('/Spoc/Taxi', { state: { message } });
+                            navigate('/Spoc/Taxi');
                         } else {
                             const message2 = data.error;
                             alert(message2);

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -44,11 +45,13 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const [Data, setData] = useState<PackageData>();
+    const [loading, setLoading] = useState(true); // State to track loading
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -78,9 +81,11 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
+                    setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -161,6 +166,12 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
           <div className="panel">
         <div className="flex flex-wrap justify-center ">
             {Data && (
+                <div>
+                       {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                 <div className="grid lg:grid-cols-3">
                   <div className='grid lg:grid-rows-2'>
                     <div className="py-4 px-6">
@@ -412,6 +423,8 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                         </div>
                         
                     </div>
+                </div>
+            )}
                 </div>
             )}
         </div>

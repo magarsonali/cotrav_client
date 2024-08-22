@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -28,12 +29,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const access_token = sessionStorage.getItem('access_token');
+    const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
 
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if(access_token){
                 // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
                 const booking_id = rowData.id;
@@ -55,21 +58,18 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
-                console.log('Passenger Data:', bookings); // Add this line to debug
+                // console.log('Passenger Data:', bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
 
-                // if (Array.isArray(bookings)) {
-                //     setPassengerData(bookings[0]?.People || []);
-                // } else {
-                //     console.error('Error: Response data is not an array');
-                // }
+                setLoading(false); // Set loading state to true while fetching data
             } 
         }catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -117,6 +117,11 @@ const ActveUnassignHotelDetail: React.FC = () => {
     return (
 
         <div className="panel">
+               {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
             {rowData.status == 'Approved' &&(
         <div className='grid lg:grid-cols-3'>
@@ -140,10 +145,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -285,10 +290,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -428,10 +433,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -571,10 +576,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -714,10 +719,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -857,10 +862,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1303,10 +1308,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
-                                    <tr>
+                                    {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
-                                    </tr>
+                                    </tr> */}
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1425,6 +1430,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             </div>
             )}
         </div>
+            )}
     </div>
     );
 };

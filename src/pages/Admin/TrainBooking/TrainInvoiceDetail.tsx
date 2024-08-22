@@ -234,9 +234,17 @@ const UnbilledTrainDetail : React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{Company.sub_total}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Ticket</td>
-                                                            <td className="mb-5 mr-5">  <a href={Company.ticket} target="_blank" style={{ color: 'blue' }}>Click To Open</a></td>
-                                                        </tr>
+                                                                <td className="mb-5 mr-5">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Company.ticket ? (
+                                                                  <a href={Company.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                            </tr>
                                                     
                                                 <tr>
                                                     <td className="mb-5 mr-5">Invoice Status</td>

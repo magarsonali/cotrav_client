@@ -913,7 +913,7 @@ const clearAllErrors = (index: number) => {
 
     return (
         <div className="panel" id="justify_pills">
-            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
+            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
 
             <form className="space-y-2 p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">

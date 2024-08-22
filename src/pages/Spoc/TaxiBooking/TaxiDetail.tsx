@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -43,6 +44,7 @@ const Detail : React.FC = () => {
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes = sessionStorage.getItem('has_assesssment_codes')=='1';
     const [isuueType, setIssueType] = useState([]);
+    const [loading, setLoading] = useState(true); // State to track loading
     const [rating, setRating] = useState(null);
     const [Package, setPackage] = useState('');
     const [Comment, setComment] = useState('');
@@ -62,6 +64,8 @@ const handlecomment=(e:any) =>{
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
+
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -92,9 +96,12 @@ const handlecomment=(e:any) =>{
                     setData(data);
 
                     setPassengerData(bookings);
+                    setLoading(false); // Set loading state to true while fetching data
+
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -209,6 +216,11 @@ const handlecomment=(e:any) =>{
       };
     return (
         <div className="panel">
+              {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center  ">
         {Data && (
             <div>
@@ -1503,6 +1515,7 @@ const handlecomment=(e:any) =>{
          </div>
         )}
     </div>
+            )}
  </div>
     );
 };

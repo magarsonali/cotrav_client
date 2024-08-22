@@ -5,6 +5,7 @@ import useAuth from '../../UseAuth';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -45,7 +46,7 @@ const Detail : React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [companyData, setCompanyData] = useState<Company[]>([]);
-
+    const [loading, setLoading] = useState(true); // State to track loading
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -62,6 +63,7 @@ const Detail : React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -98,11 +100,13 @@ const Detail : React.FC = () => {
 
                     setPassengerData(bookings);
                     setCompanyData(company);
+                    setLoading(false); // Set loading state to true while fetching data
 
                     
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -158,10 +162,9 @@ const Detail : React.FC = () => {
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                // window.location.reload();
+               
 
-                navigate('/Spoc/Train', { state: { message } });
+                navigate('/Spoc/Train');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -213,10 +216,9 @@ const Detail : React.FC = () => {
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                // window.location.reload();
+                
 
-                navigate('/Spoc/Train', { state: { message } });
+                navigate('/Spoc/Train');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -324,6 +326,11 @@ const Detail : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
             <div className="grid  lg:grid-cols-3">
             <div className="  lg:grid-rows-2">
@@ -581,6 +588,7 @@ const Detail : React.FC = () => {
                 </div>
             </div>
         </div>
+            )}
     </div>
     );
 };

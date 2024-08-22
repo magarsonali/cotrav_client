@@ -939,8 +939,8 @@ return (
                                         enableTime: false,
                                         dateFormat: 'Y-m-d ',
                                         position: isRtl ? 'auto right' : 'auto left',
-                                        // minDate: getCurrentDateTime(),
-                                        minDate: inputValues.departure_date || undefined,
+                                        minDate: getCurrentDateTime(),
+                                        // minDate: inputValues.departure_date || undefined,
                                     }}
                                     // placeholder='yyyy-mm-dd '
                                     value={inputValues.Return_DateTime}

@@ -6,6 +6,7 @@ import Swal from 'sweetalert2';
 
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -45,6 +46,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
     const [invoice_id, setinvoice] = useState('');
     const [status , setStatus]= useState('');
     const navigate= useNavigate();
+    const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('access_token');
@@ -56,6 +58,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -82,16 +85,17 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                     const  id = data.invoice_id;
                     setStatus(status);
                     setinvoice(id);
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                    
                     setData(data);
 
                     setPassengerData(bookings);
-                    
+                    setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -157,8 +161,10 @@ const ActiveUnassignHotelDetail : React.FC = () => {
         try {
             if(access_token){
             const formData = new URLSearchParams();
+            const rejected_by ='Admin';
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());
@@ -313,6 +319,11 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
             {rowData.status == 'Approved' &&(
         <div className='grid lg:grid-cols-3'>
@@ -2377,7 +2388,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
              </div>
             )}
         </div>
-       
+            )}
     </div>
     );
 };

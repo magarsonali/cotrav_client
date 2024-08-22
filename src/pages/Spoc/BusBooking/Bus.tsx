@@ -1262,9 +1262,8 @@ const handleComment = async (rowData: RowData) => {
                 // console.log(data);
                 
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
                         window.location.reload();
-                        navigate('/Spoc/Bus', { state: { message } });
+                        navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);

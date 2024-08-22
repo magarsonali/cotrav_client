@@ -723,7 +723,7 @@ const clearAllErrors = (index: number) => {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD TRAIN BOOKINGS</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD TRAIN BOOKINGS</h5>
             </div>
             <form className="space-y-2 p-0.5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
@@ -739,7 +739,7 @@ const clearAllErrors = (index: number) => {
                         render={({ field }) => (
                         <Select
                             id="from_city"
-                            className="Select input text-white-dark"
+                            className="Select text-white-dark"
                          
                             value={Stationoption.find(option => option.value === inputValues.from_station) }
                             onChange={(selectedOption)=>{handleFromStationChange(selectedOption,'from_city'),field.onChange(selectedOption);clearErrors('from_city')}}
