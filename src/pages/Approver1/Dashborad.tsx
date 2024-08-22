@@ -186,7 +186,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -282,7 +282,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -379,7 +379,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,

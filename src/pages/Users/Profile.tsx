@@ -385,7 +385,7 @@ const Profile : React.FC = () => {
                             {message2}
                         </div>
                     )}
-                <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-5">
+                <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-0  gap-8 mb-5">
                     <div className="panel">
                         <div className="flex items-center justify-between mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Profile</h5>
@@ -394,7 +394,7 @@ const Profile : React.FC = () => {
                         <div className="mb-5">
                             <div className="flex flex-col justify-center items-center">
                                 <img src="/assets/images/profile-34.jpeg" alt="img" className="w-24 h-24 rounded-full object-cover  mb-5" />
-                                <p className="font-semibold text-primary text-xl">{userName}</p>
+                                <p className="font-semibold  text-xl" style={{color:'#785eff'}}>{userName}</p>
                             </div>
                             <ul className="mt-5 flex flex-col max-w-[160px] m-auto space-y-4 font-semibold text-white-dark">
                                 <li>
@@ -498,8 +498,9 @@ const Profile : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="panel">
+                <div className="grid grid-cols-1 md:grid-cols-2   gap-8 mb-5 px-8 md:px-0 " >
+                    
+                    <div className="panel  "  >
                         <div className="mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
                         </div>
@@ -578,13 +579,13 @@ const Profile : React.FC = () => {
                         </div>
                     </div>
                     <div className="panel">
-                        <div className="flex items-center justify-between mb-10">
+                        <div className="flex items-center justify-between  mb-10">
                             <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
                             
                         </div>
                      
                             <form className='space-y-5'onSubmit={handlesubmit} >
-                                                 <div className="flex sm:flex-row flex-col justify-center">
+                                                 <div className="flex sm:flex-row flex-col gap-10">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
                                                        Current Password
                                                     </label>
@@ -596,11 +597,12 @@ const Profile : React.FC = () => {
                                                         placeholder='Current Password'
                                                         value={InputValues.Current}
                                                         onChange={(e) => handleInputChange('Current', e.target.value)}
-                                                        className="form-inputs"
+                                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                     />
+
                                                     <button
                                                         type="button"
-                                                        className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                        className="absolute end-4 top-1/2 -translate-y-1/2 "
                                                         onMouseOver={() => togglePasswordVisibility("Current", true)}
                                                         onMouseOut={() => togglePasswordVisibility("Current", false)}
                                                     >
@@ -612,7 +614,7 @@ const Profile : React.FC = () => {
                                                     </button>
                                                     </div>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col justify-center">
+                                                <div className="flex sm:flex-row flex-col gap-10 ">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font ">
                                                        New Password
                                                     </label>
@@ -624,7 +626,7 @@ const Profile : React.FC = () => {
                                                         placeholder='New Password'
                                                         value={InputValues.New}
                                                         onChange={(e) => handleInputChange('New', e.target.value)}
-                                                        className="form-inputs"
+                                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                                     />
                                                     <button
                                                         type="button"
@@ -640,8 +642,8 @@ const Profile : React.FC = () => {
                                                     </button>
                                                     </div>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col justify-center">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                                                <div className="flex sm:flex-row flex-col gap-10">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font gap-10">
                                                        Confirm Password
                                                     </label>
                                                     <div className='relative'>
@@ -652,7 +654,7 @@ const Profile : React.FC = () => {
                                                         placeholder='Confirm Password'
                                                         value={InputValues.Confirm}
                                                         onChange={(e) => handleInputChange('Confirm', e.target.value)}
-                                                        className="form-inputs "
+                                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark "
                                                         
                                                     />
                                                     <button
@@ -669,8 +671,9 @@ const Profile : React.FC = () => {
                                                     </button>
                                                 </div>
                                                 </div>
-                                                <div className='flex justify-center'>
-                                                    <button type='submit' className='btn btn-success btn-lg justify-center'>Update</button>
+                                                <div className='flex justify-center '>
+                                                    
+                                                    <button type='submit' className='btn btn-success btn-lg center'>Update</button>
                                                 </div>
                                                 </form>
                        

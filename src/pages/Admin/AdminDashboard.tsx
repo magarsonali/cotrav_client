@@ -197,6 +197,9 @@ const dashborad  : React.FC = () => {
             xaxis: {
                 categories: string[];
             };
+            dataLabels: {
+                enabled: boolean,
+            },
         };
         series: {
             name: string;
@@ -210,6 +213,9 @@ const dashborad  : React.FC = () => {
             },
             xaxis: {
                 categories: [],
+            },
+            dataLabels: {
+                enabled: false,
             },
         },
         series: [],
@@ -245,6 +251,9 @@ const dashborad  : React.FC = () => {
             xaxis: {
                 categories: string[];
             };
+            dataLabels: {
+                enabled: boolean,
+            },
         };
         series: {
             name: string;
@@ -258,6 +267,9 @@ const dashborad  : React.FC = () => {
             },
             xaxis: {
                 categories: [],
+            },
+            dataLabels: {
+                enabled: false,
             },
         },
         series: [],
@@ -376,6 +388,9 @@ const dashborad  : React.FC = () => {
             xaxis: {
                 categories: string[];
             };
+            dataLabels: {
+                enabled: boolean,
+            },
         };
         series: {
             name: string;
@@ -389,6 +404,9 @@ const dashborad  : React.FC = () => {
             },
             xaxis: {
                 categories: [],
+            },
+            dataLabels: {
+                enabled: false,
             },
         },
         series: [],
@@ -518,27 +536,27 @@ const dashborad  : React.FC = () => {
                     {
                         name: 'Taxi',
                         data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
-                        color: '#FFFF00',
+                        color: '#644ed4',
                     },
                     {
                         name: 'Bus',
                         data: Object.values(BusVolume).map((value: any) => parseInt(value)),
-                        color: '#008000',
+                        color: '#bcafff',
                     },
                     {
                         name: 'Train',
                         data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
-                        color: '#00008B',
+                        color: '#785eff',
                     },
                     {
                         name: 'Hotel',
                         data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
-                        color: '#FFA500',
+                        color: '#a594ff',
                     },
                     {
                         name: 'Flight',
                         data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
-                        color: '#87CEEB',
+                        color: '#8f79ff',
                     },
                 ];
 
@@ -549,6 +567,9 @@ const dashborad  : React.FC = () => {
                         },
                         xaxis: {
                             categories: categories2,
+                        },
+                        dataLabels: {
+                            enabled: false,
                         },
                     },
                     series: seriesData2,
@@ -578,7 +599,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -611,7 +632,7 @@ const dashborad  : React.FC = () => {
                     {
                         name: 'Room Night',
                         data: Object.values(monthly).map((value: any) => parseInt(value)),
-                        color: '#FFFF00',
+                        color: '#785eff',
                     },
                 ];
 
@@ -622,6 +643,9 @@ const dashborad  : React.FC = () => {
                         },
                         xaxis: {
                             categories: categories3,
+                        },
+                        dataLabels: {
+                            enabled: false,
                         },
                     },
                     series: seriesData,
@@ -641,7 +665,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories4,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -676,7 +700,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories5,
-                        colors: ['#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81', '#249CFF', '#7a9fd3', '#1578CF', '#77C2FE', '#0A579E', '#97A1D9', '#6978C9'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -711,7 +735,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories6,
-                        colors: ['#249CFF', '#62BEB6', '#4A5596', '#2C3365', '#0B9A8D', '#97A1D9', '#323B81', '#7a9fd3', '#1578CF', '#77C2FE', '#0A579E', '#6978C9'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -747,7 +771,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories7,
-                        colors: ['#249CFF', '#62BEB6', '#4A5596', '#2C3365', '#0B9A8D', '#97A1D9', '#323B81', '#7a9fd3', '#1578CF', '#77C2FE', '#0A579E', '#6978C9'],
+                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -782,7 +806,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories8,
-                        colors: ['#249CFF', '#62BEB6', '#4A5596', '#2C3365', '#0B9A8D', '#97A1D9', '#323B81', '#7a9fd3', '#1578CF', '#77C2FE', '#0A579E', '#6978C9'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -818,27 +842,27 @@ const dashborad  : React.FC = () => {
                     {
                         name: 'Taxi',
                         data: Object.values(taxiDays).map((value: any) => parseInt(value)),
-                        color: '#FFFF00',
+                        color: '#644ed4',
                     },
                     {
                         name: 'Bus',
                         data: Object.values(BusDays).map((value: any) => parseInt(value)),
-                        color: '#008000',
+                        color: '#bcafff',
                     },
                     {
                         name: 'Train',
                         data: Object.values(TrainDays).map((value: any) => parseInt(value)),
-                        color: '#00008B',
+                        color: '#785eff',
                     },
                     {
                         name: 'Hotel',
                         data: Object.values(HotelDays).map((value: any) => parseInt(value)),
-                        color: '#FFA500',
+                        color: '#a594ff',
                     },
                     {
                         name: 'Flight',
                         data: Object.values(FlightDays).map((value: any) => parseInt(value)),
-                        color: '#87CEEB',
+                        color: '#8f79ff',
                     },
                 ];
 
@@ -849,6 +873,9 @@ const dashborad  : React.FC = () => {
                         },
                         xaxis: {
                             categories: categories9,
+                        },
+                        dataLabels: {
+                            enabled: false,
                         },
                     },
                     series: seriesData3,
@@ -867,7 +894,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories10,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -900,7 +927,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories11,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -934,7 +961,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories12,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -967,7 +994,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories13,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -1113,6 +1140,9 @@ const dashborad  : React.FC = () => {
                                             xaxis: {
                                                 categories: chartData2.options.xaxis.categories,
                                             },
+                                            dataLabels: {
+                                                enabled: false,
+                                            },
                                         }}
                                         series={chartData2.series}
                                         type="bar"
@@ -1152,6 +1182,9 @@ const dashborad  : React.FC = () => {
                                             },
                                             xaxis: {
                                                 categories: chartData.options.xaxis.categories,
+                                            },
+                                            dataLabels: {
+                                                enabled: false,
                                             },
                                         }}
                                         series={chartData.series}
@@ -1246,6 +1279,9 @@ const dashborad  : React.FC = () => {
                                             },
                                             xaxis: {
                                                 categories: chartData3.options.xaxis.categories,
+                                            },
+                                            dataLabels: {
+                                                enabled: false,
                                             },
                                         }}
                                         series={chartData3.series}
@@ -1403,7 +1439,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" onClick={handleOnClick}>
+                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={handleOnClick}>
                                         Search
                                     </button>
                                 </div>
@@ -1487,7 +1523,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleONNClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1570,7 +1606,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={() => handleClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1655,7 +1691,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2"style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1738,7 +1774,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" onClick={() => handleActionsClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2"style={{backgroundColor:'#785eff'}} onClick={() => handleActionsClick()}>
                                         Search
                                     </button>
                                 </div>
