@@ -45,7 +45,7 @@ const ArchivedTaxiDetail = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
 
-                const response = await fetch(`${API_BASE_URL}/viewBookingTaxiVaxi`, {
+                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/viewBookingTaxiVaxi`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -64,7 +64,7 @@ const ArchivedTaxiDetail = () => {
                 const bookings = responseData.response.BookingDetail.People;
                 console.log(bookings);
                 // console.log('Passenger Data:', bookings); // Add this line to debug
-                //  console.log(data);
+                 console.log(passengerData);
                 setData(data);
 
                 setPassengerData(bookings);
@@ -145,7 +145,7 @@ const ArchivedTaxiDetail = () => {
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                             <table className="w-full table-auto table-striped">
-                            {Data&&(
+                        
                                 <tbody>
                                     <tr>
                                         <td className="mb-5 mr-5">Booking ID:</td>
@@ -159,10 +159,7 @@ const ArchivedTaxiDetail = () => {
                                         <td className="mb-5 mr-5">Assessment Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                     </tr>
-                                    <tr>
-                                        <td className="mb-5 mr-5">Assessment City:</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_city}</td>
-                                    </tr>
+                                   
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.booking_reason}</td>
@@ -172,7 +169,7 @@ const ArchivedTaxiDetail = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.booking_reason}</td>
                                     </tr>
                                 </tbody>
-                                )}
+                            
                             </table>
                         </div>
                     </div>
