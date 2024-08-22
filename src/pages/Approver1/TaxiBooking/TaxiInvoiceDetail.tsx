@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL} from '../../API';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
   people_cid: string;
   people_name: string;
@@ -63,10 +64,12 @@ const Unbilled : React.FC = () => {
   const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
   const access_token = sessionStorage.getItem('access_token');
   const [Package, setPackage]=useState('');
+  const [loading, setLoading] = useState(true); // State to track loading
   const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
   useEffect(() => {
       const fetchData = async () => {
           try {
+            setLoading(true); // Set loading state to true while fetching data
               if (access_token) {
                   // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                   const booking_id = rowData.id;
@@ -96,11 +99,13 @@ const Unbilled : React.FC = () => {
                   setData(data);
                   setInvoiceData(Invoice);
                   setPassengerData(unbilledbookings);
+                  setLoading(false); // Set loading state to true while fetching data
 
                 
               }
           } catch (error) {
               console.error('Error fetching data:', error);
+              setLoading(false); // Set loading state to true while fetching data
           }
       };
 
@@ -147,6 +152,11 @@ const Unbilled : React.FC = () => {
   };
   return (
     <div className="panel">
+           {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
     <div className="flex flex-wrap justify-center ">
         {Data && (
             <div className="grid lg:grid-cols-3">
@@ -987,6 +997,7 @@ const Unbilled : React.FC = () => {
             </div>
         )}
     </div>
+            )}
 </div>
     
   )

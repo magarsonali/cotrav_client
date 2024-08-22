@@ -1218,9 +1218,9 @@ const OrderSorting : React.FC = () => {
                 formData.append('invoice_id', invoiceId);
                 formData.append('comment', comment);
                 formData.append('rejected_by',rejected_by);
-
+console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
+                    title: 'Reject',
                     text: 'Are you sure you want to submit this comment and reject the booking?',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -1241,12 +1241,11 @@ const OrderSorting : React.FC = () => {
                     });
 
                     const data = await response.json();
-                    // console.log(data);
+                    console.log(data);
                     
                         if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
                             window.location.reload();
-                            navigate('/Spoc/Train', { state: { message } });
+                            navigate('/Spoc/Train');
                         } else {
                             const message2 = data.error;
                             alert(message2);

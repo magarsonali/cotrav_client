@@ -5,6 +5,7 @@ import useAuth from '../../UseAuth';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -65,6 +66,7 @@ const Detail : React.FC = () => {
     const [Comment, setComment] = useState('');
     const [status, setStatus]=useState('');
     const [invoice_id, setInvoice]=useState('');
+    const [loading, setLoading] = useState(true); // State to track loading
     const [Package, setPackage]=useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
@@ -90,6 +92,8 @@ const handlecomment=(e:any) =>{
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
+
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -123,10 +127,11 @@ const handlecomment=(e:any) =>{
                     console.log(id)
                     setPassengerData(bookings);
 
-                  
+                    setLoading(false); // Set loading state to false when data fetching is complete
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
         };
 
@@ -182,10 +187,10 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                // window.location.reload();
+                // const message = data.response.Message;
+                // // window.location.reload();
 
-                navigate('/Admin/Taxi', { state: { message } });
+                navigate('/Admin/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -202,8 +207,10 @@ const handlecomment=(e:any) =>{
         try {
             if(access_token){
             const formData = new URLSearchParams();
+            const rejected_by ='Admin';
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());
@@ -235,10 +242,10 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                // window.location.reload();
+                // const message = data.response.Message;
+                // // window.location.reload();
 
-                navigate('/Admin/Taxi', { state: { message } });
+                navigate('/Admin/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -274,7 +281,9 @@ const handlecomment=(e:any) =>{
       };
    
     return (
+        
         <div className="panel">
+            
             {status==='2'&& (
              <div className='flex justify-center gap-2'>
                     <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
@@ -344,6 +353,11 @@ const handlecomment=(e:any) =>{
                     </Dialog>
                 </Transition>
             </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
             <div className="flex flex-wrap   ">
             {Data && (
                 <div>
@@ -2436,8 +2450,10 @@ const handlecomment=(e:any) =>{
                                             </div>
             )}
         </div>
+            )}
      </div>
-    );
+    
+);
 };
 
 export default Detail;

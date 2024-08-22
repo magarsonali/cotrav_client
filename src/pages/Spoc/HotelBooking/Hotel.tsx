@@ -889,9 +889,9 @@ const Hotel : React.FC = () => {
                    
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        const message = data.response.Message;
+                    
                         window.location.reload();
-                        navigate('/Spoc/Hotel', { state: { message } });
+                        navigate('/Spoc/Hotel');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -2120,7 +2120,7 @@ const Hotel : React.FC = () => {
                                                         { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                                                         // { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true },
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true },
                                                         { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },

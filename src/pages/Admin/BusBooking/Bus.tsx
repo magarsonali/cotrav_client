@@ -1139,7 +1139,7 @@ const Bus : React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoiceId);
                 formData.append('comment', comment);
-    
+                formData.append('rejected_by', rejected_by);
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Comment Submission',
@@ -1164,9 +1164,8 @@ const Bus : React.FC = () => {
                     // console.log(data);
                     
                         if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
-                            window.location.reload();
-                            navigate('/Admin/Bus', { state: { message } });
+                           
+                            navigate('/Admin/Bus');
                         } else {
                             const message2 = data.error;
                             alert(message2);

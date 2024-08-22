@@ -5,6 +5,7 @@ import useAuth from '../../UseAuth';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -67,6 +68,7 @@ const Detail : React.FC = () => {
     const [invoice_id, setInvoice]=useState('');
     const [Package, setPackage]=useState('');
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
     
@@ -90,6 +92,8 @@ const handlecomment=(e:any) =>{
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
+
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -125,10 +129,13 @@ const handlecomment=(e:any) =>{
 
                     setPassengerData(bookings);
 
-                  
+                    setLoading(false); // Set loading state to true while fetching data
+
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
+
             }
         };
 
@@ -250,10 +257,8 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                window.location.reload();
-
-                navigate('/Spoc/Taxi', { state: { message } });
+               
+                navigate('/Spoc/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -305,10 +310,8 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                window.location.reload();
-
-                navigate('/Spoc/Taxi', { state: { message } });
+               
+                navigate('/Spoc/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -352,6 +355,11 @@ const handlecomment=(e:any) =>{
                     <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>Reject</button>
                 </div>
             )}
+              {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap  ">
        
              <div className="mb-5">
@@ -1329,6 +1337,7 @@ const handlecomment=(e:any) =>{
                 
             )}
         </div>
+            )}
     </div>
     );
 };

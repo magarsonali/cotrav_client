@@ -675,7 +675,7 @@ const OnSubmit =  async () => {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD BUS BOOKINGS</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD BUS BOOKINGS</h5>
             </div>
             <form className="space-y-0.5 p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">

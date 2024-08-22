@@ -6,6 +6,7 @@ import useAuth from '../../UseAuth';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -51,6 +52,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
     const [status, setStatus]=useState('');
     const [invoice_id, setInvoice]=useState('');
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const [InputValues, setInputValues] = useState<InputState>({
         Comment:'',
@@ -62,6 +64,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
       useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true); // Set loading state to true while fetching data
                 if(access_token){
                 // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                 const booking_id = rowData.id;
@@ -91,6 +94,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
                 setData(data);
                 setPassengerData(bookings);
                 setCompanyData(company);
+                setLoading(false); // Set loading state to true while fetching data
                 // if (Array.isArray(bookings)) {
                 //     setPassengerData(bookings[0]?.People || []);
                 // } else {
@@ -99,6 +103,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
             }
          } catch (error) {
                 console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -154,10 +159,9 @@ const ActiveUnassignTrainDetail : React.FC = () => {
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-                const message = data.response.Message;
-                // window.location.reload();
+              
 
-                navigate('/Admin/Train', { state: { message } });
+                navigate('/Admin/Train');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -173,9 +177,11 @@ const ActiveUnassignTrainDetail : React.FC = () => {
     const Reject = async () => {
         try {
             if(access_token){
+                const rejected_by='Admin';
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('invoice_id', invoice_id);
+            formData.append('rejected_by', rejected_by);
             formData.append('comment', InputValues.Comment);
 
             console.log('Form Data:', formData.toString());
@@ -315,6 +321,11 @@ const ActiveUnassignTrainDetail : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
             {Data &&(
                 <div>
@@ -426,7 +437,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Coach Type</td>
@@ -712,9 +723,17 @@ const ActiveUnassignTrainDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{Company.sub_total}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Ticket</td>
-                                                <td className="mb-5 mr-5">  <a href={Company.ticket} target="_blank" style={{ color: 'blue' }}>Click To Open</a></td>
-                                            </tr>
+                                                                <td className="mb-5 mr-5">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Company.ticket ? (
+                                                                  <a href={Company.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                            </tr>
                                         
                                     <tr>
                                         <td className="mb-5 mr-5">Invoice Status</td>
@@ -737,7 +756,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
                                 <tbody>
                                     <tr>
                                         <td className="mb-5 mr-5">Assign Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Coach Type</td>
@@ -1581,6 +1600,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
             </div>
         )}
         </div>
+            )}
     </div>
     );
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -47,7 +48,7 @@ const Detail : React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
-
+    const [loading, setLoading] = useState(true); // State to track loading
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('access_token');
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -139,6 +140,11 @@ const Detail : React.FC = () => {
       };
     return (
         <div className="panel">
+               {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
         <div className="flex flex-wrap justify-center ">
             {Data && (
             <div className="grid  lg:grid-cols-3">
@@ -394,6 +400,7 @@ const Detail : React.FC = () => {
             </div>
             )}
         </div>
+            )}
     </div>
     );
 };

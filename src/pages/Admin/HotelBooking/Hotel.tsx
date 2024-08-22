@@ -802,10 +802,11 @@ const Hotel : React.FC = () => {
 
         try {
             if (access_token) {
-                const rejected_by = 'Spoc';
+                const rejected_by = 'Admin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoiceId);
+                formData.append('rejected_by', rejected_by);
                 formData.append('comment', comment);
                 console.log(formData.toString());
                 // Show confirmation dialog
