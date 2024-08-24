@@ -353,7 +353,7 @@ const Hotel : React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-                console.log(unassignedbookings);
+                // console.log(unassignedbookings);
 
                 if (Array.isArray(unassignedbookings)) {
                     setUnAssignedRecords(unassignedbookings);
@@ -1410,21 +1410,7 @@ const Hotel : React.FC = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                    {
-                                                        accessor: 'Passengers',
-                                                        title: 'Guest(s)',
-                                                        sortable: false,
-                                                        render: (rowData: RowData) => (
-                                                            <div>
-                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                    <div key={index}>
-                                                                        <p>{passenger.people_name}</p>
-                                                                        <p>({passenger.people_contact})</p>
-                                                                    </div>
-                                                                )) : null}
-                                                            </div>
-                                                        ),
-                                                    },
+                                                    { accessor: 'passenger_details', title: 'Guest(s)', sortable: true },
                                                     
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
@@ -1823,21 +1809,7 @@ const Hotel : React.FC = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                    {
-                                                        accessor: 'Passengers',
-                                                        title: 'Guest(s)',
-                                                        sortable: false,
-                                                        render: (rowData: RowData) => (
-                                                            <div>
-                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                    <div key={index}>
-                                                                        <p>{passenger.people_name}</p>
-                                                                        <p>{passenger.people_contact}</p>
-                                                                    </div>
-                                                                )) : null}
-                                                            </div>
-                                                        ),
-                                                    },
+                                                    { accessor: 'passenger_details', title: 'Guest(s)', sortable: true },
                                                     
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
@@ -1894,21 +1866,7 @@ const Hotel : React.FC = () => {
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                    
-                                                    {
-                                                        accessor: 'Passengers',
-                                                        title: 'Guest(s)',
-                                                        sortable: false,
-                                                        render: (rowData: RowData) => (
-                                                            <div>
-                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                    <div key={index}>
-                                                                        <p>{passenger.people_name}</p>
-                                                                        <p>{passenger.people_contact}</p>
-                                                                    </div>
-                                                                )) : null}
-                                                            </div>
-                                                        ),
-                                                    },
+                                                    { accessor: 'passenger_details', title: 'Guest(s)', sortable: true },
                                                      { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
@@ -1987,21 +1945,7 @@ const Hotel : React.FC = () => {
                                                 columns={[
                                                     { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                    {
-                                                        accessor: 'Passengers',
-                                                        title: 'Guest(s)',
-                                                        sortable: false,
-                                                        render: (rowData: RowData) => (
-                                                            <div>
-                                                                {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                    <div key={index}>
-                                                                        <p>{passenger.people_name}</p>
-                                                                        <p>{passenger.people_contact}</p>
-                                                                    </div>
-                                                                )) : null}
-                                                            </div>
-                                                        ),
-                                                    },
+                                                    { accessor: 'passenger_details', title: 'Guest(s)', sortable: true },
                                                     
                                                     { accessor: 'city', title: 'Location', sortable: true },
                                                     { accessor: 'booking_date', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },

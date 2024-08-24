@@ -194,7 +194,7 @@ const Employee: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Employees;
                 // console.log(data);
                 setSpoc(data);
@@ -222,7 +222,7 @@ const Employee: React.FC = () => {
             });
             const data = await response.json();
             const data2 = data.response.Cities;
-            console.log(data);
+            // console.log(data);
             // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
             //     key: city.id,
             //     value:city.name,

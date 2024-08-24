@@ -216,7 +216,7 @@ const OrderSorting : React.FC = () => {
                 const employees = bookings.map((booking: InputState) => ({
                     user_cid: booking.user_cid,
                 }));
-                console.log(employees);
+                // console.log(employees);
                 setEmployeeId(employees);
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -346,7 +346,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_hotel', checkboxValues.is_hotel.toString());
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -374,7 +374,7 @@ const OrderSorting : React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal2(false);
                         // window.location.reload();
                         // navigate('/Admin/Spoc', { state: { message } });
@@ -415,7 +415,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_train', checkboxValues.is_train ? '1' : '0');
                 formData.append('is_meal', checkboxValues.is_meal ? '1' : '0');
                 formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to edit Spoc Details ?',
@@ -512,7 +512,7 @@ const OrderSorting : React.FC = () => {
                 });
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Employees; // Return the AssCodes array
             }
         } catch (error) {
@@ -524,7 +524,7 @@ const OrderSorting : React.FC = () => {
     const handleDownloadClick = async () => {
         try {
             const data = await fetchDownloadData();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {

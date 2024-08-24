@@ -313,46 +313,38 @@ const Flight : React.FC = () => {
 
     const fetchData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-              //  console.log(unassignedbookings);
-              const UnassignedWithEmployee = unassignedbookings.map((booking:any) => {
-                const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                // console.log(employeeName);
-                return {
-                    ...booking,
-                    employee_name: employeeName,
-                };
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
             });
 
-                if (Array.isArray(UnassignedWithEmployee)) {
-                    setUnAssignedRecords(UnassignedWithEmployee);
-                    setUnAssignedRecordsData(UnassignedWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
+            // console.log(unassignedbookings);
+
+            if (Array.isArray(unassignedbookings)) {
+                setUnAssignedRecords(unassignedbookings);
+                setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -363,46 +355,38 @@ const Flight : React.FC = () => {
 
     const assignedData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
-                // console.log(assignedbookings);
-                const AssignedWithEmployee = assignedbookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-
-                if (Array.isArray(AssignedWithEmployee)) {
-                    setAssignedRecords(AssignedWithEmployee);
-                    setAssignedRecordsData(AssignedWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
+            // console.log(assignedbookings);
+
+            if (Array.isArray(assignedbookings)) {
+                setAssignedRecords(assignedbookings);
+                setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -414,45 +398,38 @@ const Flight : React.FC = () => {
 
     const ArchiveData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
-                const ArchivedWithEmployee = archivedBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(archivedBookings);
-                if (Array.isArray(ArchivedWithEmployee)) {
-                    setArchivedRecords(ArchivedWithEmployee);
-                    setArchivedRecordsData(ArchivedWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
+
+            // console.log(archivedBookings);
+            if (Array.isArray(archivedBookings)) {
+                setArchivedRecords(archivedBookings);
+                setArchivedRecordsData(archivedBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -463,45 +440,38 @@ const Flight : React.FC = () => {
 
     const CanncelData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-                const rejectedBookingsWithEmployee = rejectedBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(rejectedBookings);
-                if (Array.isArray(rejectedBookingsWithEmployee)) {
-                    setRejectedRecords(rejectedBookingsWithEmployee);
-                    setRejectedRecordsData(rejectedBookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
+
+            // console.log(rejectedBookings);
+            if (Array.isArray(rejectedBookings)) {
+                setRejectedRecords(rejectedBookings);
+                setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        }
+     } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -513,45 +483,38 @@ const Flight : React.FC = () => {
 
     const unbilliedData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-                const unbilledBookingsWithEmployee = unbilledBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(unbilledBookings);
-                if (Array.isArray(unbilledBookingsWithEmployee)) {
-                    setUnbilledRecords(unbilledBookingsWithEmployee);
-                    setUnbilledRecordsData(unbilledBookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+
+            // console.log(unbilledBookings);
+            if (Array.isArray(unbilledBookings)) {
+                setUnbilledRecords(unbilledBookings);
+                setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -564,45 +527,38 @@ const Flight : React.FC = () => {
 
     const pendingData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending admin approval');
-                const pendingBookingsWithEmployee = pendingBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookingsWithEmployee)) {
-                    setPendingRecords(pendingBookingsWithEmployee);
-                    setPendingRecordsData(pendingBookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
+            // console.log(pendingBookings);
+            if (Array.isArray(pendingBookings)) {
+                setPendingRecords(pendingBookings);
+                setPendingRecordsData(pendingBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -615,48 +571,42 @@ const Flight : React.FC = () => {
 
     const clearedData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-                const clearBookingssWithEmployee = clearBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(clearBookings);
-                if (Array.isArray(clearBookingssWithEmployee)) {
-                    setClearedRecords(clearBookingssWithEmployee);
-                    setClearedRecordsData(clearBookingssWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+
+            // console.log(clearBookings);
+            if (Array.isArray(clearBookings)) {
+                setClearedRecords(clearBookings);
+                setClearedRecordsData(clearBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
+
 
     //pending correation
     useEffect(() => {
@@ -666,45 +616,38 @@ const Flight : React.FC = () => {
 
     const correactionData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-                const BookingsWithEmployee = Bookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(Bookings);
-                if (Array.isArray(BookingsWithEmployee)) {
-                    setCorreactionRecords(BookingsWithEmployee);
-                    setCorreactionRecordsData(BookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+
+            // console.log(Bookings);
+            if (Array.isArray(Bookings)) {
+                setCorreactionRecords(Bookings);
+                setCorreactionRecordsData(Bookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        }
+     } catch (error) {
             console.error('Error fetching data');
         }
     };
@@ -717,49 +660,42 @@ const Flight : React.FC = () => {
 
     const unpaidData = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'Billed');
-                const unpaidBookingsWithEmployee = unpaidBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(unpaidBookings);
-                if (Array.isArray(unpaidBookingsWithEmployee)) {
-                    setUnpaidRecords(unpaidBookingsWithEmployee);
-                    setUnpaidRecordsData(unpaidBookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
+
+            // console.log(unpaidBookings);
+            if (Array.isArray(unpaidBookings)) {
+                setUnpaidRecords(unpaidBookings);
+                setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
-    //Paid Bills 
+    //Paid Bills
 
     useEffect(() => {
         // Fetch data from API
@@ -768,48 +704,42 @@ const Flight : React.FC = () => {
 
     const paid = async () => {
         try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+            if(access_token){
+            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getAllAdminFlightBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-                const paidBookingsWithEmployee = paidBookings.map((booking:any) => {
-                    const employeeName = booking.Passengers.map((person:any) => person.people_name).join(', ');
-                    // console.log(employeeName);
-                    return {
-                        ...booking,
-                        employee_name: employeeName,
-                    };
-                });
-                // console.log(paidBookings);
-                if (Array.isArray(paidBookingsWithEmployee)) {
-                    setPaidRecords(paidBookingsWithEmployee);
-                    setPaidRecordsData(paidBookingsWithEmployee.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
-        } catch (error) {
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
+
+            // console.log(paidBookings);
+            if (Array.isArray(paidBookings)) {
+                setPaidRecords(paidBookings);
+                setPaidRecordsData(paidBookings.slice(0, pageSize));
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        } 
+    }catch (error) {
             console.error('Error fetching data');
         }
     };
+
 
     useEffect(() => {
         setPage(1);
@@ -1371,18 +1301,7 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true ,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1451,18 +1370,7 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1515,18 +1423,7 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                         }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1597,18 +1494,7 @@ const Flight : React.FC = () => {
 
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1761,18 +1647,7 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'Passengers', title: 'Passenger Names', sortable: false, 
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'From City', sortable: true },
                                                         { accessor: 'to_city', title: 'To City', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1826,18 +1701,7 @@ const Flight : React.FC = () => {
 
                                                         { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                         }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1896,18 +1760,7 @@ const Flight : React.FC = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -1963,18 +1816,7 @@ const Flight : React.FC = () => {
 
                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                         }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -2029,18 +1871,7 @@ const Flight : React.FC = () => {
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'bill_reference_no', title: 'Bill ID | Date', sortable: true , render:(rowData:RowData) => <span>{rowData.bill_reference_no}|{rowData.bill_date}</span> },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                         }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
@@ -2093,18 +1924,7 @@ const Flight : React.FC = () => {
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'bill_reference_no', title: 'Bill ID | Date', sortable: true, render:(rowData:RowData) => <span>{rowData.bill_reference_no}|{rowData.bill_date}</span>  },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
-                                                                        <div key={index}>
-                                                                            <p>{passenger.people_name}</p>
-                                                                            <p>({passenger.people_contact})</p>
-                                                                        </div>
-                                                                    )) : null}
-                                                                </div>
-                                                            ),
-                                                        }, // Update accessor here
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'to_city', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_datetime', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },

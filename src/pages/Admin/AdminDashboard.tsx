@@ -55,7 +55,7 @@ interface Spoc {
     user_name: string;
     subgroup_name: string;
 }
-const dashborad  : React.FC = () => {
+const dashborad: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -151,13 +151,12 @@ const dashborad  : React.FC = () => {
     const DashboardCards = async () => {
         try {
             if (access_token) {
-               
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-              
+
                 formData.append('year', inputValues.year);
-               
-                console.log(formData.toString());
+
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
                     method: 'POST',
                     headers: {
@@ -198,8 +197,8 @@ const dashborad  : React.FC = () => {
                 categories: string[];
             };
             dataLabels: {
-                enabled: boolean,
-            },
+                enabled: boolean;
+            };
         };
         series: {
             name: string;
@@ -252,8 +251,8 @@ const dashborad  : React.FC = () => {
                 categories: string[];
             };
             dataLabels: {
-                enabled: boolean,
-            },
+                enabled: boolean;
+            };
         };
         series: {
             name: string;
@@ -389,8 +388,8 @@ const dashborad  : React.FC = () => {
                 categories: string[];
             };
             dataLabels: {
-                enabled: boolean,
-            },
+                enabled: boolean;
+            };
         };
         series: {
             name: string;
@@ -522,174 +521,174 @@ const dashborad  : React.FC = () => {
                 }
 
                 const data = await response.json();
-             
+
                 const taxiVolume = data.response.MonthlyBookingDetails[0];
                 const BusVolume = data.response.MonthlyBookingDetails[1];
                 const TrainVolume = data.response.MonthlyBookingDetails[2];
                 const HotelVolume = data.response.MonthlyBookingDetails[3];
                 const FlightVolume = data.response.MonthlyBookingDetails[4];
-           
 
-                const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+              
+                    const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                const seriesData2 = [
-                    {
-                        name: 'Taxi',
-                        data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
-                        color: '#644ed4',
-                    },
-                    {
-                        name: 'Bus',
-                        data: Object.values(BusVolume).map((value: any) => parseInt(value)),
-                        color: '#bcafff',
-                    },
-                    {
-                        name: 'Train',
-                        data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
-                        color: '#785eff',
-                    },
-                    {
-                        name: 'Hotel',
-                        data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
-                        color: '#a594ff',
-                    },
-                    {
-                        name: 'Flight',
-                        data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
-                        color: '#8f79ff',
-                    },
-                ];
-
-                const chartData2 = {
-                    options: {
-                        chart: {
-                            type: 'bar',
+                    const seriesData2 = [
+                        {
+                            name: 'Taxi',
+                            data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
+                            color: '#644ed4',
                         },
-                        xaxis: {
-                            categories: categories2,
+                        {
+                            name: 'Bus',
+                            data: Object.values(BusVolume).map((value: any) => parseInt(value)),
+                            color: '#bcafff',
                         },
-                        dataLabels: {
-                            enabled: false,
+                        {
+                            name: 'Train',
+                            data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
+                            color: '#785eff',
                         },
-                    },
-                    series: seriesData2,
-                };
+                        {
+                            name: 'Hotel',
+                            data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
+                            color: '#a594ff',
+                        },
+                        {
+                            name: 'Flight',
+                            data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
+                            color: '#8f79ff',
+                        },
+                    ];
 
-                setChartData2(chartData2);
+                    const chartData2 = {
+                        options: {
+                            chart: {
+                                type: 'bar',
+                            },
+                            xaxis: {
+                                categories: categories2,
+                            },
+                            dataLabels: {
+                                enabled: false,
+                            },
+                        },
+                        series: seriesData2,
+                    };
+
+                    setChartData2(chartData2);
+                
 
                 const Booking = data.response.bookingAmount[0];
-                // console.log(Booking);
+             
+                    const filteredBooking = {
+                        busSubTotalAmount: Booking.busSubTotalAmount,
+                        flightSubTotalAmount: Booking.flightSubTotalAmount,
+                        hotelSubTotalAmount: Booking.hotelSubTotalAmount,
+                        trainSubTotalAmount: Booking.trainSubTotalAmount,
+                        taxiSubTotalAmount: Booking.taxiSubTotalAmount,
+                    };
 
-                // Filter out the desired keys
-                const filteredBooking = {
-                    busSubTotalAmount: Booking.busSubTotalAmount,
-                    flightSubTotalAmount: Booking.flightSubTotalAmount,
-                    hotelSubTotalAmount: Booking.hotelSubTotalAmount,
-                    trainSubTotalAmount: Booking.trainSubTotalAmount,
-                    taxiSubTotalAmount: Booking.taxiSubTotalAmount,
-                };
+                    // const categories = Object.keys(filteredBooking);
+                    const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
 
-                // const categories = Object.keys(filteredBooking);
-                const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
-                const pieData = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values2,
-                };
+                        series: values2,
+                    };
 
-                setPieData(pieData);
+                    setPieData(pieData);
+                
 
                 const monthly = data.response.MonthlyBookingDetails[5];
                 // console.log(monthly);
                 // console.log(data.response.MonthlyBookingDetails);
+               
+                    const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-                const seriesData = [
-                    {
-                        name: 'Room Night',
-                        data: Object.values(monthly).map((value: any) => parseInt(value)),
-                        color: '#785eff',
-                    },
-                ];
-
-                const chartData = {
-                    options: {
-                        chart: {
-                            type: 'bar',
+                    const seriesData = [
+                        {
+                            name: 'Room Night',
+                            data: Object.values(monthly).map((value: any) => parseInt(value)),
+                            color: '#785eff',
                         },
-                        xaxis: {
-                            categories: categories3,
-                        },
-                        dataLabels: {
-                            enabled: false,
-                        },
-                    },
-                    series: seriesData,
-                };
+                    ];
 
-                setChartData(chartData);
+                    const chartData = {
+                        options: {
+                            chart: {
+                                type: 'bar',
+                            },
+                            xaxis: {
+                                categories: categories3,
+                            },
+                            dataLabels: {
+                                enabled: false,
+                            },
+                        },
+                        series: seriesData,
+                    };
+
+                    setChartData(chartData);
+                
 
                 const stateRoutes: { state_name: string; hotel_booking_count: string }[] = data.response.stateRoutes;
 
-                if(!!stateRoutes[0].state_name ){
+                if (!!stateRoutes[0].state_name) {
                     const categories4 = stateRoutes.map((item) => item.state_name);
-                const values4 = stateRoutes.map((item) => parseInt(item.hotel_booking_count));
+                    const values4 = stateRoutes.map((item) => parseInt(item.hotel_booking_count));
 
-                const pieData2 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories4,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData2 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories4,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values4,
-                };
+                        series: values4,
+                    };
 
-                setPieData2(pieData2);
+                    setPieData2(pieData2);
                 }
-                
 
                 const stateTaxiRoutes: { state_name: string; taxi_booking_count: string }[] = data.response.stateTaxiRoutes;
 
@@ -703,7 +702,7 @@ const dashborad  : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories5,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
+                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -726,111 +725,113 @@ const dashborad  : React.FC = () => {
 
                 setPieData3(pieData3);
                 const FlightRoutes: { from_flight_route: string; TO_flight_route: string; routeBookings: string }[] = data.response.flightRoutes[0];
+                if (!!FlightRoutes[0].from_flight_route) {
+                    // Extract flight routes and bookings
+                    const categories6 = FlightRoutes.map((item) => `${item.from_flight_route} - ${item.TO_flight_route}`);
+                    const values6 = FlightRoutes.map((item) => parseInt(item.routeBookings));
 
-                // Extract flight routes and bookings
-                const categories6 = FlightRoutes.map((item) => `${item.from_flight_route} - ${item.TO_flight_route}`);
-                const values6 = FlightRoutes.map((item) => parseInt(item.routeBookings));
-
-                const pieData4 = {
-                    options: {
-                        chart: {
-                            height: 400, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories6,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData4 = {
+                        options: {
+                            chart: {
+                                height: 400, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories6,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values6,
-                };
+                        series: values6,
+                    };
 
-                setPieData4(pieData4);
+                    setPieData4(pieData4);
+                }
                 const Booking2 = data.response.trainRoutes;
                 // console.log(Booking);
                 const TrainRoutes: { train_from_city: string; train_to_city: string; routeTrainBookings: string }[] = data.response.trainRoutes;
+                if (!!TrainRoutes[0].train_from_city) {
+                    const categories7 = TrainRoutes.map((item) => `${item.train_from_city} - ${item.train_to_city}`);
+                    const values7 = TrainRoutes.map((item) => parseInt(item.routeTrainBookings));
 
-                const categories7 = TrainRoutes.map((item) => `${item.train_from_city} - ${item.train_to_city}`);
-                const values7 = TrainRoutes.map((item) => parseInt(item.routeTrainBookings));
-
-                const pieData6 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories7,
-                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData6 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories7,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values7,
-                };
+                        series: values7,
+                    };
 
-                setPieData6(pieData6);
-
+                    setPieData6(pieData6);
+                }
                 const BusRoutes: { bus_pickup: string; bus_drop: string; routeBusBookings: string }[] = data.response.busRoutes;
                 // console.log(Booking);
-
-                const categories8 = BusRoutes.map((item) => `${item.bus_pickup} - ${item.bus_drop}`);
-                const values8 = BusRoutes.map((item) => parseInt(item.routeBusBookings));
-                const pieData5 = {
-                    options: {
-                        chart: {
-                            height: 400, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories8,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                if (!!BusRoutes[0].bus_pickup) {
+                    const categories8 = BusRoutes.map((item) => `${item.bus_pickup} - ${item.bus_drop}`);
+                    const values8 = BusRoutes.map((item) => parseInt(item.routeBusBookings));
+                    const pieData5 = {
+                        options: {
+                            chart: {
+                                height: 400, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories8,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values8,
-                };
+                        series: values8,
+                    };
 
-                setPieData5(pieData5);
+                    setPieData5(pieData5);
+                }
 
                 const taxiDays = data.response.MonthlyBookingDetails[6];
                 const BusDays = data.response.MonthlyBookingDetails[7];
@@ -838,196 +839,200 @@ const dashborad  : React.FC = () => {
                 const HotelDays = data.response.MonthlyBookingDetails[9];
                 const FlightDays = data.response.MonthlyBookingDetails[10];
                 // console.log(data.response.MonthlyBookingDetails);
+               
+                    const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-                const seriesData3 = [
-                    {
-                        name: 'Taxi',
-                        data: Object.values(taxiDays).map((value: any) => parseInt(value)),
-                        color: '#644ed4',
-                    },
-                    {
-                        name: 'Bus',
-                        data: Object.values(BusDays).map((value: any) => parseInt(value)),
-                        color: '#bcafff',
-                    },
-                    {
-                        name: 'Train',
-                        data: Object.values(TrainDays).map((value: any) => parseInt(value)),
-                        color: '#785eff',
-                    },
-                    {
-                        name: 'Hotel',
-                        data: Object.values(HotelDays).map((value: any) => parseInt(value)),
-                        color: '#a594ff',
-                    },
-                    {
-                        name: 'Flight',
-                        data: Object.values(FlightDays).map((value: any) => parseInt(value)),
-                        color: '#8f79ff',
-                    },
-                ];
-
-                const chartData3 = {
-                    options: {
-                        chart: {
-                            type: 'bar',
+                    const seriesData3 = [
+                        {
+                            name: 'Taxi',
+                            data: Object.values(taxiDays).map((value: any) => parseInt(value)),
+                            color: '#644ed4',
                         },
-                        xaxis: {
-                            categories: categories9,
+                        {
+                            name: 'Bus',
+                            data: Object.values(BusDays).map((value: any) => parseInt(value)),
+                            color: '#bcafff',
                         },
-                        dataLabels: {
-                            enabled: false,
+                        {
+                            name: 'Train',
+                            data: Object.values(TrainDays).map((value: any) => parseInt(value)),
+                            color: '#785eff',
                         },
-                    },
-                    series: seriesData3,
-                };
+                        {
+                            name: 'Hotel',
+                            data: Object.values(HotelDays).map((value: any) => parseInt(value)),
+                            color: '#a594ff',
+                        },
+                        {
+                            name: 'Flight',
+                            data: Object.values(FlightDays).map((value: any) => parseInt(value)),
+                            color: '#8f79ff',
+                        },
+                    ];
 
-                setChartData3(chartData3);
+                    const chartData3 = {
+                        options: {
+                            chart: {
+                                type: 'bar',
+                            },
+                            xaxis: {
+                                categories: categories9,
+                            },
+                            dataLabels: {
+                                enabled: false,
+                            },
+                        },
+                        series: seriesData3,
+                    };
+
+                    setChartData3(chartData3);
+                
+
                 const totalAssBookingAmount: { assessment_code: string; total_ass_bookings_amount: string }[] = data.response.totalAssBookingAmount;
+                if (totalAssBookingAmount && totalAssBookingAmount.length > 0) {
+                    const categories10 = totalAssBookingAmount.map((item) => item.assessment_code);
+                    const values10 = totalAssBookingAmount.map((item) => parseInt(item.total_ass_bookings_amount));
 
-                const categories10 = totalAssBookingAmount.map((item) => item.assessment_code);
-                const values10 = totalAssBookingAmount.map((item) => parseInt(item.total_ass_bookings_amount));
-
-                const pieData7 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories10,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData7 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories10,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values10,
-                };
-                setPieData7(pieData7);
+                        series: values10,
+                    };
+                    setPieData7(pieData7);
+                }
+
                 const busAssBookingAmount: { assessment_code: string; total_bus_ass_bookings_amount: string }[] = data.response.busAssBookingAmount;
+                if (!!busAssBookingAmount[0].assessment_code) {
+                    const categories11 = busAssBookingAmount.map((item) => item.assessment_code);
+                    const values11 = busAssBookingAmount.map((item) => parseInt(item.total_bus_ass_bookings_amount));
 
-                const categories11 = busAssBookingAmount.map((item) => item.assessment_code);
-                const values11 = busAssBookingAmount.map((item) => parseInt(item.total_bus_ass_bookings_amount));
-
-                const pieData8 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories11,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData8 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories11,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values11,
-                };
+                        series: values11,
+                    };
 
-                setPieData8(pieData8);
-                const total_train_ass_bookings_amount: { assessment_code: string; total_train_ass_bookings_amount: string }[] = data.response.total_train_ass_bookings_amount;
+                    setPieData8(pieData8);
+                }
+                const total_train_ass_bookings_amount: { assessment_code: string; total_train_ass_bookings_amount: string }[] = data.response.trainAssBookingAmount;
 
-                if(!!total_train_ass_bookings_amount[0].assessment_code){
+                if (!!total_train_ass_bookings_amount[0].assessment_code) {
                     const categories12 = total_train_ass_bookings_amount.map((item) => item.assessment_code);
-                const values12 = total_train_ass_bookings_amount.map((item) => parseInt(item.total_train_ass_bookings_amount));
+                    const values12 = total_train_ass_bookings_amount.map((item) => parseInt(item.total_train_ass_bookings_amount));
 
-                const pieData9 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories12,
-                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
+                    const pieData9 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories12,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
                                     },
                                 },
+                            ],
+                            stroke: {
+                                show: false,
                             },
-                        ],
-                        stroke: {
-                            show: false,
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values12,
-                };
-                setPieData9(pieData9);
+                        series: values12,
+                    };
+                    setPieData9(pieData9);
                 }
 
                 const hotelAssBookingAmount: { assessment_code: string; total_hotel_ass_bookings_amount: string }[] = data.response.hotelAssBookingAmount;
- if(!!hotelAssBookingAmount[0].assessment_code){
-    const categories13 = hotelAssBookingAmount.map((item) => item.assessment_code);
-    const values13 = hotelAssBookingAmount.map((item) => parseInt(item.total_hotel_ass_bookings_amount));
+                if (!!hotelAssBookingAmount[0].assessment_code) {
+                    const categories13 = hotelAssBookingAmount.map((item) => item.assessment_code);
+                    const values13 = hotelAssBookingAmount.map((item) => parseInt(item.total_hotel_ass_bookings_amount));
 
-    const pieData10 = {
-        options: {
-            chart: {
-                height: 350, // Add the height property
-                type: 'pie',
-            },
-            labels: categories13,
-            colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-            responsive: [
-                {
-                    breakpoint: 480,
-                    options: {
-                        chart: {
-                            width: 350,
+                    const pieData10 = {
+                        options: {
+                            chart: {
+                                height: 350, // Add the height property
+                                type: 'pie',
+                            },
+                            labels: categories13,
+                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            responsive: [
+                                {
+                                    breakpoint: 480,
+                                    options: {
+                                        chart: {
+                                            width: 350,
+                                        },
+                                    },
+                                },
+                            ],
+                            stroke: {
+                                show: false,
+                            },
+                            legend: {
+                                show: false, // Hide the legend
+                            },
                         },
-                    },
-                },
-            ],
-            stroke: {
-                show: false,
-            },
-            legend: {
-                show: false, // Hide the legend
-            },
-        },
-        series: values13,
-    };
+                        series: values13,
+                    };
 
-    setPieData10(pieData10);
- }
-               
+                    setPieData10(pieData10);
+                }
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-        }finally {
+        } finally {
             setLoading(false);
         }
     };
@@ -1075,7 +1080,7 @@ const dashborad  : React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
-                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
                                     <span className="text-lg">{card}</span>
                                 </div>
                             </div>
@@ -1206,8 +1211,8 @@ const dashborad  : React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
-                               
-                                { !!pieData2 ? (
+
+                                {!!pieData2 ? (
                                     <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
@@ -1302,25 +1307,30 @@ const dashborad  : React.FC = () => {
                         </div>
 
                         <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
-                                {/* <ReactApexChart series={pieChart6.series} options={pieChart6.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                                {pieData7 && pieData7.series.length > 0 ? (
-                                    <ReactApexChart options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }} series={pieData7.series} type="pie" height="250" />
-                                ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data found
-                                    </p>
-                                )}
-                            </div>
-                        </div>
+  <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+    <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
+    {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
+      <ReactApexChart
+        options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }}
+        series={pieData7.series}
+        type="pie"
+        height="250"
+      />
+    ) : (
+      <p className="text-center get-text-middle" style={{ height: '250px' }}>
+        No data found
+      </p>
+    )}
+  </div>
+</div>
+
                     </div>
                     <div className="grid grid lg:grid-cols-3">
-                        {/* <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
-                               
-                                {pieData8 && pieData8.series.length > 0  || !!pieData8 ? (
+
+                                {(pieData8 && pieData8.series.length > 0) || !!pieData8 ? (
                                     <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
@@ -1328,13 +1338,13 @@ const dashborad  : React.FC = () => {
                                     </p>
                                 )}
                             </div>
-                        </div> */}
+                        </div>
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
                                 {/* <ReactApexChart series={pieChart8.series} options={pieChart8.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
                                 {/* <p className="text-center get-text-middle" >No Data Found</p> */}
-                                {pieData9 && pieData9.series.length > 0 ? (
+                                {!!pieData9 && pieData9.series.length > 0 ?  (
                                     <ReactApexChart
                                         options={{ ...pieData9.options, chart: { ...pieData9.options.chart, type: 'pie' } }}
                                         series={pieData9.series}
@@ -1447,7 +1457,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={handleOnClick}>
+                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={handleOnClick}>
                                         Search
                                     </button>
                                 </div>
@@ -1531,7 +1541,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleONNClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1614,7 +1624,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{backgroundColor:'#785eff'}} onClick={() => handleClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1699,7 +1709,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2"style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1782,7 +1792,7 @@ const dashborad  : React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2"style={{backgroundColor:'#785eff'}} onClick={() => handleActionsClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionsClick()}>
                                         Search
                                     </button>
                                 </div>

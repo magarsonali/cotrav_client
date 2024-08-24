@@ -92,10 +92,9 @@ const Bills: React.FC = () => {
         try {
             if(access_token){
             // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-            const user='Admin';
+
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
-            formData.append('user', user);
             // Fetch data from API
 
             const response = await fetch(`${API_BASE_URL}/billing/getAllBills`, {
@@ -135,10 +134,9 @@ const Bills: React.FC = () => {
         try {
             if(access_token){
             // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-            const user ='Admin';
+
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
-            formData.append('user', user);
             // Fetch data from API
 
             const response = await fetch(`${API_BASE_URL}/billing/getAllBills`, {
@@ -155,7 +153,7 @@ const Bills: React.FC = () => {
 
             const responseData = await response.json();
             const data = responseData.response;
-            const assignedbookings = data.Bills.filter((booking: any) => booking.is_paid === '1');
+            const assignedbookings =data.Bills.filter((booking: any) => booking.is_paid === '1');
             // console.log(assignedbookings);
 
             if (Array.isArray(assignedbookings)) {
