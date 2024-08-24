@@ -80,12 +80,12 @@
 }
 .width-adjustments
 {
-    width: 150% !important;
+    width: 200% !important;
     /* border: 1px solid black; */
     padding: 10px !important;
 }
 .newWidthAdj{
-    padding: 30px !important;
+    padding: 0px !important;
 }
 .get-text-middle{
     display: flex !important;
@@ -97,7 +97,7 @@
     height: 75% !important;
 }
 .Height-adjustments{
-    height: 40% !important;
+    height: 30% !important;
 }
 .float{
     float: right !important;
@@ -415,5 +415,10 @@ label{
    border-radius: 5px; 
      /* padding: 5px;  */
      } 
-
+     .css-13cymwt-control{
+border-radius: 0px !important;
+     }
+     .button_color{
+        background-color:#785eff !important;
+     }
 

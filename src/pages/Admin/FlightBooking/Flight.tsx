@@ -1412,7 +1412,7 @@ const Flight : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1476,7 +1476,7 @@ const Flight : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1556,7 +1556,7 @@ const Flight : React.FC = () => {
                                                             title: 'Deatils',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleOnClick(rowData)}>
+                                                                <button className="btn btn-primary"  style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1639,7 +1639,7 @@ const Flight : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleONNClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1785,7 +1785,7 @@ const Flight : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnbilledClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnbilledClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1855,7 +1855,7 @@ const Flight : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handlePendingClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePendingClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1919,10 +1919,10 @@ const Flight : React.FC = () => {
 
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleClearClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1986,10 +1986,10 @@ const Flight : React.FC = () => {
 
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnderClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2050,10 +2050,10 @@ const Flight : React.FC = () => {
 
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleUnpaidClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2115,10 +2115,10 @@ const Flight : React.FC = () => {
 
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handlePaidClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

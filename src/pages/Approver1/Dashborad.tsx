@@ -20,7 +20,7 @@ const dashboard : React.FC = () => {
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
     const access_token = sessionStorage.getItem('access_token');
-    console.log(access_token);
+    // console.log(access_token);
     useEffect(() => {
         loderData();
     }, []);
@@ -34,34 +34,7 @@ const dashboard : React.FC = () => {
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                console.log(access_token);
-                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
-    useEffect(() => {
-        detailsData();
-    }, []);
-    const detailsData = async () => {
-        try {
-            if (access_token) {
-                // If access_token exists, proceed with making the API call
-                //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
                 // console.log(access_token);
-
                 const response = await fetch(`${API_BASE_URL}/authoneHome`, {
                     method: 'POST',
                     headers: {
@@ -69,11 +42,6 @@ const dashboard : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
                 const data = await response.json();
                 // console.log(data);/
                 const total = data.response.TotalBookings;
@@ -110,12 +78,14 @@ const dashboard : React.FC = () => {
         const formattedPendingTotal = pendingTotal.toFixed(2);
 
         setCard6(formattedPendingTotal);
-     
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
             console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
+   
 
     // pie Total booking
     const [pieData, setPieData] = useState<{
@@ -164,16 +134,16 @@ const dashboard : React.FC = () => {
 
                 const data = await response.json();
                 // console.log(data.response);
-                const Booking = data.response.TotalBookings;
+                const PieBooking = data.response.TotalBookings;
                 //console.log(Booking);
 
                 // Filter out the desired keys
                 const filteredBooking = {
-                    busbooking: Booking.taxi_bookings_count,
-                    flightbooking: Booking.bus_bookings_count,
-                    hotelbooking: Booking.train_bookings_count,
-                    trainbooking: Booking.hotel_bookings_count,
-                    taxibooking: Booking.flight_bookings_count,
+                    busbooking: PieBooking.taxi_bookings_count,
+                    flightbooking: PieBooking.bus_bookings_count,
+                    hotelbooking: PieBooking.train_bookings_count,
+                    trainbooking: PieBooking.hotel_bookings_count,
+                    taxibooking: PieBooking.flight_bookings_count,
                 };
 
                 // const categories = Object.keys(filteredBooking);
@@ -260,16 +230,16 @@ const dashboard : React.FC = () => {
 
                 const data = await response.json();
                 // console.log(data.response);
-                const Booking = data.response.TotalBookings;
+                const Pie2Booking = data.response.TotalBookings;
                 //console.log(Booking);
 
                 // Filter out the desired keys
                 const filteredBooking = {
-                    busbooking: Booking.uc_taxi_bookings_count,
-                    flightbooking: Booking.uc_bus_bookings_count,
-                    hotelbooking: Booking.uc_train_bookings_count,
-                    trainbooking: Booking.uc_hotel_bookings_count,
-                    taxibooking: Booking.uc_flight_bookings_count,
+                    busbooking: Pie2Booking.uc_taxi_bookings_count,
+                    flightbooking: Pie2Booking.uc_bus_bookings_count,
+                    hotelbooking: Pie2Booking.uc_train_bookings_count,
+                    trainbooking: Pie2Booking.uc_hotel_bookings_count,
+                    taxibooking: Pie2Booking.uc_flight_bookings_count,
                 };
 
                 // const categories = Object.keys(filteredBooking);
@@ -357,16 +327,16 @@ const dashboard : React.FC = () => {
 
                 const data = await response.json();
                 // console.log(data.response);
-                const Booking = data.response.TotalBookings;
+                const Pie3Booking = data.response.TotalBookings;
                 //console.log(Booking);
 
                 // Filter out the desired keys
                 const filteredBooking = {
-                    busbooking: Booking.pi_taxi_bookings_count,
-                    flightbooking: Booking.pi_bus_bookings_count,
-                    hotelbooking: Booking.pi_train_bookings_count,
-                    trainbooking: Booking.pi_hotel_bookings_count,
-                    taxibooking: Booking.pi_flight_bookings_count,
+                    busbooking: Pie3Booking.pi_taxi_bookings_count,
+                    flightbooking: Pie3Booking.pi_bus_bookings_count,
+                    hotelbooking: Pie3Booking.pi_train_bookings_count,
+                    trainbooking: Pie3Booking.pi_hotel_bookings_count,
+                    taxibooking: Pie3Booking.pi_flight_bookings_count,
                 };
 
                 // const categories = Object.keys(filteredBooking);

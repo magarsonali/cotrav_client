@@ -430,12 +430,12 @@ const Bus = () => {
                  </div>
             </div>
                 <Tab.Group>
-                    <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                    <Tab.List className="mt-3 font-bold flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                 >
                                     Current
                                 </button>
@@ -444,8 +444,8 @@ const Bus = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                 >
                                     Upcoming
                                 </button>
@@ -454,8 +454,8 @@ const Bus = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                 >
                                     Archived
                                 </button>
@@ -464,8 +464,8 @@ const Bus = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                 >
                                     Cancelled
                                 </button>
@@ -495,10 +495,10 @@ const Bus = () => {
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Action',
+                                                    title: 'Detail',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -541,10 +541,10 @@ const Bus = () => {
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Action',
+                                                    title: 'Detail',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick1(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick1(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -587,10 +587,10 @@ const Bus = () => {
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Action',
+                                                    title: 'Detail',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick2(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -633,10 +633,10 @@ const Bus = () => {
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
                                                 {
                                                     accessor: 'actions',
-                                                    title: 'Action',
+                                                    title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick3(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick3(rowData)}>
                                                             Details
                                                         </button>
                                                     ),

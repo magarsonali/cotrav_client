@@ -26,7 +26,7 @@ const Taxi = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Archived Taxi Booking'));
+        dispatch(setPageTitle(' Taxi Booking'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -345,7 +345,7 @@ const Taxi = () => {
         const filteredData = archivedRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
           });
-        setUpcomingRecordsData(filteredData.slice(0, pageSize));
+        setArchivedRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
 
@@ -434,14 +434,13 @@ const Taxi = () => {
                             </button>
                          </div>
                    </div>
-                    
                         <Tab.Group>
-                            <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                            <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                            className={`${selected ?'!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                         >
                                             Current
                                         </button>
@@ -450,8 +449,8 @@ const Taxi = () => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                         >
                                             Upcoming
                                         </button>
@@ -460,8 +459,8 @@ const Taxi = () => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                         >
                                             Archived
                                         </button>
@@ -470,8 +469,8 @@ const Taxi = () => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:text-primary`}
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                         >
                                             Cancelled
                                         </button>
@@ -498,14 +497,33 @@ const Taxi = () => {
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
-                                                        { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true ,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                } 
+                                                                return 'NA';
+                                                            },
+                                                        },
+                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                
+                                                                } 
+                                                            },
+                                                         },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -544,14 +562,39 @@ const Taxi = () => {
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
-                                                        { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                           
+                                                                render: (rowData) => {
+                                                                    if (rowData.status_company === 'Approved') {
+                                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                                    
+                                                                    } else if (rowData.status_company === 'Approval Pending') {
+                                                                        return <span style={{ color: 'orange' }}>Approval | Pending</span>;
+                                                                    } 
+                                                                    
+                                                                },
+                                                            
+                                                         },
+                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                
+                                                                } else if (rowData.status_tv === 'Pending') {
+                                                                    return <span style={{ color: 'Orange' }}>Pending</span>;
+                                                                } 
+                                                                else if (rowData.status_tv === 'Accepted') {
+                                                                    return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                } 
+                                                                
+                                                            },
+                                                        },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick1(rowData)}>
+                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick1(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -590,14 +633,36 @@ const Taxi = () => {
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
-                                                        { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                            
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                } 
+                                                                return 'NA';
+                                                            },
+                                                            
+                                                         },
+                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                                                            if (rowData.status_tv === 'Assigned') {
+                                                                return <span style={{ color: 'green' }}>Assigned</span>;
+                                                            
+                                                            } else if (rowData.status_tv === '') {
+                                                                return <span style={{ color: 'Black' }}>NA</span>;
+                                                            } 
+                                                            
+                                                        }, },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick2(rowData)}>
+                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick2(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -636,14 +701,37 @@ const Taxi = () => {
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
-                                                        { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                                        { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                } 
+                                                                return 'NA';
+                                                            },
+                                                         },
+                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                
+                                                                } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
+                                                                    return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                                } 
+                                                                return 'NA';
+                                                                
+                                                            },
+                                                        },
                                                         {
                                                             accessor: 'actions',
-                                                            title: 'Action',
+                                                            title: 'Deatils',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick3(rowData)}>
+                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick3(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

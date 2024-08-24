@@ -1424,7 +1424,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1473,7 +1473,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1541,7 +1541,7 @@ const Bus : React.FC = () => {
                                                         title: 'Action',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1609,7 +1609,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1740,10 +1740,10 @@ const Bus : React.FC = () => {
 
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleUnbilliedClick(rowData)}>
+                                                            <button className="btn btn-primary"  style={{backgroundColor:'#785eff'}} onClick={() => handleUnbilliedClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1822,7 +1822,7 @@ const Bus : React.FC = () => {
                                                         title: 'Action',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handlePendingClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePendingClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1876,7 +1876,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClearClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1931,7 +1931,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleUnderClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1983,7 +1983,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleUnpaidClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -2037,7 +2037,7 @@ const Bus : React.FC = () => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handlePaidClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),

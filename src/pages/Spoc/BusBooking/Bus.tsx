@@ -1560,7 +1560,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1609,7 +1609,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1677,7 +1677,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1742,10 +1742,10 @@ const handleComment = async (rowData: RowData) => {
                                                     },
                                                     {
                                                         accessor: 'actions',
-                                                        title: 'Action',
+                                                        title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1903,7 +1903,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -1958,7 +1958,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -2012,7 +2012,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -2067,7 +2067,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -2119,7 +2119,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
@@ -2173,7 +2173,7 @@ const handleComment = async (rowData: RowData) => {
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
-                                                            <button className="btn btn-primary" onClick={() => handleInvoiceClick(rowData)}>
+                                                            <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button>
                                                         ),
