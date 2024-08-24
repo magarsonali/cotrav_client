@@ -167,7 +167,7 @@ const Bus : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -210,7 +210,7 @@ const Bus : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -225,12 +225,12 @@ const Bus : React.FC = () => {
             throw error;
         }
     };
-    console.log(access_token);
+    // console.log(access_token);
     const handleDownloadClick2 = async (e:any) => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -1533,7 +1533,7 @@ const handleComment = async (rowData: RowData) => {
                                                         ),
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Cancel_booking',
                                                         title: 'Cancel Booking',
                                                         sortable: false,
                                                         render: (rowData: RowData) => {
@@ -1556,7 +1556,7 @@ const handleComment = async (rowData: RowData) => {
                                                         }
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Deatils',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -1605,7 +1605,7 @@ const handleComment = async (rowData: RowData) => {
                                                     { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                                                     { accessor: 'date_of_journey', title: 'Journy Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -1673,7 +1673,7 @@ const handleComment = async (rowData: RowData) => {
                                                         ),
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -1741,7 +1741,7 @@ const handleComment = async (rowData: RowData) => {
                                                         ),
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -1899,7 +1899,7 @@ const handleComment = async (rowData: RowData) => {
                                                             ),
                                                         },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -1954,7 +1954,7 @@ const handleComment = async (rowData: RowData) => {
                                                     // { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -2008,7 +2008,7 @@ const handleComment = async (rowData: RowData) => {
 
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -2063,7 +2063,7 @@ const handleComment = async (rowData: RowData) => {
                                                     { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -2115,7 +2115,7 @@ const handleComment = async (rowData: RowData) => {
                                                     // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (
@@ -2169,7 +2169,7 @@ const handleComment = async (rowData: RowData) => {
 
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData: RowData) => (

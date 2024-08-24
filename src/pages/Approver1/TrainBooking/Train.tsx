@@ -321,9 +321,9 @@ const Reporting = async () => {
                 },
                 body: formData.toString(),
             });
-            console.log(formData.toString());
+            // console.log(formData.toString());
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
             return responseData.response.Bookings;
         }
     } catch (error) {
@@ -336,7 +336,7 @@ const handleDownloadClick = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
         const data = await Reporting();
-        console.log('Fetched data:', data);
+        // console.log('Fetched data:', data);
         if (data && Array.isArray(data)) {
             downloadExcel(data);
         } else {
@@ -378,10 +378,10 @@ const Reporting2 = async () => {
                 },
                 body: formData.toString(),
             });
-            console.log(formData.toString());
+            // console.log(formData.toString());
 
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
             return responseData.response.Bookings;
         }
            
@@ -395,7 +395,7 @@ const handleDownloadClick2 = async (e:any) => {
     e.preventDefault();
     try {
         const data = await Reporting2();
-        console.log('Fetched data:', data);
+        // console.log('Fetched data:', data);
         if (data && Array.isArray(data)) {
             downloadExcel2(data);
         } else {
@@ -542,7 +542,7 @@ const Download = () => {
         }
         else{
             setError('');
-    console.log(InputValues.bookingtype);
+    // console.log(InputValues.bookingtype);
     // console.log(one);
         let filteredBookings = one.filter((booking: { booking_datetime: string }) => {
             let bookingDate = new Date(booking.booking_datetime);
@@ -560,7 +560,7 @@ const Download = () => {
      if(InputValues.bookingtype === 'ServiceDate'){
         let fromDate = new Date(InputValues.fromdate);
         let toDate = new Date(InputValues.todate);
-    console.log(InputValues.bookingtype);
+    // console.log(InputValues.bookingtype);
     if(fromDate >= toDate){
         setError('SELECT THE DATES PROPERLY')
     }
@@ -571,7 +571,7 @@ const Download = () => {
         });
 
         filteredBookings.forEach(booking => {
-            console.log(booking);
+            // console.log(booking);
             bookingData.push(booking);
             // setArchivedData(booking);
         });
@@ -1594,14 +1594,14 @@ const handleActionClick9 = (rowData: RowData) => {
                                                             ),
                                                         },
                                                           {
-                                                            accessor: 'actions',
+                                                            accessor: 'Approve_booking',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Reject_booking',
                                                             title: 'Reject Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {

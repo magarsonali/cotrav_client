@@ -5,7 +5,7 @@ import IconLockDots from '../components/Icon/IconLockDots';
 import IconInstagram from '../components/Icon/IconInstagram';
 import IconFacebookCircle from '../components/Icon/IconFacebookCircle';
 import IconTwitter from '../components/Icon/IconTwitter';
-import IconGoogle from '../components/Icon/IconGoogle';
+
 import IconLinkedin from '../components/Icon/IconLinkedin';
 import IconEye from '../components/Icon/IconEye';
 import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';

@@ -20,7 +20,69 @@ const dashboard : React.FC = () => {
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
     const access_token = sessionStorage.getItem('access_token');
-    // console.log(access_token);
+        // pie Total booking
+        const [pieData, setPieData] = useState<{
+            options: {
+                chart: {
+                    height: number;
+                    type: string;
+                };
+                labels: string[];
+            };
+            series: number[];
+        }>({
+            options: {
+                chart: {
+                    height: 350,
+                    type: 'pie', // Use pie chart type
+                },
+                labels: [],
+            },
+            series: [],
+        });
+
+//pie Upcoming trips
+    const [pieData1, setPieData1] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 350,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
+//Pie Pending Invoice 
+    const [pieData2, setPieData2] = useState<{
+        options: {
+            chart: {
+                height: number;
+                type: string;
+            };
+            labels: string[];
+        };
+        series: number[];
+    }>({
+        options: {
+            chart: {
+                height: 250,
+                type: 'pie', // Use pie chart type
+            },
+            labels: [],
+        },
+        series: [],
+    });
+
     useEffect(() => {
         loderData();
     }, []);
@@ -43,30 +105,29 @@ const dashboard : React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                // console.log(data);/
+             
                 const total = data.response.TotalBookings;
-                // console.log(total);
-                // console.log(data.response.TotalBookings);
-
+                
+//Cards
                 //pending taxi
                 const totalbooking = total.total_active_users;
-                // console.log(pending_taxi);
+               
                 setCard1(totalbooking);
                 // pendingbus
                 const pending_booking = total.total_bookings_count;
-                // console.log(pending_booking);
+                
                 setCard2(pending_booking);
                 //pendingtrain
                 const pending_train = total.uc_total_bookings_count;
-                // console.log(pending_train);
+      
                 setCard3(pending_train);
                 //pendingflight
                 const pending_flight = total.pa_total_bookings_count;
-                // console.log(pending_flight);
+              
                 setCard4(pending_flight);
                 //pendingHotel
                 const pending_hotel = total.pi_total_bookings_count;
-                // console.log(pending_hotel);
+           
                 setCard5(pending_hotel);
                 //pendingtotal
                 let pendingTotal = total.total_invoice_amount;
@@ -78,64 +139,11 @@ const dashboard : React.FC = () => {
         const formattedPendingTotal = pendingTotal.toFixed(2);
 
         setCard6(formattedPendingTotal);
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
-   
 
-    // pie Total booking
-    const [pieData, setPieData] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
-            };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
 
-    useEffect(() => {
-        fetchPieData();
-    }, []);
-
-    const fetchPieData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const data = await response.json();
-                // console.log(data.response);
+//Pie TotalBookings 
                 const PieBooking = data.response.TotalBookings;
-                //console.log(Booking);
+                                
 
                 // Filter out the desired keys
                 const filteredBooking = {
@@ -178,204 +186,109 @@ const dashboard : React.FC = () => {
                 };
 
                 setPieData(pieData);
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-        }
-    };
-    //pie Upcoming trips
-    const [pieData1, setPieData1] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
+
+//Pie Upcoming Booking
+
+            const Pie2Booking = data.response.TotalBookings;
+            //console.log(Booking);
+
+            // Filter out the desired keys
+            const filteredBooking2 = {
+                busbooking: Pie2Booking.uc_taxi_bookings_count,
+                flightbooking: Pie2Booking.uc_bus_bookings_count,
+                hotelbooking: Pie2Booking.uc_train_bookings_count,
+                trainbooking: Pie2Booking.uc_hotel_bookings_count,
+                taxibooking: Pie2Booking.uc_flight_bookings_count,
             };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
 
-    useEffect(() => {
-        fetchPieData1();
-    }, []);
+            // const categories = Object.keys(filteredBooking);
+            const values2 = Object.values(filteredBooking2).map((value: any) => parseInt(value));
 
-    const fetchPieData1 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                // const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
+            const pieData1 = {
+                options: {
+                    chart: {
+                        height: 250, // Add the height property
+                        type: 'pie',
                     },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const data = await response.json();
-                // console.log(data.response);
-                const Pie2Booking = data.response.TotalBookings;
-                //console.log(Booking);
-
-                // Filter out the desired keys
-                const filteredBooking = {
-                    busbooking: Pie2Booking.uc_taxi_bookings_count,
-                    flightbooking: Pie2Booking.uc_bus_bookings_count,
-                    hotelbooking: Pie2Booking.uc_train_bookings_count,
-                    trainbooking: Pie2Booking.uc_hotel_bookings_count,
-                    taxibooking: Pie2Booking.uc_flight_bookings_count,
-                };
-
-                // const categories = Object.keys(filteredBooking);
-                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
-                const pieData1 = {
-                    options: {
-                        chart: {
-                            height: 250, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 300,
-                                    },
+                    labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
+                    colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                    responsive: [
+                        {
+                            breakpoint: 480,
+                            options: {
+                                chart: {
+                                    width: 300,
                                 },
                             },
-                        ],
-                        stroke: {
-                            show: false,
                         },
-                        legend: {
-                            position: 'bottom', // Hide the legend
-                        },
+                    ],
+                    stroke: {
+                        show: false,
                     },
-                    series: values,
-                };
-
-                setPieData1(pieData1);
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-        }
-    };
-    //pie pending invoice
-
-    const [pieData2, setPieData2] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
+                    legend: {
+                        position: 'bottom', // Hide the legend
+                    },
+                },
+                series: values2,
             };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 250,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
+
+            setPieData1(pieData1);
+
+//Pie Pending Invoice 
+const Pie3Booking = data.response.TotalBookings;
+//console.log(Booking);
+
+// Filter out the desired keys
+const filteredBooking3 = {
+    busbooking: Pie3Booking.pi_taxi_bookings_count,
+    flightbooking: Pie3Booking.pi_bus_bookings_count,
+    hotelbooking: Pie3Booking.pi_train_bookings_count,
+    trainbooking: Pie3Booking.pi_hotel_bookings_count,
+    taxibooking: Pie3Booking.pi_flight_bookings_count,
+};
+
+// const categories = Object.keys(filteredBooking);
+const values3 = Object.values(filteredBooking3).map((value: any) => parseInt(value));
+
+const pieData2 = {
+    options: {
+        chart: {
+            height: 250, // Add the height property
+            type: 'pie',
         },
-        series: [],
-    });
-
-    useEffect(() => {
-        fetchPieData2();
-    }, []);
-
-    const fetchPieData2 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-                // const access_token ='0db0cc83b9f5e681cf886c7988af1c2';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
+        labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
+        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+        responsive: [
+            {
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 300,
                     },
-                    body: formData.toString(),
-                });
+                },
+            },
+        ],
+        stroke: {
+            show: false,
+        },
+        legend: {
+            position: 'bottom', // Hide the legend
+        },
+    },
+    series: values3,
+};
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const data = await response.json();
-                // console.log(data.response);
-                const Pie3Booking = data.response.TotalBookings;
-                //console.log(Booking);
-
-                // Filter out the desired keys
-                const filteredBooking = {
-                    busbooking: Pie3Booking.pi_taxi_bookings_count,
-                    flightbooking: Pie3Booking.pi_bus_bookings_count,
-                    hotelbooking: Pie3Booking.pi_train_bookings_count,
-                    trainbooking: Pie3Booking.pi_hotel_bookings_count,
-                    taxibooking: Pie3Booking.pi_flight_bookings_count,
-                };
-
-                // const categories = Object.keys(filteredBooking);
-                const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
-                const pieData2 = {
-                    options: {
-                        chart: {
-                            height: 250, // Add the height property
-                            type: 'pie',
-                        },
-                        labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 300,
-                                    },
-                                },
-                            },
-                        ],
-                        stroke: {
-                            show: false,
-                        },
-                        legend: {
-                            position: 'bottom', // Hide the legend
-                        },
-                    },
-                    series: values,
-                };
-
-                setPieData2(pieData2);
+setPieData2(pieData2);            
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
             console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
+   
+
+
     return (
         <div>
             {loading ? ( // Display loader if loading state is true

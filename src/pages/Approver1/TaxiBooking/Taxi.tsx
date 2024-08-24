@@ -101,6 +101,166 @@ const Taxi: React.FC = () => {
         return formattedDate;
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
+
+
+
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setloading(true); // Set loading state to true while fetching data
+
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const responseData = await response.json();
+                const data = responseData.response;
+
+//UnAssigned
+                const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
+
+
+                if (Array.isArray(unassignedbookings)) {
+                    setUnassignedRecords(unassignedbookings);
+                    setUnassignedRecordsData(unassignedbookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Assigned
+                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
+
+                if (Array.isArray(assignedbookings)) {
+                    setAssignedRecords(assignedbookings);
+                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Archived
+                const bookings = data.Bookings.filter((booking:any)=>booking);
+                // console.log(bookings);
+                const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
+                setOne(bookings);
+
+                if (Array.isArray(archivedbookings)) {
+                    setArchivedRecords(archivedbookings);
+                    setArchivedRecordsData(archivedbookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Cancelled
+                const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
+
+                if (Array.isArray(rejectedbookings)) {
+                    setCancelledRecords(rejectedbookings);
+                    setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Pending SPOC
+                const pendingSpocBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+
+                // console.log(unbilledBookings);
+                if (Array.isArray(pendingSpocBookings)) {
+                    setSpocapproRecords(pendingSpocBookings);
+                    setSpocapproRecordsData(pendingSpocBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Pending Admin
+                const pendingAdminBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(pendingAdminBookings)) {
+                    setAdminapproRecords(pendingAdminBookings);
+                    setAdminapproRecordsData(pendingAdminBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+
+//Clear For Billing
+                const ClearForBillingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(ClearForBillingBookings)) {
+                    setUnbilledRecords(ClearForBillingBookings);
+                    setUnbilledRecordsData(ClearForBillingBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//UnderCorreaction
+                const UnderCorrectionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(UnderCorrectionBookings)) {
+                    setPendingRecords(UnderCorrectionBookings);
+                    setPendingRecordsData(UnderCorrectionBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Unbilled
+                const UnbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(UnbilledBookings)) {
+                    setBillunpaidRecords(UnbilledBookings);
+                    setBillunpaidRecordsData(UnbilledBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+//Billed
+                const billedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(billedBookings)) {
+                    setBillpaidRecords(billedBookings);
+                    setBillpaidRecordsData(billedBookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+
+
+
+                setloading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            setloading(false); // Ensure loading state is set to false in case of error
+        }
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 useEffect(() => {
     handleTabClick('1');
 }, []);
@@ -124,10 +284,10 @@ const handleTabClick = (status:any) => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -139,7 +299,7 @@ const handleTabClick = (status:any) => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -175,10 +335,10 @@ const handleTabClick = (status:any) => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -191,7 +351,7 @@ const handleTabClick = (status:any) => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -209,113 +369,12 @@ const handleTabClick = (status:any) => {
         XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
     };
 
-    // useEffect(() => {
-    //     EmployeeData();
-    // }, []);
-    // const EmployeeData = async () => {
-    //     try {
-    //         if (access_token) {
-    //             const user = 'cadmin';
-    //             const formData = new URLSearchParams();
-    //             formData.append('access_token', access_token);
-    //             formData.append('user', user);
-    //             // Fetch data from API
-
-    //             const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
-    //                 method: 'POST',
-    //                 headers: {
-    //                     'Content-Type': 'application/x-www-form-urlencoded',
-    //                 },
-    //                 body: formData.toString(),
-    //             });
-
-    //             if (!response.ok) {
-    //                 throw new Error('Network response was not ok');
-    //             }
-
-    //             const responseData = await response.json();
-    //             const data = responseData.response.People;
-    //             // console.log(data);
-    //             setEmployee(data);
-    //             // console.log(data);
-    //         }
-    //     } catch (error) {
-    //         console.error('Error fetching data');
-    //     }
-    // };
-
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setloading(true); // Set loading state to true while fetching data
-
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                setloading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-            setloading(false); // Ensure loading state is set to false in case of error
-        }
-    };
+   
+  
 
 
     //UNASSIGNED
-    useEffect(() => {
-        // Fetch data from API
-        fetchData1();
-    }, []);
-    const fetchData1 = async () => {
-        try {
-            if (access_token) {
-                
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-               
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
-                // console.log(data);
-                
-                
-            const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-
-
-               if (Array.isArray(unassignedbookings)) {
-                    setUnassignedRecords(unassignedbookings);
-                    setUnassignedRecordsData(unassignedbookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    
 
     useEffect(() => {
         setPage(1);
@@ -355,45 +414,7 @@ const handleTabClick = (status:any) => {
     };
 
     //ASSIGNED
-    useEffect(() => {
-        // Fetch data from API
-        fetchData();
-    }, []);
-    const fetchData = async () => {
-        try {
-            if (access_token) {
-                
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-               
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
-                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
-
-                if (Array.isArray(assignedbookings)) {
-                    setAssignedRecords(assignedbookings);
-                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+   
 
     useEffect(() => {
         setPage(1);
@@ -434,47 +455,7 @@ const handleTabClick = (status:any) => {
 
     //Archived
    
-    useEffect(() => {
-        // Fetch data from API
-        fetchData2();
-    }, []);
-    const fetchData2 = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const bookings = data.Bookings.filter((booking:any)=>booking);
-                // console.log(bookings);
-                const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
-               setOne(bookings);
-
-                if (Array.isArray(archivedbookings)) {
-                    setArchivedRecords(archivedbookings);
-                    setArchivedRecordsData(archivedbookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-
-    };
-    // console.log(one);
+    
 
     useEffect(() => {
         setPage(1);
@@ -607,47 +588,7 @@ const handleTabClick = (status:any) => {
     
 
     //CANCELLED
-    useEffect(() => {
-        // Fetch data from API
-        fetchData4();
-    }, []);
-    const fetchData4 = async () => {
-        try {
-            if (access_token) {
-              
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-
-                const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-
-                if (Array.isArray(rejectedbookings)) {
-                    setCancelledRecords(rejectedbookings);
-                    setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    
 
     useEffect(() => {
         setPage(1);
@@ -688,47 +629,7 @@ const handleTabClick = (status:any) => {
 
     
 
-    useEffect(() => {
-    
-        unbilliedData();
-    }, []);
-
-    const unbilliedData = async () => {
-        try {
-            if (access_token) {
-             
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-              
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-
-                // console.log(unbilledBookings);
-                if (Array.isArray(unbilledBookings)) {
-                    setSpocapproRecords(unbilledBookings);
-                    setSpocapproRecordsData(unbilledBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    //Pending For spoc
 
     useEffect(() => {
         setPage(1);
@@ -768,49 +669,7 @@ const handleTabClick = (status:any) => {
     };
 
    
-
-    useEffect(() => {
-       
-        adminData();
-    }, []);
-
-    const adminData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setAdminapproRecords(pendingBookings);
-                    setAdminapproRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+//PendingforAdmin
 
     useEffect(() => {
         setPage(1);
@@ -850,48 +709,7 @@ const handleTabClick = (status:any) => {
     };
 
     //Unbilled
-    useEffect(() => {
-        // Fetch data from API
-        ClearedData();
-    }, []);
-
-    const ClearedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setUnbilledRecords(pendingBookings);
-                    setUnbilledRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    
 
     useEffect(() => {
         setPage(1);
@@ -931,48 +749,7 @@ const handleTabClick = (status:any) => {
     };
 
     //PENDING
-    useEffect(() => {
-        // Fetch data from API
-        pendingData();
-    }, []);
-
-    const pendingData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setPendingRecords(pendingBookings);
-                    setPendingRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+   
 
     useEffect(() => {
         setPage(1);
@@ -1011,48 +788,7 @@ const handleTabClick = (status:any) => {
         navigate(`/Approver_1/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
-    useEffect(() => {
-        // Fetch data from API
-        UnpaidData();
-    }, []);
-
-    const UnpaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setBillunpaidRecords(pendingBookings);
-                    setBillunpaidRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    
 
     useEffect(() => {
         setPage(1);
@@ -1092,48 +828,7 @@ const handleTabClick = (status:any) => {
     };
 
     //Billpaid
-    useEffect(() => {
-        // Fetch data from API
-        PaidData();
-    }, []);
-
-    const PaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAuthoneTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setBillpaidRecords(pendingBookings);
-                    setBillpaidRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    
 
     useEffect(() => {
         setPage(1);
@@ -1613,14 +1308,14 @@ const handleTabClick = (status:any) => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Approver_booking',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Reject_booking',
                                                             title: 'Reject Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {

@@ -165,7 +165,7 @@ const OrderSorting : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -182,7 +182,7 @@ const OrderSorting : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -218,7 +218,7 @@ const OrderSorting : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -236,7 +236,7 @@ const OrderSorting : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -616,7 +616,7 @@ const OrderSorting : React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                 // setDownloadAdminApproval(pendingBookings);
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
@@ -748,7 +748,7 @@ const OrderSorting : React.FC = () => {
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'bills');
                 setDownloadUnpaid(unpaidBookings);
-                console.log(unpaidBookings);
+                // console.log(unpaidBookings);
                 if (Array.isArray(unpaidBookings)) {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
@@ -792,7 +792,7 @@ const OrderSorting : React.FC = () => {
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
                 setDownloadPaid(paidBookings);
-                console.log(paidBookings);
+                // console.log(paidBookings);
                 if (Array.isArray(paidBookings)) {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));
@@ -1241,7 +1241,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('rejected_by', rejected_by);
 
                 // Show confirmation dialog
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject',
                     text: 'Are you sure you want to submit this comment and reject the booking?',
@@ -1579,7 +1579,7 @@ const OrderSorting : React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1644,7 +1644,7 @@ const OrderSorting : React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1722,7 +1722,7 @@ const OrderSorting : React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1784,7 +1784,7 @@ const OrderSorting : React.FC = () => {
                                                             render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1946,7 +1946,7 @@ const OrderSorting : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2002,7 +2002,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2056,7 +2056,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2111,7 +2111,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'spoc_reject_time', title: 'Client Comment Date', sortable: true ,render: (rowData :RowData)=> formatDate(rowData.spoc_reject_time)},
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2162,7 +2162,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2214,7 +2214,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'payment_date', title: 'Payment Date	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (

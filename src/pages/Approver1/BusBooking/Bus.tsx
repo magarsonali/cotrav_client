@@ -90,6 +90,41 @@ const Bus: React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
+
+
+    //LOADER
+useEffect(() => {
+    loderData();
+}, []);
+const loderData = async () => {
+    try {
+        setloading(true); // Set loading state to true while fetching data
+
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+//Unassigned 
+//Assigned
+//Archived
+//Cancelled
+
+            setloading(false); // Set loading state to false when data fetching is complete
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        setloading(false); // Ensure loading state is set to false in case of error
+    }
+};
+
     const Reporting = async () => {
         try {
             if (access_token) {
@@ -110,7 +145,7 @@ const Bus: React.FC = () => {
                 });
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -123,7 +158,7 @@ const Bus: React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -166,10 +201,10 @@ const Bus: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
                
@@ -179,12 +214,12 @@ const Bus: React.FC = () => {
             throw error;
         }
     };
-    console.log(access_token);
+    // console.log(access_token);
     const handleDownloadClick2 = async (e:any) => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -202,33 +237,6 @@ const Bus: React.FC = () => {
         XLSX.writeFile(workbook, 'Bus_Report.xlsx');
     };
 
-//LOADER
-useEffect(() => {
-    loderData();
-}, []);
-const loderData = async () => {
-    try {
-        setloading(true); // Set loading state to true while fetching data
-
-        if (access_token) {
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-
-            const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-
-            setloading(false); // Set loading state to false when data fetching is complete
-        }
-    } catch (error) {
-        console.error('Error fetching data:', error);
-        setloading(false); // Ensure loading state is set to false in case of error
-    }
-};
 
 
 
@@ -241,7 +249,7 @@ const loderData = async () => {
     const fetchData = async () => {
         try {
             if (access_token) {
-                console.log(access_token);
+                // console.log(access_token);
                 // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
                 // const booking_type = 'new'; // Replace this with your actual status
 
@@ -1002,12 +1010,12 @@ const loderData = async () => {
     
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
+                const billedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
     
                 // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setBillpaidRecords(pendingBookings);
-                    setBillpaidRecordsData(pendingBookings.slice(0, pageSize));
+                if (Array.isArray(billedBookings)) {
+                    setBillpaidRecords(billedBookings);
+                    setBillpaidRecordsData(billedBookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -1282,7 +1290,7 @@ const Download = () => {
         }
         else{
             setError('');
-    console.log(InputValues.bookingtype);
+    // console.log(InputValues.bookingtype);
     // console.log(one);
         let filteredBookings = one.filter((booking: { booking_datetime: string }) => {
             let bookingDate = new Date(booking.booking_datetime);
@@ -1292,7 +1300,7 @@ const Download = () => {
         filteredBookings.forEach(booking => {
             // console.log(booking);
              bookingData.push(booking);
-             console.log(bookingData);
+            //  console.log(bookingData);
             });
             setDownloadData(bookingData);
         }
@@ -1300,7 +1308,7 @@ const Download = () => {
      if(InputValues.bookingtype === 'ServiceDate'){
         let fromDate = new Date(InputValues.fromdate);
         let toDate = new Date(InputValues.todate);
-    console.log(InputValues.bookingtype);
+    // console.log(InputValues.bookingtype);
     if(fromDate >= toDate){
         setError('SELECT THE DATES PROPERLY')
     }
@@ -1311,7 +1319,7 @@ const Download = () => {
         });
 
         filteredBookings.forEach(booking => {
-            console.log(booking);
+            // console.log(booking);
             bookingData.push(booking);
             // setArchivedData(booking);
         });
@@ -1563,14 +1571,14 @@ const Download = () => {
                                                     ),
                                                 },
                                                 {
-                                                    accessor: 'actions',
+                                                    accessor: 'Approve_booking',
                                                     title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
                                                 },
                                                 {
-                                                    accessor: 'actions',
+                                                    accessor: 'Reject_booking',
                                                     title: 'Reject Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => {

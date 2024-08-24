@@ -144,7 +144,7 @@ const OrderSorting : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
@@ -161,7 +161,7 @@ const OrderSorting : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -203,7 +203,7 @@ const OrderSorting : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -222,7 +222,7 @@ const OrderSorting : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -394,7 +394,7 @@ const OrderSorting : React.FC = () => {
                         employee_name: employeeName,
                     };
                 });
-                console.log('Bookings with employee names:', bookingsWithEmployeeNames);
+                // console.log('Bookings with employee names:', bookingsWithEmployeeNames);
             if (Array.isArray(bookingsWithEmployeeNames)) {
                 setUnAssignedRecords(bookingsWithEmployeeNames);
                 setUnAssignedRecordsData(bookingsWithEmployeeNames.slice(0, pageSize));
@@ -1389,7 +1389,7 @@ const OrderSorting : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1443,7 +1443,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'status_taxivaxi', title: 'Taxivaxi Status', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1511,7 +1511,7 @@ const OrderSorting : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1580,7 +1580,7 @@ const OrderSorting : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1718,7 +1718,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1777,7 +1777,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                         { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Comments',
                                                             title: 'Comments',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
@@ -1790,7 +1790,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1850,7 +1850,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.admin_accept_time)  },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1910,7 +1910,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1967,7 +1967,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2025,7 +2025,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'payment_date', title: 'Payment Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.payment_date) },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (

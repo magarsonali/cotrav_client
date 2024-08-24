@@ -149,7 +149,7 @@ const Hotel : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
@@ -166,7 +166,7 @@ const Hotel : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -208,7 +208,7 @@ const Hotel : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -606,7 +606,7 @@ const Hotel : React.FC = () => {
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
@@ -650,7 +650,7 @@ const Hotel : React.FC = () => {
                 const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-                console.log(clearBookings);
+                // console.log(clearBookings);
                 if (Array.isArray(clearBookings)) {
                     setClearedRecords(clearBookings);
                     setClearedRecordsData(clearBookings.slice(0, pageSize));
@@ -694,7 +694,7 @@ const Hotel : React.FC = () => {
                 const data = responseData.response;
                 const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                console.log(Bookings);
+                // console.log(Bookings);
                 if (Array.isArray(Bookings)) {
                     setCorreactionRecords(Bookings);
                     setCorreactionRecordsData(Bookings.slice(0, pageSize));
@@ -738,7 +738,7 @@ const Hotel : React.FC = () => {
                 const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
 
-                console.log(unpaidBookings);
+                // console.log(unpaidBookings);
                 if (Array.isArray(unpaidBookings)) {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
@@ -933,7 +933,7 @@ const Hotel : React.FC = () => {
                 const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
 
-                console.log(paidBookings);
+                // console.log(paidBookings);
                 if (Array.isArray(paidBookings)) {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));
@@ -1530,7 +1530,7 @@ const Hotel : React.FC = () => {
                                                         },
                                                         // { accessor: '', title: 'Employee(s)', sortable: true },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'cancel-booking',
                                                             title: 'Cancel Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {
@@ -1553,7 +1553,7 @@ const Hotel : React.FC = () => {
                                                             }
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1612,7 +1612,7 @@ const Hotel : React.FC = () => {
                                                         // { accessor: '', title: 'Canncel Booking', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1689,7 +1689,7 @@ const Hotel : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1766,7 +1766,7 @@ const Hotel : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -1938,7 +1938,7 @@ const Hotel : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2000,7 +2000,7 @@ const Hotel : React.FC = () => {
                                                         // { accessor: '', title: 'Comment', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2063,7 +2063,7 @@ const Hotel : React.FC = () => {
                                                         // { accessor: '', title: 'Comment', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2127,7 +2127,7 @@ const Hotel : React.FC = () => {
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2189,7 +2189,7 @@ const Hotel : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -2253,7 +2253,7 @@ const Hotel : React.FC = () => {
                                                         { accessor: 'payment_date', title: 'Payment Date	', sortable: true,render: (rowData: RowData) => formatDate(rowData.payment_date) },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (

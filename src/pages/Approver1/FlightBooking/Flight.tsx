@@ -174,9 +174,9 @@ const Flight : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -189,7 +189,7 @@ const Flight : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -231,10 +231,10 @@ const Flight : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
                
@@ -248,7 +248,7 @@ const Flight : React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
@@ -1184,7 +1184,7 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok) {
                         // Display success message
 
@@ -1542,13 +1542,13 @@ const Flight : React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Approve_booking',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'reject_booking',
                                                             title: 'Reject Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {
