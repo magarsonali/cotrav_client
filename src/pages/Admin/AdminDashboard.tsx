@@ -655,7 +655,8 @@ const dashborad  : React.FC = () => {
 
                 const stateRoutes: { state_name: string; hotel_booking_count: string }[] = data.response.stateRoutes;
 
-                const categories4 = stateRoutes.map((item) => item.state_name);
+                if(!!stateRoutes[0].state_name ){
+                    const categories4 = stateRoutes.map((item) => item.state_name);
                 const values4 = stateRoutes.map((item) => parseInt(item.hotel_booking_count));
 
                 const pieData2 = {
@@ -687,6 +688,8 @@ const dashborad  : React.FC = () => {
                 };
 
                 setPieData2(pieData2);
+                }
+                
 
                 const stateTaxiRoutes: { state_name: string; taxi_booking_count: string }[] = data.response.stateTaxiRoutes;
 
@@ -951,7 +954,8 @@ const dashborad  : React.FC = () => {
                 setPieData8(pieData8);
                 const total_train_ass_bookings_amount: { assessment_code: string; total_train_ass_bookings_amount: string }[] = data.response.total_train_ass_bookings_amount;
 
-                const categories12 = total_train_ass_bookings_amount.map((item) => item.assessment_code);
+                if(!!total_train_ass_bookings_amount[0].assessment_code){
+                    const categories12 = total_train_ass_bookings_amount.map((item) => item.assessment_code);
                 const values12 = total_train_ass_bookings_amount.map((item) => parseInt(item.total_train_ass_bookings_amount));
 
                 const pieData9 = {
@@ -982,40 +986,44 @@ const dashborad  : React.FC = () => {
                     series: values12,
                 };
                 setPieData9(pieData9);
+                }
+
                 const hotelAssBookingAmount: { assessment_code: string; total_hotel_ass_bookings_amount: string }[] = data.response.hotelAssBookingAmount;
+ if(!!hotelAssBookingAmount[0].assessment_code){
+    const categories13 = hotelAssBookingAmount.map((item) => item.assessment_code);
+    const values13 = hotelAssBookingAmount.map((item) => parseInt(item.total_hotel_ass_bookings_amount));
 
-                const categories13 = hotelAssBookingAmount.map((item) => item.assessment_code);
-                const values13 = hotelAssBookingAmount.map((item) => parseInt(item.total_hotel_ass_bookings_amount));
-
-                const pieData10 = {
+    const pieData10 = {
+        options: {
+            chart: {
+                height: 350, // Add the height property
+                type: 'pie',
+            },
+            labels: categories13,
+            colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
+            responsive: [
+                {
+                    breakpoint: 480,
                     options: {
                         chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories13,
-                        colors:['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4','#503faa','#3c2f80','#d2c9ff'],
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
-                                    },
-                                },
-                            },
-                        ],
-                        stroke: {
-                            show: false,
-                        },
-                        legend: {
-                            show: false, // Hide the legend
+                            width: 350,
                         },
                     },
-                    series: values13,
-                };
+                },
+            ],
+            stroke: {
+                show: false,
+            },
+            legend: {
+                show: false, // Hide the legend
+            },
+        },
+        series: values13,
+    };
 
-                setPieData10(pieData10);
+    setPieData10(pieData10);
+ }
+               
             }
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -1198,8 +1206,8 @@ const dashborad  : React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
-                                {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
-                                {pieData2 && pieData2.series.length > 0 ? (
+                               
+                                { !!pieData2 ? (
                                     <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
@@ -1308,11 +1316,11 @@ const dashborad  : React.FC = () => {
                         </div>
                     </div>
                     <div className="grid grid lg:grid-cols-3">
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
+                        {/* <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
-                                {/* <ReactApexChart series={pieChart7.series} options={pieChart7.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                                {pieData8 && pieData8.series.length > 0 ? (
+                               
+                                {pieData8 && pieData8.series.length > 0  || !!pieData8 ? (
                                     <ReactApexChart options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
@@ -1320,7 +1328,7 @@ const dashborad  : React.FC = () => {
                                     </p>
                                 )}
                             </div>
-                        </div>
+                        </div> */}
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
