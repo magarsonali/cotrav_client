@@ -254,7 +254,7 @@ const ActiveUnassignTrainDetail : React.FC = () => {
         <div className="panel">
             {status==='2'&& (
              <div className='flex justify-center gap-2'>
-                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approver</button>
+                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approve</button>
                     <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>Reject</button>
                 </div>
             )}

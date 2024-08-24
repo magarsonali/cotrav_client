@@ -129,19 +129,69 @@ const AddTrainBookings : React.FC = () => {
         people_contact: '',
         numberOfEmployees: '',
     });
-    const getCurrentDateTime = () => new Date();
-    const handleDateChange = (field:any) => (date:any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, pickup_time_to: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
+    const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
+
+    const getCurrentDateTime = () => {
+        return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
-    const handleDateChange2 = (field:any) => (date:any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, pickup_time_from: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
+
+    const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+
+            const formattedDate = formatDate(date);
+            handleInputChange('pickup_time_from', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
     };
+   
+   
+    const [minDateTo, setMinDateTo] = useState<any | null>(null);
+
+    useEffect(() => {
+        if (inputValues.pickup_time_from) {
+            const minDate = formatDateTime(inputValues.pickup_time_from);
+            // Set the minDate to the same day as pickup_time_from
+            // minDate.setHours(0, 0, 0, 0);
+            setMinDateTo(minDate);
+            console.log(minDate)
+        } else {
+            setMinDateTo(null); // No min date if pickup_time_from is not set
+        }
+    }, [inputValues.pickup_time_from]);
+    const formatDateTime = (dateTime:any) => {
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year} ${time}`;
+      }
+
+
+    const formatDate = (date: any) => {
+        // Function to format date as 'Y-m-d H:i'
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}`;
+    };
+
 
     // Function to handle input field change
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
@@ -694,14 +744,7 @@ const clearAllErrors = (index: number) => {
           }
     };
 
-    const formatDate = (date: Date) => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    };
+   
    
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -852,66 +895,41 @@ const clearAllErrors = (index: number) => {
                 </div>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                 <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="pickup_time_from" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Pickup Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                        <Controller
+                            <Controller
                                 name="pickup_time_from"
                                 control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
+                                defaultValue="" // Default value
                                 rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-            data-enable-time
-            options={{
-                enableTime: true,
-                dateFormat: 'Y-m-d H:i',
-                position: isRtl ? 'auto right' : 'auto left',
-                minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                onChange: (dates, dateStr, instance) => {
-                    if (dates.length) {
-                        const selectedDate = dates[0];
-                        const currentDate = new Date();
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
 
-                        // Check if the selected date is today
-                        const isToday =
-                            selectedDate.getDate() === currentDate.getDate() &&
-                            selectedDate.getMonth() === currentDate.getMonth() &&
-                            selectedDate.getFullYear() === currentDate.getFullYear();
-
-                        if (isToday) {
-                            const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
-                            // Update Flatpickr options to reflect the new minTime for today
-                            instance.set('minTime', minTimeString);
-
-                            // If the selected time is earlier than 6 hours from now, update the time to minTime
-                            if (selectedDate.getTime() < minTime.getTime()) {
-                                instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                selectedDate.setTime(minTime.getTime());
-                            }
-                        } else {
-                            // For future dates, allow any time and remove minTime restriction
-                            instance.set('minTime', '00:00');
-                        }
-
-                        const formattedDate = formatDate(selectedDate);
-                        handleInputChange('pickup_time_from', formattedDate);
-                        field.onChange(formattedDate);
-                    }
-                },
-            }}
-            value={inputValues.pickup_time_from}
-            placeholder="YYYY-MM-DD"
-            className="form-input"
-        />
-                                    
-                                )}
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickup_time_from} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
                             />
-                               {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.pickup_time_from}</div> */}
+                            {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                         </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
@@ -947,46 +965,41 @@ const clearAllErrors = (index: number) => {
                 </div>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                 <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Pickup Time To<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="pickup_time_to"
-                        control={control}
-                        defaultValue="" // Default value should be an empty string if the field is required
-                        rules={{ 
-                            required: 'Choose the Pickup Date', 
-                        }}
-                        render={({ field }) => (
-                            <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: true,
-                                        dateFormat: 'Y-m-d H:i',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        // minDate:minDateTo,
-                                        minDate: inputValues.pickup_time_from || undefined,
-                                    }}
-                                    // placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.pickup_time_to}
-                                    placeholder="YYYY-MM-DD"
-                                    className="form-input"
-                                    onChange={(dates2) => {
+            <label htmlFor="pickup_time_to" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                Pickup Time To<span>*</span>
+            </label>
+            <div className="sm:flex-row flex-col center w-full">
+                <Controller
+                    name="pickup_time_to"
+                    control={control}
+                    defaultValue=""
+                    rules={{ required: 'Choose the Pickup Date' }}
+                    render={({ field }) => (
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: true,
+                                dateFormat: 'd-m-Y H:i', // Update date format to DD-MM-YYYY
+                                time_24hr: true, // Use 24-hour format
+                                position: isRtl ? 'auto right' : 'auto left',
+                                minDate: minDateTo,
+                            }}
+                            value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
+                            placeholder="DD-MM-YYYY"
+                            className="form-input"
+                            onChange={(dates2) => {
                                         if (dates2.length) {
                                             const selectedDate2 = formatDate(dates2[0]);
                                             handleInputChange('pickup_time_to', selectedDate2);
                                             field.onChange(selectedDate2);
                                         }
                                     }}
-                                    
-                                />
-                                )}
-                            />
-                               {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.pickup_time_to}</div> */}
-                        </div>
-                    </div>
+                        />
+                    )}
+                />
+                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
+            </div>
+        </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Preferred Trains Name/Number <span>*</span>

@@ -18,6 +18,8 @@ import IconCalendar from '../../../components/Icon/IconCalendar';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import 'flatpickr/dist/themes/material_blue.css'; // Import Flatpickr theme
+
 
 interface InputState {
     pickupLocation: string;
@@ -112,7 +114,7 @@ const AddBusBookings: React.FC = () => {
         watch,
         clearErrors,
     } = useForm();
-    const createHandleSelect = (field: 'pickupLocation' | 'dropLocation' |'boarding', place: google.maps.places.PlaceResult) => {
+    const createHandleSelect = (field: 'pickupLocation' | 'dropLocation' | 'boarding', place: google.maps.places.PlaceResult) => {
         setInputValues((prevValues) => ({
             ...prevValues,
             [field]: place.formatted_address || '',
@@ -120,19 +122,19 @@ const AddBusBookings: React.FC = () => {
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     // const getCurrentDateTime = () => new Date();
-    const handleDateChange = (field:any) => (date:any) => {
+    const handleDateChange = (field: any) => (date: any) => {
         const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
         setInputValues({ ...inputValues, pickup_time_to: formattedDate });
         setValue(field, formattedDate);
         clearErrors(field);
     };
-    const handleDateChange2 = (field:any) => (date:any) => {
+    const handleDateChange2 = (field: any) => (date: any) => {
         const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
         setInputValues({ ...inputValues, pickup_time_from: formattedDate });
         setValue(field, formattedDate);
         clearErrors(field);
     };
-   
+
     const [inputValues, setInputValues] = useState({
         pickupCity: '',
         pickupLocation: '',
@@ -190,7 +192,7 @@ const AddBusBookings: React.FC = () => {
                 if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
                     newErrors[contactKey] = `Enter Contact Number `;
                     valid = false;
-                }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
                     newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
                     valid = false;
                 }
@@ -205,7 +207,6 @@ const AddBusBookings: React.FC = () => {
                     newErrors[genderKey] = `Select Gender for Employee `;
                     valid = false;
                 }
-                
             }
         }
 
@@ -213,38 +214,31 @@ const AddBusBookings: React.FC = () => {
         return Object.keys(newErrors).length === 0;
     };
     const clearempErrors = (key: keyof InputState) => {
-        setReqErrors(prevErrors => {
+        setReqErrors((prevErrors) => {
             const newErrors = { ...prevErrors };
             delete newErrors[key];
             return newErrors;
         });
-        
     };
-    
+
     const clearAllErrors = (index: number) => {
-         setReqErrors(prevErrors => {
+        setReqErrors((prevErrors) => {
             const newErrors = { ...prevErrors };
             const employeeKey = `employee${index + 1}` as keyof InputState;
             const contactKey = `contact_number${index + 1}` as keyof InputState;
             const ageKey = `age${index + 1}` as keyof InputState;
             const genderKey = `gender${index + 1}` as keyof InputState;
-    
+
             delete newErrors[employeeKey];
             delete newErrors[contactKey];
             delete newErrors[ageKey];
             delete newErrors[genderKey];
-    
+
             return newErrors;
         });
     };
-    
-   
-    const minDateTo = inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : new Date();
-    minDateTo.setDate(minDateTo.getDate() + 0); // Set the min date to one day after pickup_time_from
 
-    useEffect(() => {
-        fetchCode();
-    }, []);
+   
 
     // Function to fetch code
     const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
@@ -380,19 +374,17 @@ const AddBusBookings: React.FC = () => {
             return;
         }
     };
+    // console.log(inputValues.pickup_time_from);
+    // console.log(inputValues.pickup_time_to);
+    //     //Formsubmit
+    const OnSubmit = async () => {
+        if (!validateForm(employeeDetails)) return false;
 
-    
-
-
-//Formsubmit    
-const OnSubmit =  async () => {
-       if(!validateForm(employeeDetails)) return false;
-        
         try {
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    const send_sms='1';
-                    const send_email ='1';
+                    const send_sms = '1';
+                    const send_email = '1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -411,20 +403,19 @@ const OnSubmit =  async () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    formData.append('send_sms',send_sms);
-                    formData.append('send_email',send_email);
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
-                    
+
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
-                  
+
                     const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
                     const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
                     // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                        formData.append('time_range', time_range);
-                    
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('time_range', time_range);
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -478,8 +469,8 @@ const OnSubmit =  async () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    const send_sms='1';
-                    const send_email ='1';
+                    const send_sms = '1';
+                    const send_email = '1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -502,15 +493,15 @@ const OnSubmit =  async () => {
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
-                  
+
                     const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
                     const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
                     // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                    formData.append('send_sms',send_sms);
-                    formData.append('send_email',send_email);
-                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     formData.append('time_range', time_range);
-                    
+
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
                     formData.append('contact_1"', '');
@@ -561,24 +552,22 @@ const OnSubmit =  async () => {
 
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
-  const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const handleNumberOfEmployeesChange = (value: any) => {
-      const num = parseInt(value, 10);
-      setNumberOfEmployees(num);
-      setEmployeeDetails((prevDetails) => {
-        const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
-        setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
-        return updatedDetails;
-    });
-    setReqErrors({}); 
-    setSelectedEmployees((prevSelected) => {
-        const updatedSelected = new Set(
-            Array.from(prevSelected).filter((name, index) => index < num)
-        );
-        return updatedSelected;
-    });
-  };
+    const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const handleNumberOfEmployeesChange = (value: any) => {
+        const num = parseInt(value, 10);
+        setNumberOfEmployees(num);
+        setEmployeeDetails((prevDetails) => {
+            const updatedDetails = new Array(num).fill({}).map((_, index) => prevDetails[index] || {});
+            setPreviousSelections((prevSelections) => new Array(num).fill(null).map((_, index) => prevSelections[index] || null));
+            return updatedDetails;
+        });
+        setReqErrors({});
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(Array.from(prevSelected).filter((name, index) => index < num));
+            return updatedSelected;
+        });
+    };
 
     const handleEvent = (employeeIndex: number, people_name: string) => {
         if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
@@ -635,19 +624,60 @@ const OnSubmit =  async () => {
     //     const minutes = String(date.getMinutes()).padStart(2, '0');
     //     return `${year}-${month}-${day}T${hours}:${minutes}`;
     // };
+    const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
+
     const getCurrentDateTime = () => {
-        const currentDate = new Date();
-        const currentDateFormatted = formatDate(currentDate);
-        return currentDateFormatted;
+        return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
-    const getMinDateTime = () => {
-        const currentDate = new Date();
-        const minDate = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // Add 6 hours
-        return minDate;
-    };
+    const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
 
-    const formatDate = (date:any) => {
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+
+            const formattedDate = formatDate(date);
+            handleInputChange('pickup_time_from', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+   
+   
+    const [minDateTo, setMinDateTo] = useState<any | null>(null);
+
+    useEffect(() => {
+        if (inputValues.pickup_time_from) {
+            const minDate = formatDateTime(inputValues.pickup_time_from);
+            // Set the minDate to the same day as pickup_time_from
+            // minDate.setHours(0, 0, 0, 0);
+            setMinDateTo(minDate);
+            console.log(minDate)
+        } else {
+            setMinDateTo(null); // No min date if pickup_time_from is not set
+        }
+    }, [inputValues.pickup_time_from]);
+    const formatDateTime = (dateTime:any) => {
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year} ${time}`;
+      }
+
+
+    const formatDate = (date: any) => {
         // Function to format date as 'Y-m-d H:i'
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -656,7 +686,6 @@ const OnSubmit =  async () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
-
 
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -671,7 +700,7 @@ const OnSubmit =  async () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
-   
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -699,7 +728,6 @@ const OnSubmit =  async () => {
                                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                             handleInputChange('pickupLocation', e.target.value);
                                             clearErrors('pickupLocation');
-                                          
                                         }}
                                         // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
@@ -807,66 +835,40 @@ const OnSubmit =  async () => {
                             Pickup Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-    name="pickup_time_from"
-    control={control}
-    defaultValue="" // Default value should be an empty string if the field is required
-    rules={{ required: 'Choose the Pickup Date' }}
-    render={({ field }) => (
-        <Flatpickr
-            data-enable-time
-            options={{
-                enableTime: true,
-                dateFormat: 'Y-m-d H:i',
-                position: isRtl ? 'auto right' : 'auto left',
-                minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                onChange: (dates, dateStr, instance) => {
-                    if (dates.length) {
-                        const selectedDate = dates[0];
-                        const currentDate = new Date();
+                            <Controller
+                                name="pickup_time_from"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
 
-                        // Check if the selected date is today
-                        const isToday =
-                            selectedDate.getDate() === currentDate.getDate() &&
-                            selectedDate.getMonth() === currentDate.getMonth() &&
-                            selectedDate.getFullYear() === currentDate.getFullYear();
-
-                        if (isToday) {
-                            const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
-                            // Update Flatpickr options to reflect the new minTime for today
-                            instance.set('minTime', minTimeString);
-
-                            // If the selected time is earlier than 6 hours from now, update the time to minTime
-                            if (selectedDate.getTime() < minTime.getTime()) {
-                                instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                selectedDate.setTime(minTime.getTime());
-                            }
-                        } else {
-                            // For future dates, allow any time and remove minTime restriction
-                            instance.set('minTime', '00:00');
-                        }
-
-                        const formattedDate = formatDate(selectedDate);
-                        handleInputChange('pickup_time_from', formattedDate);
-                        field.onChange(formattedDate);
-                    }
-                },
-            }}
-            value={inputValues.pickup_time_from}
-            placeholder="YYYY-MM-DD"
-            className="form-input"
-        />
-    )}
-/>
-
-
-   
-
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickup_time_from} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
                             {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                         </div>
                     </div>
+
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Bus Type Priority 3<span>*</span>
@@ -894,49 +896,42 @@ const OnSubmit =  async () => {
                     </div>
                 </div>
                 <div className="grid lg:grid-cols-2 gap-5 p-2 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="pickup_time_to" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Pickup Time To<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                                name="pickup_time_to"
-                                control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
-                                rules={{ 
-                                    required: 'Choose the Pickup Date', 
-                                    
-                                }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: true,
-                                        dateFormat: 'Y-m-d H:i',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        // minDate:minDateTo,
-                                        minDate: inputValues.pickup_time_from || undefined,
+                <div className="flex sm:flex-row flex-col center">
+            <label htmlFor="pickup_time_to" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                Pickup Time To<span>*</span>
+            </label>
+            <div className="sm:flex-row flex-col center w-full">
+                <Controller
+                    name="pickup_time_to"
+                    control={control}
+                    defaultValue=""
+                    rules={{ required: 'Choose the Pickup Date' }}
+                    render={({ field }) => (
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: true,
+                                dateFormat: 'd-m-Y H:i', // Update date format to DD-MM-YYYY
+                                time_24hr: true, // Use 24-hour format
+                                position: isRtl ? 'auto right' : 'auto left',
+                                minDate: minDateTo,
+                            }}
+                            value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
+                            placeholder="DD-MM-YYYY"
+                            className="form-input"
+                            onChange={(dates2) => {
+                                        if (dates2.length) {
+                                            const selectedDate2 = formatDate(dates2[0]);
+                                            handleInputChange('pickup_time_to', selectedDate2);
+                                            field.onChange(selectedDate2);
+                                        }
                                     }}
-                                   
-                                    value={inputValues.pickup_time_to}
-                                  
-                                    placeholder="YYYY-MM-DD"
-                                                className="form-input"
-                                                onChange={(dates2) => {
-                                                    if (dates2.length) {
-                                                        const selectedDate2 = formatDate(dates2[0]);
-                                                        handleInputChange('pickup_time_to', selectedDate2);
-                                                        field.onChange(selectedDate2);
-                                                    }
-                                                }}
-                                    
-                                />
-                                )}
-                            />
-
-                            {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
-                        </div>
-                    </div>
+                        />
+                    )}
+                />
+                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
+            </div>
+        </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Preferred Bus (If Any)<span>*</span>
@@ -990,7 +985,6 @@ const OnSubmit =  async () => {
                                     )}
                                 />
                                 {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                               
                             </div>
                         </div>
 
@@ -1024,7 +1018,7 @@ const OnSubmit =  async () => {
                                     )}
                                 />
                                 {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                                   </div>
+                            </div>
                         </div>
                     </div>
                 )}
@@ -1034,7 +1028,7 @@ const OnSubmit =  async () => {
                             Boarding Point<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
-                        <Controller
+                            <Controller
                                 name="boarding"
                                 control={control}
                                 rules={{ required: 'Enter the Boarding Location' }}
@@ -1053,7 +1047,7 @@ const OnSubmit =  async () => {
                                         }}
                                         // country="country:in|country:ca" // Limit to India and Canada (optional)
                                         onPlaceSelected={(place) => {
-                                          field.onChange(place);
+                                            field.onChange(place);
                                             createHandleSelect('boarding', place);
                                         }}
                                         // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
@@ -1077,10 +1071,13 @@ const OnSubmit =  async () => {
                                 className="textarea"
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
+                                onChange={(e) => {
+                                    handleInputChange('bookingReason', e.target.value);
+                                    clearErrors('bookingReason');
+                                }}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />
-                               {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                            {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
@@ -1113,166 +1110,180 @@ const OnSubmit =  async () => {
                 <br></br>
 
                 <div>
-                
-                {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
-                    <>
-                        <div>
-                            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
-                        </div>
-                        <br />
-                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 " >
-                        {[...Array(numberOfEmployees)].map((_, index) => {
-                              const employeeKey = `employee${index + 1}` as keyof InputState;
-                              const contactKey = `contact_number${index + 1}` as keyof InputState;
-                              const ageKey = `age${index + 1}` as keyof InputState;
-                              const genderKey = `gender${index + 1}` as keyof InputState;
-                            return (
-                                 <div key={index} className="flex sm:flex-row flex-col center">
-                                <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                    Employee {index + 1}
-                                    <span>*</span>
-                                </label>
-                                <div className="grid lg:grid-cols-6 w-full">
-                                    <div>
-                                    <select
-                                        id={`employee${index + 1}`}
-                                        className="form-select text-white-dark"
-                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                        onChange={(e) => {handleEvent(index, e.target.value);clearAllErrors(index)}}
-                                        
-                                    >
-                                        <option value="">--Select--</option>
-                                        {employee.map((emp) => (
-                                            <option
-                                                key={emp.people_cid}
-                                                value={emp.people_name}
-                                                className={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name ? 'option-faded' : 'option-dark'}
-                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
-                                            >
-                                                {emp.people_name} | {emp.people_cid}
-                                            </option>
-                                        ))}
-                                    </select>
-                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        
-                                        <input
-                                            id={`contact_number${index + 1}`}
-                                            type="text"
-                                            placeholder="Contact Number"
-                                            className="form-input"
-                                            value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                            // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                            onChange={(e) => { handleChange(index, 'people_contact', e.target.value);clearempErrors(contactKey)}}
-                                            onKeyPress={handleKeypress}
-                                            
-                                        />
-                                    
-                                      {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <input
-                                            id={`age${index + 1}`}
-                                            type="text"
-                                            placeholder="Age Of Passenger"
-                                            className="form-input"
-                                            value={(employeeDetails[index] as Employee)?.age || ''}
-                                            // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
-                                            onKeyDown={(e) => {
-                                                const key = e.key;
-                                                const value = (e.target as HTMLInputElement).value;
-                                                
-                                                // Allow digits, backspace, and delete keys
-                                                if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
-                                                  e.preventDefault();
-                                                } else if (/^[0-9]$/.test(key) && value.length >= 2 && (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd) {
-                                                  e.preventDefault();
-                                                }
-                                              }}
-                                        />
-                                         {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <select
-                                            id={`gender${index + 1}`}
-                                            className="form-select text-white-dark"
-                                            value={(employeeDetails[index] as Employee)?.gender || ''}
-                                            // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
-                                        
-                                        >
-                                            <option value="">Gender</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                        {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
-                                    </div>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <select
-                                            id={`idProofType${index + 1}`}
-                                            className="form-select text-white-dark"
-                                            value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                            // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                            onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
-                                            
-                                        >
-                                            <option value="">ID Proof Type</option>
-                                            <option value="Adhar Card">Adhar Card</option>
-                                            <option value="Pan Card">Pan Card</option>
-                                            <option value="Voter ID">Voter ID</option>
-                                            <option value="Driving License">Driving License</option>
-                                        </select>
-                                       </div>
-                                    <div className="flex sm:flex-row flex-col center w-full">
-                                            <div className='grid sm:grid-rows-2'>
-                                        <input
-                                            id={`idCardNumber${index + 1}`}
-                                            type="text"
-                                            placeholder="ID Card Number"
-                                            className="form-textarea"
-                                            value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
-                                            // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                            onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}
-                                           
-                                            
-                                        />
-                                        <div>
+                    {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
+                        <>
+                            <div>
+                                <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                            </div>
+                            <br />
+                            <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                {[...Array(numberOfEmployees)].map((_, index) => {
+                                    const employeeKey = `employee${index + 1}` as keyof InputState;
+                                    const contactKey = `contact_number${index + 1}` as keyof InputState;
+                                    const ageKey = `age${index + 1}` as keyof InputState;
+                                    const genderKey = `gender${index + 1}` as keyof InputState;
+                                    return (
+                                        <div key={index} className="flex sm:flex-row flex-col center">
+                                            <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                Employee {index + 1}
+                                                <span>*</span>
+                                            </label>
+                                            <div className="grid lg:grid-cols-6 w-full">
+                                                <div>
+                                                    <select
+                                                        id={`employee${index + 1}`}
+                                                        className="form-select text-white-dark"
+                                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                                        onChange={(e) => {
+                                                            handleEvent(index, e.target.value);
+                                                            clearAllErrors(index);
+                                                        }}
+                                                    >
+                                                        <option value="">--Select--</option>
+                                                        {employee.map((emp) => (
+                                                            <option
+                                                                key={emp.people_cid}
+                                                                value={emp.people_name}
+                                                                className={
+                                                                    selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name
+                                                                        ? 'option-faded'
+                                                                        : 'option-dark'
+                                                                }
+                                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
+                                                            >
+                                                                {emp.people_name} | {emp.people_cid}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                                </div>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <input
+                                                        id={`contact_number${index + 1}`}
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input"
+                                                        value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                        // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
+                                                        onChange={(e) => {
+                                                            handleChange(index, 'people_contact', e.target.value);
+                                                            clearempErrors(contactKey);
+                                                        }}
+                                                        onKeyPress={handleKeypress}
+                                                    />
+
+                                                    {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                                </div>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <input
+                                                        id={`age${index + 1}`}
+                                                        type="text"
+                                                        placeholder="Age Of Passenger"
+                                                        className="form-input"
+                                                        value={(employeeDetails[index] as Employee)?.age || ''}
+                                                        // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
+                                                        onChange={(e) => {
+                                                            handleChange(index, 'age', e.target.value);
+                                                            clearempErrors(ageKey);
+                                                        }}
+                                                        onKeyDown={(e) => {
+                                                            const key = e.key;
+                                                            const value = (e.target as HTMLInputElement).value;
+
+                                                            // Allow digits, backspace, and delete keys
+                                                            if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
+                                                                e.preventDefault();
+                                                            } else if (
+                                                                /^[0-9]$/.test(key) &&
+                                                                value.length >= 2 &&
+                                                                (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd
+                                                            ) {
+                                                                e.preventDefault();
+                                                            }
+                                                        }}
+                                                    />
+                                                    {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                                </div>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id={`gender${index + 1}`}
+                                                        className="form-select text-white-dark"
+                                                        value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                        // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
+                                                        onChange={(e) => {
+                                                            handleChange(index, 'gender', e.target.value);
+                                                            clearempErrors(genderKey);
+                                                        }}
+                                                    >
+                                                        <option value="">Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                    {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                                </div>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id={`idProofType${index + 1}`}
+                                                        className="form-select text-white-dark"
+                                                        value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
+                                                        // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
+                                                        onChange={(e) => {
+                                                            handleChange(index, 'id_proof_type', e.target.value);
+                                                        }}
+                                                    >
+                                                        <option value="">ID Proof Type</option>
+                                                        <option value="Adhar Card">Adhar Card</option>
+                                                        <option value="Pan Card">Pan Card</option>
+                                                        <option value="Voter ID">Voter ID</option>
+                                                        <option value="Driving License">Driving License</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col center w-full">
+                                                    <div className="grid sm:grid-rows-2">
+                                                        <input
+                                                            id={`idCardNumber${index + 1}`}
+                                                            type="text"
+                                                            placeholder="ID Card Number"
+                                                            className="form-textarea"
+                                                            value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
+                                                            // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
+                                                            onChange={(e) => {
+                                                                handleChange(index, 'id_proof_no', e.target.value);
+                                                            }}
+                                                        />
+                                                        <div></div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        </div>
-                                        </div>
-                                </div>
-                                </div>
-                            );
-                        })}
-                    </div>
-                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                </>
-            )}
+                                    );
+                                })}
+                            </div>
+                            <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                        </>
+                    )}
                 </div>
                 {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-
-                {has_auth_level  && is_bus && (
-                                    <div className="flex justify-center">
-                                        <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} >
-                                                Apply For Approval And Book
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
-                                {has_auth_level2 && is_bus && (
-                                    <div className="flex justify-center">
-                                        <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
-                                                Book Now
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
+                {has_auth_level && is_bus && (
+                    <div className="flex justify-center">
+                        <div>
+                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}>
+                                Apply For Approval And Book
+                            </button>
+                        </div>
+                    </div>
+                )}
+                {has_auth_level2 && is_bus && (
+                    <div className="flex justify-center">
+                        <div>
+                            <button type="submit" className="btn btn-primary mr-2">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                )}
             </form>
         </div>
     );

@@ -257,7 +257,7 @@ const Detail: React.FC = () => {
             {Company.length > 0 && Company[0].status === '1' && (
                 <div className="flex justify-center gap-2">
                     <button type="submit" className="btn btn-outline-success" onClick={Approve}>
-                        Approver
+                        Approve
                     </button>
                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                         Reject

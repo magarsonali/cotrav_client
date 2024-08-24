@@ -1371,7 +1371,7 @@ const Flight : React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                                                        { accessor: 'employee_name', title: 'Passenger Names', sortable: true ,
+                                                        { accessor: 'passenger_details', title: 'Passenger Names', sortable: true ,
                                                             render: (rowData: RowData) => (
                                                                 <div>
                                                                     {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (

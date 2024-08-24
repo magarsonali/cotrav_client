@@ -200,7 +200,7 @@ const Taxi : React.FC = () => {
                 formData.append('date_type', InputValues.Data);
                 formData.append('people_id', InputValues.people_id);
                 formData.append('ass_code', InputValues.Assessment_code);
-
+console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
                     headers: {
@@ -208,8 +208,7 @@ const Taxi : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
-
+         
                 const data = await response.json();
                 if (response.ok && data.success === '0') {
                    alert('No Data Found');
@@ -1342,7 +1341,7 @@ const Taxi : React.FC = () => {
                                                         className="form-select text-white-dark"
                                                         value={InputValues.people_id}
                                                         onChange={(e) => handleInputChange('people_id', e.target.value)}
-                                                        required
+                                                        
                                                     >
                                                         <option value="">--Select Employee--</option>
                                                         {employee.length > 0 &&
@@ -1363,7 +1362,7 @@ const Taxi : React.FC = () => {
                                                         className="form-select text-white-dark"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                        required
+                                                        
                                                     >
                                                         <option value="">--Select Assessment--</option>
                                                         {assessment.length > 0 &&
