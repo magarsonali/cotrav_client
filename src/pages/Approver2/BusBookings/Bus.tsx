@@ -149,9 +149,9 @@ const Bus: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -164,7 +164,7 @@ const Bus: React.FC = () => {
         e.preventDefault();
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -206,10 +206,10 @@ const Bus: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 return responseData.response.Bookings;
             }
                
@@ -319,7 +319,7 @@ const loderData = async () => {
     const fetchData = async () => {
         try {
             if (access_token) {
-                console.log(access_token);
+                // console.log(access_token);
                 // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
                 // const booking_type = 'new'; // Replace this with your actual status
 
@@ -1555,14 +1555,14 @@ const loderData = async () => {
                                                     ),
                                                 },
                                                 {
-                                                    accessor: 'actions',
+                                                    accessor: 'Approve_booking',
                                                     title: 'Approve Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => renderAcceptButton(rowData),
                                                 
                                                 },
                                                 {
-                                                    accessor: 'actions',
+                                                    accessor: 'reject_booking',
                                                     title: 'Reject Booking',
                                                     sortable: false,
                                                     render: (rowData: RowData) => {

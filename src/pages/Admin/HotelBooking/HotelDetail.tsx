@@ -427,7 +427,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -592,7 +592,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -757,7 +757,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -922,7 +922,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1087,7 +1087,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                      
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1321,7 +1321,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1604,7 +1604,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                        <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1742,7 +1742,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                 {passengerData.map((passenger, index) => (
                                     <React.Fragment key={index}>
                                         <tbody>
-                                     
+                                        <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -2059,7 +2059,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                                  <tbody>
                                                      {passengerData.map((passenger, index) => (
                                                          <React.Fragment key={index}>
-                                                             <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
+                                                             <th colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</th>
                                                              <tr>
                                                                  <td className="mb-5 mr-5">Employee Id</td>
                                                                  <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -2350,7 +2350,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                                                  <tbody>
                                                      {passengerData.map((passenger, index) => (
                                                          <React.Fragment key={index}>
-                                                             <td colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</td>
+                                                             <th colSpan={2} className="mb-5 mt-5 nav-color w-5 h-8" style={{ backgroundColor: "#785eff" }}>Passenger {index + 1}</th>
                                                              <tr>
                                                                  <td className="mb-5 mr-5">Employee Id</td>
                                                                  <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>

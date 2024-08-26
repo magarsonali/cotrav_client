@@ -360,7 +360,7 @@ const handlecomment=(e:any) =>{
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-        <div className="flex flex-wrap  ">
+        <div className="flex flex-wrap justify-center  ">
        
              <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
@@ -1198,7 +1198,7 @@ const handlecomment=(e:any) =>{
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                        <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td></tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell ">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1309,7 +1309,10 @@ const handlecomment=(e:any) =>{
                                                              <textarea id="horizontalPassword" placeholder='Comment' className="from-textarea" onChange={(e)=>handlecomment(e.target.value)}/>
                                                          </td>
                                                      </tr>
-                                                     <div className="button-center">
+                                                     
+                                                 </tbody>
+                                             </table>
+                                             <div className="button-center">
                                                      <div className='ltr:ml-auto rtl:mr-auto'>
                                                          <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
                                                              Submit Feedback
@@ -1317,8 +1320,6 @@ const handlecomment=(e:any) =>{
                                                          </div>
                                                          
                                                      </div>
-                                                 </tbody>
-                                             </table>
                                          </div>
                                      </div>
                                  </div>

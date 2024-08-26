@@ -332,7 +332,7 @@ const Detail: React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-            <div className="flex ">
+            <div className="flex justify-center ">
                 <div className="grid  md:grid-cols-12  " >
                     {Data && (
                         <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
@@ -530,9 +530,7 @@ const Detail: React.FC = () => {
                                                 <tbody>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
-                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
-                                                                Passenger {index + 1}
-                                                            </td>
+                                                              <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8 " style={{textAlign:'center'}}>Passenger {index + 1}</td></tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Employee Id</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
