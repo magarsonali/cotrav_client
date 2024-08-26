@@ -210,13 +210,13 @@ const OrderSorting : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                setLoading(false);
+                
                 const data = responseData.response.Employees;
                 const bookings = data;
                 const employees = bookings.map((booking: InputState) => ({
                     user_cid: booking.user_cid,
                 }));
-                // console.log(employees);
+                // console.log(data);
                 setEmployeeId(employees);
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -224,6 +224,7 @@ const OrderSorting : React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false);
             }
         } catch (error) {
             console.error('Error fetching data');

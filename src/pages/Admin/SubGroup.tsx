@@ -271,7 +271,7 @@ const OrderSorting : React.FC = () => {
                 // formData.append('is_local', checkboxValues.is_local.toString());
                 // formData.append('is_train', checkboxValues.is_train.toString());
                 
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -343,7 +343,7 @@ const OrderSorting : React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response.Groups;
                 SetGroup(data);
-                console.log(data);
+                // console.log(data);
             
             }
         } catch (error) {
@@ -416,7 +416,7 @@ const OrderSorting : React.FC = () => {
       const handleDownloadClick = async () => {
         try {
           const data = await fetchDownloadData();
-          console.log('Fetched data:', data);
+        //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
             downloadExcel(data);
           } else {

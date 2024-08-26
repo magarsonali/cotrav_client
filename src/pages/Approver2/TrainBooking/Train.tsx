@@ -149,9 +149,9 @@ const Train: React.FC = () => {
                   },
                   body: formData.toString(),
               });
-              console.log(formData.toString());
+            //   console.log(formData.toString());
               const responseData = await response.json();
-              console.log(responseData);
+            //   console.log(responseData);
               return responseData.response.Bookings;
           }
       } catch (error) {
@@ -164,7 +164,7 @@ const Train: React.FC = () => {
       e.preventDefault();
       try {
           const data = await Reporting();
-          console.log('Fetched data:', data);
+        //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
               downloadExcel(data);
           } else {
@@ -206,10 +206,10 @@ const Train: React.FC = () => {
                   },
                   body: formData.toString(),
               });
-              console.log(formData.toString());
+            //   console.log(formData.toString());
   
               const responseData = await response.json();
-              console.log(responseData);
+            //   console.log(responseData);
               return responseData.response.Bookings;
           }
              
@@ -644,7 +644,7 @@ const fetchData3= async () => {
         const data = responseData.response;
         // const bookings = data.Bookings;
         const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-        console.log(rejectedbookings);
+        // console.log(rejectedbookings);
 
         if (Array.isArray(rejectedbookings)) {
             setCancelledRecords(rejectedbookings);
@@ -1620,14 +1620,14 @@ const handleActionClick9 = (rowData: RowData) => {
                                                             ),
                                                         },
                                                           {
-                                                            accessor: 'actions',
+                                                            accessor: 'Approve_booking',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => renderAcceptButton(rowData),
                                                         
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Reject_booking',
                                                             title: 'Reject Booking',
                                                             sortable: false,
                                                             render: (rowData: RowData) => {

@@ -340,7 +340,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
-                                            
                                             <tr>
                                                 <td className="mb-5 mr-5">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -357,7 +356,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
                                             </tr>
-                                            
                                             <tr>
                                                 <td className="mb-5 mr-5">Nearby Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
@@ -374,7 +372,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">No Of Nights</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                             </tr>
-                                           
                                             <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
@@ -389,14 +386,12 @@ const UnbilledHotelDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Reason for Booking</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                             </tr>
-                                            
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     <div className=" grid-rows-3">
                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -410,7 +405,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                 </tr>
                                                 {Data && (
-                                            
                                             <tr>
                                                 <td className="mb-5 mr-5">Spoc Email:</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
@@ -461,7 +455,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Room Occupancy</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.room_occupancy}</td>
                                                 </tr>
-                                               
                                             </tbody>
                                         </table>
                                     </div>
@@ -490,7 +483,6 @@ const UnbilledHotelDetail : React.FC = () => {
                             </div>
                         </div>
                     </div>
-
                     <div className=" grid-rows-2">
                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -499,12 +491,10 @@ const UnbilledHotelDetail : React.FC = () => {
                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
                                             <tbody>
-                                            
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                    <td className="mb-5 mr-5">Invoice Date|Time</td>
                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                 </tr>
-
                                                 <tr>
                                                     <td className="mb-5 mr-5">Vouchar</td>
                                                     <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{color:'blue'}}>
@@ -517,8 +507,6 @@ const UnbilledHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5">Invoice Status</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                 </tr>
-                                                        
-                                               
                                             </tbody>
                                         </table>
                                     </div>
@@ -531,10 +519,8 @@ const UnbilledHotelDetail : React.FC = () => {
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                {passengerData.map((passenger, index) => (
-                                                    <React.Fragment key={index}>
-                                                       <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td> <tr>
+                                            <tbody>  {passengerData.map((passenger, index) => ( <React.Fragment key={index}>
+                                                       <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8 " style={{textAlign:'center'}}>Passenger {index + 1}</td></tr> <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                         </tr>
@@ -555,16 +541,13 @@ const UnbilledHotelDetail : React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {passenger.id_proof_type} | {passenger.id_proof_no}
                                                             </td>
-                                                        </tr>
-                                                    </React.Fragment>
-                                                ))}
+                                                        </tr> </React.Fragment> ))}
                                             </tbody>
                                         </table>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        
+                        </div>  
                     </div>
                 </div>
                 )}

@@ -166,14 +166,12 @@ const Group : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                setLoading(false);
+               
                 // console.log(responseData);
                 const data = responseData.response.Groups;
                 // console.log(data);
                 const bookings = data;
-                // const groupIds = bookings.map((booking: Booking) => booking.group_id);
-               
-                // setGroupId(groupIds);
+                // 
 
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -181,6 +179,7 @@ const Group : React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false);
             }
         } catch (error) {
             console.error('Error fetching data');

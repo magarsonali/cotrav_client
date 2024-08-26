@@ -55,6 +55,7 @@ const Detail : React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
+                setLoading(true);
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
@@ -92,6 +93,7 @@ const Detail : React.FC = () => {
                     // } else {
                     //     console.error('Error: Response data is not an array');
                     // }
+                    setLoading(false);
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -366,7 +368,8 @@ const Detail : React.FC = () => {
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
-                                                  <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>                                               <tr>
+                                                   <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{textAlign:'center'}}>Passenger {index + 1}</td></tr>
+                                                   <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5">{passenger.people_cid}</td>
                                                     </tr>

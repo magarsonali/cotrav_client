@@ -519,7 +519,7 @@ const Taxi = () => {
                                                             },
                                                          },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -590,7 +590,7 @@ const Taxi = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
@@ -658,7 +658,7 @@ const Taxi = () => {
                                                             
                                                         }, },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (

@@ -53,7 +53,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -81,7 +81,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
+                const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -196,7 +196,7 @@ const fetchData1 = async () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
         
-            const response = await fetch('https://demo.taxivaxi.com/employee/employeehome', {
+            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -303,7 +303,7 @@ const fetchData1 = async () => {
             formData.append('access_token', access_token);
             
 
-            const response = await fetch('https://demo.taxivaxi.com/mapi/v2_1/employeehome', {
+            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -484,7 +484,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card4}</span>
+                                        <span className="text-lg justify-center flex line-height">{hotel}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
                                     </div>
                                 </div>
@@ -495,7 +495,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card5}</span>
+                                        <span className="text-lg justify-center flex line-height">{flight}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
                                     </div>
                                 </div>
@@ -506,7 +506,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <span className="text-lg justify-center flex line-height">{total}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
                                     </div>
                                 </div>
