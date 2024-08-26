@@ -28,7 +28,7 @@ interface InputState {
     selectedPackage: string;
     bookingReason: string;
     numberOfEmployees: string;
-    
+
     pickupCity: string;
     id: string;
     employee: string;
@@ -340,7 +340,7 @@ const AddTaxiBookings: React.FC = () => {
         numberOfDays2: '',
         assessment_code2: '',
         assessment_city2: '',
-        numberOfEmployees3:'',
+        numberOfEmployees3: '',
     });
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -1571,7 +1571,6 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
                                         </div>
                                     </div>
-                                   
                                 </div>
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                     <div className="flex sm:flex-row flex-col center">
@@ -1692,7 +1691,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                <div className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
                                         </label>
@@ -1708,7 +1707,8 @@ const AddTaxiBookings: React.FC = () => {
                                             />
                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                         </div>
-                                    </div><div className="flex sm:flex-row flex-col center">
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Suggested Package<span>*</span>
                                         </label>
@@ -1727,8 +1727,6 @@ const AddTaxiBookings: React.FC = () => {
                                             {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
                                         </div>
                                     </div>
-
-                                    
                                 </div>
                                 {has_assessment_codes && (
                                     <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
@@ -1799,8 +1797,6 @@ const AddTaxiBookings: React.FC = () => {
                                 )}
 
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                   
-
                                     {hasSingleEmployee === 0 && (
                                         <div className="flex sm:flex-row flex-col center ">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1858,126 +1854,154 @@ const AddTaxiBookings: React.FC = () => {
                                             {[...Array(numberOfEmployees)].map((_, index) => {
                                                 const employeeKey = `employee${index + 1}` as keyof InputState;
                                                 const contactKey = `contact_number${index + 1}` as keyof InputState;
+                                                const ageKey = `age${index + 1}` as keyof InputState;
+                                                const genderKey = `gender${index + 1}` as keyof InputState;
+                                                const idProofTypeKey = `idProofType${index + 1}` as keyof InputState;
+                                                const idCardNumberKey = `idCardNumber${index + 1}` as keyof InputState;
+
+                                                const handleEmployeeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+                                                    handleEvent(index, e.target.value);
+                                                };
+
+                                                const handleContactChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+                                                    handleChange2(index, 'people_contact', e.target.value);
+                                                };
+
+                                                const handleAgeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+                                                    handleChange(index, 'age', e.target.value);
+                                                };
+
+                                                const handleGenderChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+                                                    handleChange(index, 'gender', e.target.value);
+                                                };
+
+                                                const handleIdProofTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+                                                    handleChange(index, 'id_proof_type', e.target.value);
+                                                };
+
+                                                const handleIdCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+                                                    handleChange(index, 'id_proof_no', e.target.value);
+                                                };
+
                                                 return (
                                                     <div key={index} className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                                        Employee {index + 1}
-                                                        <span>*</span>
-                                                    </label>
+                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                            Employee {index + 1}
+                                                            <span>*</span>
+                                                        </label>
 
-                                                    <div className="grid lg:grid-cols-6 w-full">
-                                                        <div>
-                                                            <select
-                                                                id={`employee${index + 1}`}
-                                                                className="form-select text-white-dark"
-                                                                value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                                                onChange={(e) => handleEvent(index, e.target.value)}
-                                                            >
-                                                                <option value="">--Select--</option>
-                                                                {employee.map((emp) => (
-                                                                    <option
-                                                                        key={emp.people_cid}
-                                                                        value={emp.people_name}
-                                                                        className={
-                                                                            selectedEmployees.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name
-                                                                                ? 'option-faded'
-                                                                                : 'option-dark'
-                                                                        }
-                                                                        disabled={selectedEmployees.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name}
-                                                                    >
-                                                                        {emp.people_name} | {emp.people_cid}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                            {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                                        </div>
-                                                        <div className="sm:flex-row flex-col center w-full">
-                                                            <input
-                                                                id={`contact_number${index + 1}`}
-                                                                type="text"
-                                                                placeholder="Contact Number"
-                                                                className="form-input"
-                                                                value={(employeeDetails[index] as Employee)?.people_contact || ''}
-                                                                // onChange={(e) => {
-                                                                //     handleChange2(index, 'people_contact', e.target.value);
-                                                                // }}
-                                                                onKeyPress={handleKeypress}
-                                                            />
-                                                            {/* {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>} */}
-                                                        </div>
-                                                        <div className="sm:flex-row flex-col center w-full">
-                                                            <input
-                                                                id={`age${index + 1}`}
-                                                                type="text"
-                                                                placeholder="Age Of Passenger"
-                                                                className="form-input"
-                                                                value={(employeeDetails[index] as Employee)?.age || ''}
-                                                                // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                                                // onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
-                                                                onKeyDown={(e) => {
-                                                                    const key = e.key;
-                                                                    const value = (e.target as HTMLInputElement).value;
+                                                        <div className="grid lg:grid-cols-6 w-full">
+                                                            <div>
+                                                                <select
+                                                                    id={`employee${index + 1}`}
+                                                                    className="form-select text-white-dark"
+                                                                    value={(employeeDetails[index] as Employee)?.people_name || ''}
+                                                                    onChange={handleEmployeeChange}
+                                                                >
+                                                                    <option value="">--Select--</option>
+                                                                    {employee.map((emp) => (
+                                                                        <option
+                                                                            key={emp.people_cid}
+                                                                            value={emp.people_name}
+                                                                            className={
+                                                                                selectedEmployees.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name
+                                                                                    ? 'option-faded'
+                                                                                    : 'option-dark'
+                                                                            }
+                                                                            disabled={selectedEmployees.has(emp.people_name) && (employeeDetails2[index] as Employee)?.people_name !== emp.people_name}
+                                                                        >
+                                                                            {emp.people_name} | {emp.people_cid}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                                {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                                            </div>
 
-                                                                    // Allow digits, backspace, and delete keys
-                                                                    if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
-                                                                        e.preventDefault();
-                                                                    } else if (
-                                                                        /^[0-9]$/.test(key) &&
-                                                                        value.length >= 2 &&
-                                                                        (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd
-                                                                    ) {
-                                                                        e.preventDefault();
-                                                                    }
-                                                                }}
-                                                            />
-                                                            {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
-                                                        </div>
-                                                        <div className="sm:flex-row flex-col center w-full">
-                                                            <select
-                                                                id={`gender${index + 1}`}
-                                                                className="form-select text-white-dark"
-                                                                value={(employeeDetails[index] as Employee)?.gender || ''}
-                                                                // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                                                // onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
-                                                            >
-                                                                <option value="">Gender</option>
-                                                                <option value="Male">Male</option>
-                                                                <option value="Female">Female</option>
-                                                                <option value="Other">Other</option>
-                                                            </select>
-                                                            {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
-                                                        </div>
-                                                        <div className="sm:flex-row flex-col center w-full">
-                                                            <select
-                                                                id={`idProofType${index + 1}`}
-                                                                className="form-select text-white-dark"
-                                                                value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                                // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                                                // onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
-                                                            >
-                                                                <option value="">ID Proof Type</option>
-                                                                <option value="Adhar Card">Adhar Card</option>
-                                                                <option value="Pan Card">Pan Card</option>
-                                                                <option value="Voter ID">Voter ID</option>
-                                                                <option value="Driving License">Driving License</option>
-                                                            </select>
-                                                        </div>
-                                                        <div className="flex sm:flex-row flex-col center w-full">
-                                                            <div className="grid sm:grid-rows-2">
+                                                            <div className="sm:flex-row flex-col center w-full">
                                                                 <input
-                                                                    id={`idCardNumber${index + 1}`}
+                                                                    id={`contact_number${index + 1}`}
                                                                     type="text"
-                                                                    placeholder="ID Card Number"
+                                                                    placeholder="Contact Number"
                                                                     className="form-input"
-                                                                    value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                                    // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                                                    // onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}
+                                                                    value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                                    onChange={handleContactChange}
+                                                                    onKeyPress={handleKeypress}
                                                                 />
-                                                                <div></div>
+                                                                {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                                            </div>
+
+                                                            <div className="sm:flex-row flex-col center w-full">
+                                                                <input
+                                                                    id={`age${index + 1}`}
+                                                                    type="text"
+                                                                    placeholder="Age Of Passenger"
+                                                                    className="form-input"
+                                                                    value={(employeeDetails[index] as Employee)?.age || ''}
+                                                                    onChange={handleAgeChange}
+                                                                    onKeyDown={(e) => {
+                                                                        const key = e.key;
+                                                                        const value = (e.target as HTMLInputElement).value;
+
+                                                                        if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
+                                                                            e.preventDefault();
+                                                                        } else if (
+                                                                            /^[0-9]$/.test(key) &&
+                                                                            value.length >= 2 &&
+                                                                            (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd
+                                                                        ) {
+                                                                            e.preventDefault();
+                                                                        }
+                                                                    }}
+                                                                />
+                                                                {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                                            </div>
+
+                                                            <div className="sm:flex-row flex-col center w-full">
+                                                                <select
+                                                                    id={`gender${index + 1}`}
+                                                                    className="form-select text-white-dark"
+                                                                    value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                                    onChange={handleGenderChange}
+                                                                >
+                                                                    <option value="">Gender</option>
+                                                                    <option value="Male">Male</option>
+                                                                    <option value="Female">Female</option>
+                                                                    <option value="Other">Other</option>
+                                                                </select>
+                                                                {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                                            </div>
+
+                                                            <div className="sm:flex-row flex-col center w-full">
+                                                                <select
+                                                                    id={`idProofType${index + 1}`}
+                                                                    className="form-select text-white-dark"
+                                                                    value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
+                                                                    onChange={handleIdProofTypeChange}
+                                                                >
+                                                                    <option value="">ID Proof Type</option>
+                                                                    <option value="Adhar Card">Adhar Card</option>
+                                                                    <option value="Pan Card">Pan Card</option>
+                                                                    <option value="Voter ID">Voter ID</option>
+                                                                    <option value="Driving License">Driving License</option>
+                                                                </select>
+                                                                {reqerrors[idProofTypeKey] && <div className="error">{reqerrors[idProofTypeKey]}</div>}
+                                                            </div>
+
+                                                            <div className="flex sm:flex-row flex-col center w-full">
+                                                                <div className="grid sm:grid-rows-2">
+                                                                    <input
+                                                                        id={`idCardNumber${index + 1}`}
+                                                                        type="text"
+                                                                        placeholder="ID Card Number"
+                                                                        className="form-input"
+                                                                        value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
+                                                                        onChange={handleIdCardNumberChange}
+                                                                    />
+                                                                    {reqerrors[idCardNumberKey] && <div className="error">{reqerrors[idCardNumberKey]}</div>}
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 );
                                             })}
                                         </div>
@@ -2249,7 +2273,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </div>
                                 )}
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                <div className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Number Of Days<span>*</span>
                                         </label>
@@ -2267,7 +2291,7 @@ const AddTaxiBookings: React.FC = () => {
                                             {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
                                         </div>
                                     </div>
-                                   
+
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
@@ -2363,12 +2387,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     placeholder="Contact Number"
                                                                     className="form-input"
                                                                     value={(employeeDetails2[index] as Employee)?.people_contact || ''}
-                                                                    // onChange={(e) => {
-                                                                    //     handleChange2(index, 'people_contact', e.target.value);
-                                                                    // }}
+                                                                    onChange={(e) => handleChange2(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
                                                                 />
-                                                                {/* {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>} */}
+                                                                {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <input
@@ -2377,8 +2399,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     placeholder="Age Of Passenger"
                                                                     className="form-input"
                                                                     value={(employeeDetails2[index] as Employee)?.age || ''}
-                                                                    // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                                                    // onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
+                                                                    onChange={(e) => handleChange2(index, 'age', e.target.value)}
                                                                     onKeyDown={(e) => {
                                                                         const key = e.key;
                                                                         const value = (e.target as HTMLInputElement).value;
@@ -2395,30 +2416,28 @@ const AddTaxiBookings: React.FC = () => {
                                                                         }
                                                                     }}
                                                                 />
-                                                                {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
+                                                                {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <select
                                                                     id={`gender${index + 1}`}
                                                                     className="form-select text-white-dark"
                                                                     value={(employeeDetails2[index] as Employee)?.gender || ''}
-                                                                    // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                                                    // onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
+                                                                    onChange={(e) => handleChange2(index, 'gender', e.target.value)}
                                                                 >
                                                                     <option value="">Gender</option>
                                                                     <option value="Male">Male</option>
                                                                     <option value="Female">Female</option>
                                                                     <option value="Other">Other</option>
                                                                 </select>
-                                                                {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
+                                                                {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <select
                                                                     id={`idProofType${index + 1}`}
                                                                     className="form-select text-white-dark"
                                                                     value={(employeeDetails2[index] as Employee)?.id_proof_type || ''}
-                                                                    // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                                                    // onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
+                                                                    onChange={(e) => handleChange2(index, 'id_proof_type', e.target.value)}
                                                                 >
                                                                     <option value="">ID Proof Type</option>
                                                                     <option value="Adhar Card">Adhar Card</option>
@@ -2435,8 +2454,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         placeholder="ID Card Number"
                                                                         className="form-input"
                                                                         value={(employeeDetails2[index] as Employee)?.id_proof_no || ''}
-                                                                        // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                                                        // onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}
+                                                                        onChange={(e) => handleChange2(index, 'id_proof_no', e.target.value)}
                                                                     />
                                                                     <div></div>
                                                                 </div>
@@ -2682,7 +2700,6 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     {hasSingleEmployee === 0 && (
-                                   
                                         <div className="flex sm:flex-row flex-col center">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                                 Number Of Employee<span>*</span>
@@ -2703,8 +2720,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 </select>
                                             </div>
                                         </div>
-                                  
-                                )}
+                                    )}
                                 </div>
 
                                 <hr></hr>
@@ -2715,7 +2731,7 @@ const AddTaxiBookings: React.FC = () => {
                                             <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
                                         </div>
                                         <br />
-                                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
                                             {[...Array(numberOfEmployees3)].map((_, index) => {
                                                 const employeeKey3 = `employee${index + 1}` as keyof InputState;
                                                 const contactKey3 = `contact_number${index + 1}` as keyof InputState;
@@ -2760,12 +2776,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     placeholder="Contact Number"
                                                                     className="form-input"
                                                                     value={(employeeDetails3[index] as Employee)?.people_contact || ''}
-                                                                    // onChange={(e) => {
-                                                                    //     handleChange2(index, 'people_contact', e.target.value);
-                                                                    // }}
+                                                                    onChange={(e) => handleChange3(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
                                                                 />
-                                                                {/* {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>} */}
+                                                                {reqerrors[contactKey3] && <div className="error">{reqerrors[contactKey3]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <input
@@ -2774,8 +2788,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     placeholder="Age Of Passenger"
                                                                     className="form-input"
                                                                     value={(employeeDetails3[index] as Employee)?.age || ''}
-                                                                    // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                                                    // onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
+                                                                    onChange={(e) => handleChange3(index, 'age', e.target.value)}
                                                                     onKeyDown={(e) => {
                                                                         const key = e.key;
                                                                         const value = (e.target as HTMLInputElement).value;
@@ -2792,30 +2805,28 @@ const AddTaxiBookings: React.FC = () => {
                                                                         }
                                                                     }}
                                                                 />
-                                                                {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
+                                                                {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <select
                                                                     id={`gender${index + 1}`}
                                                                     className="form-select text-white-dark"
                                                                     value={(employeeDetails3[index] as Employee)?.gender || ''}
-                                                                    // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                                                    // onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
+                                                                    onChange={(e) => handleChange3(index, 'gender', e.target.value)}
                                                                 >
                                                                     <option value="">Gender</option>
                                                                     <option value="Male">Male</option>
                                                                     <option value="Female">Female</option>
                                                                     <option value="Other">Other</option>
                                                                 </select>
-                                                                {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
+                                                                {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>}
                                                             </div>
                                                             <div className="sm:flex-row flex-col center w-full">
                                                                 <select
                                                                     id={`idProofType${index + 1}`}
                                                                     className="form-select text-white-dark"
                                                                     value={(employeeDetails3[index] as Employee)?.id_proof_type || ''}
-                                                                    // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                                                    // onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
+                                                                    onChange={(e) => handleChange3(index, 'id_proof_type', e.target.value)}
                                                                 >
                                                                     <option value="">ID Proof Type</option>
                                                                     <option value="Adhar Card">Adhar Card</option>
@@ -2832,8 +2843,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         placeholder="ID Card Number"
                                                                         className="form-input"
                                                                         value={(employeeDetails3[index] as Employee)?.id_proof_no || ''}
-                                                                        // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                                                        // onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}
+                                                                        onChange={(e) => handleChange3(index, 'id_proof_no', e.target.value)}
                                                                     />
                                                                     <div></div>
                                                                 </div>
