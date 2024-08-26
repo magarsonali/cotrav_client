@@ -70,7 +70,7 @@ const ArchivedTaxiDetail = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
 
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/viewBookingTaxiVaxi`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/viewBookingTaxiVaxi`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

@@ -59,7 +59,7 @@ const Bus = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -93,7 +93,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -116,6 +116,7 @@ const Bus = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -177,7 +178,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -200,6 +201,7 @@ const Bus = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -260,7 +262,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -284,6 +286,7 @@ const Bus = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -345,7 +348,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

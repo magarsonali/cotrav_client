@@ -9,6 +9,7 @@ import { IRootState } from '../../../store';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import IconLoader from '../../../components/Icon/IconLoader';
 import {API_BASE_URL} from '../../API';
+import { current } from '@reduxjs/toolkit';
 
 interface RowData {
     [key: string]: string;
@@ -436,7 +437,7 @@ const Taxi = () => {
                    </div>
                         <Tab.Group>
                             <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key={'current'}>
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ?'!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -446,7 +447,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key={'upcoming'}>
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -456,7 +457,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key={'archived'}>
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -466,7 +467,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key={'cancelled'}>
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -478,7 +479,7 @@ const Taxi = () => {
                                 </Tab>
                             </Tab.List>
                             <Tab.Panels>
-                                <Tab.Panel>
+                                <Tab.Panel key='current'>
                                     <div>
                                         <div className="panel mt-6">
 
@@ -523,7 +524,7 @@ const Taxi = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -544,7 +545,7 @@ const Taxi = () => {
                                         </div>
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key='upcoming'>
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -585,6 +586,8 @@ const Taxi = () => {
                                                                 } 
                                                                 else if (rowData.status_tv === 'Accepted') {
                                                                     return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                } else if (rowData.status_tv === 'NA') {
+                                                                    return <span style={{ color: 'Black' }}>NA</span>;
                                                                 } 
                                                                 
                                                             },
@@ -594,7 +597,7 @@ const Taxi = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick1(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick1(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -615,7 +618,7 @@ const Taxi = () => {
                                         </div>{' '}
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key='archived'>
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -662,7 +665,7 @@ const Taxi = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick2(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -683,7 +686,7 @@ const Taxi = () => {
                                         </div>
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key='cancelled'>
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -731,7 +734,7 @@ const Taxi = () => {
                                                             title: 'Deatils',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick3(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick3(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
