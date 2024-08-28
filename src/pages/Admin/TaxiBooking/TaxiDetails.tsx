@@ -124,7 +124,7 @@ const handlecomment=(e:any) =>{
                     setStatus(status);
                     setInvoice(id);
                     setData(data);
-                    console.log(id)
+                    // console.log(id)
                     setPassengerData(bookings);
 
                     setLoading(false); // Set loading state to false when data fetching is complete
@@ -188,9 +188,9 @@ const handlecomment=(e:any) =>{
             const data = await response.json();
             if (response.ok && data.success === '1') {
                 // const message = data.response.Message;
-                // // window.location.reload();
+                window.location.reload();
 
-                navigate('/Admin/Taxi');
+                // navigate('/Admin/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -243,9 +243,9 @@ const handlecomment=(e:any) =>{
             const data = await response.json();
             if (response.ok && data.success === '1') {
                 // const message = data.response.Message;
-                // // window.location.reload();
+                window.location.reload();
 
-                navigate('/Admin/Taxi');
+                // navigate('/Admin/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -554,7 +554,9 @@ const handlecomment=(e:any) =>{
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
-                                                   <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                    <tr>
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                   </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -782,7 +784,9 @@ const handlecomment=(e:any) =>{
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
-                                                    <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                     <tr>
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                   </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1010,7 +1014,9 @@ const handlecomment=(e:any) =>{
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
-                                                    <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                    <tr>
+                                                   <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                   </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1238,7 +1244,9 @@ const handlecomment=(e:any) =>{
                                         <tbody>
                                             {passengerData.map((passenger, index) => (
                                                 <React.Fragment key={index}>
-                                                   <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                   <tr>
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                   </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Employee Id</td>
                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1506,7 +1514,9 @@ const handlecomment=(e:any) =>{
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                       <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</th>
+                                                    <tr>
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                   </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -2350,7 +2360,9 @@ const handlecomment=(e:any) =>{
                                             <tbody>
                                                 {passengerData.map((passenger, index) => (
                                                     <React.Fragment key={index}>
-                                                       <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                       <tr>
+                                                   <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" >Passenger {index + 1}</td>
+                                                   </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5">Employee Id</td>
                                                             <td className="mb-5 mr-5">{passenger.people_cid}</td>

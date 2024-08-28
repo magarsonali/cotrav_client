@@ -44,7 +44,7 @@ const Header: React.FC = () => {
     const Hotel = sessionStorage.getItem('is_hotel') == '1';
     const Flight = sessionStorage.getItem('is_flight') == '1';
     const Admin_id = sessionStorage.getItem('admin_id') == '1';
-    const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
+    // const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
     const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
     const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
     const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
@@ -219,7 +219,7 @@ const Header: React.FC = () => {
                 
             
                 
-                {Employee &&(
+                {Admin_id &&(
                     <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/TaxiEmployee')}>
                     <NavLink to="/Admin/TaxiEmployee" className="nav-link">

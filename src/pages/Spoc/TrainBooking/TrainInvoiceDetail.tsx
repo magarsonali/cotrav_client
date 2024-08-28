@@ -162,9 +162,9 @@ const Detail : React.FC = () => {
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-               
+               window.location.reload();
 
-                navigate('/Spoc/Train');
+                // navigate('/Spoc/Train');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -217,8 +217,8 @@ const Detail : React.FC = () => {
             const data = await response.json();
             if (response.ok && data.success === '1') {
                 
-
-                navigate('/Spoc/Train');
+                window.location.reload();
+                // navigate('/Spoc/Train');
             } else {
                 const message2 = data.error;
                 alert(message2);

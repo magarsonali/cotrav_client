@@ -176,7 +176,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
     };
-    const getCurrentDateTime = () => new Date();
+   
 
    
     useEffect(() => {
@@ -619,14 +619,7 @@ const clearAllErrors = (index: number) => {
  
     
 
-  const formatDate = (date: Date) => {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `${year}-${month}-${day}T${hours}:${minutes}`;
-};
+  
 // const getCurrentDateTime = () => {
 //     const date = new Date();
 //     return formatDate(date);
@@ -647,12 +640,70 @@ const selectStyles = {
     }),
   };
 
+  const getCurrentDateTime = () => {
+    return new Date().toISOString(); // Assuming you want the current date and time in ISO format
+};
+
+const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+    if (dates.length) {
+        const date = dates[0];
+        const now = new Date();
+        const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+        if (isToday) {
+            const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+            if (date.getTime() < minTime.getTime()) {
+                date.setHours(minTime.getHours());
+                date.setMinutes(minTime.getMinutes());
+                instance.setDate(date, false); // Update date without triggering onChange
+            }
+            instance.set('minTime', minTimeString);
+        } else {
+            instance.set('minTime', '00:00');
+        }
+
+        const formattedDate = formatDate(date);
+        handleInputChange('departure_date', formattedDate);
+        field.onChange(formattedDate); // Call field.onChange with the formatted date
+    }
+};
+
+
+const [minDateTo, setMinDateTo] = useState<any | null>(null);
+
+useEffect(() => {
+    if (inputValues.departure_date) {
+        const minDate = formatDateTime(inputValues.departure_date);
+        // Set the minDate to the same day as pickup_time_from
+        // minDate.setHours(0, 0, 0, 0);
+        setMinDateTo(minDate);
+        console.log(minDate)
+    } else {
+        setMinDateTo(null); // No min date if pickup_time_from is not set
+    }
+}, [inputValues.departure_date]);
+const formatDateTime = (dateTime:any) => {
+    const [date, time] = dateTime.split(' ');
+    const [year, month, day] = date.split('-');
+    return `${day}-${month}-${year} ${time}`;
+  }
+  const formatDate = (date: any) => {
+    // Function to format date as 'Y-m-d H:i'
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day} ${hours}:${minutes}`;
+};
 
 
 
 return (
         <div className="panel" id="justify_pills">
-            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
+            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
 
             <form className="space-y-2 p-5 center "  onSubmit={handleSubmit(OnSubmit)} >
                 
@@ -685,32 +736,32 @@ return (
                         <Controller
                                 name="departure_date"
                                 control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
+                                defaultValue="" // Default value
                                 rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: false,
-                                        dateFormat: 'Y-m-d ',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        minDate: getCurrentDateTime(),
-                                    }}
-                                    // placeholder='yyyy-mm-dd '
-                                    value={inputValues.departure_date}
-                                    placeholder="YYYY-MM-DD"
-                                                className="form-input"
-                                                onChange={(dates) => {
-                                                    if (dates.length) {
-                                                        const selectedDate = formatDate(dates[0]);
-                                                        handleInputChange('departure_date', selectedDate);
-                                                        field.onChange(selectedDate);
-                                                    }
-                                                }}
-                                    
-                                />
-                                   
-                                )}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
+
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
+                                                // time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.departure_date} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
                             />
                                {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                         </div>
@@ -920,60 +971,7 @@ return (
                 </div>
                 )}
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    
-                    {Return && (
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Return Datetime<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                            <Controller
-                                name="Return_DateTime"
-                                control={control}
-                                defaultValue="" // Default value should be an empty string if the field is required
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: false,
-                                        dateFormat: 'Y-m-d ',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        minDate: getCurrentDateTime(),
-                                        // minDate: inputValues.departure_date || undefined,
-                                    }}
-                                    // placeholder='yyyy-mm-dd '
-                                    value={inputValues.Return_DateTime}
-                                    placeholder="YYYY-MM-DD"
-                                    className="form-input"
-                                    onChange={(dates2) => {
-                                        if (dates2.length) {
-                                            const selectedDate2 = formatDate(dates2[0]);
-                                            handleInputChange('Return_DateTime', selectedDate2);
-                                            field.onChange(selectedDate2);
-                                        }
-                                    }}
-                                    
-                                />
-                                   
-                                )}
-                            />
-                               {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
-                       
-                                {/* <input
-                                    id="Return_DateTime"
-                                    type="datetime-local"
-                                    className="form-input"
-                                    value={inputValues.Return_DateTime}
-                                    {...register('Return_DateTime', { required: 'Choose the Return Date' })}
-                                    onChange={(e) => {handleInputChange('Return_DateTime', e.target.value);clearErrors('Return_DateTime')}}
-                                    // onBlur={() => handleInputBlur('Return_DateTime')}
-                                    
-                                />
-                                   {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>} */}
-                            </div>
-                        </div>
-                    )}
+            
                     {hasSingleEmployee === 0 && (
                         <div className="flex sm:flex-row flex-col center">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -993,6 +991,56 @@ return (
                                     <option value="8">8</option>
                                     <option value="9">9</option>
                                 </select>
+                            </div>
+                        </div>
+                    )}
+                      {Return && (
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                Return Datetime<span>*</span>
+                            </label>
+                            <div className="sm:flex-row flex-col center w-full">
+                            <Controller
+                    name="Return_DateTime"
+                    control={control}
+                    defaultValue=""
+                    rules={{ required: 'Choose the Pickup Date' }}
+                    render={({ field }) => (
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: true,
+                                dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
+                                // time_24hr: true, // Use 24-hour format
+                                position: isRtl ? 'auto right' : 'auto left',
+                                minDate: minDateTo,
+                            }}
+                            value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
+                            placeholder="DD-MM-YYYY"
+                            className="form-input"
+                            onChange={(dates2) => {
+                                        if (dates2.length) {
+                                            const selectedDate2 = formatDate(dates2[0]);
+                                            handleInputChange('Return_DateTime', selectedDate2);
+                                            field.onChange(selectedDate2);
+                                        }
+                                    }}
+                        />
+                    )}
+                />
+                               {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
+                       
+                                {/* <input
+                                    id="Return_DateTime"
+                                    type="datetime-local"
+                                    className="form-input"
+                                    value={inputValues.Return_DateTime}
+                                    {...register('Return_DateTime', { required: 'Choose the Return Date' })}
+                                    onChange={(e) => {handleInputChange('Return_DateTime', e.target.value);clearErrors('Return_DateTime')}}
+                                    // onBlur={() => handleInputBlur('Return_DateTime')}
+                                    
+                                />
+                                   {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>} */}
                             </div>
                         </div>
                     )}

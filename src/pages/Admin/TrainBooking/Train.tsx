@@ -131,6 +131,7 @@ const Train : React.FC = () => {
         const { value } = e.target;
         setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
     };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
 
     const Reporting = async () => {
         try {
@@ -163,11 +164,13 @@ const Train : React.FC = () => {
         }
     };
 
-    const handleDownloadClick = async (e: React.FormEvent) => {
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -175,9 +178,10 @@ const Train : React.FC = () => {
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-
     const downloadExcel = (data: Booking[]) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
@@ -224,18 +228,22 @@ const Train : React.FC = () => {
             throw error;
         }
     };
-    const handleDownloadClick2 = async (e:any) => {
+    const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
-                downloadExcel2(data);
+                downloadExcel(data);
             } else {
                 console.error('No data to download');
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
     
@@ -1199,7 +1207,54 @@ useEffect(() => {
         // Navigate to home page with data
         navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
-
+    const handleAccept = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    text: 'Are you sure you want to approve this taxi booking?',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+    
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/trains/adminClearTrainInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        // Update state or handle successful approval
+                        // Swal.fire('Approved!', 'The booking has been approved.', 'success');
+    
+                        // Update state to show comments
+                        // Assuming you have a state update function like setVisibleButtons
+                        setVisibleButtons(prevState => ({
+                            ...prevState,
+                            [referenceNo]: true,
+                        }));
+    
+                        // Optionally, update comments or other UI elements
+                    } else {
+                        Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
     return (
         <div>
                  <div className="mb-5">
@@ -1289,7 +1344,7 @@ useEffect(() => {
                                                         className="form-select text-white-dark"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                        required
+                                                        
                                                     >
                                                         <option value="">--Select Assessment--</option>
                                                         {assessment.length > 0 &&
@@ -1305,7 +1360,11 @@ useEffect(() => {
                                                     <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
                                                         Download Report
                                                     </button>
                                                 </div>
@@ -1731,15 +1790,19 @@ useEffect(() => {
                                 <Tab.Panels>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
@@ -1783,15 +1846,19 @@ useEffect(() => {
                                     </Tab.Panel>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
@@ -1809,7 +1876,22 @@ useEffect(() => {
                                                     { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true , render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true , render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
-                                                    { accessor: 'status_company', title: 'Approve', sortable: true },
+                                                    {
+                                                        accessor: 'Approve_booking',
+                                                        title: 'Approve',
+                                                        sortable: false,
+                                                        render: (rowData: RowData) => (
+                                                            <div>
+                                                                {!visibleButtons[rowData.reference_no] ? (
+                                                                    <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                        Approve
+                                                                    </button>
+                                                                ) : (
+                                                                    <span style={{ color: 'green' }}>Approved</span>
+                                                                )}
+                                                            </div>
+                                                        ),
+                                                    },
                                                     {
                                                         accessor: 'comments',
                                                         title: 'Comments',
@@ -1861,15 +1943,19 @@ useEffect(() => {
                                     </Tab.Panel>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
@@ -1915,15 +2001,19 @@ useEffect(() => {
                                     </Tab.Panel>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
@@ -1970,15 +2060,19 @@ useEffect(() => {
                                     </Tab.Panel>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
@@ -2022,15 +2116,19 @@ useEffect(() => {
                                     </Tab.Panel>
                                     <Tab.Panel>
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                         <div className="datatables">
                                             <DataTable
