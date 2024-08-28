@@ -58,7 +58,7 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-const OrderSorting : React.FC = () => {
+const OrderSorting: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -140,7 +140,7 @@ const OrderSorting : React.FC = () => {
         }
     };
     useEffect(() => {
-        handleTabClick('1'); 
+        handleTabClick('1');
     }, []);
     const handleTabClick = (status: any) => {
         setInvoiceStatus(status);
@@ -170,7 +170,7 @@ const OrderSorting : React.FC = () => {
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
-                 }
+                }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -223,7 +223,7 @@ const OrderSorting : React.FC = () => {
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
-                 }
+                }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -232,11 +232,15 @@ const OrderSorting : React.FC = () => {
         }
     };
 
-    const handleDownloadClick = async (e: any) => {
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+
         try {
-            const data = await Reporting();
-            // console.log('Fetched data:', data);
+            const data = await Reporting(); // Fetch data
+
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -244,6 +248,8 @@ const OrderSorting : React.FC = () => {
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -345,10 +351,9 @@ const OrderSorting : React.FC = () => {
             if (access_token) {
                 // If access_token exists, proceed with making the API call
                 // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-               
+
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
                     method: 'POST',
@@ -359,7 +364,6 @@ const OrderSorting : React.FC = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-               
 
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
@@ -1112,13 +1116,11 @@ const OrderSorting : React.FC = () => {
         return formattedDate;
     };
 
-   
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
-    
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
@@ -1264,18 +1266,16 @@ const OrderSorting : React.FC = () => {
 
                     const data = await response.json();
                     // console.log(data);
-                    
-                        if (response.ok && data.success === '1') {
-                          
-                            window.location.reload();
-                            navigate('/Spoc/Taxi');
-                        } else {
-                            const message2 = data.error;
-                            alert(message2);
-                            //  navigate('/Spoc/Hotel', { state: { message2 } });
-                        }
+
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+                        navigate('/Spoc/Taxi');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
-                
+                }
             }
         } catch (error) {
             console.error('Error:', error);
@@ -1283,7 +1283,7 @@ const OrderSorting : React.FC = () => {
     };
     return (
         <div>
-             <div className="mb-5">
+            <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
                         <Transition.Child
@@ -1340,7 +1340,6 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                         value={InputValues.todate}
                                                         onChange={(e) => handleInputChange('todate', e.target.value)}
-                                                        min={minDate}
                                                         required
                                                     />
                                                 </div>
@@ -1360,44 +1359,16 @@ const OrderSorting : React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                                {/* <div className="flex  flex-col center">
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={InputValues.people_id}
-                                                        onChange={(e) => handleInputChange('people_id', e.target.value)}
-                                                    >
-                                                        <option value="">--Select Employee--</option>
-                                                        {employee.length > 0 &&
-                                                            employee.map((Employee) => (
-                                                                <option key={Employee.id} value={Employee.id}>
-                                                                    {Employee.people_name}({Employee.people_cid})
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div> */}
-                                                {/* <div className="flex sm:flex-row flex-col center">
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={InputValues.Assessment_code}
-                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                    >
-                                                        <option value="">--Select Assessment--</option>
-                                                        {assessment.length > 0 &&
-                                                            assessment.map((Assessment_code) => (
-                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
-                                                                    {Assessment_code.assessment_code}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div> */}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
                                                         Download Report
                                                     </button>
                                                 </div>
@@ -1443,9 +1414,7 @@ const OrderSorting : React.FC = () => {
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
-                                        className={`${
-                                            selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }
+                                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''}
                                                     }
                                         } font-bold ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                     >
@@ -1467,8 +1436,6 @@ const OrderSorting : React.FC = () => {
                         </Tab.List>
                         <Tab.Panels>
                             <Tab.Panel>
-                                
-
                                 <Tab.Group>
                                     <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
@@ -1522,7 +1489,7 @@ const OrderSorting : React.FC = () => {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
@@ -1533,7 +1500,7 @@ const OrderSorting : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
-                                           
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1583,7 +1550,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1603,7 +1570,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
@@ -1614,7 +1581,7 @@ const OrderSorting : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
-                                            
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1648,7 +1615,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1668,7 +1635,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
@@ -1679,7 +1646,7 @@ const OrderSorting : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
-                                            
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1726,7 +1693,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1746,7 +1713,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
@@ -1757,7 +1724,7 @@ const OrderSorting : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
-                                            
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1788,7 +1755,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1812,7 +1779,7 @@ const OrderSorting : React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                    <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
@@ -1890,7 +1857,7 @@ const OrderSorting : React.FC = () => {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -1914,7 +1881,7 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Approve',
@@ -1950,7 +1917,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1970,7 +1937,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -1995,9 +1962,19 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
+                                                        {
+                                                            accessor: 'invoice_created',
+                                                            title: 'Invoice Date | Time',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.invoice_created),
+                                                        },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                        {
+                                                            accessor: 'spoc_accept_time',
+                                                            title: 'SPOC Clearance Date|time	',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.spoc_accept_time),
+                                                        },
                                                         // { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         // { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
 
@@ -2006,7 +1983,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2026,7 +2003,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -2050,7 +2027,7 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true },
                                                         { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true },
@@ -2060,7 +2037,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary"  style={{backgroundColor:'#785eff'}}onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2080,7 +2057,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -2104,18 +2081,23 @@ const OrderSorting : React.FC = () => {
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Client Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
-                                                        { accessor: 'spoc_reject_time', title: 'Client Comment Date', sortable: true ,render: (rowData :RowData)=> formatDate(rowData.spoc_reject_time)},
+                                                        {
+                                                            accessor: 'spoc_reject_time',
+                                                            title: 'Client Comment Date',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.spoc_reject_time),
+                                                        },
 
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2135,7 +2117,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -2153,7 +2135,17 @@ const OrderSorting : React.FC = () => {
                                                     records={unpaidRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: 'user_name', title: 'Bill ID | Date', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
+                                                        {
+                                                            accessor: 'user_name',
+                                                            title: 'Bill ID | Date',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span>
+                                                                    {rowData.bill_reference_no}|<br />
+                                                                    {formatDate(rowData.bill_date)}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
@@ -2166,7 +2158,7 @@ const OrderSorting : React.FC = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2186,7 +2178,7 @@ const OrderSorting : React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
                                                         <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
@@ -2204,21 +2196,31 @@ const OrderSorting : React.FC = () => {
                                                     records={paidRecordData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: '', title: 'Bill ID | Date ', sortable: true,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span> },
+                                                        {
+                                                            accessor: '',
+                                                            title: 'Bill ID | Date ',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span>
+                                                                    {rowData.bill_reference_no}|<br />
+                                                                    {formatDate(rowData.bill_date)}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
+                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true, render: (rowData: RowData) => formatDate(rowData.payment_date) },
 
                                                         {
                                                             accessor: 'Deatils',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleInvoiceClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

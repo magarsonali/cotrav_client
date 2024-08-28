@@ -1652,7 +1652,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick1(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick1(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -1703,7 +1703,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -1773,7 +1773,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick2(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick2(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -1844,7 +1844,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick3(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick3(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -1977,7 +1977,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick4(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick4(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -2023,13 +2023,13 @@ const Download = () => {
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 {accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
                                                 { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_clearance)},
+                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick5(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick5(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -2075,14 +2075,14 @@ const Download = () => {
                                                 { accessor: 'days', title: 'Room Nights', sortable: true },
                                                 {accessor: 'room_type_name | room_type_name2', title: 'Room Type ', sortable: true,render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`},
                                                 { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_clearance) },
-                                                { accessor: 'admin_clearance', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_clearance)},
+                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick6(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick6(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -2135,7 +2135,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick7(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick7(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -2186,7 +2186,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick8(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick8(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -2238,7 +2238,7 @@ const Download = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" onClick={() => handleActionClick9(rowData)}>
+                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick9(rowData)}>
                                                             Details
                                                         </button>
                                                     ),

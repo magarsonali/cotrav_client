@@ -423,3 +423,9 @@ border-radius: 0px !important;
         background-color:#785eff !important;
      }
 
+     .mantine-Pagination-item[data-active]{
+        background-color: #785eff !important;
+     }
+     .details-button{
+        background-color:#785eff !important;
+     }

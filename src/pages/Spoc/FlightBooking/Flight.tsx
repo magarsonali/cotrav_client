@@ -157,8 +157,11 @@ const OrderSorting : React.FC = () => {
         }
     };
 
-    const handleDownloadClick = async (e: React.FormEvent) => {
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
         try {
             const data = await Reporting();
             // console.log('Fetched data:', data);
@@ -169,6 +172,8 @@ const OrderSorting : React.FC = () => {
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -1225,10 +1230,14 @@ const OrderSorting : React.FC = () => {
                                                 </div> */}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
                                                         Download Report
                                                     </button>
                                                 </div>

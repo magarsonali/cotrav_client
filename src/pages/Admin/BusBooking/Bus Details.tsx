@@ -269,7 +269,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 </div>
             )}
 
-<div className="mb-5">
+<div>
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
                         <Transition.Child
@@ -339,10 +339,10 @@ const ActiveUnassignBusDetail : React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-        <div className="flex flex-wrap center ">
+        <div className="flex  center ">
        
         {Data.is_invoice == 0 && Data.booking_status== "Pending Approval" &&(
-             <div className='grid grid-cols-3'>
+             <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">
@@ -503,8 +503,8 @@ const ActiveUnassignBusDetail : React.FC = () => {
              </div>
         )}
         {Data.booking_status == 'Approved' &&(
-            <div className='grid grid-cols-3'>
-                <div>
+        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
+                
             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -568,7 +568,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                         </div>
                     </div>
                 </div>
-                </div>
+                
                 <div>
                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -666,7 +666,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
             </div>
         )}
         {Data.booking_status == 'Accepted By TaxiVaxi' && (
-            <div className='grid grid-cols-3'>
+        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -827,7 +827,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
             </div>
         )}
         {Data.booking_status =='Invoice Cancelled' && (
-             <div className='grid grid-cols-3'>
+         <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">
@@ -988,7 +988,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
              </div>
         )}
         {Data.booking_status == 'Rejected By TaxiVaxi' &&(
-             <div className='grid grid-cols-3'>
+         <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">
@@ -1149,7 +1149,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
              </div>
         )}
         {Data.booking_status == 'Rejected By Approver' &&(
-             <div className='grid grid-cols-3'>
+         <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                          <div className="py-7 px-6 cards-top-border">
@@ -1310,10 +1310,10 @@ const ActiveUnassignBusDetail : React.FC = () => {
              </div>
         )}
         {Data.is_invoice == 1 &&(
-            <div className="grid lg:grid-cols-2  " style={{width: '80%'}}>
-                        <div>
-                        <div className="grid-rows-7 w-full ">
-                        <div className="  md:py-6 md:px-8  ">
+            <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  " >
+                     
+                        <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7  ">
+                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -1324,7 +1324,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Invoice Date</td>
-                                                                <td className="mb-5 mr-5table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Ticket Price</td>
@@ -1370,7 +1370,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                             </div>
                           
                            
-                            <div className=" md:py-2 md:px-8 ">
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
@@ -1428,7 +1428,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 </div>
                             </div>
                             
-                            <div className="  md:py-6 md:px-8 ">
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -1495,7 +1495,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className=" md:py-2 md:px-8 ">
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1536,7 +1536,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className=" md:py-4 md:px-8 ">
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -1566,7 +1566,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                         {/* <div className="grid grid-rows-7"> */}
                         
                        
-                            <div className=" md:py-2 md:px-8">
+                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light"> COMMENTS</h5>
@@ -1588,10 +1588,10 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 </div>
                             </div>
                     </div>
-                        </div>
-                        {/* <div className="grid grid-rows-1"> */}
-                        <div className="mb-5 mr-5 flex width-adjustments  newWidthAdj  Height-adjustments" style={{ flexBasis: '30%' }}>            
-                            <div className="  w-full h-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                       
+                   
+                         <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5" >
+                            <div className="  Height-adjustments w-full h-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 {Company.map((CompanyData, index) => (
                                     <React.Fragment key={index}>
                                         <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
@@ -1599,7 +1599,9 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 ))}
                             </div>
                         </div>
-                    </div>
+                        </div>
+                   
+                   
         )}
     </div>
             )}

@@ -1628,7 +1628,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick1(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick1(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -1676,7 +1676,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -1743,7 +1743,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick2(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick2(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -1812,7 +1812,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick3(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick3(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -1943,7 +1943,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick4(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick4(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -1993,7 +1993,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick5(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick5(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -2044,8 +2044,8 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               accessor: 'details',
                                                               title: 'Details',
                                                               sortable: false,
-                                                              render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick6(rowData)}>
+                                                              render: (rowData: RowData) => ( 
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick6(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -2096,7 +2096,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick7(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick7(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -2145,7 +2145,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick8(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick8(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),
@@ -2195,7 +2195,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                               title: 'Details',
                                                               sortable: false,
                                                               render: (rowData: RowData) => (
-                                                                  <button className="btn btn-primary" onClick={() => handleActionClick9(rowData)}>
+                                                                  <button className="btn btn-primary details-button" onClick={() => handleActionClick9(rowData)}>
                                                                       Details
                                                                   </button>
                                                               ),

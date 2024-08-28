@@ -56,7 +56,7 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
-const Taxi : React.FC = () => {
+const Taxi: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -130,7 +130,7 @@ const Taxi : React.FC = () => {
         }
     };
     useEffect(() => {
-        handleTabClick('1'); 
+        handleTabClick('1');
     }, []);
     const handleTabClick = (status: any) => {
         setInvoiceStatus(status);
@@ -146,7 +146,7 @@ const Taxi : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('is_invoice', is_invoice);
-                formData.append('invoice_status', invoiceStatus); 
+                formData.append('invoice_status', invoiceStatus);
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
@@ -160,7 +160,7 @@ const Taxi : React.FC = () => {
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
-                 }
+                }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -200,7 +200,7 @@ const Taxi : React.FC = () => {
                 formData.append('date_type', InputValues.Data);
                 formData.append('people_id', InputValues.people_id);
                 formData.append('ass_code', InputValues.Assessment_code);
-console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
                     headers: {
@@ -208,10 +208,10 @@ console.log(formData.toString());
                     },
                     body: formData.toString(),
                 });
-         
+
                 const data = await response.json();
                 if (response.ok && data.success === '0') {
-                   alert('No Data Found');
+                    alert('No Data Found');
                 }
                 console.log(data);
 
@@ -222,12 +222,15 @@ console.log(formData.toString());
             throw error;
         }
     };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
 
-    const handleDownloadClick = async (e: any) => {
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -235,6 +238,8 @@ console.log(formData.toString());
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -288,10 +293,8 @@ console.log(formData.toString());
             setLoading(true); // Set loading state to true while fetching data
 
             if (access_token) {
-                
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminTaxiBookings`, {
                     method: 'POST',
@@ -1154,18 +1157,17 @@ console.log(formData.toString());
 
                     const data = await response.json();
                     // console.log(data);
-                    
-                        if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
-                            window.location.reload();
-                            navigate('/Admin/Taxi', { state: { message } });
-                        } else {
-                            const message2 = data.error;
-                            alert(message2);
-                            //  navigate('/Spoc/Hotel', { state: { message2 } });
-                        }
+
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+                        window.location.reload();
+                        navigate('/Admin/Taxi', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
-                
+                }
             }
         } catch (error) {
             console.error('Error:', error);
@@ -1254,30 +1256,30 @@ console.log(formData.toString());
     return (
         <div>
             <div className="mb-5">
-                <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            <div className="fixed inset-0" />
-                        </Transition.Child>
-                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
-                                <Transition.Child
-                                    as={Fragment}
-                                    enter="ease-out duration-300"
-                                    enterFrom="opacity-0 scale-95"
-                                    enterTo="opacity-100 scale-100"
-                                    leave="ease-in duration-200"
-                                    leaveFrom="opacity-100 scale-100"
-                                    leaveTo="opacity-0 scale-95"
-                                >
+              <Transition appear show={modal1} as={Fragment}>
+    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+        <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-100" // Faster transition
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-75" // Faster transition
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+        >
+            <div className="fixed inset-0" />
+            </Transition.Child>
+            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="flex min-h-screen items-start justify-center px-4">
+                    <Transition.Child
+                        as={Fragment}
+                        enter="ease-out duration-100" // Faster transition
+                        enterFrom="opacity-0 scale-95"
+                        enterTo="opacity-100 scale-100"
+                        leave="ease-in duration-75" // Faster transition
+                        leaveFrom="opacity-100 scale-100"
+                        leaveTo="opacity-0 scale-95"
+                    >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Download Report</div>
@@ -1287,7 +1289,7 @@ console.log(formData.toString());
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2" onSubmit={handleDownloadClick}>
-                                            <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date
                                                     </label>
@@ -1311,9 +1313,7 @@ console.log(formData.toString());
                                                         value={InputValues.todate}
                                                         onChange={(e) => handleInputChange('todate', e.target.value)}
                                                         min={minDate}
-
                                                         required
-
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
@@ -1341,7 +1341,6 @@ console.log(formData.toString());
                                                         className="form-select text-white-dark"
                                                         value={InputValues.people_id}
                                                         onChange={(e) => handleInputChange('people_id', e.target.value)}
-                                                        
                                                     >
                                                         <option value="">--Select Employee--</option>
                                                         {employee.length > 0 &&
@@ -1350,19 +1349,17 @@ console.log(formData.toString());
                                                                     {Employee.people_name}({Employee.people_cid})
                                                                 </option>
                                                             ))}
-                                                            
                                                     </select>
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col center">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                      Select Assessment
+                                                        Select Assessment
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                        
                                                     >
                                                         <option value="">--Select Assessment--</option>
                                                         {assessment.length > 0 &&
@@ -1375,10 +1372,14 @@ console.log(formData.toString());
                                                 </div>
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
                                                         Download Report
                                                     </button>
                                                 </div>
@@ -1518,7 +1519,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1585,7 +1586,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1661,7 +1662,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleOnClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1723,7 +1724,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleONNClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1850,7 +1851,7 @@ console.log(formData.toString());
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData :RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
@@ -1858,7 +1859,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnbilliedClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilliedClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1904,9 +1905,19 @@ console.log(formData.toString());
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true,render:(rowData : RowData) => formatDate(rowData.invoice_created) },
+                                                        {
+                                                            accessor: 'invoice_created',
+                                                            title: 'Invoice Date | Time',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.invoice_created),
+                                                        },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true , render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
+                                                        {
+                                                            accessor: 'spoc_accept_time',
+                                                            title: 'SPOC Clearance Date|time	',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.spoc_accept_time),
+                                                        },
                                                         { accessor: 'status_company', title: 'Approve', sortable: true },
                                                         {
                                                             accessor: 'comments',
@@ -1938,7 +1949,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePendingClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePendingClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1982,17 +1993,27 @@ console.log(formData.toString());
                                                         // { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true ,render:(rowData:RowData) => formatDate(rowData.invoice_created)},
+                                                        { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time)},
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.admin_accept_time)},
+                                                        {
+                                                            accessor: 'spoc_accept_time',
+                                                            title: 'SPOC Clearness Date | Time	',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.spoc_accept_time),
+                                                        },
+                                                        {
+                                                            accessor: 'admin_accept_time',
+                                                            title: 'Admin Clearness Date | Time	',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => formatDate(rowData.admin_accept_time),
+                                                        },
 
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClearClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2036,7 +2057,7 @@ console.log(formData.toString());
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render:(rowData:RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correaction Requested By', sortable: true },
@@ -2046,7 +2067,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnderClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2084,7 +2105,17 @@ console.log(formData.toString());
                                                     records={unpaidRecordsData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: 'user_name', title: 'Bill ID', sortable: true,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span> },
+                                                        {
+                                                            accessor: 'user_name',
+                                                            title: 'Bill ID',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span>
+                                                                    {rowData.bill_reference_no}|<br />
+                                                                    {formatDate(rowData.bill_date)}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
@@ -2097,7 +2128,7 @@ console.log(formData.toString());
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnpaidClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -2135,21 +2166,31 @@ console.log(formData.toString());
                                                     records={paidRecordData}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: '', title: 'Bill ID', sortable: true,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span> },
+                                                        {
+                                                            accessor: '',
+                                                            title: 'Bill ID',
+                                                            sortable: true,
+                                                            render: (rowData: RowData) => (
+                                                                <span>
+                                                                    {rowData.bill_reference_no}|<br />
+                                                                    {formatDate(rowData.bill_date)}
+                                                                </span>
+                                                            ),
+                                                        },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.payment_date)},
+                                                        { accessor: 'payment_date', title: 'Payment Date	', sortable: true, render: (rowData: RowData) => formatDate(rowData.payment_date) },
 
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePaidClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

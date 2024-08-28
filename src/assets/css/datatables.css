@@ -101,7 +101,7 @@ table tr .mantine-Checkbox-root {
     @apply h-9 w-9 rounded-full border-white-light !bg-white-light font-nunito text-sm !text-[#3b3f5c] hover:!bg-primary hover:!text-white dark:border-[#191e3a] dark:!bg-[#191e3a] dark:!text-white;
 }
 .mantine-Pagination-item[data-active] {
-    @apply !bg-primary !text-white;
+    @apply  !text-white;
 }
 .mantine-Menu-item .mantine-Text-root {
     @apply text-center font-nunito !text-sm;

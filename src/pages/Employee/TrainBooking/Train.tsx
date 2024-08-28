@@ -57,7 +57,7 @@ const Train = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/trains/getAllEmployeeTrainBookings`, {
+                const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -91,7 +91,7 @@ const Train = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/trains/getAllEmployeeTrainBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -114,6 +114,7 @@ const Train = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -174,7 +175,7 @@ const Train = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/trains/getAllEmployeeTrainBookings`, {
+                const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -197,6 +198,7 @@ const Train = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -257,7 +259,7 @@ const Train = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/trains/getAllEmployeeTrainBookings`, {
+            const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -280,6 +282,7 @@ const Train = () => {
                 console.error('Error: Response data is not an array');
             }
           }
+          setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -340,7 +343,7 @@ const Train = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`${API_BASE_URL}/trains/getAllEmployeeTrainBookings`, {
+            const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -363,6 +366,7 @@ const Train = () => {
                 console.error('Error: Response data is not an array');
             }
         }
+        setloading(false);
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -479,7 +483,7 @@ const Train = () => {
                                 <div className="datatables">
                                     <DataTable
                                         highlightOnHover
-                                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                                      className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                                         records={currentData}
                                         columns={[
                                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -487,10 +491,29 @@ const Train = () => {
                                             { accessor: 'from_city', title: 'From City', sortable: true },
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
-                                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_company === 'Approved') {
+                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                    
+                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                    } 
+                                                    return 'NA';
+                                                },
+                                             },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_tv === 'Assigned') {
+                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                    
+                                                    } 
+                                                },
+                                             },
                                             {
-                                                accessor: 'actions',
+                                                accessor: 'details',
                                                 title: 'Details',
                                                 sortable: false,
                                                 render: (rowData: RowData) => (
@@ -524,7 +547,7 @@ const Train = () => {
                                 <div className="datatables">
                                     <DataTable
                                         highlightOnHover
-                                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                                      className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                                         records={upcomingData}
                                         columns={[
                                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -532,10 +555,35 @@ const Train = () => {
                                             { accessor: 'from_city', title: 'From City', sortable: true },
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
-                                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_company === 'Approved') {
+                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                    
+                                                    } else if (rowData.status_company === 'Pending for Approval') {
+                                                        return <span style={{ color: 'orange' }}>Approval | Pending</span>;
+                                                    } 
+                                                    
+                                                },
+                                             },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_tv === 'Assigned') {
+                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                    
+                                                    } else if (rowData.status_tv === 'Pending') {
+                                                        return <span style={{ color: 'Orange' }}>Pending</span>;
+                                                    } 
+                                                    else if (rowData.status_tv === 'Accepted') {
+                                                        return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    } 
+                                                    
+                                                },
+                                             },
                                             {
-                                                accessor: 'actions',
+                                                accessor: 'details',
                                                 title: 'Details',
                                                 sortable: false,
                                                 render: (rowData: RowData) => (
@@ -569,27 +617,63 @@ const Train = () => {
                                 <div className="datatables">
                                     <DataTable
                                         highlightOnHover
-                                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                                      className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                                         records={archivedData}
                                         columns={[
-                                            { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                            { 
+                                                accessor: 'reference_no',
+                                                title: 'Booking ID',
+                                                sortable: true,
+                                                render: (rowData) => (
+                                                    <div key={`${rowData.reference_no}-${rowData.user_name}`}>
+                                                        {rowData.reference_no}
+                                                    </div>
+                                                ),
+                                            },
                                             { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                             { accessor: 'from_city', title: 'From City', sortable: true },
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
-                                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_company === 'Approved') {
+                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                    
+                                                    }else if (rowData.status_company === 'Pending for Approval') {
+                                                        return <span style={{ color: 'orange' }}>Approval Pending</span>;
+                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                    } 
+                                                    return 'NA';
+                                                },
+                                             },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_tv === 'Assigned') {
+                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                    
+                                                    }else if (rowData.status_tv === 'Pending') {
+                                                        return <span style={{ color: 'orange' }}>Pending</span>;
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    } 
+                                                    return null;
+                                                }, 
+                                             },
                                             {
-                                                accessor: 'actions',
+                                                accessor: 'details',
                                                 title: 'Details',
                                                 sortable: false,
                                                 render: (rowData: RowData) => (
-                                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
+                                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)} key={`${rowData.reference_no}-details`}>
                                                         Details
                                                     </button>
                                                 ),
                                             },
                                         ]}
+                                        
                                         totalRecords={archivedRecords.length}
                                         recordsPerPage={pageSize}
                                         page={page}
@@ -614,7 +698,7 @@ const Train = () => {
                                 <div className="datatables">
                                     <DataTable
                                         highlightOnHover
-                                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                                      className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                                         records={cancelledData}
                                         columns={[
                                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -622,10 +706,33 @@ const Train = () => {
                                             { accessor: 'from_city', title: 'From City', sortable: true },
                                             { accessor: 'to_city', title: 'To City', sortable: true },
                                             { accessor: 'booking_datetime', title: 'Booking Date', sortable: true },
-                                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_company === 'Approved') {
+                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                    
+                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                    } 
+                                                    return 'NA';
+                                                },
+                                             },
+                                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                render: (rowData) => {
+                                                    if (rowData.status_tv === 'Assigned') {
+                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                    
+                                                    } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
+                                                        return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                    } 
+                                                    return 'NA';
+                                                    
+                                                },
+                                             },
                                             {
-                                                accessor: 'actions',
+                                                accessor: 'details',
                                                 title: 'Details',
                                                 sortable: false,
                                                 render: (rowData: RowData) => (

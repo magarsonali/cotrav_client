@@ -2,7 +2,7 @@ import { lazy } from 'react';
 
 const Index = lazy(() => import('../pages/Index'));
 //ADMIN
-const Admindashboard =lazy (() => import('../pages/Admin/AdminDashboard'));
+const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
 const AdminAssignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveAssignedTaxiDetail'));
 const AdminUnassignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/TaxiDetails'));
