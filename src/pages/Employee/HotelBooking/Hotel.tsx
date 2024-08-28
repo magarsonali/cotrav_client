@@ -24,7 +24,7 @@ const Hotel = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-      dispatch(setPageTitle('Current Hotel Booking'));
+      dispatch(setPageTitle(' Hotel Booking'));
   }, [dispatch]);
 
   const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -60,7 +60,7 @@ const loderData = async () => {
 
             formData.append('type', type);
         
-            const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
+            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -94,7 +94,7 @@ const fetchData = async () => {
         formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
     'Content-Type': 'application/x-www-form-urlencoded',
@@ -120,6 +120,7 @@ body: formData.toString(),
             console.error('Error: Response data is not an array');
         };
     }
+    setloading(false);
     } catch (error) {
         console.error('Error fetching data');
     }
@@ -184,7 +185,7 @@ const fetchData1 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',
@@ -210,6 +211,7 @@ body: formData.toString(),
           console.error('Error: Response data is not an array');
       }
     }
+    setloading(false);
   } catch (error) {
       console.error('Error fetching data');
   }
@@ -273,7 +275,7 @@ const fetchData2 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',
@@ -299,6 +301,7 @@ body: formData.toString(),
           console.error('Error: Response data is not an array');
       }
     }
+    setloading(false);
   } catch (error) {
       console.error('Error fetching data');
   }
@@ -360,7 +363,7 @@ const fetchData3 = async () => {
       formData.append('type', type);
 
 //console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/hotels/getAllEmployeeHotelBookings`, {
+const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
 method: 'POST',
 headers: {
   'Content-Type': 'application/x-www-form-urlencoded',
@@ -386,6 +389,7 @@ body: formData.toString(),
           console.error('Error: Response data is not an array');
       }
     }
+    setloading(false);
   } catch (error) {
       console.error('Error fetching data');
   }
@@ -509,7 +513,7 @@ const handleAdd = () => {
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                         records={currentData}
                         columns={[
                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -517,10 +521,29 @@ const handleAdd = () => {
                             { accessor: 'city', title: 'City', sortable: true },
                             { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
                             { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_company === 'Approved') {
+                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                    
+                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                    } 
+                                    return 'NA';
+                                },
+                             },
+                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_tv === 'Assigned') {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                    
+                                    } 
+                                },
+                             },
                             {
-                                accessor: 'actions',
+                                accessor: 'details',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
@@ -556,7 +579,7 @@ const handleAdd = () => {
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                         records={upcomingData}
                         columns={[
                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -564,10 +587,35 @@ const handleAdd = () => {
                             { accessor: 'city', title: 'City', sortable: true },
                             { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
                             { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_company === 'Approved') {
+                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                    
+                                    } else if (rowData.status_company === 'Pending for Approval') {
+                                        return <span style={{ color: 'orange' }}>Approval | Pending</span>;
+                                    } 
+                                    
+                                },
+                             },
+                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_tv === 'Assigned') {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                    
+                                    } else if (rowData.status_tv === 'Pending') {
+                                        return <span style={{ color: 'Orange' }}>Pending</span>;
+                                    } 
+                                    else if (rowData.status_tv === 'Accepted') {
+                                        return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                    } else if (rowData.status_tv === 'NA') {
+                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                    } 
+                                    
+                                },
+                             },
                             {
-                                accessor: 'actions',
+                                accessor: 'details',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
@@ -603,7 +651,7 @@ const handleAdd = () => {
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                         records={archivedData}
                         columns={[
                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -611,10 +659,36 @@ const handleAdd = () => {
                             { accessor: 'city', title: 'City', sortable: true },
                             { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
                             { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_company === 'Approved') {
+                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                    
+                                    }else if (rowData.status_company === 'Approval Pending') {
+                                        return <span style={{ color: 'orange' }}>Approval Pending</span>;
+                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                    } 
+                                    return 'NA';
+                                },
+                             },
+                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
+                                render: (rowData) => {
+                                    if (rowData.status_tv === 'Assigned') {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                    
+                                    }else if (rowData.status_tv === 'Pending') {
+                                        return <span style={{ color: 'orange' }}>Pending</span>;
+                                    } else if (rowData.status_tv === 'NA') {
+                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                    } 
+                                    
+                                }, 
+                            },
                             {
-                                accessor: 'actions',
+                                accessor: 'details',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
@@ -650,7 +724,7 @@ const handleAdd = () => {
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
                         records={cancelledData}
                         columns={[
                             { accessor: 'reference_no', title: 'Booking ID', sortable: true },
@@ -658,10 +732,37 @@ const handleAdd = () => {
                             { accessor: 'city', title: 'City', sortable: true },
                             { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
                             { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Company Status', sortable: true },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true },
+                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_company === 'Approved') {
+                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                    
+                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                    } 
+                                    return 'NA';
+                                },
+                             },
+                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                render: (rowData) => {
+                                    if (rowData.status_tv === 'Assigned') {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                    
+                                    } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
+                                        return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                    } else if (rowData.status_tv === 'Rejected') {
+                                        return <span style={{ color: 'Red' }}>Rejected</span>;
+                                    } else if (rowData.status_tv === 'Pending') {
+                                        return <span style={{ color: 'Orange' }}>Pending</span>;
+                                    } 
+                                    return 'NA';
+                                    
+                                },
+                             },
                             {
-                                accessor: 'actions',
+                                accessor: 'details',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (

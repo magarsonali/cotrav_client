@@ -62,7 +62,7 @@ const Taxi = () => {
 
                 formData.append('type', type);
 
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -96,7 +96,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -110,11 +110,11 @@ const Taxi = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const bookings = data.Bookings;
+                const currentbookings = data.Bookings;
 
-                if (Array.isArray(bookings)) {
-                    setInitialRecords(bookings);
-                    setInitialRecordsData(bookings.slice(0, pageSize));
+                if (Array.isArray(currentbookings)) {
+                    setInitialRecords(currentbookings);
+                    setInitialRecordsData(currentbookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -142,7 +142,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -156,11 +156,11 @@ const Taxi = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const bookings = data.Bookings;
+                const upcomingbookings = data.Bookings;
 
-                if (Array.isArray(bookings)) {
-                    setUpcomingRecords(bookings);
-                    setUpcomingRecordsData(bookings.slice(0, pageSize));
+                if (Array.isArray(upcomingbookings)) {
+                    setUpcomingRecords(upcomingbookings);
+                    setUpcomingRecordsData(upcomingbookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -188,7 +188,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -202,11 +202,11 @@ const Taxi = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const bookings = data.Bookings;
+                const completedbookings = data.Bookings;
 
-                if (Array.isArray(bookings)) {
-                    setArchivedRecords(bookings);
-                    setArchivedRecordsData(bookings.slice(0, pageSize));
+                if (Array.isArray(completedbookings)) {
+                    setArchivedRecords(completedbookings);
+                    setArchivedRecordsData(completedbookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -234,7 +234,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/mapi/v2_1/getAllEmployeeBookings`, {
+                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -248,12 +248,12 @@ const Taxi = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const bookings = data.Bookings;
+                const cancelledbookings = data.Bookings;
                 // console.log(responseData);
 
-                if (Array.isArray(bookings)) {
-                    setCancelledRecords(bookings);
-                    setCancelledRecordsData(bookings.slice(0, pageSize));
+                if (Array.isArray(cancelledbookings)) {
+                    setCancelledRecords(cancelledbookings);
+                    setCancelledRecordsData(cancelledbookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -436,7 +436,7 @@ const Taxi = () => {
                    </div>
                         <Tab.Group>
                             <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key="current">
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ?'!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -446,7 +446,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key="upcoming">
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -456,7 +456,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key="archived">
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -466,7 +466,7 @@ const Taxi = () => {
                                         </button>
                                     )}
                                 </Tab>
-                                <Tab as={Fragment}>
+                                <Tab as={Fragment} key="cancelled">
                                     {({ selected }) => (
                                         <button
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
@@ -478,7 +478,7 @@ const Taxi = () => {
                                 </Tab>
                             </Tab.List>
                             <Tab.Panels>
-                                <Tab.Panel>
+                                <Tab.Panel key="current">
                                     <div>
                                         <div className="panel mt-6">
 
@@ -490,8 +490,8 @@ const Taxi = () => {
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                                                    records={initialrecordsData}
+                                                    className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                                                    records={initialrecordsData.map((record) => ({ ...record, key: record.booking_id }))}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
@@ -523,7 +523,7 @@ const Taxi = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -544,7 +544,7 @@ const Taxi = () => {
                                         </div>
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key="upcoming">
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -555,8 +555,8 @@ const Taxi = () => {
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                                                    records={upcomingrecordsData}
+                                                    className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                                                    records={upcomingrecordsData.map((record) => ({ ...record, key: record.booking_id }))}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
@@ -585,6 +585,8 @@ const Taxi = () => {
                                                                 } 
                                                                 else if (rowData.status_tv === 'Accepted') {
                                                                     return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                } else if (rowData.status_tv === 'NA') {
+                                                                    return <span style={{ color: 'Black' }}>NA</span>;
                                                                 } 
                                                                 
                                                             },
@@ -594,7 +596,7 @@ const Taxi = () => {
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick1(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick1(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -615,7 +617,7 @@ const Taxi = () => {
                                         </div>{' '}
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key="archived">
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -626,8 +628,8 @@ const Taxi = () => {
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                                                    records={archivedrecordsData}
+                                                    className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                                                    records={archivedrecordsData.map((record) => ({ ...record, key: record.booking_id }))}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
@@ -639,6 +641,8 @@ const Taxi = () => {
                                                                 if (rowData.status_company === 'Approved') {
                                                                     return <span style={{ color: 'green' }}>Approved</span>;
                                                                 
+                                                                }else if (rowData.status_company === 'Approval Pending') {
+                                                                    return <span style={{ color: 'orange' }}>Approval Pending</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | Approver') {
                                                                     return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | SPOC') {
@@ -648,21 +652,25 @@ const Taxi = () => {
                                                             },
                                                             
                                                          },
-                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                                                        { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                                                             render: (rowData) => {
                                                             if (rowData.status_tv === 'Assigned') {
                                                                 return <span style={{ color: 'green' }}>Assigned</span>;
                                                             
-                                                            } else if (rowData.status_tv === '') {
+                                                            }else if (rowData.status_tv === 'Pending') {
+                                                                return <span style={{ color: 'orange' }}>Pending</span>;
+                                                            } else if (rowData.status_tv === 'NA') {
                                                                 return <span style={{ color: 'Black' }}>NA</span>;
                                                             } 
                                                             
-                                                        }, },
+                                                        }, 
+                                                    },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick2(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -683,7 +691,7 @@ const Taxi = () => {
                                         </div>
                                     </div>
                                 </Tab.Panel>
-                                <Tab.Panel>
+                                <Tab.Panel key="cancelled">
                                     <div>
                                         <div className="panel mt-6">
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
@@ -694,8 +702,8 @@ const Taxi = () => {
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                                                    records={cancelledrecordsData}
+                                                    className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                                                    records={cancelledrecordsData.map((record) => ({ ...record, key: record.booking_id }))}
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         { accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true },
@@ -727,11 +735,11 @@ const Taxi = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'actions',
-                                                            title: 'Deatils',
+                                                            accessor: 'Details',
+                                                            title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary button_color" onClick={() => handleActionClick3(rowData)}>
+                                                                <button className="btn btn-primary button_color" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick3(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),

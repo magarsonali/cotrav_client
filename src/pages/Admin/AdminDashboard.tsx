@@ -1392,7 +1392,7 @@ const dashborad: React.FC = () => {
                                             Booking ID
                                         </label>
                                         <input
-                                            id="horizontalEmail"
+                                            id="Booing_id"
                                             type="text"
                                             placeholder="Booking ID"
                                             className="form-input text-white-dark"
