@@ -305,7 +305,7 @@ const UnbilledBusDetail : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-            <div className="flex flex-wrap justify ">
+            <div className="flex  justify-center ">
                 {Data && (
                     <div className="grid lg:grid-cols-2  " style={{width: '80%'}}>
                         <div>

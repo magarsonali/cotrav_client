@@ -328,7 +328,7 @@ const UnbilledHotelDetail : React.FC = () => {
             ) : (
             <div className="flex flex-wrap justify-center ">
                 {Data && ( 
-                <div className="grid lg:grid-cols-3">
+                <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">

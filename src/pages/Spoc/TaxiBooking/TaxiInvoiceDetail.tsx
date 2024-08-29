@@ -426,7 +426,7 @@ const handlecomment=(e:any) =>{
                 </Transition>
             </div>
             {Data && (
-                 <div className="grid  md:grid-cols-12  " >
+                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  " >
                 <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
                     <div>
                  

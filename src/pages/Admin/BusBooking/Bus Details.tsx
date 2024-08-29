@@ -1323,7 +1323,6 @@ const ActiveUnassignBusDetail : React.FC = () => {
         )}
         {Data.is_invoice == 1 &&(
             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  " >
-                     
                         <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7  ">
                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
