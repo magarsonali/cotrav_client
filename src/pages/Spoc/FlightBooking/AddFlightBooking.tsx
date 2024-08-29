@@ -973,7 +973,7 @@ return (
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
             
                     {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col center">
+                        <div className="flex sm:flex-row flex-col ">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                 Number Of Employee<span>*</span>
                             </label>
