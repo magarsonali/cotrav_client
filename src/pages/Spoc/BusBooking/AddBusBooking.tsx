@@ -1129,7 +1129,7 @@ const AddBusBookings: React.FC = () => {
                                     const ageKey = `age${index + 1}` as keyof InputState;
                                     const genderKey = `gender${index + 1}` as keyof InputState;
                                     return (
-                                        <div key={index} className="flex sm:flex-row flex-col center">
+                                        <div key={index} className="flex sm:flex-row flex-col ">
                                             <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                                 Employee {index + 1}
                                                 <span>*</span>
