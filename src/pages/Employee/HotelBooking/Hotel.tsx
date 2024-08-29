@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { setPageTitle } from '../../../store/themeConfigSlice';
@@ -8,793 +8,774 @@ import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
 interface RowData {
-  [key: string]: string;
-  bookingId: string;
-  spocName: string;
-  city:string;
-  dep_datetime:string;
-  arrival_datetime:string;
-  companyStatus: string;
-  taxivaxiStatus: string;
+    [key: string]: string;
+    bookingId: string;
+    spocName: string;
+    city: string;
+    dep_datetime: string;
+    arrival_datetime: string;
+    companyStatus: string;
+    taxivaxiStatus: string;
 }
-
 
 const Hotel = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-  useEffect(() => {
-      dispatch(setPageTitle(' Hotel Booking'));
-  }, [dispatch]);
+    useEffect(() => {
+        dispatch(setPageTitle(' Hotel Booking'));
+    }, [dispatch]);
 
-  const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
-  const [page, setPage] = useState(1);
-  const PAGE_SIZES = [10, 20, 30, 50, 100];
-  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-  const [currentRecords, setCurrentRecords] = useState<RowData[]>([]);
-  const [upcomingRecords, setUpcomingRecords] = useState<RowData[]>([]);
-  const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
-  const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [currentRecords, setCurrentRecords] = useState<RowData[]>([]);
+    const [upcomingRecords, setUpcomingRecords] = useState<RowData[]>([]);
+    const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
+    const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
 
-  const [currentData, setCurrentData] = useState<RowData[]>([]);
-  const [upcomingData, setUpcomingData] = useState<RowData[]>([]);  
-  const [archivedData, setArchivedData] = useState<RowData[]>([]);
-  const [cancelledData, setCancelledData] = useState<RowData[]>([]);  
-  
-  const [search, setSearch] = useState('');
-  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
-  const[loading, setloading]=useState(true);
-  const access_token=sessionStorage.getItem("access_token");
-  useEffect(() => {
-    loderData();
-}, []);
-const loderData = async () => {
-    try {
-        setloading(true); // Set loading state to true while fetching data
+    const [currentData, setCurrentData] = useState<RowData[]>([]);
+    const [upcomingData, setUpcomingData] = useState<RowData[]>([]);
+    const [archivedData, setArchivedData] = useState<RowData[]>([]);
+    const [cancelledData, setCancelledData] = useState<RowData[]>([]);
 
-        if (access_token) {
-           const type = '1';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
+    const [search, setSearch] = useState('');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
+    const [loading, setloading] = useState(true);
+    const access_token = sessionStorage.getItem('access_token');
+    useEffect(() => {
+        loderData();
+    }, []);
+    const loderData = async () => {
+        try {
+            setloading(true); // Set loading state to true while fetching data
 
-            formData.append('type', type);
-        
-            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+            if (access_token) {
+                const type = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
 
-        setloading(false); // Set loading state to false when data fetching is complete
-    }
-} catch (error) {
-        console.error('Error fetching data:', error);
-        setloading(false); // Ensure loading state is set to false in case of error
-    }
-};
+                formData.append('type', type);
 
-  //current
-  useEffect(() => {
-    // Fetch data from API
-    fetchData();
-}, []);
-const fetchData = async () => {
-    try {
-        setloading(true);
-        if(access_token){
-        //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
-     
-        const type='1';
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-       
-        formData.append('type', type);
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeHotelBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-//console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
-method: 'POST',
-headers: {
-    'Content-Type': 'application/x-www-form-urlencoded',
-},
-body: formData.toString(),
-});
-        
-
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
+                setloading(false); // Set loading state to false when data fetching is complete
+            }
+        } catch (error) {
+            // console.error('Error fetching data:', error);
+            setloading(false); // Ensure loading state is set to false in case of error
         }
+    };
 
-        const responseData = await response.json();
-        const data = responseData.response;
-        const bookings = data.Bookings;
-  
-        
-   
-        if (Array.isArray(bookings)) {
-            setCurrentRecords(bookings);
-            setCurrentData(bookings.slice(0, pageSize));
-        } else {
-            console.error('Error: Response data is not an array');
-        };
-    }
-    setloading(false);
-    } catch (error) {
-        console.error('Error fetching data');
-    }
-};
+    //current
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+    const fetchData = async () => {
+        try {
+            setloading(true);
+            if (access_token) {
+                //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
 
+                const type = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
 
-useEffect(() => {
-    setPage(1);
-}, [pageSize]);
+                formData.append('type', type);
 
-useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setCurrentData([...currentRecords.slice(from, to)]);
-}, [page, pageSize, currentRecords]);
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeHotelBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-useEffect(() => {
-    
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
 
-    const filteredData = currentRecords.filter((item) =>{
-        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-      });
-    setCurrentData(filteredData.slice(0, pageSize));
-    setPage(1);
-}, [search]);
+                const responseData = await response.json();
+                const data = responseData.response;
+                const bookings = data.Bookings;
 
-useEffect(() => {
-    const sortedData = [...currentRecords].sort((a, b) => {
-        if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-            return sortStatus.direction === 'asc' ? -1 : 1;
+                if (Array.isArray(bookings)) {
+                    setCurrentRecords(bookings);
+                    setCurrentData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+            setloading(false);
+        } catch (error) {
+            // console.error('Error fetching data');
         }
-        if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-            return sortStatus.direction === 'asc' ? 1 : -1;
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setCurrentData([...currentRecords.slice(from, to)]);
+    }, [page, pageSize, currentRecords]);
+
+    useEffect(() => {
+        const filteredData = currentRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+        });
+        setCurrentData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...currentRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setCurrentData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const handleActionClick = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+    };
+
+    //Upcoming
+    useEffect(() => {
+        // Fetch data from API
+        fetchData1();
+    }, []);
+    const fetchData1 = async () => {
+        try {
+            setloading(true);
+            if (access_token) {
+                //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
+
+                const type = '2';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                formData.append('type', type);
+
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeHotelBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response;
+                const bookings = data.Bookings;
+
+                if (Array.isArray(bookings)) {
+                    setUpcomingRecords(bookings);
+                    setUpcomingData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+            setloading(false);
+        } catch (error) {
+            //   console.error('Error fetching data');
         }
-        return 0;
-    });
-    setCurrentData(sortedData.slice(0, pageSize));
-    setPage(1);
-}, [sortStatus]);
+    };
 
-const handleActionClick = (rowData: RowData) => {
-    // Navigate to home page with data
-    navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
-};
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
 
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setUpcomingData([...upcomingRecords.slice(from, to)]);
+    }, [page, pageSize, upcomingRecords]);
 
-//Upcoming
-useEffect(() => {
-  // Fetch data from API
-  fetchData1();
-}, []);
-const fetchData1 = async () => {
-  try {
-    setloading(true);
-    if(access_token){
-      //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
-   
-      const type='2';
-      const formData = new URLSearchParams();
-      formData.append('access_token', access_token);
-     
-      formData.append('type', type);
+    useEffect(() => {
+        const filteredData = upcomingRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+        });
+        setUpcomingData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
-//console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
-method: 'POST',
-headers: {
-  'Content-Type': 'application/x-www-form-urlencoded',
-},
-body: formData.toString(),
-});
-      
+    useEffect(() => {
+        const sortedData = [...upcomingRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setUpcomingData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
 
-      if (!response.ok) {
-          throw new Error('Network response was not ok');
-      }
+    const handleActionClick1 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+    };
 
-      const responseData = await response.json();
-      const data = responseData.response;
-      const bookings = data.Bookings;
+    //Archived
+    useEffect(() => {
+        // Fetch data from API
+        fetchData2();
+    }, []);
+    const fetchData2 = async () => {
+        try {
+            setloading(true);
+            if (access_token) {
+                // const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
 
-      
- 
-      if (Array.isArray(bookings)) {
-          setUpcomingRecords(bookings);
-          setUpcomingData(bookings.slice(0, pageSize));
-      } else {
-          console.error('Error: Response data is not an array');
-      }
-    }
-    setloading(false);
-  } catch (error) {
-      console.error('Error fetching data');
-  }
-};
+                const type = '3';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
 
+                formData.append('type', type);
 
-useEffect(() => {
-  setPage(1);
-}, [pageSize]);
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeHotelBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
-  setUpcomingData([...upcomingRecords.slice(from, to)]);
-}, [page, pageSize, upcomingRecords]);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
 
-useEffect(() => {
-  
+                const responseData = await response.json();
+                const data = responseData.response;
+                const bookings = data.Bookings;
 
-  const filteredData = upcomingRecords.filter((item) =>{
-    return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-  });
-  setUpcomingData(filteredData.slice(0, pageSize));
-  setPage(1);
-}, [search]);
+                if (Array.isArray(bookings)) {
+                    setArchivedRecords(bookings);
+                    setArchivedData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+            setloading(false);
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
 
-useEffect(() => {
-  const sortedData = [...upcomingRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-  });
-  setUpcomingData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [sortStatus]);
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
 
-const handleActionClick1 = (rowData: RowData) => {
-  // Navigate to home page with data
-  navigate( `/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
-};
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setArchivedData([...archivedRecords.slice(from, to)]);
+    }, [page, pageSize, archivedRecords]);
 
-//Archived
-useEffect(() => {
-  // Fetch data from API
-  fetchData2();
-}, []);
-const fetchData2 = async () => {
-  try {
-    setloading(true);
-    if(access_token){
-     // const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
-   
-      const type='3';
-      const formData = new URLSearchParams();
-      formData.append('access_token', access_token);
-     
-      formData.append('type', type);
+    useEffect(() => {
+        const filteredData = archivedRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+        });
+        setArchivedData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
-//console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
-method: 'POST',
-headers: {
-  'Content-Type': 'application/x-www-form-urlencoded',
-},
-body: formData.toString(),
-});
-      
+    useEffect(() => {
+        const sortedData = [...archivedRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setArchivedData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
 
-      if (!response.ok) {
-          throw new Error('Network response was not ok');
-      }
+    const handleActionClick2 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+    };
+    useEffect(() => {
+        // Fetch data from API
+        fetchData3();
+    }, []);
+    const fetchData3 = async () => {
+        try {
+            setloading(true);
+            if (access_token) {
+                //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
 
-      const responseData = await response.json();
-      const data = responseData.response;
-      const bookings = data.Bookings;
+                const type = '4';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
 
-      
- 
-      if (Array.isArray(bookings)) {
-          setArchivedRecords(bookings);
-          setArchivedData(bookings.slice(0, pageSize));
-      } else {
-          console.error('Error: Response data is not an array');
-      }
-    }
-    setloading(false);
-  } catch (error) {
-      console.error('Error fetching data');
-  }
-};
+                formData.append('type', type);
 
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeHotelBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-useEffect(() => {
-  setPage(1);
-}, [pageSize]);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
-  setArchivedData([...archivedRecords.slice(from, to)]);
-}, [page, pageSize, archivedRecords]);
+                const responseData = await response.json();
+                const data = responseData.response;
+                const bookings = data.Bookings;
 
-useEffect(() => {
-  
+                if (Array.isArray(bookings)) {
+                    setCancelledRecords(bookings);
+                    setCancelledData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+            setloading(false);
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
 
-  const filteredData = archivedRecords.filter((item) =>{
-    return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-  });
-  setArchivedData(filteredData.slice(0, pageSize));
-  setPage(1);
-}, [search]);
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
 
-useEffect(() => {
-  const sortedData = [...archivedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-  });
-  setArchivedData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [sortStatus]);
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setCancelledData([...cancelledRecords.slice(from, to)]);
+    }, [page, pageSize, cancelledRecords]);
 
-const handleActionClick2 = (rowData: RowData) => {
-  // Navigate to home page with data
-  navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
-};
-useEffect(() => {
-  // Fetch data from API
-  fetchData3();
-}, []);
-const fetchData3 = async () => {
-  try {
-    setloading(true);
-    if(access_token){
-      //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
-   
-      const type='4';
-      const formData = new URLSearchParams();
-      formData.append('access_token', access_token);
-     
-      formData.append('type', type);
+    useEffect(() => {
+        const filteredData = cancelledRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+        });
+        setCancelledData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
 
-//console.log(JSON.stringify({ access_token, status }));
-const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeHotelBookings`, {
-method: 'POST',
-headers: {
-  'Content-Type': 'application/x-www-form-urlencoded',
-},
-body: formData.toString(),
-});
-      
+    useEffect(() => {
+        const sortedData = [...cancelledRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setCancelledData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
 
-      if (!response.ok) {
-          throw new Error('Network response was not ok');
-      }
+    const handleActionClick3 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+    };
+    const handleAdd = () => {
+        // Navigate to home page with data
+        navigate(`/Employee/Hotel/AddHotelBooking`);
+    };
 
-      const responseData = await response.json();
-      const data = responseData.response;
-      const bookings = data.Bookings;
-
-      
- 
-      if (Array.isArray(bookings)) {
-          setCancelledRecords(bookings);
-          setCancelledData(bookings.slice(0, pageSize));
-      } else {
-          console.error('Error: Response data is not an array');
-      }
-    }
-    setloading(false);
-  } catch (error) {
-      console.error('Error fetching data');
-  }
-};
-
-
-useEffect(() => {
-  setPage(1);
-}, [pageSize]);
-
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
-  setCancelledData([...cancelledRecords.slice(from, to)]);
-}, [page, pageSize, cancelledRecords]);
-
-useEffect(() => {
-  
-
-  const filteredData = cancelledRecords.filter((item) =>{
-    return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-  });
-  setCancelledData(filteredData.slice(0, pageSize));
-  setPage(1);
-}, [search]);
-
-useEffect(() => {
-  const sortedData = [...cancelledRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-          return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-  });
-  setCancelledData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [sortStatus]);
-
-const handleActionClick3 = (rowData: RowData) => {
-  // Navigate to home page with data
-  navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
-};
-const handleAdd = () => {
-    // Navigate to home page with data
-    navigate(`/Employee/Hotel/AddHotelBooking`, );
-  };
-  
-
-
-  return (
-    <div>
-    {loading ? ( // Display loader if loading state is true
-        <div className="loader custom-loader item-center justify-center">
-            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-        </div>
-    ) : (
-   
-    <div className="panel" id="simple">
-    <div className="mb-5">
-        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                 <div className="ltr:ml-auto rtl:mr-auto">
-                     <button className="btn btn-success test2 mr-2 w-auto" onClick={handleAdd}>
-                            Add Hotel Booking
-                      </button>
-                 </div>
-                 </div>
-        <Tab.Group>
-            <Tab.List className="mt-3 flex font-bold flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
-                <Tab as={Fragment}>
-                    {({ selected }) => (
-                        <button
-                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+    return (
+        <div>
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <div className="panel" id="simple">
+                    <div className="mb-5">
+                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                            <div className="ltr:ml-auto rtl:mr-auto">
+                                <button className="btn btn-success test2 mr-2 w-auto" onClick={handleAdd}>
+                                    Add Hotel Booking
+                                </button>
+                            </div>
+                        </div>
+                        <Tab.Group>
+                            <Tab.List className="mt-3 flex font-bold flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
+                                <Tab as={Fragment}>
+                                    {({ selected }) => (
+                                        <button
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                        >
-                            Current
-                        </button>
-                    )}
-                </Tab>
-                <Tab as={Fragment}>
-                    {({ selected }) => (
-                        <button
-                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                        >
+                                            Current
+                                        </button>
+                                    )}
+                                </Tab>
+                                <Tab as={Fragment}>
+                                    {({ selected }) => (
+                                        <button
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                        >
-                            Upcoming
-                        </button>
-                    )}
-                </Tab>
-                <Tab as={Fragment}>
-                    {({ selected }) => (
-                        <button
-                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                        >
+                                            Upcoming
+                                        </button>
+                                    )}
+                                </Tab>
+                                <Tab as={Fragment}>
+                                    {({ selected }) => (
+                                        <button
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                        >
-                            Archived
-                        </button>
-                    )}
-                </Tab>
-                <Tab as={Fragment}>
-                    {({ selected }) => (
-                        <button
-                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                        >
+                                            Archived
+                                        </button>
+                                    )}
+                                </Tab>
+                                <Tab as={Fragment}>
+                                    {({ selected }) => (
+                                        <button
+                                            className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                        >
-                            Cancelled
-                        </button>
-                    )}
-                </Tab>
-            </Tab.List>
-            <Tab.Panels>
-              <Tab.Panel>
-              <div>
-            <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                        >
+                                            Cancelled
+                                        </button>
+                                    )}
+                                </Tab>
+                            </Tab.List>
+                            <Tab.Panels>
+                                <Tab.Panel>
+                                    <div>
+                                        <div className="panel mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                                <div className="ltr:ml-auto rtl:mr-auto">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
+                                            <div className="datatables">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    records={currentData}
+                                                    columns={[
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                                        { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'city', title: 'City', sortable: true },
+                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
+                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                }
+                                                                return 'NA';
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'status_tv',
+                                                            title: 'Cotrav Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'details',
+                                                            title: 'Details',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
+                                                                    Details
+                                                                </button>
+                                                            ),
+                                                        },
+                                                    ]}
+                                                    totalRecords={currentRecords.length}
+                                                    recordsPerPage={pageSize}
+                                                    page={page}
+                                                    onPageChange={(p) => setPage(p)}
+                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                    onRecordsPerPageChange={setPageSize}
+                                                    sortStatus={sortStatus}
+                                                    onSortStatusChange={setSortStatus}
+                                                    minHeight={200}
+                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Tab.Panel>
+                                <Tab.Panel>
+                                    <div>
+                                        <div className="panel mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                                <div className="ltr:ml-auto rtl:mr-auto">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
+                                            <div className="datatables">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    records={upcomingData}
+                                                    columns={[
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                                        { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'city', title: 'City', sortable: true },
+                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
+                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                } else if (rowData.status_company === 'Pending for Approval') {
+                                                                    return <span style={{ color: 'orange' }}>Approval | Pending</span>;
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'status_tv',
+                                                            title: 'Cotrav Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                } else if (rowData.status_tv === 'Pending') {
+                                                                    return <span style={{ color: 'Orange' }}>Pending</span>;
+                                                                } else if (rowData.status_tv === 'Accepted') {
+                                                                    return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                } else if (rowData.status_tv === 'NA') {
+                                                                    return <span style={{ color: 'Black' }}>NA</span>;
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'details',
+                                                            title: 'Details',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick1(rowData)}>
+                                                                    Details
+                                                                </button>
+                                                            ),
+                                                        },
+                                                    ]}
+                                                    totalRecords={upcomingRecords.length}
+                                                    recordsPerPage={pageSize}
+                                                    page={page}
+                                                    onPageChange={(p) => setPage(p)}
+                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                    onRecordsPerPageChange={setPageSize}
+                                                    sortStatus={sortStatus}
+                                                    onSortStatusChange={setSortStatus}
+                                                    minHeight={200}
+                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Tab.Panel>
+                                <Tab.Panel>
+                                    <div>
+                                        <div className="panel mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                                <div className="ltr:ml-auto rtl:mr-auto">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
+                                            <div className="datatables">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    records={archivedData}
+                                                    columns={[
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                                        { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'city', title: 'City', sortable: true },
+                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
+                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                } else if (rowData.status_company === 'Approval Pending') {
+                                                                    return <span style={{ color: 'orange' }}>Approval Pending</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                }
+                                                                return 'NA';
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'status_tv',
+                                                            title: 'Cotrav Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                } else if (rowData.status_tv === 'Pending') {
+                                                                    return <span style={{ color: 'orange' }}>Pending</span>;
+                                                                } else if (rowData.status_tv === 'NA') {
+                                                                    return <span style={{ color: 'Black' }}>NA</span>;
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'details',
+                                                            title: 'Details',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick2(rowData)}>
+                                                                    Details
+                                                                </button>
+                                                            ),
+                                                        },
+                                                    ]}
+                                                    totalRecords={archivedRecords.length}
+                                                    recordsPerPage={pageSize}
+                                                    page={page}
+                                                    onPageChange={(p) => setPage(p)}
+                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                    onRecordsPerPageChange={setPageSize}
+                                                    sortStatus={sortStatus}
+                                                    onSortStatusChange={setSortStatus}
+                                                    minHeight={200}
+                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Tab.Panel>
+                                <Tab.Panel>
+                                    <div>
+                                        <div className="panel mt-6">
+                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                                <div className="ltr:ml-auto rtl:mr-auto">
+                                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                </div>
+                                            </div>
+                                            <div className="datatables">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    records={cancelledData}
+                                                    columns={[
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                                        { accessor: 'user_name', title: 'Spoc Name', sortable: true },
+                                                        { accessor: 'city', title: 'City', sortable: true },
+                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
+                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
+                                                        {
+                                                            accessor: 'status_company',
+                                                            title: 'Client Approval Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_company === 'Approved') {
+                                                                    return <span style={{ color: 'green' }}>Approved</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                } else if (rowData.status_company === 'Cancelled | SPOC') {
+                                                                    return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                }
+                                                                return 'NA';
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'status_tv',
+                                                            title: 'Cotrav Status',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                if (rowData.status_tv === 'Assigned') {
+                                                                    return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                } else if (rowData.status_tv === 'Cancelled | TaxiVaxi') {
+                                                                    return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                                } else if (rowData.status_tv === 'Rejected') {
+                                                                    return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                                } else if (rowData.status_tv === 'Pending') {
+                                                                    return <span style={{ color: 'Orange' }}>Pending</span>;
+                                                                }
+                                                                return 'NA';
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'details',
+                                                            title: 'Details',
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick3(rowData)}>
+                                                                    Details
+                                                                </button>
+                                                            ),
+                                                        },
+                                                    ]}
+                                                    totalRecords={cancelledRecords.length}
+                                                    recordsPerPage={pageSize}
+                                                    page={page}
+                                                    onPageChange={(p) => setPage(p)}
+                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                    onRecordsPerPageChange={setPageSize}
+                                                    sortStatus={sortStatus}
+                                                    onSortStatusChange={setSortStatus}
+                                                    minHeight={200}
+                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Tab.Panel>
+                            </Tab.Panels>
+                        </Tab.Group>
                     </div>
                 </div>
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
-                        records={currentData}
-                        columns={[
-                            { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                            { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                            { accessor: 'city', title: 'City', sortable: true },
-                            { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
-                            { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_company === 'Approved') {
-                                        return <span style={{ color: 'green' }}>Approved</span>;
-                                    
-                                    } else if (rowData.status_company === 'Cancelled | Approver') {
-                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
-                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                    } 
-                                    return 'NA';
-                                },
-                             },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_tv === 'Assigned') {
-                                        return <span style={{ color: 'green' }}>Assigned</span>;
-                                    
-                                    } 
-                                },
-                             },
-                            {
-                                accessor: 'details',
-                                title: 'Details',
-                                sortable: false,
-                                render: (rowData: RowData) => (
-                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
-                                         Details
-                                    </button>
-                                ),
-                            },
-                        ]}
-                        totalRecords={currentRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            </div>
+            )}
         </div>
-              </Tab.Panel>
-              <Tab.Panel>
-              <div>
-            <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                    </div>
-                </div>
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
-                        records={upcomingData}
-                        columns={[
-                            { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                            { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                            { accessor: 'city', title: 'City', sortable: true },
-                            { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
-                            { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_company === 'Approved') {
-                                        return <span style={{ color: 'green' }}>Approved</span>;
-                                    
-                                    } else if (rowData.status_company === 'Pending for Approval') {
-                                        return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                    } 
-                                    
-                                },
-                             },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_tv === 'Assigned') {
-                                        return <span style={{ color: 'green' }}>Assigned</span>;
-                                    
-                                    } else if (rowData.status_tv === 'Pending') {
-                                        return <span style={{ color: 'Orange' }}>Pending</span>;
-                                    } 
-                                    else if (rowData.status_tv === 'Accepted') {
-                                        return <span style={{ color: 'Blue' }}>Accepted</span>;
-                                    } else if (rowData.status_tv === 'NA') {
-                                        return <span style={{ color: 'Black' }}>NA</span>;
-                                    } 
-                                    
-                                },
-                             },
-                            {
-                                accessor: 'details',
-                                title: 'Details',
-                                sortable: false,
-                                render: (rowData: RowData) => (
-                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick1(rowData)}>
-                                      Details
-                                    </button>
-                                ),
-                            },
-                        ]}
-                        totalRecords={upcomingRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            </div>
-        </div>
-              </Tab.Panel>
-              <Tab.Panel>
-              <div>
-            <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                    </div>
-                </div>
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
-                        records={archivedData}
-                        columns={[
-                            { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                            { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                            { accessor: 'city', title: 'City', sortable: true },
-                            { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
-                            { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_company === 'Approved') {
-                                        return <span style={{ color: 'green' }}>Approved</span>;
-                                    
-                                    }else if (rowData.status_company === 'Approval Pending') {
-                                        return <span style={{ color: 'orange' }}>Approval Pending</span>;
-                                    } else if (rowData.status_company === 'Cancelled | Approver') {
-                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
-                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                    } 
-                                    return 'NA';
-                                },
-                             },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
-                                render: (rowData) => {
-                                    if (rowData.status_tv === 'Assigned') {
-                                        return <span style={{ color: 'green' }}>Assigned</span>;
-                                    
-                                    }else if (rowData.status_tv === 'Pending') {
-                                        return <span style={{ color: 'orange' }}>Pending</span>;
-                                    } else if (rowData.status_tv === 'NA') {
-                                        return <span style={{ color: 'Black' }}>NA</span>;
-                                    } 
-                                    
-                                }, 
-                            },
-                            {
-                                accessor: 'details',
-                                title: 'Details',
-                                sortable: false,
-                                render: (rowData: RowData) => (
-                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
-                                      Details
-                                    </button>
-                                ),
-                            },
-                        ]}
-                        totalRecords={archivedRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            </div>
-        </div>
-              </Tab.Panel>
-              <Tab.Panel>
-              <div>
-            <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <div className="ltr:ml-auto rtl:mr-auto">
-                        <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                    </div>
-                </div>
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
-                        records={cancelledData}
-                        columns={[
-                            { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                            { accessor: 'user_name', title: 'Spoc Name', sortable: true },
-                            { accessor: 'city', title: 'City', sortable: true },
-                            { accessor: 'arrival_datetime', title: 'Check In', sortable: true },
-                            { accessor: 'dep_datetime', title: 'Check Out', sortable: true },
-                            { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_company === 'Approved') {
-                                        return <span style={{ color: 'green' }}>Approved</span>;
-                                    
-                                    } else if (rowData.status_company === 'Cancelled | Approver') {
-                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
-                                    } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                    } 
-                                    return 'NA';
-                                },
-                             },
-                            { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
-                                render: (rowData) => {
-                                    if (rowData.status_tv === 'Assigned') {
-                                        return <span style={{ color: 'green' }}>Assigned</span>;
-                                    
-                                    } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
-                                        return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
-                                    } else if (rowData.status_tv === 'Rejected') {
-                                        return <span style={{ color: 'Red' }}>Rejected</span>;
-                                    } else if (rowData.status_tv === 'Pending') {
-                                        return <span style={{ color: 'Orange' }}>Pending</span>;
-                                    } 
-                                    return 'NA';
-                                    
-                                },
-                             },
-                            {
-                                accessor: 'details',
-                                title: 'Details',
-                                sortable: false,
-                                render: (rowData: RowData) => (
-                                    <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick3(rowData)}>
-                                    Details
-                                    </button>
-                                ),
-                            },
-                        ]}
-                        totalRecords={cancelledRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            </div>
-        </div>
-              </Tab.Panel>
-            </Tab.Panels>
-            </Tab.Group>
-          </div>          
-    </div>
-    )}
-    </div>
-           
-  )
-}
+    );
+};
 
 export default Hotel;

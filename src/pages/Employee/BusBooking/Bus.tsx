@@ -11,6 +11,7 @@ import {API_BASE_URL} from '../../API';
 interface RowData {
     [key: string]: string;
     bookingId: string;
+    id:string;
     spocName: string;
     pickupDate: string;
     pickupLocation: string;
@@ -59,7 +60,7 @@ const Bus = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -70,7 +71,7 @@ const Bus = () => {
             setloading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -93,7 +94,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -118,7 +119,7 @@ const Bus = () => {
             }
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -154,10 +155,7 @@ const Bus = () => {
         setPage(1);
     }, [sortStatus]);
 
-    const handleActionClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
+  
 
     //Upcoming
 
@@ -178,7 +176,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -191,8 +189,9 @@ const Bus = () => {
                 }
 
                 const responseData = await response.json();
-                const data = responseData.response;
-                const bookings = data.Bookings;
+                const bookings = responseData.response.Bookings;
+                // console.log(bookings);
+               
 
                 if (Array.isArray(bookings)) {
                     setUpcomingRecords(bookings);
@@ -239,9 +238,10 @@ const Bus = () => {
         setPage(1);
     }, [sortStatus]);
 
-    const handleActionClick1 = (rowData: RowData) => {
+    const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
+        // console.log(rowData.booking_id);
+        navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
     };
 
     // Archived
@@ -262,7 +262,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -324,10 +324,7 @@ const Bus = () => {
         setPage(1);
     }, [sortStatus]);
 
-    const handleActionClick2 = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
+   
 
     //Cancelled
 
@@ -348,7 +345,7 @@ const Bus = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -409,10 +406,7 @@ const Bus = () => {
         setPage(1);
     }, [sortStatus]);
 
-    const handleActionClick3 = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Employee/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
+   
     const handleAdd =()=>{
         navigate(`/Employee/Bus/AddBusBooking`);
     }
@@ -573,7 +567,7 @@ const Bus = () => {
                                                     title: 'Detail',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick1(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -645,7 +639,7 @@ const Bus = () => {
                                                     title: 'Detail',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick2(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                             Details
                                                         </button>
                                                     ),
@@ -714,7 +708,7 @@ const Bus = () => {
                                                     title: 'Details',
                                                     sortable: false,
                                                     render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick3(rowData)}>
+                                                        <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                             Details
                                                         </button>
                                                     ),

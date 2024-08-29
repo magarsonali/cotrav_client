@@ -58,7 +58,7 @@ const Flight = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeFlightBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -69,7 +69,7 @@ const Flight = () => {
             setloading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -92,7 +92,7 @@ const Flight = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeFlightBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeFlightBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -116,7 +116,7 @@ const Flight = () => {
             }}
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -166,7 +166,7 @@ const Flight = () => {
         try {
             setloading(true);
             if(access_token){
-            const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
+            // const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
 
             const type = '2';
             const formData = new URLSearchParams();
@@ -175,7 +175,7 @@ const Flight = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeFlightBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeFlightBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -201,7 +201,7 @@ const Flight = () => {
         setloading(false);
 
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -260,7 +260,7 @@ const Flight = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeFlightBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeFlightBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -285,7 +285,7 @@ const Flight = () => {
         }
         setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -344,7 +344,7 @@ const Flight = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeFlightBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeFlightBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -369,7 +369,7 @@ const Flight = () => {
         }
         setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 

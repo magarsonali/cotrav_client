@@ -608,13 +608,14 @@ const clearAllErrors = (index: number) => {
 const formatForApi = (dateString: string) => {
     return moment(dateString, 'DD-MM-YYYY HH:mm').format('YYYY-MM-DD HH:mm:ss');
   };
-   
+  const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     //SubmitForm
     const OnSubmit = async (e: any) => {
         //  event.preventDefault();
 
         if(!validateForm(employeeDetails)) return false;
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id_1 && subgroup_id && group_id && user_type) {
                     const admin_id_1 = '1';
@@ -839,7 +840,9 @@ const formatForApi = (dateString: string) => {
                 }
             }
         } catch (error) {
-            console.error('Error adding booking:', error);
+            // console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
         // }
         // else {
@@ -1216,28 +1219,7 @@ const formatForApi = (dateString: string) => {
                     </div>
                 )}
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="numberOfEmployees" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Number Of Employee<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="numberOfEmployees"
-                                    className="form-select text-white-dark"
-                                    // value={inputValues.numberOfEmployees || ''}
-                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
-                                >
-                                    {/* /<option value="">--select--</option> */}
-                                    {employeeOptions.map((option) => (
-                                        <option key={option} value={option}>
-                                            {option}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-                    )}
+               
                     {admin_id_1 && (
                         <div className="flex sm:flex-row flex-col center">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1284,6 +1266,28 @@ const formatForApi = (dateString: string) => {
                             {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                         </div>
                     </div>
+                    {hasSingleEmployee === 0 && (
+                        <div className="flex sm:flex-row flex-col center">
+                            <label htmlFor="numberOfEmployees" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                Number Of Employee<span>*</span>
+                            </label>
+                            <div className="sm:flex-row flex-col center w-full">
+                                <select
+                                    id="numberOfEmployees"
+                                    className="form-select text-white-dark"
+                                    // value={inputValues.numberOfEmployees || ''}
+                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
+                                >
+                                    {/* /<option value="">--select--</option> */}
+                                    {employeeOptions.map((option) => (
+                                        <option key={option} value={option}>
+                                            {option}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 <hr></hr>
@@ -1443,7 +1447,7 @@ const formatForApi = (dateString: string) => {
                 {has_auth_level && is_hotel && (
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}>
+                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
                                 Apply For Approval And Book
                             </button>
                         </div>
@@ -1452,7 +1456,7 @@ const formatForApi = (dateString: string) => {
                 {has_auth_level2  && is_hotel&& (
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2">
+                            <button type="submit" className="btn btn-primary mr-2"  onClick={validateForm}   disabled={buttonDisabled}>
                                 Book Now
                             </button>
                         </div>

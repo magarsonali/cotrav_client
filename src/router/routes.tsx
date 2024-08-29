@@ -1472,7 +1472,7 @@ const routes = [
         element: <Employee_UpcomingtTaxi/>,
     },
     {
-        path: '/Employee/Taxi/view/:id',
+        path: '/Employee/Taxi/view/:booking_id',
         element: <Employee_TaxiDetail/>,
     },
     {
@@ -1497,7 +1497,7 @@ const routes = [
         element: <Employee_UpcomingtBus/>,
     },
     {
-        path: '/Employee/Bus/view/:id',
+        path: '/Employee/Bus/view/:booking_id',
         element: <Employee_BusDetail/>,
     },
     {

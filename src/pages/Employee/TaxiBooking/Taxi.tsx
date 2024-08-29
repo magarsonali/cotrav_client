@@ -19,6 +19,9 @@ interface RowData {
     departureLocation: string;
     companyStatus: string;
     taxivaxiStatus: string;
+    status_tv:string;
+    status_company:string;
+
 }
 
 const Taxi = () => {
@@ -62,7 +65,7 @@ const Taxi = () => {
 
                 formData.append('type', type);
 
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -73,7 +76,7 @@ const Taxi = () => {
                 setloading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -120,7 +123,7 @@ const Taxi = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -142,7 +145,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -166,7 +169,7 @@ const Taxi = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -188,7 +191,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -212,7 +215,7 @@ const Taxi = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -234,7 +237,7 @@ const Taxi = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -259,7 +262,7 @@ const Taxi = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -398,20 +401,20 @@ const Taxi = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
     };
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
     };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
     };
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
     };
     const handleAdd = () => {
         // Navigate to home page with data
