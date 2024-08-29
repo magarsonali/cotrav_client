@@ -142,9 +142,9 @@ const UnbilledHotelDetail : React.FC = () => {
             const data = await response.json();
             if (response.ok && data.success === '1') {
                 const message = data.response.Message;
-                // window.location.reload();
+                window.location.reload();
 
-                navigate('/Spoc/Hotel', { state: { message } });
+                // navigate('/Spoc/Hotel', { state: { message } });
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -197,9 +197,9 @@ const UnbilledHotelDetail : React.FC = () => {
             const data = await response.json();
             if (response.ok && data.success === '1') {
                 const message = data.response.Message;
-                // window.location.reload();
+                window.location.reload();
 
-                navigate('/Spoc/Hotel', { state: { message } });
+                // navigate('/Spoc/Hotel', { state: { message } });
             } else {
                 const message2 = data.error;
                 alert(message2);

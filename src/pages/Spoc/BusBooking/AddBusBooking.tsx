@@ -122,18 +122,18 @@ const AddBusBookings: React.FC = () => {
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     // const getCurrentDateTime = () => new Date();
-    const handleDateChange = (field: any) => (date: any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, pickup_time_to: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
-    };
-    const handleDateChange2 = (field: any) => (date: any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-        setInputValues({ ...inputValues, pickup_time_from: formattedDate });
-        setValue(field, formattedDate);
-        clearErrors(field);
-    };
+    // const handleDateChange = (field: any) => (date: any) => {
+    //     const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+    //     setInputValues({ ...inputValues, pickup_time_to: formattedDate });
+    //     setValue(field, formattedDate);
+    //     clearErrors(field);
+    // };
+    // const handleDateChange2 = (field: any) => (date: any) => {
+    //     const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+    //     setInputValues({ ...inputValues, pickup_time_from: formattedDate });
+    //     setValue(field, formattedDate);
+    //     clearErrors(field);
+    // };
 
     const [inputValues, setInputValues] = useState({
         pickupCity: '',

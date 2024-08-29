@@ -178,8 +178,8 @@ const ActveUnassignBustDetail : React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                        
-
-                        navigate('/Spoc/Bus');
+window.location.reload();
+                        // navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -232,9 +232,9 @@ const ActveUnassignBustDetail : React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                       
+                        window.location.reload();
 
-                        navigate('/Spoc/Bus');
+                        // navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);

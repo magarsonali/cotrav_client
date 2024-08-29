@@ -122,7 +122,7 @@ const Flight : React.FC = () => {
         const { value } = e.target;
         setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
     };
-
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const Reporting = async () => {
         try {
             if (access_token) {
@@ -154,11 +154,13 @@ const Flight : React.FC = () => {
         }
     };
 
-    const handleDownloadClick = async (e: React.FormEvent) => {
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -166,6 +168,8 @@ const Flight : React.FC = () => {
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -215,18 +219,22 @@ const Flight : React.FC = () => {
             throw error;
         }
     };
-    const handleDownloadClick2 = async (e:any) => {
+    const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
-                downloadExcel2(data);
+                downloadExcel(data);
             } else {
                 console.error('No data to download');
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
     
@@ -1176,7 +1184,7 @@ const Flight : React.FC = () => {
                                                         className="form-select text-white-dark"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                    required
+                                                    
                                                     >
                                                         <option value="">--Select Assessment--</option>
                                                         {assessment.length > 0 &&
@@ -1629,15 +1637,19 @@ const Flight : React.FC = () => {
                                     <Tab.Panels>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1681,15 +1693,19 @@ const Flight : React.FC = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1710,8 +1726,8 @@ const Flight : React.FC = () => {
                                                         { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
                                                         { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true,render:(rowData:RowData) => formatDate(rowData.spoc_accept_time) },
                                                         { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true ,render:(rowData:RowData) => formatDate(rowData.admin_accept_time)},
-                                                        { accessor: '', title: 'Approve', sortable: true },
-                                                        { accessor: '', title: 'Comment', sortable: true },
+                                                        { accessor: 'company_status', title: 'Approve', sortable: true },
+                                                        { accessor: 'client_status', title: 'Comment', sortable: true },
 
 
                                                         {
@@ -1740,15 +1756,19 @@ const Flight : React.FC = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1796,15 +1816,19 @@ const Flight : React.FC = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1852,15 +1876,19 @@ const Flight : React.FC = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1905,15 +1933,19 @@ const Flight : React.FC = () => {
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable

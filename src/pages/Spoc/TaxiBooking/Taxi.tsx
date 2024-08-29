@@ -178,18 +178,23 @@ const OrderSorting: React.FC = () => {
             throw error;
         }
     };
-    const handleDownloadClick2 = async (e: any) => {
+   
+    const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+
         try {
-            const data = await Reporting2();
-            // console.log('Fetched data:', data);
+            const data = await Reporting(); // Fetch data
+
             if (data && Array.isArray(data)) {
-                downloadExcel2(data);
+                downloadExcel(data);
             } else {
                 console.error('No data to download');
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -1858,15 +1863,19 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panels>
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -1937,17 +1946,22 @@ const OrderSorting: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
+                                            </div>
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2003,17 +2017,22 @@ const OrderSorting: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                          Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
+                                            </div>
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2057,17 +2076,22 @@ const OrderSorting: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
+                                            </div>
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2117,16 +2141,20 @@ const OrderSorting: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -2178,17 +2206,22 @@ const OrderSorting: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                         Download&nbsp;Booking&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
+                                            </div>
+
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover

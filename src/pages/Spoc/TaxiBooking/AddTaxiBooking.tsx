@@ -27,6 +27,7 @@ interface InputState {
     suggestedPackage: string;
     selectedPackage: string;
     bookingReason: string;
+    bookingReason3: string;
     numberOfEmployees: string;
 
     pickupCity: string;
@@ -37,6 +38,8 @@ interface InputState {
     assessment_city: string;
 
     pickupLocation2: string;
+    pickupLocation3: string;
+    pickupDateTime3: string;
     pickupDateTime2: string;
     taxiType2: string;
     suggestedPackage2: string;
@@ -46,10 +49,13 @@ interface InputState {
     numberOfEmployees3: string;
     pickupCity2: string;
     dropLocation: string;
+    dropLocation3: string;
     employee2: string;
     numberOfDays2: string;
     assessment_code2: string;
     assessment_city2: string;
+    assessment_code3: string;
+    assessment_city3: string;
     people_contact: string;
     people_cid: string;
     people_name: string;
@@ -302,15 +308,12 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
 
-    const getCurrentDateTime = () => new Date();
-    const validDate = (current: moment.Moment) => {
-        // Disable dates before today
-        return current.isSameOrAfter(moment(), 'day');
-    };
+    
     const [inputValues, setInputValues] = useState<InputState>({
         pickupCity: '',
         pickupLocation: '',
         pickupDateTime: '',
+        pickupDateTime3: '',
         taxiType: '',
         expectedHoursUsage: '8',
         expectedKmsUsage: '80',
@@ -320,6 +323,7 @@ const AddTaxiBookings: React.FC = () => {
         numberOfEmployees: '',
         employee: '',
         dropLocation: '',
+        dropLocation3: '',
         numberOfDays: '',
         assessment_code: '',
         assessment_city: '',
@@ -327,20 +331,26 @@ const AddTaxiBookings: React.FC = () => {
         people_contact: '',
         people_name: '',
         pickupCity2: '',
+        pickupCity3: '',
         pickupLocation2: '',
+        pickupLocation3: '',
         pickupDateTime2: '',
         taxiType2: '',
         suggestedPackage2: '',
         selectedPackage2: '',
         id: '',
         bookingReason2: '',
+        bookingReason3: '',
         numberOfEmployees2: '',
+        numberOfEmployees3: '',
         employee2: '',
         // dropLocation: '',
         numberOfDays2: '',
         assessment_code2: '',
         assessment_city2: '',
-        numberOfEmployees3: '',
+        assessment_code3: '',
+        assessment_city3: '',
+       
     });
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -450,7 +460,52 @@ const AddTaxiBookings: React.FC = () => {
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
+    const validateForm3 = () => {
+        let valid = true;
+        const newErrors: Partial<InputState> = {};
 
+        // Static validation
+        if (!inputValues.pickupCity3) newErrors.pickupCity3 = 'Select Pickup City';
+       
+        if (!inputValues.dropLocation3) newErrors.dropLocation3 = 'Select Drop City';
+        if (!inputValues.pickupLocation3) {
+            newErrors.pickupLocation3 = 'Pickup Location is required';
+            valid = false;
+        }
+        if (!inputValues.bookingReason3) newErrors.bookingReason3 = 'Enter Booking Reason';
+        if (!inputValues.pickupDateTime3) newErrors.pickupDateTime3 = 'Enter Pickup Date';
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city3) newErrors.assessment_city3 = 'Select Assessment City';
+            if (!inputValues.assessment_code3) newErrors.assessment_code3 = 'Select Assessment Code';
+        }
+
+       
+
+        // Dynamic employee validation
+        if (hasSingleEmployee === 0) {
+            for (let i = 0; i < numberOfEmployees3; i++) {
+                const employee = employeeDetails3[i] as Employee;
+
+                const employeeKey3 = `employee${i + 1}` as keyof InputState;
+                const contactKey3 = `contact_number${i + 1}` as keyof InputState;
+
+                if (!employee || !employee.people_name) {
+                    newErrors[employeeKey3] = `Select Employee ${i + 1}`;
+                    valid = false;
+                }
+                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+                    newErrors[contactKey3] = `Enter Contact Number ${i + 1}`;
+                    valid = false;
+                } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                    newErrors[contactKey3] = `Contact Number ${i + 1} must be exactly 10 digits`;
+                    valid = false;
+                }
+            }
+        }
+
+        setReqErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!validateForm(employeeDetails)) return;
@@ -535,7 +590,7 @@ const AddTaxiBookings: React.FC = () => {
                         }
                     }
                 }
-            } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
+            } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
                 const tour_type = '1';
                 const days = '0';
                 const send_sms = '1';
@@ -682,7 +737,7 @@ const AddTaxiBookings: React.FC = () => {
                         }
                     }
                 }
-            } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
+            } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
@@ -719,6 +774,161 @@ const AddTaxiBookings: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     text: 'Are you sure you want to add outstation taxi booking?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+
+                        navigate('/Spoc/Taxi', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                    }
+
+                    // console.log(data);
+                }
+            }
+        } catch (error) {
+            console.error('Error adding booking:', error);
+        }
+    };
+    const handleSubmit3 = async (e: any) => {
+        e.preventDefault();
+        
+        if (!validateForm3()) return;
+        // console.log('hello');
+
+        try {
+            if (hasSingleEmployee === 0) {
+                if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const tour_type = '0';
+                    const send_sms = '1';
+                    const send_email = '1';
+                    const days = '0';
+                    const formData = new URLSearchParams();
+                    formData.append('has_single_employee', hasSingleEmployee.toString());
+                    formData.append('access_token', access_token);
+                    formData.append('days', days);
+                    formData.append('admin_id', admin_id);
+                    formData.append('user_type', user_type);
+                    formData.append('group_id', group_id);
+                    formData.append('subgroup_id', subgroup_id);
+                    formData.append('tour_type', tour_type);
+                    formData.append('city_id', inputValues.pickupCity3);
+                   
+                
+                    formData.append('ass_code', inputValues.assessment_code3);
+                    formData.append('assessment_city', inputValues.assessment_city3);
+                   
+                    formData.append('reason_booking', inputValues.bookingReason3);
+                    formData.append('drop_location', inputValues.dropLocation3);
+                    formData.append('pickup_location',inputValues.pickupLocation3);
+                    
+                    formData.append('pickup_datetime', inputValues.pickupDateTime3);
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
+                    formData.append('no_of_seats', numberOfEmployees3.toString());
+
+                    employeeDetails3.forEach((emp, index) => {
+                        if (emp) {
+                            formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
+                            formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
+                            formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
+                        }
+                    });
+                    console.log(formData.toString());
+                    const confirmation = await Swal.fire({
+                        title: 'Confirm Booking',
+                        text: 'Are you sure you want to add Radio taxi booking?',
+                        // icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText: 'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
+                        customClass: 'sweet-alerts',
+                    });
+
+                    // console.log('Form Data:', formData.toString());
+                    if (confirmation.isConfirmed) {
+                        const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
+
+                        const data = await response.json();
+
+                        console.log(data);
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.Message;
+
+                            navigate('/Spoc/Taxi', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            alert(message2);
+                            // navigate('/Spoc/Taxi', { state: { message2 } });
+                        }
+                    }
+                }
+            } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
+                const tour_type = '0';
+                const send_sms = '1';
+                const send_email = '1';
+                const days = '0';
+                const formData = new URLSearchParams();
+                formData.append('has_single_employee', hasSingleEmployee.toString());
+                formData.append('access_token', access_token);
+                formData.append('days', days);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+                formData.append('group_id', group_id);
+                formData.append('subgroup_id', subgroup_id);
+                formData.append('tour_type', tour_type);
+                formData.append('city_id', inputValues.pickupCity3);
+               
+            
+                formData.append('ass_code', inputValues.assessment_code3);
+                formData.append('assessment_city', inputValues.assessment_city3);
+               
+                formData.append('reason_booking', inputValues.bookingReason3);
+                formData.append('drop_location', inputValues.dropLocation3);
+                formData.append('pickup_location',inputValues.pickupLocation3);
+                
+                formData.append('pickup_datetime', inputValues.pickupDateTime3);
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+                formData.append('no_of_seats', numberOfEmployees3.toString());
+             
+                formData.append('employee_id_1', '');
+                formData.append('employee_contact_1', '');
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+
+                // console.log(inputValues.pickupDateTime);
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to add Radio taxi booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -1061,6 +1271,21 @@ const AddTaxiBookings: React.FC = () => {
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
+    const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity3: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity3: '' });
         }
         if (selectedOption) {
             clearErrors(fieldName);
@@ -1427,8 +1652,85 @@ const AddTaxiBookings: React.FC = () => {
         } catch (error) {
             console.error('Error fetching:', error);
         }
+    }; const getCurrentDateTime = () => {
+        return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
+    const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+    const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime2', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+    const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
+
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime3', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1616,59 +1918,36 @@ const AddTaxiBookings: React.FC = () => {
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupDateTime"
-                                                control={control}
-                                                defaultValue="" // Default value should be an empty string if the field is required
-                                                rules={{ required: 'Choose the Pickup Date' }}
-                                                render={({ field }) => (
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: true,
-                                                            dateFormat: 'Y-m-d H:i',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                                                            onChange: (dates, dateStr, instance) => {
-                                                                if (dates.length) {
-                                                                    const selectedDate = dates[0];
-                                                                    const currentDate = new Date();
+                                        <Controller
+                                name="pickup_time_from"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
 
-                                                                    // Check if the selected date is today
-                                                                    const isToday =
-                                                                        selectedDate.getDate() === currentDate.getDate() &&
-                                                                        selectedDate.getMonth() === currentDate.getMonth() &&
-                                                                        selectedDate.getFullYear() === currentDate.getFullYear();
-
-                                                                    if (isToday) {
-                                                                        const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                                                                        const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
-                                                                        // Update Flatpickr options to reflect the new minTime for today
-                                                                        instance.set('minTime', minTimeString);
-
-                                                                        // If the selected time is earlier than 6 hours from now, update the time to minTime
-                                                                        if (selectedDate.getTime() < minTime.getTime()) {
-                                                                            instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                                                            selectedDate.setTime(minTime.getTime());
-                                                                        }
-                                                                    } else {
-                                                                        // For future dates, allow any time and remove minTime restriction
-                                                                        instance.set('minTime', '00:00');
-                                                                    }
-
-                                                                    const formattedDate = formatDate(selectedDate);
-                                                                    handleInputChange('pickupDateTime', formattedDate);
-                                                                    field.onChange(formattedDate);
-                                                                }
-                                                            },
-                                                        }}
-                                                        value={inputValues.pickupDateTime}
-                                                        placeholder="YYYY-MM-DD"
-                                                        className="form-input"
-                                                    />
-                                                )}
-                                            />
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickupDateTime2} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
                                             {reqerrors.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime}</div>}
                                             {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
                                         </div>
@@ -2114,59 +2393,36 @@ const AddTaxiBookings: React.FC = () => {
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupDateTime2"
-                                                control={control}
-                                                defaultValue="" // Default value should be an empty string if the field is required
-                                                rules={{ required: 'Choose the Pickup Date' }}
-                                                render={({ field }) => (
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: true,
-                                                            dateFormat: 'Y-m-d H:i',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                                                            onChange: (dates, dateStr, instance) => {
-                                                                if (dates.length) {
-                                                                    const selectedDate = dates[0];
-                                                                    const currentDate = new Date();
+                                        <Controller
+                                name="pickup_time_from"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
 
-                                                                    // Check if the selected date is today
-                                                                    const isToday =
-                                                                        selectedDate.getDate() === currentDate.getDate() &&
-                                                                        selectedDate.getMonth() === currentDate.getMonth() &&
-                                                                        selectedDate.getFullYear() === currentDate.getFullYear();
-
-                                                                    if (isToday) {
-                                                                        const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                                                                        const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
-                                                                        // Update Flatpickr options to reflect the new minTime for today
-                                                                        instance.set('minTime', minTimeString);
-
-                                                                        // If the selected time is earlier than 6 hours from now, update the time to minTime
-                                                                        if (selectedDate.getTime() < minTime.getTime()) {
-                                                                            instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                                                            selectedDate.setTime(minTime.getTime());
-                                                                        }
-                                                                    } else {
-                                                                        // For future dates, allow any time and remove minTime restriction
-                                                                        instance.set('minTime', '00:00');
-                                                                    }
-
-                                                                    const formattedDate = formatDate(selectedDate);
-                                                                    handleInputChange('pickupDateTime2', formattedDate);
-                                                                    field.onChange(formattedDate);
-                                                                }
-                                                            },
-                                                        }}
-                                                        value={inputValues.pickupDateTime2}
-                                                        placeholder="YYYY-MM-DD"
-                                                        className="form-input"
-                                                    />
-                                                )}
-                                            />
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickupDateTime} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
                                             {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
                                         </div>
                                     </div>
@@ -2489,25 +2745,37 @@ const AddTaxiBookings: React.FC = () => {
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
-                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit2}>
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit3}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup Location<span>*</span>
+                                            Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                // value={inputValues.pickupLocation2}
-                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
-                                                // country="country:in|country:ca"
-                                                onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
+                                            <Controller
+                                                name="pickupCity2"
+                                                control={control}
+                                                // rules={{ required: 'Enter the Assessment Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="pickupCity3"
+                                                        className="Select input text-white-dark"
+                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
+                                                        onChange={(selectedOption) => {
+                                                            handlePickupChange3(selectedOption, 'pickupCity3');
+                                                            field.onChange(selectedOption);
+                                                            clearErrors('pickupCity3');
+                                                        }}
+                                                        options={Pickupoptions}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
                                             />
-                                            {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
-
-                                            {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
+                                            {reqerrors.pickupCity3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity3}</div>}
                                         </div>
                                     </div>
                                     <div className="flex sm:flex-row flex-col center">
@@ -2515,79 +2783,61 @@ const AddTaxiBookings: React.FC = () => {
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupDateTime2"
-                                                control={control}
-                                                defaultValue="" // Default value should be an empty string if the field is required
-                                                rules={{ required: 'Choose the Pickup Date' }}
-                                                render={({ field }) => (
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: true,
-                                                            dateFormat: 'Y-m-d H:i',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: getCurrentDateTime(), // Set the minimum selectable date to today
-                                                            onChange: (dates, dateStr, instance) => {
-                                                                if (dates.length) {
-                                                                    const selectedDate = dates[0];
-                                                                    const currentDate = new Date();
+                                        <Controller
+                                name="pickup_time_from3"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
 
-                                                                    // Check if the selected date is today
-                                                                    const isToday =
-                                                                        selectedDate.getDate() === currentDate.getDate() &&
-                                                                        selectedDate.getMonth() === currentDate.getMonth() &&
-                                                                        selectedDate.getFullYear() === currentDate.getFullYear();
-
-                                                                    if (isToday) {
-                                                                        const minTime = new Date(currentDate.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                                                                        const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
-                                                                        // Update Flatpickr options to reflect the new minTime for today
-                                                                        instance.set('minTime', minTimeString);
-
-                                                                        // If the selected time is earlier than 6 hours from now, update the time to minTime
-                                                                        if (selectedDate.getTime() < minTime.getTime()) {
-                                                                            instance.setDate(minTime, false); // Update to the minTime without triggering onChange
-                                                                            selectedDate.setTime(minTime.getTime());
-                                                                        }
-                                                                    } else {
-                                                                        // For future dates, allow any time and remove minTime restriction
-                                                                        instance.set('minTime', '00:00');
-                                                                    }
-
-                                                                    const formattedDate = formatDate(selectedDate);
-                                                                    handleInputChange('pickupDateTime2', formattedDate);
-                                                                    field.onChange(formattedDate);
-                                                                }
-                                                            },
-                                                        }}
-                                                        value={inputValues.pickupDateTime2}
-                                                        placeholder="YYYY-MM-DD"
-                                                        className="form-input"
-                                                    />
-                                                )}
-                                            />
-                                            {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickupDateTime3} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
+                                            {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Drop Location<span>*</span>
+                                <div className="flex sm:flex-row flex-col center">
+                                        <label htmlFor="pickupLocation" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
+                                                onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
+                                                options={{
+                                                    types: ['(cities)'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
                                                 // isSearchable={true}
-                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                             />
-                                            {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
+                                            {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
                                         </div>
                                     </div>
+                                   
                                     <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
@@ -2598,11 +2848,11 @@ const AddTaxiBookings: React.FC = () => {
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
                                                 className="textarea"
-                                                value={inputValues.bookingReason2}
-                                                onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
+                                                value={inputValues.bookingReason3}
+                                                onChange={(e) => handleInputChange('bookingReason3', e.target.value)}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
                                             />
-                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
+                                            {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
                                         </div>
                                     </div>
                                 </div>
@@ -2622,11 +2872,11 @@ const AddTaxiBookings: React.FC = () => {
                                                             id="assessment_code2"
                                                             className="Select input text-white-dark"
                                                             // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
+                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
                                                             onChange={(selectedOption) => {
-                                                                handleCodeChange2(selectedOption, 'assessment_code2');
+                                                                handleCodeChange2(selectedOption, 'assessment_code3');
                                                                 field.onChange(selectedOption);
-                                                                clearErrors('assessment_code2');
+                                                                clearErrors('assessment_code3');
                                                             }}
                                                             options={codeoptions}
                                                             isClearable
@@ -2636,7 +2886,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         />
                                                     )}
                                                 />
-                                                {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
+                                                {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
                                             </div>
                                         </div>
 
@@ -2646,18 +2896,18 @@ const AddTaxiBookings: React.FC = () => {
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <Controller
-                                                    name="assessment_city2"
+                                                    name="assessment_city3"
                                                     control={control}
                                                     rules={{ required: 'Enter the Assessment code' }}
                                                     render={({ field }) => (
                                                         <Select
                                                             id="assessment_city2"
                                                             className="Select input text-white-dark"
-                                                            {...register('assessment_city2', { required: 'Select the Assessment City' })}
-                                                            value={options.find((option) => option.value === inputValues.assessment_city2)}
+                                                            {...register('assessment_city3', { required: 'Select the Assessment City' })}
+                                                            value={options.find((option) => option.value === inputValues.assessment_city3)}
                                                             onChange={(selectedOption) => {
-                                                                handleCityChange2(selectedOption, 'assessment_city2');
-                                                                clearErrors('assessment_city2');
+                                                                handleCityChange2(selectedOption, 'assessment_city3');
+                                                                clearErrors('assessment_city3');
                                                                 field.onChange(selectedOption);
                                                             }}
                                                             options={options}
@@ -2669,34 +2919,25 @@ const AddTaxiBookings: React.FC = () => {
                                                         />
                                                     )}
                                                 />
-                                                {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
+                                                {reqerrors.assessment_city3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city3}</div>}
                                             </div>
                                         </div>
                                     </div>
                                 )}
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
+                                <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Taxi Type<span>*</span>
+                                            Drop Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.taxiType2}
-                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('taxiType2')}
-                                                onInput={(e) => handle}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {taxiType.length > 0 &&
-                                                    taxiType.map((Taxi) => (
-                                                        <option key={Taxi.id} value={Taxi.id}>
-                                                            {Taxi.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                // isSearchable={true}
+                                                onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
+                                            />
+                                            {reqerrors.dropLocation3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation3}</div>}
                                         </div>
                                     </div>
                                     {hasSingleEmployee === 0 && (
@@ -2711,12 +2952,8 @@ const AddTaxiBookings: React.FC = () => {
                                                     // onBlur={() => handleInputBlur('numberOfEmployees2')}
                                                     onChange={(e) => handleNumberOfEmployeesChange3(e.target.value)}
                                                 >
-                                                    {/* <option value="">--select--</option> */}
-                                                    {employeeOptions3.map((option) => (
-                                                        <option key={option} value={option}>
-                                                            {option}
-                                                        </option>
-                                                    ))}
+                                                    <option value="1">1</option>
+                                                    
                                                 </select>
                                             </div>
                                         </div>

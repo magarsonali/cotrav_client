@@ -810,42 +810,46 @@ const Group : React.FC = () => {
                         </div>
                     </div>
                     <div className="datatables">
-                        <DataTable
-                            highlightOnHover
-                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                            records={recordsData}
-                            columns={[
-                                { accessor: 'group_name', title: 'Group Name', sortable: true },
-                                { accessor: 'zone_name', title: 'Zone', sortable: true },
-                                { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true },
-                                { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
-                                { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
-                                { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
-                                // {
-                                //     accessor: '',
-                                //     title: 'Edit',
-                                //     sortable: true,
-                                //     render: (rowData: RowData) => {
-                                //         return (
-                                //             <div onClick={() => setModal1(true)}>
-                                //                 {''}
-                                //                 <IconPencil />
-                                //             </div>
-                                //         );
-                                //     },
-                                // },
-                            ]}
-                            totalRecords={initialRecords.length}
-                            recordsPerPage={pageSize}
-                            page={page}
-                            onPageChange={(p) => setPage(p)}
-                            recordsPerPageOptions={PAGE_SIZES}
-                            onRecordsPerPageChange={setPageSize}
-                            sortStatus={sortStatus}
-                            onSortStatusChange={setSortStatus}
-                            minHeight={200}
-                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        />
+                    <DataTable
+    highlightOnHover
+    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+    records={recordsData}
+    columns={[
+        { accessor: 'group_name', title: 'Group Name', sortable: true },
+        { accessor: 'zone_name', title: 'Zone', sortable: true },
+        { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true },
+        { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
+        { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
+        { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
+        // // If you want to add the "Edit" column, ensure each item has a unique key
+        // {
+        //     accessor: 'edit',
+        //     title: 'Edit',
+        //     sortable: false,
+        //     render: (rowData: RowData) => {
+        //         return (
+        //             <div
+        //                 key={`edit-${rowData.group_auth_cid}`} // Using a unique value for the key, prefixed for extra uniqueness
+        //                 onClick={() => setModal1(true)}
+        //             >
+        //                 <IconPencil />
+        //             </div>
+        //         );
+        //     },
+        // },
+    ]}
+    totalRecords={initialRecords.length}
+    recordsPerPage={pageSize}
+    page={page}
+    onPageChange={(p) => setPage(p)}
+    recordsPerPageOptions={PAGE_SIZES}
+    onRecordsPerPageChange={setPageSize}
+    sortStatus={sortStatus}
+    onSortStatusChange={setSortStatus}
+    minHeight={200}
+    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+/>
+
                     </div>
                 </div>
             )}

@@ -154,11 +154,14 @@ const loderData = async () => {
         }
     };
 
-    const handleDownloadClick = async (e: React.FormEvent) => {
+   const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+    const handleDownloadClick = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+
         try {
-            const data = await Reporting();
-            // console.log('Fetched data:', data);
+            const data = await Reporting(); // Fetch data
+
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
@@ -166,8 +169,11 @@ const loderData = async () => {
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
+
 
     const downloadExcel = (data: InputState[]) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
@@ -215,20 +221,26 @@ const loderData = async () => {
         }
     };
     // console.log(access_token);
-    const handleDownloadClick2 = async (e:any) => {
+    
+    const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+
         try {
-            const data = await Reporting2();
-            // console.log('Fetched data:', data);
+            const data = await Reporting2(); // Fetch data
+
             if (data && Array.isArray(data)) {
-                downloadExcel2(data);
+                downloadExcel(data);
             } else {
                 console.error('No data to download');
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
+
     
     const downloadExcel2 = (data:any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
@@ -1429,10 +1441,14 @@ const Download = () => {
                                                 </div> */}
                                                 {error && <div className="text-red-200">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Close
-                                                    </button>  
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4">
+                                                    </button>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
                                                         Download Report
                                                     </button>
                                                 </div>

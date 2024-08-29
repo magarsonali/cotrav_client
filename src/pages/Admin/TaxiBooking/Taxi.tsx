@@ -139,6 +139,7 @@ const Taxi: React.FC = () => {
         const { value } = e.target;
         setInputValues((prevValues) => ({ ...prevValues, bookingtype: value }));
     };
+    
     const Reporting2 = async () => {
         try {
             if (invoiceStatus !== 'null' && access_token) {
@@ -168,21 +169,24 @@ const Taxi: React.FC = () => {
             throw error;
         }
     };
-    const handleDownloadClick2 = async (e: any) => {
+    const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setButtonDisabled(true); // Disable the button
+    
         try {
             const data = await Reporting2();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
-                downloadExcel2(data);
+                downloadExcel(data);
             } else {
                 console.error('No data to download');
             }
         } catch (error) {
             console.error('Error downloading data:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-
     const downloadExcel2 = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
@@ -554,10 +558,11 @@ const Taxi: React.FC = () => {
                 }
 
                 const responseData = await response.json();
+                // console.log(responseData);
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                // console.log(pendingBookings);
+                console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
@@ -1214,7 +1219,90 @@ const Taxi: React.FC = () => {
         // Navigate to home page with data
         navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
+//Accept Bookings
+const [acceptIds, setAcceptIds] = useState<string[]>([]);
+const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
+// Function to handle acceptance request
+
+const handleAccept = async (rowData: RowData) => {
+    const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+    try {
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoiceId);
+            
+            const confirmation = await Swal.fire({
+                title: 'Approve Booking',
+                text: 'Are you sure you want to approve this taxi booking?',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+                const response = await fetch(`${API_BASE_URL}/taxis/adminClearInvoice`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                if (response.ok && data.success === '1') {
+                    // Update state or handle successful approval
+                    // Swal.fire('Approved!', 'The booking has been approved.', 'success');
+
+                    // Update state to show comments
+                    // Assuming you have a state update function like setVisibleButtons
+                    setVisibleButtons(prevState => ({
+                        ...prevState,
+                        [referenceNo]: true,
+                    }));
+
+                    // Optionally, update comments or other UI elements
+                } else {
+                    Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error fetching additional data:', error);
+    }
+};
+
+// // Function to render accept button with proper status
+// const renderAcceptButton = (rowData: RowData) => {
+//   const id = rowData.id;
+//   const isAccepted = acceptIds.includes(id);
+//   const isHidden = hiddenIds.includes(id);
+//   const isApproved = rowData.status_company === 'Approved';
+
+//   if (isHidden || isApproved) {
+//       return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
+//   }
+
+//   return (
+//     isAccepted ? (
+//       <p style={{ color: 'green' }}>Accepted</p>
+//     ) : (
+//       <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+//         Accept 
+//       </button>
+//     )
+//   );
+// };
+
+useEffect(() => {
+  // Retrieve hidden IDs from local storage on initial load
+  const storedHiddenIds = localStorage.getItem('hiddenIds');
+  if (storedHiddenIds) {
+    setHiddenIds(JSON.parse(storedHiddenIds));
+  }
+}, []);
     useEffect(() => {
         AssessmentCode();
     }, []);
@@ -1826,18 +1914,21 @@ const Taxi: React.FC = () => {
                                     </Tab.List>
                                     <Tab.Panels>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
-
+                                            </div>
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1879,106 +1970,118 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
 
                                             <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                                                    records={pendingRecordsData}
-                                                    columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
-                                                        { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
-                                                        { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
-                                                        { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
-                                                        { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
-                                                        { accessor: 'drop_location', title: 'Drop Location', sortable: true },
-                                                        { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        {
-                                                            accessor: 'invoice_created',
-                                                            title: 'Invoice Date | Time',
-                                                            sortable: true,
-                                                            render: (rowData: RowData) => formatDate(rowData.invoice_created),
-                                                        },
-                                                        { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        {
-                                                            accessor: 'spoc_accept_time',
-                                                            title: 'SPOC Clearance Date|time	',
-                                                            sortable: true,
-                                                            render: (rowData: RowData) => formatDate(rowData.spoc_accept_time),
-                                                        },
-                                                        { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                        {
-                                                            accessor: 'comments',
-                                                            title: 'Comments',
-                                                            sortable: false,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {!visibleButtons[rowData.reference_no] ? (
-                                                                        <div>
-                                                                            <textarea
-                                                                                className="form-textarea-sm mb-2"
-                                                                                value={comments[rowData.reference_no] || ''}
-                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
-                                                                                placeholder="Enter comment"
-                                                                            ></textarea>
-                                                                            <button className="btn btn-success mr-2" onClick={() => handleComment(rowData)}>
-                                                                                Submit
-                                                                            </button>
-                                                                        </div>
-                                                                    ) : (
-                                                                        <div>{rowData.comment_client}</div>
-                                                                    )}
-                                                                </div>
-                                                            ),
-                                                        },
-
-                                                        {
-                                                            accessor: 'actions',
-                                                            title: 'Details',
-                                                            sortable: false,
-                                                            render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePendingClick(rowData)}>
-                                                                    Details
-                                                                </button>
-                                                            ),
-                                                        },
-                                                    ]}
-                                                    totalRecords={pendingRecords.length}
-                                                    recordsPerPage={pageSize}
-                                                    page={page}
-                                                    onPageChange={(p) => setPage(p)}
-                                                    recordsPerPageOptions={PAGE_SIZES}
-                                                    onRecordsPerPageChange={setPageSize}
-                                                    sortStatus={sortStatus}
-                                                    onSortStatusChange={setSortStatus}
-                                                    minHeight={200}
-                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                                                />
+                                            <DataTable
+    highlightOnHover
+    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+    records={pendingRecordsData}
+    columns={[
+        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+        { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
+        { accessor: 'tour_type', title: 'Usage Type', sortable: true },
+        { accessor: 'user_name', title: 'SPOC Name', sortable: true },
+        { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
+        { accessor: 'drop_location', title: 'Drop Location', sortable: true },
+        { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
+        { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
+        { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+        { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
+        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time', sortable: true, render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
+        {
+            accessor: 'Approve_booking',
+            title: 'Approve',
+            sortable: false,
+            render: (rowData: RowData) => (
+                <div>
+                    {!visibleButtons[rowData.reference_no] ? (
+                        <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                            Approve
+                        </button>
+                    ) : (
+                        <span style={{ color: 'green' }}>Approved</span>
+                    )}
+                </div>
+            ),
+        },
+        {
+            accessor: 'comments',
+            title: 'Comments',
+            sortable: false,
+            render: (rowData: RowData) => (
+                <div>
+                    {!visibleButtons[rowData.reference_no] ? (
+                        <div>
+                            <textarea
+                                className="form-textarea-sm mb-2"
+                                value={comments[rowData.reference_no] || ''}
+                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                placeholder="Enter comment"
+                            ></textarea>
+                            <button className="btn btn-success mr-2" onClick={() => handleComment(rowData)}>
+                                Submit
+                            </button>
+                        </div>
+                    ) : (
+                        <div>{rowData.comment_client}</div>
+                    )}
+                </div>
+            ),
+        },
+        {
+            accessor: 'actions',
+            title: 'Details',
+            sortable: false,
+            render: (rowData: RowData) => (
+                <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePendingClick(rowData)}>
+                    Details
+                </button>
+            ),
+        },
+    ]}
+    totalRecords={pendingRecords.length}
+    recordsPerPage={pageSize}
+    page={page}
+    onPageChange={(p) => setPage(p)}
+    recordsPerPageOptions={PAGE_SIZES}
+    onRecordsPerPageChange={setPageSize}
+    sortStatus={sortStatus}
+    onSortStatusChange={setSortStatus}
+    minHeight={200}
+    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+/>
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -2033,16 +2136,20 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -2087,16 +2194,20 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable
@@ -2106,7 +2217,7 @@ const Taxi: React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         {
-                                                            accessor: 'user_name',
+                                                            accessor: 'bill_reference_no',
                                                             title: 'Bill ID',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (
@@ -2117,7 +2228,7 @@ const Taxi: React.FC = () => {
                                                             ),
                                                         },
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
-                                                        { accessor: 'user_name', title: 'SPOC Name	', sortable: true },
+                                                        { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
@@ -2148,16 +2259,20 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </Tab.Panel>
                                         <Tab.Panel>
-                                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick2}>
-                                                            Download&nbsp;Booking&nbsp;Report
-                                                        </button>
-                                                    </div>
+                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                            <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
+                                                <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Report
+                                                    </button>
+                                                </form>
 
-                                                    <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                                </div>
+                                                <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            </div>
                                             </div>
                                             <div className="datatables">
                                                 <DataTable

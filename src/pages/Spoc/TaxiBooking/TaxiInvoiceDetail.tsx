@@ -257,8 +257,8 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-               
-                navigate('/Spoc/Taxi');
+               window.location.reload();
+                // navigate('/Spoc/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);
@@ -310,8 +310,8 @@ const handlecomment=(e:any) =>{
 
             const data = await response.json();
             if (response.ok && data.success === '1') {
-               
-                navigate('/Spoc/Taxi');
+               window.location.reload();
+                // navigate('/Spoc/Taxi');
             } else {
                 const message2 = data.error;
                 alert(message2);

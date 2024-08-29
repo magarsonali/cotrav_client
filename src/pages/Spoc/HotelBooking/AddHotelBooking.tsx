@@ -167,144 +167,96 @@ const AddHotelBookings : React.FC = () => {
     });
 
     const formatDate = (date: Date) => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
+        return `${day}-${month}-${year} ${hours}:${minutes}`; // Updated format to DD-MM-YYYY HH:mm
     };
-
+    
     const getCurrentDateTime = () => {
         const date = new Date();
         return formatDate(date);
     };
-
+    
     const roundToNearest15Minutes = (date: Date) => {
         const minutes = date.getMinutes();
         const roundedMinutes = Math.ceil(minutes / 15) * 15;
         date.setMinutes(roundedMinutes);
         return date;
     };
-
+    
     useEffect(() => {
         // Get current time and round to the nearest 15 minutes
         const now = new Date();
         const checkInDate = roundToNearest15Minutes(now);
-
+    
         // Set check-out time to check-in time + 1 hour
         const checkOutDate = new Date(checkInDate);
         checkOutDate.setHours(checkOutDate.getHours() + 1);
-
+    
         const formattedCheckInDate = formatDate(checkInDate);
         const formattedCheckOutDate = formatDate(checkOutDate);
-
+    
         setInputValues((prevValues) => ({
             ...prevValues,
             check_in: formattedCheckInDate,
             check_out: formattedCheckOutDate,
         }));
-
-        // Also set hotelTime to the same initial values
+    
         setHotelTime((prevValues) => ({
             ...prevValues,
             check_in: formattedCheckInDate,
             check_out: formattedCheckOutDate,
         }));
     }, []);
-    const defaultCheckIn = moment();
-    const defaultCheckOut = moment().add(1, 'hour');
-
-    const Check_inTimeFrom = watch('check_in') || defaultCheckIn.format('YYYY-MM-DDTHH:mm');
-    const computedDefaultCheckOut = moment(Check_inTimeFrom).add(1, 'hour').format('YYYY-MM-DDTHH:mm');
+    
+    const defaultCheckIn = moment().format('DD-MM-YYYY HH:mm'); // This is a string
+    const defaultCheckOut = moment().add(1, 'hour').format('DD-MM-YYYY HH:mm'); // This is a string
+    
+    
+    const Check_inTimeFrom = watch('check_in') || defaultCheckIn;
+    const computedDefaultCheckOut = moment(Check_inTimeFrom, 'DD-MM-YYYY HH:mm').add(1, 'hour').format('DD-MM-YYYY HH:mm');
     const validDate = (current: moment.Moment) => {
-        // Disable dates before today
         return current.isSameOrAfter(moment(), 'day');
     };
-    // const handleDateChange = (newDate:any) => {
-    //     if (!newDate) {
-    //         setInputValues((prevValues) => ({
-    //             ...prevValues,
-    //             check_out: '',
-    //         }));
-    //         clearErrors('check_out');
-    //         return;
-    //     }
-
-    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-    //     const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
-
-    //     setInputValues((prevValues) => ({
-    //         ...prevValues,
-    //         check_out: roundedDate.format('YYYY-MM-DDTHH:mm'),
-    //     }));
-    //     setValue('check_out', roundedDate.format('YYYY-MM-DDTHH:mm'));
-    //     clearErrors('check_out');
-    // };
     
-    // const handleDateChange2 = (newDate:any) => {
-    //     if (!newDate) {
-    //         setInputValues((prevValues) => ({
-    //             ...prevValues,
-    //             check_in: '',
-    //             check_out: '', // Also reset check_out
-    //         }));
-    //         clearErrors('check_in');
-    //         clearErrors('check_out');
-    //         return;
-    //     }
-
-    //     const date = typeof newDate === 'string' ? moment(newDate) : newDate;
-    //     const roundedDate = date.clone().minute(Math.round(date.minute() / 5) * 5).second(0);
-
-    //     const newCheckOutDate = roundedDate.clone().add(1, 'hour');
-
-    //     setInputValues((prevValues) => ({
-    //         ...prevValues,
-    //         check_in: roundedDate.format('YYYY-MM-DDTHH:mm'),
-    //         check_out: newCheckOutDate.format('YYYY-MM-DDTHH:mm'),
-    //     }));
-    //     setValue('check_in', roundedDate.format('YYYY-MM-DDTHH:mm'));
-    //     setValue('check_out', newCheckOutDate.format('YYYY-MM-DDTHH:mm'));
-    //     clearErrors('check_in');
-    //     clearErrors('check_out');
-    // };
     const handleDateChange = (field: any) => (date: any) => {
-        const formattedDate = date[0] ? moment(date[0]).format('YYYY-MM-DDTHH:mm') : '';
+        const formattedDate = date[0] ? moment(date[0]).format('DD-MM-YYYY HH:mm') : '';
         
-        // Update check-in date
         setInputValues(prevValues => ({
             ...prevValues,
             check_in: formattedDate,
-            // Set check-out to be 1 hour after check-in
-            check_out: moment(formattedDate).add(1, 'hour').format('YYYY-MM-DDTHH:mm'),
+            check_out: moment(formattedDate, 'DD-MM-YYYY HH:mm').add(1, 'hour').format('DD-MM-YYYY HH:mm'),
         }));
         setValue('check_in', formattedDate);
         clearErrors(field);
     };
     
-    const handleDateChange2 = (field:any) => (date:any) => {
-        const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
+    const handleDateChange2 = (field: any) => (date: any) => {
+        const formattedDate = date[0] ? moment(date[0]).format('DD-MM-YYYY HH:mm') : ''; // Format the date as needed
         setInputValues({ ...inputValues, check_out: formattedDate });
         setValue(field, formattedDate);
         clearErrors(field);
     };
-    const minDateTo = inputValues.check_in ? new Date(inputValues.check_in) : new Date();
+    
+    const minDateTo = inputValues.check_in ? new Date(moment(inputValues.check_in, 'DD-MM-YYYY HH:mm').toDate()) : new Date();
     minDateTo.setDate(minDateTo.getDate() + 0);
-
+    
     const handleInputChange = (fieldName: string, value: string | Date) => {
         let newInputValues = { ...inputValues, [fieldName]: value };
-
+    
         if (fieldName === 'check_in') {
-            const newCheckInDate = new Date(value);
+            const newCheckInDate = moment(value, 'DD-MM-YYYY HH:mm').toDate();
             const newCheckOutDate = new Date(newCheckInDate);
             newCheckOutDate.setHours(newCheckOutDate.getHours() + 1);
             newInputValues.check_out = formatDate(newCheckOutDate);
         }
-
+    
         setInputValues(newInputValues);
         setHotelTime(newInputValues);
-
+    
         if (fieldName === 'room_occupancy') {
             if (value === 'Single') {
                 setEmployeeOptions([1]);
@@ -313,6 +265,7 @@ const AddHotelBookings : React.FC = () => {
             }
         }
     };
+    
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
         // console.log('Selected place:', place);
@@ -652,7 +605,9 @@ const clearAllErrors = (index: number) => {
         return newErrors;
     });
 };
-
+const formatForApi = (dateString: string) => {
+    return moment(dateString, 'DD-MM-YYYY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+  };
    
     //SubmitForm
     const OnSubmit = async (e: any) => {
@@ -678,8 +633,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
                     formData.append('room_occupancy', inputValues.room_occupancy);
-                    formData.append('arrival_datetime', inputValues.check_in);
-                    formData.append('dep_datetime', inputValues.check_out);
+                    formData.append('arrival_datetime', formatForApi(inputValues.check_in));
+                    formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
@@ -754,8 +709,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
                     formData.append('room_occupancy', inputValues.room_occupancy);
-                    formData.append('arrival_datetime', inputValues.check_in);
-                    formData.append('dep_datetime', inputValues.check_out);
+                    formData.append('arrival_datetime', formatForApi(inputValues.check_in));
+                    formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
@@ -828,8 +783,8 @@ const clearAllErrors = (index: number) => {
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
                     formData.append('room_occupancy', inputValues.room_occupancy);
-                    formData.append('arrival_datetime', inputValues.check_in);
-                    formData.append('dep_datetime', inputValues.check_out);
+                    formData.append('arrival_datetime', formatForApi(inputValues.check_in));
+                    formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
@@ -990,41 +945,45 @@ const clearAllErrors = (index: number) => {
                 </div>
 
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Check-in Datetime<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <Controller
-                                name="check_in"
-                                control={control}
-                                defaultValue={defaultCheckIn.format('YYYY-MM-DDTHH:mm')}
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: true,
-                                        dateFormat: 'Y-m-d H:i',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        minDate: getCurrentDateTime(),
-                                    }}
-                                    // placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.check_in}
-                                    placeholder="YYYY-MM-DD"
-                                                className="form-input"
-                                                onChange={(dates) => {
-                                                    if (dates.length) {
-                                                        const selectedDate = formatDate(dates[0]);
-                                                        handleInputChange('check_in', selectedDate);
-                                                        field.onChange(selectedDate);
-                                                    }
-                                                }}
-                                />
-                                )}
-                            />
-                            {errors.check_in && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_in.message)}</p>}
-                        </div>
+                <div className="flex sm:flex-row flex-col center">
+  <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+    Check-in Datetime<span>*</span>
+  </label>
+  <div className="sm:flex-row flex-col center w-full">
+    <Controller
+      name="check_in"
+      control={control}
+      defaultValue={defaultCheckIn} // Use the already formatted string here
+      rules={{ required: 'Choose the Pickup Date' }}
+      render={({ field }) => (
+        <Flatpickr
+          data-enable-time
+          options={{
+            enableTime: true,
+            dateFormat: 'd-m-Y H:i', // Flatpickr format for DD-MM-YYYY HH:mm
+            time_24hr: true, // Use 24-hour time format
+            position: isRtl ? 'auto right' : 'auto left',
+            minDate: getCurrentDateTime(),
+          }}
+          placeholder="DD-MM-YYYY"
+          className="form-input"
+          value={inputValues.check_in}
+          onChange={(dates) => {
+            if (dates.length) {
+              const selectedDate = moment(dates[0]).format('DD-MM-YYYY HH:mm'); // Format date to DD-MM-YYYY HH:mm
+              handleInputChange('check_in', selectedDate);
+              field.onChange(selectedDate);
+            }
+          }}
+        />
+      )}
+    />
+    {errors.check_in && (
+      <p style={{ color: 'red', fontSize: '10px' }}>
+        {String(errors.check_in.message)}
+      </p>
+    )}
+  </div>
                     </div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
@@ -1059,50 +1018,56 @@ const clearAllErrors = (index: number) => {
                     </div>
                 </div>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Check-Out DateTime<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <Controller
-                                name="check_out"
-                                control={control}
-                                defaultValue={defaultCheckOut.format('YYYY-MM-DDTHH:mm')}
-                                rules={{
-                                    required: 'Choose the Check Out Date',
-                                    validate: (value) => {
-                                        const Check_inTimeToDate = moment(value);
-                                        const Check_inFromDate = moment(Check_inTimeFrom);
-                                        return Check_inTimeToDate.isAfter(Check_inFromDate) || 'Check-in time must be before Check-out time';
-                                    },
-                                }}
-                                render={({ field }) => (
-                                    <Flatpickr
-                                    data-enable-time
-                                    options={{
-                                        enableTime: true,
-                                        dateFormat: 'Y-m-d H:i',
-                                        position: isRtl ? 'auto right' : 'auto left',
-                                        // minDate:minDateTo,
-                                        minDate: inputValues.check_in || undefined,
-                                    }}
-                                    // placeholder='yyyy-mm-dd HH:mm'
-                                    value={inputValues.check_out || computedDefaultCheckOut}
-                                    placeholder="YYYY-MM-DD"
-                                    className="form-input"
-                                    onChange={(dates2) => {
-                                        if (dates2.length) {
-                                            const selectedDate2 = formatDate(dates2[0]);
-                                            handleInputChange('check_out', selectedDate2);
-                                            field.onChange(selectedDate2);
-                                        }
-                                    }}
-                                />
-                                )}
-                            />
-                            {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
-                        </div>
-                    </div>
+                <div className="flex sm:flex-row flex-col center">
+  <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+    Check-Out DateTime<span>*</span>
+  </label>
+  <div className="sm:flex-row flex-col center w-full">
+    <Controller
+      name="check_out"
+      control={control}
+      defaultValue={defaultCheckOut}
+      rules={{
+        required: 'Choose the Check Out Date',
+        validate: (value) => {
+          const checkOutTimeToDate = moment(value, 'DD-MM-YYYY HH:mm');
+          const checkInFromDate = moment(inputValues.check_in, 'DD-MM-YYYY HH:mm');
+          return (
+            checkOutTimeToDate.isAfter(checkInFromDate) ||
+            'Check-in time must be before Check-out time'
+          );
+        },
+      }}
+      render={({ field }) => (
+        <Flatpickr
+          data-enable-time
+          options={{
+            enableTime: true,
+            dateFormat: 'd-m-Y H:i', // Flatpickr format for DD-MM-YYYY HH:mm
+            time_24hr: true, // Use 24-hour time format
+            position: isRtl ? 'auto right' : 'auto left',
+            minDate: inputValues.check_in || undefined,
+          }}
+          placeholder="DD-MM-YYYY"
+          className="form-input"
+          value={inputValues.check_out || computedDefaultCheckOut}
+          onChange={(dates2) => {
+            if (dates2.length) {
+              const selectedDate2 = moment(dates2[0]).format('DD-MM-YYYY HH:mm'); // Format date to DD-MM-YYYY HH:mm
+              handleInputChange('check_out', selectedDate2);
+              field.onChange(selectedDate2);
+            }
+          }}
+        />
+      )}
+    />
+    {errors.check_out && (
+      <p style={{ color: 'red', fontSize: '10px' }}>
+        {String(errors.check_out.message)}
+      </p>
+    )}
+  </div>
+</div>
                     <div className="flex sm:flex-row flex-col center">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Preferred Hotel<span>*</span>
