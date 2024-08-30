@@ -156,7 +156,7 @@ const Taxi: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
@@ -165,7 +165,7 @@ const Taxi: React.FC = () => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -179,10 +179,10 @@ const Taxi: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                alert('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -222,7 +222,7 @@ const Taxi: React.FC = () => {
                 return data.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -241,7 +241,7 @@ const Taxi: React.FC = () => {
                 console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -285,7 +285,7 @@ const Taxi: React.FC = () => {
                 // console.log(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -311,7 +311,7 @@ const Taxi: React.FC = () => {
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -355,7 +355,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -397,7 +397,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -440,7 +440,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -482,7 +482,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -526,7 +526,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //pending admin approval
@@ -571,7 +571,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -615,7 +615,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -659,7 +659,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -703,7 +703,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //Paid Bills
@@ -747,7 +747,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -803,7 +803,7 @@ const Taxi: React.FC = () => {
                 setBooking(data); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
 
@@ -1102,16 +1102,57 @@ const Taxi: React.FC = () => {
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
+        };
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
             hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: true, // 12-hour format with AM/PM
         };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const [comments, setComments] = useState<Comments>({});
     const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
@@ -1139,7 +1180,7 @@ const Taxi: React.FC = () => {
                 formData.append('rejected_by', rejected_by);
 
                 // Show confirmation dialog
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Comment',
                     text: 'Are you sure you want to submit this comment?',
@@ -1175,7 +1216,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error:', error);
+            // console.error('Error:', error);
         }
     };
     const handleClick = (rowData: RowData) => {
@@ -1270,7 +1311,7 @@ const handleAccept = async (rowData: RowData) => {
             }
         }
     } catch (error) {
-        console.error('Error fetching additional data:', error);
+        // console.error('Error fetching additional data:', error);
     }
 };
 
@@ -1337,7 +1378,7 @@ useEffect(() => {
                 setAssessment(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 

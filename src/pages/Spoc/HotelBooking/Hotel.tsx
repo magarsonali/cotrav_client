@@ -157,7 +157,7 @@ const Hotel : React.FC = () => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -176,7 +176,7 @@ const Hotel : React.FC = () => {
                 console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -224,7 +224,7 @@ const Hotel : React.FC = () => {
                
             
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -241,7 +241,7 @@ const Hotel : React.FC = () => {
                 console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -290,7 +290,7 @@ const Hotel : React.FC = () => {
                 setAssessment(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -366,7 +366,7 @@ const Hotel : React.FC = () => {
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -410,7 +410,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -452,7 +452,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -495,7 +495,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -537,7 +537,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //unbilled
@@ -580,7 +580,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //pending admin approval
@@ -625,7 +625,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -669,7 +669,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -713,7 +713,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -757,7 +757,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //Paid Bills
@@ -820,7 +820,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -910,7 +910,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error:', error);
+            // console.error('Error:', error);
         }
     };
     useEffect(() => {
@@ -952,7 +952,7 @@ const Hotel : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -1250,16 +1250,57 @@ const Hotel : React.FC = () => {
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
+        };
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
             hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: true, // 12-hour format with AM/PM
         };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data

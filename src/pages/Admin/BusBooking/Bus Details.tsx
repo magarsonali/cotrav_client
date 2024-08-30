@@ -13,16 +13,19 @@ interface Passenger {
     people_email: string;
     people_contact: string;
     id_proof_type: string;
+     seat_no:string;
     id_proof_no: string;
     // Add other properties if needed
 }
 interface PackageData {
+    is_assign: number;
     is_invoice: number;
     invoice_status_str: string;
     bus_mgmt_fee: string;
     booking_status: string;
     user_email:string;
     people_name:string;
+   
     assign_time:string;
 }
 interface Company{
@@ -34,6 +37,7 @@ interface Company{
     ticket:string;
     status:string;
     invoice_id:string;
+    // invoice_status_str:string;
 
 }
 interface InputState {
@@ -95,7 +99,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 if (Company.length > 0 && Company[0].id) {
                     const invoice_id = data.invoice_id;
                     const status = data.invoice_status;
-                    console.log(invoice_id);
+                    // console.log(invoice_id);
                     setInvoice(invoice_id);
                     setStatus(status);}
                 // console.log(invoice_id);
@@ -111,7 +115,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 
             } 
         }catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         };
@@ -122,16 +126,57 @@ const ActiveUnassignBusDetail : React.FC = () => {
     }, [rowData]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
         };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true, // 12-hour format with AM/PM
+        };
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const Approve = async () => {
         try {
@@ -139,7 +184,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice);
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     text: 'Are You Sure You Want To Confirm Bus Booking',
@@ -190,7 +235,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 formData.append('comment', InputValues.Comment);
                 formData.append('rejected_by',rejected_by);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
                     text: 'Are You Sure You Want To Reject This Bus Booking',
@@ -492,6 +537,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                                      <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                      <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
                                                  </tr>
+                                                 
                                              </React.Fragment>
                                          ))}
                                      </tbody>
@@ -832,7 +878,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 
             </div>
         )}
-        {Data.booking_status =='Invoice Cancelled' && Data.is_invoice  == 0 &&(
+        {Data.booking_status =='Invoice Cancelled' && Data.is_invoice==0 && (
          <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
              <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                      <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1321,7 +1367,8 @@ const ActiveUnassignBusDetail : React.FC = () => {
                  
              </div>
         )}
-        {Data.is_invoice == 1 &&(
+        {Data.is_invoice == 1 && 
+        (
             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  " >
                         <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7  ">
                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -1380,7 +1427,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 </div>
                             </div>
                           
-                           
+                          {Data.is_assign ==1 && (
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -1408,10 +1455,10 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                                         <td className="mb-5 mr-5">Operator Name</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
                                                     </tr>
-                                                    <tr>
+                                                    {/* <tr>
                                                         <td className="mb-5 mr-5">Seat Number</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
-                                                    </tr>
+                                                    </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket Number</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
@@ -1438,7 +1485,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            
+                          )}
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -1540,6 +1587,10 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                                                     {passenger.id_proof_type} | {passenger.id_proof_no}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
+                                            </tr>
                                                         </React.Fragment>
                                                     ))}
                                                 </tbody>

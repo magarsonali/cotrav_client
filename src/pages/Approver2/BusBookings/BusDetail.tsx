@@ -17,6 +17,7 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
+    seat_no:string;
     // Add other properties if needed
 }
 
@@ -535,6 +536,12 @@ const ActiveUnassignedBusDetail : React.FC = () => {
                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
                                                 </td>
                                             </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">
+                                                    {passenger.seat_no} 
+                                                </td>
+                                            </tr>
                                             </tbody>
                                         </React.Fragment>
                                     ))}
@@ -721,6 +728,12 @@ const ActiveUnassignedBusDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5">Govt. ID Type | Number</td>
                                                 <td className="mb-5 mr-5 table-cell">
                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">
+                                                    {passenger.seat_no} 
                                                 </td>
                                             </tr>
                                             </tbody>

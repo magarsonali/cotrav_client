@@ -137,7 +137,7 @@ const dashborad: React.FC = () => {
                 setSpoc(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -184,7 +184,7 @@ const dashborad: React.FC = () => {
                 setCard2(total_bookings_count);
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
 
@@ -1031,7 +1031,7 @@ const dashborad: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         } finally {
             setLoading(false);
         }
