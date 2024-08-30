@@ -506,6 +506,7 @@ const AddTaxiBookings: React.FC = () => {
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!validateForm(employeeDetails)) return;
@@ -515,6 +516,7 @@ const AddTaxiBookings: React.FC = () => {
         // }
         // console.log('hello');
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '1';
@@ -656,6 +658,8 @@ const AddTaxiBookings: React.FC = () => {
             }
         } catch (error) {
             console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
@@ -664,6 +668,7 @@ const AddTaxiBookings: React.FC = () => {
         if (!validateForm2()) return;
 
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '2';
@@ -808,6 +813,8 @@ const AddTaxiBookings: React.FC = () => {
             }
         } catch (error) {
             console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
     const handleSubmit3 = async (e: any) => {
@@ -817,6 +824,7 @@ const AddTaxiBookings: React.FC = () => {
         // console.log('hello');
 
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const tour_type = '0';
@@ -963,6 +971,8 @@ const AddTaxiBookings: React.FC = () => {
             }
         } catch (error) {
             console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
@@ -2291,7 +2301,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level && is_local && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -2300,7 +2310,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level2 && is_local && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}>
+                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
                                                 Book Now
                                             </button>
                                         </div>
@@ -2727,7 +2737,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2"  disabled={buttonDisabled}>
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -2736,7 +2746,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level2 && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
                                                 Book Now
                                             </button>
                                         </div>
@@ -3097,7 +3107,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -3106,7 +3116,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {has_auth_level2 && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled} >
                                                 Book Now
                                             </button>
                                         </div>

@@ -57,7 +57,7 @@ const Train = () => {
 
                 formData.append('type', type);
             
-                const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -68,7 +68,7 @@ const Train = () => {
             setloading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -116,7 +116,7 @@ const Train = () => {
             }
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -175,7 +175,7 @@ const Train = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
+                const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -200,7 +200,7 @@ const Train = () => {
             }
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -259,7 +259,7 @@ const Train = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -284,7 +284,7 @@ const Train = () => {
           }
           setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -343,7 +343,7 @@ const Train = () => {
             formData.append('type', type);
 
             //console.log(JSON.stringify({ access_token, status }));
-            const response = await fetch(`http://demo.taxivaxi.com/api/employee/getAllEmployeeTrainBookings`, {
+            const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeTrainBookings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -368,7 +368,7 @@ const Train = () => {
         }
         setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -500,8 +500,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -509,7 +510,9 @@ const Train = () => {
                                                     if (rowData.status_tv === 'Assigned') {
                                                         return <span style={{ color: 'green' }}>Assigned</span>;
                                                     
-                                                    } 
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             {
@@ -562,7 +565,9 @@ const Train = () => {
                                                     
                                                     } else if (rowData.status_company === 'Pending for Approval') {
                                                         return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                                    } 
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                     
                                                 },
                                              },
@@ -645,8 +650,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    }else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -715,8 +721,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -726,8 +733,10 @@ const Train = () => {
                                                     
                                                     } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
                                                         return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
+                                                   
                                                     
                                                 },
                                              },

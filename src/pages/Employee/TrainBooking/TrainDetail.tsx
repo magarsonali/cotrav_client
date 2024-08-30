@@ -72,7 +72,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response;
                     const  Data=responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -82,7 +82,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 }
                 setLoading(false);
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                  // Set loading state to true while fetching data
             }
         };

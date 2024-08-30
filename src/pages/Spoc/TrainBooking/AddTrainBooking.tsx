@@ -498,11 +498,12 @@ const clearAllErrors = (index: number) => {
  
 
 
-
+const [buttonDisabled, setButtonDisabled] = useState(false);
     
     const OnSubmit = async () => {
         if(!validateForm(employeeDetails)) return false;
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const send_sms='1';
@@ -685,8 +686,11 @@ const clearAllErrors = (index: number) => {
             }
         } 
          catch (error) {
-            console.error('Error adding booking:', error);
-        }
+            // console.error('Error adding booking:', error);
+        
+    } finally {
+        setButtonDisabled(false); // Re-enable the button once the action is complete
+    }
     };
     
 
@@ -1330,7 +1334,7 @@ const clearAllErrors = (index: number) => {
                 {has_auth_level && is_train && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} >
+                                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -1339,7 +1343,7 @@ const clearAllErrors = (index: number) => {
                                 {has_auth_level2 && is_train && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2">
+                                            <button type="submit" className="btn btn-primary mr-2"   onClick={validateForm} disabled={buttonDisabled}>
                                                 Book Now
                                             </button>
                                         </div>

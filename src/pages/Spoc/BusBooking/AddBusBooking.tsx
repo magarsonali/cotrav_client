@@ -314,7 +314,7 @@ const AddBusBookings: React.FC = () => {
                 // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
     const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
@@ -377,12 +377,15 @@ const AddBusBookings: React.FC = () => {
     // console.log(inputValues.pickup_time_from);
     // console.log(inputValues.pickup_time_to);
     //     //Formsubmit
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const OnSubmit = async () => {
         if (!validateForm(employeeDetails)) return false;
 
         try {
+            setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                   
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -547,7 +550,10 @@ const AddBusBookings: React.FC = () => {
             }
         } catch (error) {
             console.error('Error adding booking:', error);
-        }
+        
+    } finally {
+        setButtonDisabled(false); // Re-enable the button once the action is complete
+    }
     };
 
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
@@ -1269,7 +1275,7 @@ const AddBusBookings: React.FC = () => {
                 {has_auth_level && is_bus && (
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}>
+                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
                                 Apply For Approval And Book
                             </button>
                         </div>
@@ -1278,7 +1284,7 @@ const AddBusBookings: React.FC = () => {
                 {has_auth_level2 && is_bus && (
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2">
+                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled}>
                                 Book Now
                             </button>
                         </div>

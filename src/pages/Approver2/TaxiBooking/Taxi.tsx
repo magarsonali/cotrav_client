@@ -88,16 +88,57 @@ const Taxi: React.FC = () => {
     const access_token = sessionStorage.getItem('access_token');
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
+        };
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
             hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: true, // 12-hour format with AM/PM
         };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const [modal1, setModal1] = useState(false);
 
@@ -1620,7 +1661,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                                         </p>
                                                                         
                                                                     ) : (
-                                                                        <button className="btn btn-danger details-button" onClick={() => handleCancel(rowData)}>
+                                                                        <button className="btn btn-danger " onClick={() => handleCancel(rowData)}>
                                                                             Reject
                                                                         </button>
                                                                     )
@@ -1633,7 +1674,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData: RowData) => (
-                                                                <button className="btn btn-primary" onClick={() => handleActionClick(rowData)}>
+                                                                <button className="btn btn-primary details-button" onClick={() => handleActionClick(rowData)}>
                                                                     Details
                                                                 </button>
                                                             ),
@@ -1961,7 +2002,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -2011,8 +2052,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -2061,9 +2102,9 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearance Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.admin_accept_time) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -2112,7 +2153,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                         { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
                                                         {
@@ -2164,7 +2205,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true },
+                                                        { accessor: 'invoice_created', title: 'Invoice Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',
@@ -2214,7 +2255,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time	', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
-                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                        { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

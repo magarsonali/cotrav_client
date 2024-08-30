@@ -12,6 +12,7 @@ import { faBusSimple, faCab, faHotel, faPaperclip, faPerson, faPlaneDeparture, f
 import ReactApexChart from 'react-apexcharts';
 import { colors } from 'react-select/dist/declarations/src/theme';
 import IconLoader from '../../components/Icon/IconLoader';
+import { API_BASE_URL } from '../API';
 
 const access_token=sessionStorage.getItem("access_token");
 const dashboard = () => {
@@ -303,7 +304,7 @@ const fetchData1 = async () => {
             formData.append('access_token', access_token);
             
 
-            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
+            const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -363,7 +364,7 @@ const fetchData1 = async () => {
 
             setPieData(pieData);
         }} catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     
@@ -514,9 +515,9 @@ const fetchData1 = async () => {
                         </div>
             </div>
             <div className="grid  lg:grid-cols-2 ">
-            <div className=" flex items-center justify-center width-adjustment p-6">
-                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-6">
-                                <h5 className="font-bold mt-2 text-sm text-center">TOTAL BOOKINGS</h5>
+            <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">TOTAL BOOKINGS</h6>
                                 {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
                                 {chartData && (
                                     <ReactApexChart
@@ -548,9 +549,9 @@ const fetchData1 = async () => {
                             </div>
             </div>
             
-            <div className=" flex items-center justify-center width-adjustment p-6">
-            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h5 className="font-bold mt-2 text-sm text-center">PENDING INVOICE </h5>
+            <div className="mb-5 flex items-center justify-center width-adjustment">
+                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                <h6 className="font-bold mt-2 text-xs text-center">PENDING INVOICE </h6>
                                 {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                  {pieData && pieData.series.length > 0 ? (
                                     <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
