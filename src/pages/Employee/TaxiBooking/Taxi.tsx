@@ -509,8 +509,10 @@ const Taxi = () => {
                                                                     return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                                     return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                                } 
-                                                                return 'NA';
+                                                                }else if (rowData.status_company === 'NA') {
+                                                                    return <span style={{ color: 'black' }}>NA</span>;
+                                                                }
+                                                                
                                                             },
                                                         },
                                                         { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -518,7 +520,9 @@ const Taxi = () => {
                                                                 if (rowData.status_tv === 'Assigned') {
                                                                     return <span style={{ color: 'green' }}>Assigned</span>;
                                                                 
-                                                                } 
+                                                                } else if (rowData.status_tv === 'NA') {
+                                                                    return <span style={{ color: 'red' }}>NA</span>;
+                                                                }
                                                             },
                                                          },
                                                         {
@@ -573,7 +577,9 @@ const Taxi = () => {
                                                                     
                                                                     } else if (rowData.status_company === 'Approval Pending') {
                                                                         return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                                                    } 
+                                                                    } else if (rowData.status_company === 'NA') {
+                                                                        return <span style={{ color: 'black' }}>NA</span>;
+                                                                    }
                                                                     
                                                                 },
                                                             
@@ -650,8 +656,10 @@ const Taxi = () => {
                                                                     return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                                     return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                                } 
-                                                                return 'NA';
+                                                                } else if (rowData.status_company === 'NA') {
+                                                                    return <span style={{ color: 'black' }}>NA</span>;
+                                                                }
+                                                                
                                                             },
                                                             
                                                          },
@@ -660,6 +668,8 @@ const Taxi = () => {
                                                             if (rowData.status_tv === 'Assigned') {
                                                                 return <span style={{ color: 'green' }}>Assigned</span>;
                                                             
+                                                            } else if (rowData.status_tv === 'Accepted') {
+                                                                return <span style={{ color: 'Blue' }}>Accepted</span>;
                                                             }else if (rowData.status_tv === 'Pending') {
                                                                 return <span style={{ color: 'orange' }}>Pending</span>;
                                                             } else if (rowData.status_tv === 'NA') {
@@ -721,8 +731,10 @@ const Taxi = () => {
                                                                     return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                                     return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                                } 
-                                                                return 'NA';
+                                                                } else if (rowData.status_company === 'NA') {
+                                                                    return <span style={{ color: 'black' }}>Cancelled | SPOC</span>;
+                                                                }
+                                                               
                                                             },
                                                          },
                                                         { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
@@ -732,8 +744,10 @@ const Taxi = () => {
                                                                 
                                                                 } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
                                                                     return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                                } else if (rowData.status_tv === "NA") {
+                                                                    return <span style={{ color: 'Black' }}>NA</span>;
                                                                 } 
-                                                                return 'NA';
+                                                                
                                                                 
                                                             },
                                                         },

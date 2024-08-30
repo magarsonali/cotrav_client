@@ -500,8 +500,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -509,7 +510,9 @@ const Train = () => {
                                                     if (rowData.status_tv === 'Assigned') {
                                                         return <span style={{ color: 'green' }}>Assigned</span>;
                                                     
-                                                    } 
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             {
@@ -562,7 +565,9 @@ const Train = () => {
                                                     
                                                     } else if (rowData.status_company === 'Pending for Approval') {
                                                         return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                                    } 
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                     
                                                 },
                                              },
@@ -645,8 +650,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    }else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -715,8 +721,9 @@ const Train = () => {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_company === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
                                                 },
                                              },
                                             { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -726,8 +733,10 @@ const Train = () => {
                                                     
                                                     } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
                                                         return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
-                                                    } 
-                                                    return 'NA';
+                                                    } else if (rowData.status_tv === 'NA') {
+                                                        return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }
+                                                   
                                                     
                                                 },
                                              },

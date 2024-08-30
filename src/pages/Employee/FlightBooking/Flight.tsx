@@ -501,8 +501,9 @@ const Flight = () => {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                             return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                        } 
-                                                        return 'NA';
+                                                        } else if (rowData.status_company === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }
                                                     },
                                                  },
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true ,
@@ -510,7 +511,9 @@ const Flight = () => {
                                                         if (rowData.status_tv === 'Assigned') {
                                                             return <span style={{ color: 'green' }}>Assigned</span>;
                                                         
-                                                        } 
+                                                        } else if (rowData.status_tv === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }
                                                     },
                                                  },
                                                 {
@@ -562,9 +565,11 @@ const Flight = () => {
                                                         if (rowData.status_company === 'Approved') {
                                                             return <span style={{ color: 'green' }}>Approved</span>;
                                                         
-                                                        } else if (rowData.status_company === 'Pending for Approval') {
+                                                        } else if (rowData.status_company === "Pending for Approval") {
                                                             return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                                        } 
+                                                        } else if (rowData.status_company === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }
                                                         
                                                     },
                                                 
@@ -634,14 +639,15 @@ const Flight = () => {
                                                         if (rowData.status_company === 'Approved') {
                                                             return <span style={{ color: 'green' }}>Approved</span>;
                                                         
-                                                        }else if (rowData.status_company === 'Approval Pending') {
+                                                        }else if (rowData.status_company === "Pending for Approval") {
                                                             return <span style={{ color: 'orange' }}>Approval Pending</span>;
                                                         } else if (rowData.status_company === 'Cancelled | Approver') {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                             return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                        } 
-                                                        return 'NA';
+                                                        } else if (rowData.status_company === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }
                                                     },
                                                 },
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -710,8 +716,12 @@ const Flight = () => {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                             return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                                        } 
-                                                        return 'NA';
+                                                        } else if (rowData.status_company === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }else if (rowData.status_company === 'Rejected | Approver') {
+                                                            return <span style={{ color: 'RED' }}>Rejected | Approver</span>;
+                                                        }
+                                                       
                                                     },
                                                 },
                                                 { accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
@@ -721,8 +731,12 @@ const Flight = () => {
                                                         
                                                         } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
                                                             return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
-                                                        } 
-                                                        return 'NA';
+                                                        } else if (rowData.status_tv === 'NA') {
+                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        }else if (rowData.status_tv === 'Pending') {
+                                                            return <span style={{ color: 'Orange    ' }}>Pending</span>;
+                                                        }
+                                                        
                                                         
                                                     },
                                                  },
