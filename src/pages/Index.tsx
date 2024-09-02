@@ -258,7 +258,7 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
             // console.log(userRole);
             if (responseData.error) {
                 setError(responseData.error);

@@ -202,7 +202,7 @@ const Bus = () => {
             }
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -288,7 +288,7 @@ const Bus = () => {
             }
             setloading(false);
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -370,7 +370,7 @@ const Bus = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 

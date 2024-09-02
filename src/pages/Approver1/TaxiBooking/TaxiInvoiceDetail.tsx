@@ -200,8 +200,8 @@ const Unbilled : React.FC = () => {
             ) : (
     <div className="flex flex-wrap justify-center ">
         {Data && (
-            <div className="grid lg:grid-cols-3">
-              <div className='grid lg:grid-rows-2'>
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+              <div className=' lg:grid-rows-2'>
                 <div className="py-4 px-6">
                     <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -226,10 +226,10 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Package</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
@@ -254,7 +254,7 @@ const Unbilled : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
@@ -267,7 +267,7 @@ const Unbilled : React.FC = () => {
                                             </tr>
                                             )}
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Reaason For Booking</td>
+                                            <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                         </tr>
                                     </tbody>
@@ -502,14 +502,14 @@ const Unbilled : React.FC = () => {
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Days Done</td>
+                                                    <td className="mb-5 mr-5">Hours Done</td>
                                                     <td className   ="mb-5 mr-5">{Data.hours_done}</td>
                                                 </tr>
-                                                {/* <tr>
+                                                <tr>
                                                     <td className="mb-5 mr-5">Extra Hours</td>
                                                     <td className="mb-5 mr-5">{Data.extra_hours}</td>
-                                                </tr> */}
-                                                <tr>
+                                                </tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5">Base Rate</td>
                                                     <td className="mb-5 mr-5">{Data.base_rate}</td>
                                                 </tr>
@@ -548,7 +548,7 @@ const Unbilled : React.FC = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5">Approval / Booking Email</td>
                                                     <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
                                                     <td className="mb-5 mr-5">
@@ -649,15 +649,15 @@ const Unbilled : React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5">Drop Time</td>
                                                             <td className="mb-5 mr-5">
-                                                                {Data.drop_time}|{Data.drop_time}
+                                                                {Data.drop_date}|{Data.drop_time}
                                                             </td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Days Done</td>
+                                                            <td className="mb-5 mr-5">Hours Done</td>
                                                             <td className="mb-5 mr-5">{Data.hours_done}</td>
                                                         </tr>
-                                                   
+{/*                                                    
                                                         <tr>
                                                             <td className="mb-5 mr-5">Base Rate</td>
                                                             <td className="mb-5 mr-5">{Data.base_rate}</td>
@@ -693,15 +693,15 @@ const Unbilled : React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5">GST</td>
                                                             <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5">Invoice Amount</td>
                                                             <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                         </tr>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5">Approval / Booking Email</td>
                                                             <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5">Duty Slip</td>
                                                             <td className="mb-5 mr-5">

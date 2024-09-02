@@ -200,7 +200,7 @@ const SpocAppro : React.FC = () => {
     <div className="flex flex-wrap justify-center ">
         {Data && (
          <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-              <div className='grid lg:grid-rows-2'>
+              <div className=' lg:grid-rows-2'>
               <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -352,46 +352,7 @@ const SpocAppro : React.FC = () => {
                                                     <td className="mb-5 mr-5">Extra Hours</td>
                                                     <td className="mb-5 mr-5">{Data.extra_hours}</td>
                                                 </tr>
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5">Base Rate</td>
-                                                    <td className="mb-5 mr-5">{Data.base_rate}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Extra Km Charge</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_kms_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Driver Charge</td>
-                                                    <td className="mb-5 mr-5">{Data.driver}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Others(Parking, Toll, etc)</td>
-                                                    <td className="mb-5 mr-5">{Data.extras}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Reimbursement Tax</td>
-                                                    <td className="mb-5 mr-5">{Data.tax}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                    <td className="mb-5 mr-5">{Data.total}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Management Fee</td>
-                                                    <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">GST</td>
-                                                    <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                </tr> */}
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5">Invoice Amount</td>
-                                                    <td className="mb-5 mr-5">{Data.sub_total}</td>
-                                                </tr> */}
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                    <td className="mb-5 mr-5" style={{color:'red'}}>No Email Attatchment</td>
-                                                </tr> */}
+                                               
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
                                                     <td className="mb-5 mr-5">
@@ -496,54 +457,7 @@ const SpocAppro : React.FC = () => {
                                                     </td>
                                                 </tr>
 
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Days Done</td>
-                                                    <td className   ="mb-5 mr-5">{Data.hours_done}</td>
-                                                </tr>
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5">Extra Hours</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_hours}</td>
-                                                </tr> */}
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Base Rate</td>
-                                                    <td className="mb-5 mr-5">{Data.base_rate}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Extra Km Charge</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_kms_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Driver Charge</td>
-                                                    <td className="mb-5 mr-5">{Data.driver}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Others(Parking, Toll, etc)</td>
-                                                    <td className="mb-5 mr-5">{Data.extras}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Reimbursement Tax</td>
-                                                    <td className="mb-5 mr-5">{Data.tax}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                    <td className="mb-5 mr-5">{Data.total}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Management Fee</td>
-                                                    <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">GST</td>
-                                                    <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Invoice Amount</td>
-                                                    <td className="mb-5 mr-5">{Data.sub_total}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                    <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                </tr>
+                                               
                                                 <tr>
                                                     <td className="mb-5 mr-5">Duty Slip</td>
                                                     <td className="mb-5 mr-5">
@@ -649,54 +563,16 @@ const SpocAppro : React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Days Done</td>
+                                                            <td className="mb-5 mr-5">Hours Done</td>
                                                             <td className="mb-5 mr-5">{Data.hours_done}</td>
                                                         </tr>
                                                    
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Base Rate</td>
-                                                            <td className="mb-5 mr-5">{Data.base_rate}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Extra Km Charge</td>
-                                                            <td className="mb-5 mr-5">{Data.extra_kms_charge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Extra Hours Charge</td>
-                                                            <td className="mb-5 mr-5">{Data.extra_hours_charge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Driver Charge</td>
-                                                            <td className="mb-5 mr-5">{Data.driver}</td>
-                                                        </tr>
-                                                        <tr >
-                                                            <td className="mb-5 mr-5">Others(Parking, Toll, etc)</td>
-                                                            <td className="mb-5 mr-5">{Data.extras}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Reimbursement Tax</td>
-                                                            <td className="mb-5 mr-5">{Data.tax}</td>
-                                                        </tr>
-                                                        <tr >
-                                                            <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                            <td className="mb-5 mr-5">{Data.total}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Management Fee</td>
-                                                            <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">GST</td>
-                                                            <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
-                                                        </tr>
+                                                       
                                                         <tr>
                                                             <td className="mb-5 mr-5">Invoice Amount</td>
                                                             <td className="mb-5 mr-5">{Data.sub_total}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                            <td className="mb-5 mr-5">No Email Attatchment</td>
-                                                        </tr>
+                                                        
                                                         <tr>
                                                             <td className="mb-5 mr-5">Duty Slip</td>
                                                             <td className="mb-5 mr-5">

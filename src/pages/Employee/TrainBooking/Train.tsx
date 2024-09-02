@@ -274,10 +274,11 @@ const Train = () => {
             const responseData = await response.json();
             const data = responseData.response;
             const bookings = data.Bookings;
-
+            // console.log(bookings)
             if (Array.isArray(bookings)) {
                 setArchivedRecords(bookings);
                 setArchivedData(bookings.slice(0, pageSize));
+                // console.log(archivedData );
             } else {
                 console.error('Error: Response data is not an array');
             }
@@ -413,6 +414,7 @@ const Train = () => {
         // Navigate to home page with data
         navigate(`/Employee/Train/AddTrainBooking`, );
     };
+    // console.log(archivedData);
     return ( 
     <div>
         {loading ? ( // Display loader if loading state is true
@@ -623,17 +625,14 @@ const Train = () => {
                                     <DataTable
                                         highlightOnHover
                                       className='whitespace-nowrap table-striped table-hover table-bordered table-compact'
-                                        records={archivedData}
+                                        
+                                      records={archivedData} 
                                         columns={[
                                             { 
                                                 accessor: 'reference_no',
                                                 title: 'Booking ID',
                                                 sortable: true,
-                                                render: (rowData) => (
-                                                    <div key={`${rowData.reference_no}-${rowData.user_name}`}>
-                                                        {rowData.reference_no}
-                                                    </div>
-                                                ),
+                                               
                                             },
                                             { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                             { accessor: 'from_city', title: 'From City', sortable: true },

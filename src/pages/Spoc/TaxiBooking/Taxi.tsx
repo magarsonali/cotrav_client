@@ -2205,7 +2205,7 @@ const OrderSorting: React.FC = () => {
                                                     columns={[
                                                         { accessor: 'reference_no', title: 'Booking ID', sortable: true },
                                                         {
-                                                            accessor: 'user_name',
+                                                            accessor: 'Bill_id',
                                                             title: 'Bill ID | Date',
                                                             sortable: true,
                                                             render: (rowData: RowData) => (

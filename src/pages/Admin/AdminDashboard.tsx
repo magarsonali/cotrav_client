@@ -1186,7 +1186,7 @@ const dashborad: React.FC = () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">
                                     {inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                {/* <ReactApexChart options={chartData.options} series={chartData.series} type="bar" width="500" ></ReactApexChart> */}
+                               
                                 {chartData && (
                                     <ReactApexChart
                                         options={{
@@ -1224,7 +1224,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
-                                {/* <ReactApexChart series={pieChart2.series} options={pieChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
+                               
                                 {pieData3 && pieData3.series.length > 0 ? (
                                     <ReactApexChart key="pieData3" options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="250" />
                                 ) : (
@@ -1239,7 +1239,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
-                                {/* <ReactApexChart series={pieChart3.series} options={pieChart3.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                              
                                 {pieData4 && pieData4.series.length > 0 ? (
                                     <ReactApexChart key="pieData4"  options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="250" />
                                 ) : (
@@ -1252,7 +1252,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
-                                {/* <ReactApexChart series={pieChart4.series} options={pieChart4.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                               
                                 {pieData5 && pieData5.series.length > 0 ? (
                                     <ReactApexChart key="pieData5"  options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="250" />
                                 ) : (
@@ -1265,8 +1265,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 ">Route-Wise Train Booking</h6>
-                                {/* <ReactApexChart series={pieChart5.series} options={pieChart5.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-
+                               
                                 {pieData6 && pieData6.series.length > 0 ? (
                                     <ReactApexChart key="pieData6"  options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="250" />
                                 ) : (
@@ -1283,7 +1282,7 @@ const dashborad: React.FC = () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">
                                     {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                {/* <ReactApexChart series={columnChart2.series} options={columnChart2.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
+                                
                                 {chartData3 && (
                                     <ReactApexChart
                                         options={{
@@ -1307,23 +1306,23 @@ const dashborad: React.FC = () => {
                         </div>
 
                         <div className="mb-5 flex items-center justify-center width-adjustment">
-  <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-    <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
-    {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
-      <ReactApexChart
-      key="pieData7" 
-        options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }}
-        series={pieData7.series}
-        type="pie"
-        height="250"
-      />
-    ) : (
-      <p className="text-center get-text-middle" style={{ height: '250px' }}>
-        No data found
-      </p>
-    )}
-  </div>
-</div>
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
+                            {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
+                            <ReactApexChart
+                            key="pieData7" 
+                                options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }}
+                                series={pieData7.series}
+                                type="pie"
+                                height="250"
+                            />
+                            ) : (
+                            <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                No data found
+                            </p>
+                            )}
+                        </div>
+                        </div>
 
                     </div>
                     <div className="grid grid lg:grid-cols-3">
@@ -1343,8 +1342,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
-                                {/* <ReactApexChart series={pieChart8.series} options={pieChart8.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
-                                {/* <p className="text-center get-text-middle" >No Data Found</p> */}
+                              
                                 {!!pieData9 && pieData9.series.length > 0 ?  (
                                     <ReactApexChart
                                     key="pieData9" 
@@ -1364,7 +1362,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
-                                {/* <ReactApexChart series={pieChart9.series} options={pieChart9.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={300} /> */}
+                               
                                 {pieData10 && pieData10.series.length > 0 ? (
                                     <ReactApexChart
                                     key="pieData10" 

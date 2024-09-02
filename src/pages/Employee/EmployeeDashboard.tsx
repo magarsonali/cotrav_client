@@ -102,49 +102,49 @@ const dashboard = () => {
 
             //pending taxi
             const pending_taxi =total.taxi_bookings_count;
-            console.log(pending_taxi);
+            // console.log(pending_taxi);
             setCard(pending_taxi);
              // pendingbus
              const pending_booking =total.bus_bookings_count;
-             console.log(pending_booking);
+            //  console.log(pending_booking);
              setCard1(pending_booking);
              //pendingtrain
              const pending_train =total.train_bookings_count;
-            console.log(pending_train);
+            // console.log(pending_train);
             setCard3(pending_train);
             //pendingflight
             const pending_flight =total.flight_bookings_count;
-            console.log(pending_flight);
+            // console.log(pending_flight);
             setCard4(pending_flight);
             //pendingHotel
             const pending_hotel =total.hotel_bookings_count;
-            console.log(pending_hotel);
+            // console.log(pending_hotel);
             setCard5(pending_hotel)
             //pendingtotal
             const pending_total =total.total_bookings_count;
-            console.log(pending_total);
+            // console.log(pending_total);
             setCard6(pending_total);
             //tomorrowtaxi
             const total1= data.response.TomorrowBookings;
             const pending_t =total1.taxi_bookings_count;
-            console.log(pending_t);
+            // console.log(pending_t);
             settaxi(pending_t);
             //tomorrowbus
             const pending_b =total1.bus_bookings_count;
-            console.log(pending_b);
+            // console.log(pending_b);
             setbus(pending_b);
             //tomorrowtrain
             const pending_tr =total1.train_bookings_count;
-            console.log(pending_tr);
+            // console.log(pending_tr);
             settrain(pending_tr);
             //tomorrowflight
             const pending_f =total1.flight_bookings_count;
-            console.log(pending_f);
+            // console.log(pending_f);
             setflight(pending_f);
             
             //tomorrowhotel
             const pending_h =total1.hotel_bookings_count;
-            console.log(pending_h);
+            // console.log(pending_h);
             sethotel(pending_h);
             //tomorrowtotal
             const pending_tt =total1.total_bookings_count;
@@ -212,7 +212,7 @@ const fetchData1 = async () => {
             const data = await response.json();
             // console.log(data.response.MonthlyBookingDetails[5]);
             const taximonthly = data.response.TotalBookings;
-            console.log(taximonthly);
+            // console.log(taximonthly);
             // console.log(data.response.MonthlyBookingDetails);
 
             const categories = ['Total','Taxi','Bus','Train','Flight','Hotel'];

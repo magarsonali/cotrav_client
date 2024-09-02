@@ -516,7 +516,7 @@ const dashboard : React.FC = () => {
                     Hotel: data1.bucket_3_count,
                     Flight: data1.bucket_4_count,
                 };
-                console.log(HotelBooking);
+                // console.log(HotelBooking);
                 const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
                 const categories = ['Bucket 0', ' Bucket 1', 'Bucket 2', 'Bucket 3', 'Bucket 4'];;
                 const pieData_hotel = {
