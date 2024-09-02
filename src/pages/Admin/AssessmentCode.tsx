@@ -204,7 +204,7 @@ const Assessment : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.log(error);
+            // console.log(error);
         }
     };
 
@@ -308,7 +308,7 @@ const Assessment : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -431,7 +431,7 @@ const Assessment : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
 
@@ -485,7 +485,7 @@ const Assessment : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.log(error);
+            // console.log(error);
         }
     };
     const [selectedAssessmentId, setSelectedAssessmentId] = useState<string | null>(null);
@@ -522,7 +522,7 @@ const Assessment : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error deleting service date:', error);
+            // console.error('Error deleting service date:', error);
         }
     };
     const fetchDownloadData = async (): Promise<any> => {
@@ -553,7 +553,7 @@ const Assessment : React.FC = () => {
           return responseData.response.AssCodes; // Return the AssCodes array
         }
      } catch (error) {
-          console.error('Error fetching data', error);
+        //   console.error('Error fetching data', error);
           throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
       };
@@ -568,7 +568,7 @@ const Assessment : React.FC = () => {
             console.error('No data to download');
           }
         } catch (error) {
-          console.error('Error downloading data:', error);
+        //   console.error('Error downloading data:', error);
         }
       };
     

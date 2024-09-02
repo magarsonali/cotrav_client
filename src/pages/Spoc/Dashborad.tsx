@@ -355,7 +355,7 @@ const Dashboard : React.FC = () => {
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
 

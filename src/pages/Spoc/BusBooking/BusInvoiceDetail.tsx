@@ -13,7 +13,7 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
-    // people_name:string;
+    seat_no:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -89,7 +89,7 @@ const Detail: React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = responseData.response.BookingDetail.InvoiceDetail;
                     const invoice = data.invoice_id;
-                    console.log(invoice);
+                    // console.log(invoice);
                     setInvoice(invoice);
                     setCompany(Company);
 
@@ -103,7 +103,7 @@ const Detail: React.FC = () => {
                     // Extract the invoice_id
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
@@ -119,7 +119,7 @@ const Detail: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice);
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     text: 'Are You Sure You Want To Approve Bus Booking',
@@ -157,7 +157,7 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            // console.error('Error fetching additional data:', error);
         }
     };
     const Reject = async () => {
@@ -170,7 +170,7 @@ const Detail: React.FC = () => {
                 formData.append('rejected_by', rejected_by);
                 formData.append('comment', InputValues.Comment);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
                     text: 'Are You Sure You Want To Reject This Bus Booking',
@@ -212,22 +212,63 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            // console.error('Error fetching additional data:', error);
         }
     };
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        const options: Intl.DateTimeFormatOptions = {
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
+        };
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
             hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: true, // 12-hour format with AM/PM
         };
-        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-        return formattedDate;
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const getStatusClass = (status:any) => {
         switch (status) {
@@ -426,10 +467,10 @@ const Detail: React.FC = () => {
                                                         <td className="mb-5 mr-5">Operator Name</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
                                                     </tr>
-                                                    <tr>
+                                                    {/* <tr>
                                                         <td className="mb-5 mr-5">Seat Number</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
-                                                    </tr>
+                                                    </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket Number</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
@@ -547,12 +588,16 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5">Contact Number</td>
                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                             </tr>
+                                                            
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Govt. ID Type | Number</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {passenger.id_proof_type} | {passenger.id_proof_no}
                                                                 </td>
-                                                            </tr>
+                                                            </tr><tr>
+                                                <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
+                                            </tr>
                                                         </React.Fragment>
                                                     ))}
                                                 </tbody>
