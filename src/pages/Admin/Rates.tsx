@@ -170,9 +170,10 @@ const Rate : React.FC = () => {
           throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
       };
-    
+      const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
       const handleDownloadClick = async () => {
         try {
+            setButtonDisabled(true);
           const data = await fetchDownloadData();
         //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
@@ -182,6 +183,8 @@ const Rate : React.FC = () => {
           }
         } catch (error) {
           console.error('Error downloading data:', error);
+        }finally{
+            setButtonDisabled(false);
         }
       };
     
@@ -207,7 +210,7 @@ const Rate : React.FC = () => {
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
                                 <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">
                                 
-                        <button className="btn btn-success test2" onClick={handleDownloadClick}>
+                        <button className="btn btn-success test2" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                   Download&nbsp;Rates
                                 </button>
                            

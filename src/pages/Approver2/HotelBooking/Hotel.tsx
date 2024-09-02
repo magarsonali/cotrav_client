@@ -80,7 +80,7 @@ const Hotel: React.FC = () => {
     const [loading, setloading] = useState(true);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('approver2_access_token');
 
     const [modal1, setModal1] = useState(false);
 

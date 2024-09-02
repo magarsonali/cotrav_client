@@ -48,7 +48,7 @@ const UnbilledHotelDetail : React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('spoc_access_token');
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
    
     const [InputValues, setInputValues] = useState<InputState>({

@@ -145,16 +145,35 @@ const LoginWithOTP = () => {
 
                     if (spoc && spoc.access_token) {
                         sessionStorage.setItem('spoc_access_token', spoc.access_token);
+                        sessionStorage.setItem('has_assessment_codes', spoc.has_assessment_codes);
+                        sessionStorage.setItem('has_auth_level', spoc.has_auth_level);
+                        sessionStorage.setItem('spoc_group_id', spoc.group_id);
+                        sessionStorage.setItem('spoc_subgroup_id', spoc.subgroup_id);
+                        sessionStorage.setItem('has_single_employee', spoc.has_single_employee);
+                        sessionStorage.setItem('spoc_admin_id', spoc.admin_id);
+                        sessionStorage.setItem('spoc_is_radio', spoc.is_radio);
+                        sessionStorage.setItem('spoc_is_local', spoc.is_local);
+                        sessionStorage.setItem('spoc_is_outstation', spoc.is_outstation);
+                        sessionStorage.setItem('spoc_is_bus', spoc.is_bus);
+                        sessionStorage.setItem('spoc_is_train', spoc.is_train);
+                        sessionStorage.setItem('spoc_is_hotel', spoc.is_hotel);
+                        sessionStorage.setItem('spoc_is_meal', spoc.is_meal);
+                        sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
+                        sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
+
                     }
                     if (approver1 && approver1.access_token) {
                         sessionStorage.setItem('approver1_access_token', approver1.access_token);
+                        sessionStorage.setItem('has_single_employee', approver1.has_single_employee);
                     }
                     if (approver2 && approver2.access_token) {
                         sessionStorage.setItem('approver2_access_token', approver2.access_token);
+                        sessionStorage.setItem('has_single_employee', approver2.has_single_employee);
                     }
                     if (admin && admin.access_token) {
                         sessionStorage.setItem('admin_access_token', admin.access_token);
                         sessionStorage.setItem('admin_admin_id', admin.admin_id);
+                        sessionStorage.setItem('has_single_employee', admin.has_single_employee);
                       
                     }
 

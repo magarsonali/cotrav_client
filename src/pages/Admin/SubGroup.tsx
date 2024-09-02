@@ -412,9 +412,10 @@ const OrderSorting : React.FC = () => {
           throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
       };
-    
+      const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
       const handleDownloadClick = async () => {
         try {
+            setButtonDisabled(true);
           const data = await fetchDownloadData();
         //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
@@ -424,6 +425,8 @@ const OrderSorting : React.FC = () => {
           }
         } catch (error) {
           console.error('Error downloading data:', error);
+        }finally{
+            setButtonDisabled(false);
         }
       };
     
@@ -700,7 +703,7 @@ const OrderSorting : React.FC = () => {
                         <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUsersGroup className='w-10 h-5 px-1'/>Sub Group</h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2"> 
                         <div>
-                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                        <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                   Download&nbsp;SubGroup&nbsp;List
                                 </button>
                             </div>

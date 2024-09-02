@@ -102,7 +102,7 @@ const OrderSorting: React.FC = () => {
     const [Downloadunpaid, setDownloadUnpaid] = useState([]);
     const [Downloadpaid, setDownloadPaid] = useState([]);
 
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('spoc_access_token');
 
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });

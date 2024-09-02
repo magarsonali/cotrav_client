@@ -44,7 +44,7 @@ const ActveUnassignBustDetail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [Company, setCompany] = useState<Company[]>([]);
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('spoc_access_token');
     const [modal1, setModal1] = useState(false);
     const [invoice, setInvoice] = useState('');
     const navigate = useNavigate();

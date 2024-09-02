@@ -116,20 +116,22 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees2, setNumberOfEmployees2] = useState(1);
     const [numberOfEmployees3, setNumberOfEmployees3] = useState(1);
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
-    const access_token = sessionStorage.getItem('access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
+    const access_token = sessionStorage.getItem('spoc_access_token');
+    const admin_id = sessionStorage.getItem('spoc_admin_id');
+    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
+    const group_id = sessionStorage.getItem('spoc_group_id');
     const user_type = sessionStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_local = sessionStorage.getItem('is_local') == '1';
-    const is_local_0 = sessionStorage.getItem('is_local') == '0';
-    const is_outstation = sessionStorage.getItem('is_outstation') == '1';
-    const is_outstation_0 = sessionStorage.getItem('is_outstation') == '0';
+    const is_local = sessionStorage.getItem('spoc_is_local') == '1';
+    const is_local_0 = sessionStorage.getItem('spoc_is_local') == '0';
+    const is_outstation = sessionStorage.getItem('spoc_is_outstation') == '1';
+    const is_outstation_0 = sessionStorage.getItem('spoc_s_outstation') == '0';
+    const is_radio = sessionStorage.getItem('spoc_is_radio') == '1';
+    const is_radio_0 = sessionStorage.getItem('spoc_is_radio') == '0';
 
     const {
         register,
@@ -3102,9 +3104,9 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </>
                                 )}
-                                {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
+                                {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {has_auth_level && is_outstation && (
+                                {has_auth_level && is_radio && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
@@ -3113,7 +3115,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {has_auth_level2 && is_outstation && (
+                                {has_auth_level2 && is_radio && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled} >

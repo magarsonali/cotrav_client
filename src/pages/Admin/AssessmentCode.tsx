@@ -374,7 +374,7 @@ const Assessment : React.FC = () => {
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000);
                 return () => clearTimeout(removeMessageTimer);
-            }, 5000);
+            }, 3000);
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
@@ -390,7 +390,7 @@ const Assessment : React.FC = () => {
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000);
                 return () => clearTimeout(removeMessageTimer);
-            }, 5000);
+            }, 3000);
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);

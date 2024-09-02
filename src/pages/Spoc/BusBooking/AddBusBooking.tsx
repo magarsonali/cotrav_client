@@ -85,10 +85,10 @@ const AddBusBookings: React.FC = () => {
     useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
+    const access_token = sessionStorage.getItem('spoc_access_token');
+    const admin_id = sessionStorage.getItem('spoc_admin_id');
+    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
+    const group_id = sessionStorage.getItem('spoc_group_id');
     const user_type = sessionStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
@@ -96,8 +96,8 @@ const AddBusBookings: React.FC = () => {
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_bus = sessionStorage.getItem('is_bus') == '1';
-    const is_bus_0 = sessionStorage.getItem('is_bus') == '0';
+    const is_bus = sessionStorage.getItem('spoc_is_bus') == '1';
+    const is_bus_0 = sessionStorage.getItem('spoc_is_bus') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);

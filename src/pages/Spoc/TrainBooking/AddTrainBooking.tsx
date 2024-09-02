@@ -74,10 +74,10 @@ interface StationOption{
 const AddTrainBookings : React.FC = () => {
     useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
+    const access_token = sessionStorage.getItem('spoc_access_token');
+    const admin_id = sessionStorage.getItem('spoc_admin_id');
+    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
+    const group_id = sessionStorage.getItem('spoc_group_id');
     const user_type = sessionStorage.getItem('userRole');
     const navigate = useNavigate();
     const [code, setCode] = useState<Assessment[]>([]);
@@ -86,8 +86,8 @@ const AddTrainBookings : React.FC = () => {
     const [station, setStations] = useState<Stations[]>([]);
     const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
     const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const is_train = sessionStorage.getItem('is_train')=='1';
-    const is_train_0 = sessionStorage.getItem('is_train')=='0';
+    const is_train = sessionStorage.getItem('spoc_is_train')=='1';
+    const is_train_0 = sessionStorage.getItem('spoc_is_train')=='0';
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);

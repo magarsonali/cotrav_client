@@ -60,7 +60,7 @@ const Detail : React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('spoc_access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
@@ -1155,10 +1155,14 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5 table-cell">Booking Status </td>
                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                             </tr>
+                                            {has_assessment_codes && (
+
+                                           
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
