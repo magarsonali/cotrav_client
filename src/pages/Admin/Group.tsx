@@ -81,9 +81,9 @@ const Group : React.FC = () => {
     const [group_id, setGroupId] = useState('');
     const [subgroupName, setSubgroupName] = useState('');
     const [errors, setErrors] = useState<Partial<InputState>>({});
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('admin_access_token');
     const budget = sessionStorage.getItem('budget');
-    const Admin_id = sessionStorage.getItem('admin_id');
+    const Admin_id = sessionStorage.getItem('admin_admin_id');
     const navigate = useNavigate();
 
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });

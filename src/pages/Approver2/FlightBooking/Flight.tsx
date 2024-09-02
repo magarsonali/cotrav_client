@@ -84,7 +84,60 @@ const Flight: React.FC = () => {
     const access_token = sessionStorage.getItem('access_token');
 
     const [modal1, setModal1] = useState(false);
-
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+    
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
+        }
+    
+        const dateOptions: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+        };
+    
+        const timeOptions: Intl.DateTimeFormatOptions = {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true, // 12-hour format with AM/PM
+        };
+    
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        } 
+    
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
+    };
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -1511,8 +1564,8 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.Departure_date)},
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1608,8 +1661,8 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date) },
                                                
                                                 {
                                                     accessor: 'details',
@@ -1657,8 +1710,8 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date) },
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1725,8 +1778,8 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'Spoc Name', sortable: true },
                                                 { accessor: 'from_city', title: 'From City', sortable: true },
                                                 { accessor: 'to_city', title: 'To City', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                 {
                                                     accessor: 'status_company',
                                                     title: 'Client Approval Status',
@@ -1875,9 +1928,9 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 {
                                                     accessor: 'details',
@@ -1925,12 +1978,12 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true},
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time', sortable: true },
-                                                { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true },
-                                                { accessor: 'invoice_date', title: 'Approve', sortable: true },
+                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                { accessor: 'invoice_date', title: 'Approve', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_date)},
                                                 { accessor: 'spoc_comment', title: 'Comment', sortable: true },
                                                 {
                                                     accessor: 'details',
@@ -1978,12 +2031,12 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true},
-                                                { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date| Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true },
-                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true },
+                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -2030,9 +2083,9 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true},
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true },
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.departure_date)},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
                                                 { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
@@ -2083,8 +2136,8 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC ID|Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
                                                 {
                                                     accessor: 'details',
@@ -2133,10 +2186,10 @@ const Flight: React.FC = () => {
                                                 { accessor: 'user_name', title: 'SPOC   Name', sortable: true },
                                                 { accessor: 'from_city', title: 'Pickup location', sortable: true },
                                                 { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true },
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true},
+                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.booking_datetime)},
+                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)},
                                                 { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true },
+                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',

@@ -181,7 +181,7 @@ const PendingSpocApprovalHotelDetail : React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-        <div className="flex flex-wrap justify-center ">
+        <div className="flex  justify-center ">
             {Data && (
                 <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
                   <div className=' lg:grid-rows-2'>
@@ -199,11 +199,11 @@ const PendingSpocApprovalHotelDetail : React.FC = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.booking_date}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
@@ -221,11 +221,11 @@ const PendingSpocApprovalHotelDetail : React.FC = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.arrival_datetime}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Check Out-date | Time</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.dep_datetime}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">No. of Nights</td>

@@ -68,12 +68,12 @@ const Assessment : React.FC = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const admin_id = sessionStorage.getItem('admin_id');
+    const admin_id = sessionStorage.getItem('admin_admin_id');
     const user_type = sessionStorage.getItem('userRole');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     // console.log(admin_id);
 
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
 
@@ -554,12 +554,13 @@ const Assessment : React.FC = () => {
         }
      } catch (error) {
         //   console.error('Error fetching data', error);
-          throw error; // Ensure to throw the error to be caught in handleDownloadClick
+          throw error; 
         }
       };
-    
+      const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
       const handleDownloadClick = async () => {
         try {
+            setButtonDisabled(true);
           const data = await fetchDownloadData();
         //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
@@ -569,6 +570,8 @@ const Assessment : React.FC = () => {
           }
         } catch (error) {
         //   console.error('Error downloading data:', error);
+        }finally{
+            setButtonDisabled(false);
         }
       };
     
@@ -985,7 +988,7 @@ const Assessment : React.FC = () => {
                         <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1'/> Assessment Code </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
-                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}  disabled={buttonDisabled}>
                                     Download&nbsp;Code&nbsp;List
                                 </button>
                             </div>

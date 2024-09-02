@@ -61,8 +61,8 @@ const OrderSorting : React.FC = () => {
     const [group_id, setGroupId] = useState('');
     const [subgroupName, setSubgroupName] = useState('');
     const budget = sessionStorage.getItem('budget');
-    const access_token = sessionStorage.getItem('access_token');
-    const Admin_id = sessionStorage.getItem('admin_id');
+    const access_token = sessionStorage.getItem('admin_access_token');
+    const Admin_id = sessionStorage.getItem('admin_admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const [inputValues, setInputValues] = useState({

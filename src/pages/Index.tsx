@@ -154,7 +154,8 @@ const LoginWithOTP = () => {
                     }
                     if (admin && admin.access_token) {
                         sessionStorage.setItem('admin_access_token', admin.access_token);
-                        sessionStorage.setItem('id', admin.id);
+                        sessionStorage.setItem('admin_admin_id', admin.admin_id);
+                      
                     }
 
                     navigate('/Employee/Dashboard');

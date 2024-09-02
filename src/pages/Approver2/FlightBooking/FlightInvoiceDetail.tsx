@@ -174,6 +174,7 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
         <div className="flex flex-wrap justify-center ">
             {Data && (
             <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
+                <div>
                  <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                   <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
                       <div className="py-7 px-6 cards-top-border">
@@ -243,6 +244,29 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                                     </tr>
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                  <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
+                      <div className="py-7 px-6 cards-top-border">
+  
+                          <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                          <table className="w-full table-auto table-striped">
+                                        <tbody>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -317,20 +341,36 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                     
                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                   <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
-                      <div className="py-7 px-6 cards-top-border">
+                      <div className="py-5 px-6 cards-top-border">
   
-                          <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                          <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                           <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                           <table className="w-full table-auto table-striped">
                                         <tbody>
+                                        
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Company Comment</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                             </tr>
+                                            {/* <tr>
+                                                <td className="mb-5 mr-5">Management Fees</td>
+                                                <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
+                                            </tr> */}
+                                           
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
+                                            </tr>
+                                                    
+                                           
                                         </tbody>
                                     </table>
                                 </div>
@@ -381,44 +421,7 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                  <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none " >
-                      <div className="py-5 px-6 cards-top-border">
-  
-                          <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                          <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                          <table className="w-full table-auto table-striped">
-                                        <tbody>
-                                        
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                            </tr>
-                                            {/* <tr>
-                                                <td className="mb-5 mr-5">Management Fees</td>
-                                                <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
-                                            </tr> */}
-                                           
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
-                                            </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
-                                            </tr>
-                                                    
-                                           
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    
                     
                 </div>
             </div>
