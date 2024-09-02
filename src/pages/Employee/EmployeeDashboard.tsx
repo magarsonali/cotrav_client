@@ -54,7 +54,7 @@ const dashboard = () => {
                 formData.append('access_token', access_token);
                 
             
-                const response = await fetch('https://demo.taxivaxi.com/api/employee/employeehome', {
+                const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -65,7 +65,7 @@ const dashboard = () => {
             setLoading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };

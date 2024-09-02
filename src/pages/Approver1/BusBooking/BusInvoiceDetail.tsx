@@ -47,7 +47,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('approver1_access_token');
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')==='1';
 
     useEffect(() => {
@@ -86,7 +86,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };

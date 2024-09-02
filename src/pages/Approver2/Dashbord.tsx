@@ -26,7 +26,7 @@ const dashboard : React.FC = () => {
     const [card4, setCard4] = useState(['']);
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('approver2_access_token');
     const admin_id = sessionStorage.getItem('admin_id')=='1';
     useEffect(() => {
         loderData();

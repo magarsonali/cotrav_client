@@ -86,7 +86,7 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                     const responseData = await response.json();
                     
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const Packages= data.tour_type_name;
                     setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;

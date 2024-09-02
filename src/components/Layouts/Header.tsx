@@ -35,7 +35,12 @@ const Header: React.FC = () => {
     const { t } = useTranslation();
     const handleLogout = () => {
         // Perform logout logic here, such as clearing session storage
-        sessionStorage.removeItem('accessToken');
+        sessionStorage.removeItem('access_token');
+        sessionStorage.removeItem('spoc_access_token');
+        sessionStorage.removeItem('admin_access_token');
+        sessionStorage.removeItem('approver2_access_token');
+        sessionStorage.removeItem('approver1_access_token');
+        sessionStorage.removeItem('currentRole');
     };
 
     const access_token = sessionStorage.getItem('access_token');
@@ -243,7 +248,7 @@ const Header: React.FC = () => {
                 </li>
                     
                 
-                    {Bus &&(
+                   
                     <li className={`menu nav-item relative ${selected === '/Admin/Bus' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Bus')}>
                     <NavLink to="/Admin/Bus" className="nav-link">
@@ -253,10 +258,10 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-                )}
+             
 
                     
-                    {Train &&(
+                    
                     <li className={`menu nav-item relative ${selected === '/Admin/Train' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Train')}>
                     <NavLink to="/Admin/Train" className="nav-link">
@@ -266,8 +271,8 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-                )}
-                    {Hotel &&(
+              
+                  
                     <li className={`menu nav-item relative ${selected === '/Admin/Hotel' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Hotel')}>
                     <NavLink to="/Admin/Hotel" className="nav-link">
@@ -277,9 +282,9 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-                    )}
                     
-                    {Flight &&(
+                    
+                   
                     <li className={`menu nav-item relative ${selected === '/Admin/Flight' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Flight')}>
                     <NavLink to="/Admin/Flight" className="nav-link">
@@ -288,7 +293,7 @@ const Header: React.FC = () => {
                             <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('FLight')}</span>
                         </div>
                     </NavLink>
-                </li>)}
+                </li>
                                         {/* {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Meals" className="nav-link">

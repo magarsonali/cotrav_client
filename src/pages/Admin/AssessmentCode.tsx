@@ -191,13 +191,13 @@ const Assessment : React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal2(false);
                         window.location.reload();
                         navigate('/Admin/AssessmentCode', { state: { message} });
                     } else {
                         const message2 = data.error;
-                        console.log('Error Message:', message2);
+                        // console.log('Error Message:', message2);
                         alert(message2);
                        
                     }
@@ -423,7 +423,7 @@ const Assessment : React.FC = () => {
                     setModal5(true);
                 } else if (responseData.success === '0') {
                     const message2 = 'No Assessment Service Date found!';
-                    console.log('Error Message:', message2);
+                    // console.log('Error Message:', message2);
                     setModal5(false);
                     navigate('/Admin/AssessmentCode', { state: { message2 } });
                 } else {
@@ -445,7 +445,7 @@ const Assessment : React.FC = () => {
                 formData.append('valid_from', inputValues.Service_From);
                 formData.append('valid_till', inputValues.Service_To);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addAssessmentServiceDate`, {
                     method: 'POST',
                     headers: {
@@ -472,12 +472,12 @@ const Assessment : React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal3(false);
                         navigate('/Admin/AssessmentCode', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        console.log('Error Message:', message2);
+                        // console.log('Error Message:', message2);
                         alert(message2);
                         // setModal3(false);
                         // navigate('/Admin/AssessmentCode', { state: { message2 } });
@@ -506,16 +506,16 @@ const Assessment : React.FC = () => {
                     body: formData.toString(),
                 });
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const data = await response.json();
                 if (response.ok && data.success === '1') {
                     const message = 'Service Date Deleted!!!';
-                    console.log('Success Message:', message);
+                    // console.log('Success Message:', message);
                     setModal5(false);
                     navigate('/Admin/AssessmentCode', { state: { message } });
                 } else {
                     const message2 = 'Service Date Was Not Deleted!!!';
-                    console.log('Error Message:', message2);
+                    // console.log('Error Message:', message2);
                     alert(message2)
                     // setModal5(false);
                     // navigate('/Admin/AssessmentCode', { state: { message2 } });
@@ -538,7 +538,7 @@ const Assessment : React.FC = () => {
           formData.append('user_type', user_type);
           formData.append('is_download', Download);
           formData.append('show_all_assessment_codes', show_all_assessment_codes);
-    console.log('Request Body:', formData.toString());
+    // console.log('Request Body:', formData.toString());
 
           const response = await fetch(`${API_BASE_URL}/getAllCodes`, {
             method: 'POST',
@@ -549,7 +549,7 @@ const Assessment : React.FC = () => {
           });
     
           const responseData = await response.json();
-          console.log(responseData);
+        //   console.log(responseData);
           return responseData.response.AssCodes; // Return the AssCodes array
         }
      } catch (error) {
@@ -561,7 +561,7 @@ const Assessment : React.FC = () => {
       const handleDownloadClick = async () => {
         try {
           const data = await fetchDownloadData();
-          console.log('Fetched data:', data);
+        //   console.log('Fetched data:', data);
           if (data && Array.isArray(data)) {
             downloadExcel(data);
           } else {

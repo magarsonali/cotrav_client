@@ -45,7 +45,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('approver1_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
@@ -74,7 +74,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -84,7 +84,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
