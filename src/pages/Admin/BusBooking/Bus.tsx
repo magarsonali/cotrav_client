@@ -2215,7 +2215,7 @@ const Bus: React.FC = () => {
                                                             render: (rowData: RowData) => (
                                                                 <span>
                                                                     {rowData.bill_reference_no}|<br />
-                                                                    {rowData.bill_date}
+                                                                    {formatDate(rowData.bill_date)}
                                                                 </span>
                                                             ),
                                                         },

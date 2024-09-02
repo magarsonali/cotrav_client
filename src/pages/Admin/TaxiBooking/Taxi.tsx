@@ -217,7 +217,7 @@ const Taxi: React.FC = () => {
                 if (response.ok && data.success === '0') {
                     alert('No Data Found');
                 }
-                console.log(data);
+                // console.log(data);
 
                 return data.response.Bookings;
             }
@@ -562,7 +562,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));

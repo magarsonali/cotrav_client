@@ -141,7 +141,7 @@ const Flight : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
                     alert('No Data Found');
@@ -204,7 +204,7 @@ const Flight : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
     
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {

@@ -173,7 +173,7 @@ const OrderSorting : React.FC = () => {
                 // console.log(groupIds); // For debugging
               
               
-                // console.log(budget); // For debugging
+                // console.log(bookings); // For debugging
                 setGroupId(groupIds);
               
                 if (Array.isArray(bookings)) {
@@ -309,7 +309,7 @@ const OrderSorting : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     
@@ -347,7 +347,7 @@ const OrderSorting : React.FC = () => {
             
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const location = useLocation();
@@ -671,7 +671,7 @@ const OrderSorting : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center  justify-end">
-                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="button"  className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Add Sub Group
                                                 </button>
                                             </div>
@@ -721,12 +721,12 @@ const OrderSorting : React.FC = () => {
                             className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                             records={recordsData}
                             columns={[
-                                { accessor: 'subgroup_name', title: 'Sub Group Name', sortable: true },
-                                { accessor: 'group_name', title: 'Group Name', sortable: true },
-                                { accessor: 'subgroup_auth_cid', title: 'Sub Group Auth Employee ID', sortable: true },
-                                { accessor: 'subgroup_auth_name', title: 'Sub Group Auth Name', sortable: true },
-                                { accessor: 'subgroup_auth_email', title: 'Sub Group Auth Email', sortable: true },
-                                { accessor: 'subgroup_auth_contact', title: 'Sub Group Auth Contact', sortable: true },
+                                { accessor: 'subgroup_name', title: 'Sub Group Name', sortable: true }as any,
+                                { accessor: 'group_name', title: 'Group Name', sortable: true }as any,
+                                { accessor: 'subgroup_auth_cid', title: 'Sub Group Auth Employee ID', sortable: true }as any,
+                                { accessor: 'subgroup_auth_name', title: 'Sub Group Auth Name', sortable: true }as any,
+                                { accessor: 'subgroup_auth_email', title: 'Sub Group Auth Email', sortable: true }as any,
+                                { accessor: 'subgroup_auth_contact', title: 'Sub Group Auth Contact', sortable: true }as any,
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}
