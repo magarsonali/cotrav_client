@@ -133,7 +133,7 @@ const dashborad: React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response.Employees;
-                // console.log(data);
+                console.log(data);
                 setSpoc(data);
             }
         } catch (error) {
@@ -1380,7 +1380,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="grid grid lg:grid-cols-3">
+                    {/* <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
@@ -1631,18 +1631,18 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                     <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Hotel Booking</h6>
                                 <form className="space-y-5 ml-2 item-center">
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="hotelbooking" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Booking ID
                                         </label>
                                         <input
-                                            id="horizontalEmail"
+                                            id="hotelbooking"
                                             type="text"
                                             placeholder="Booking ID "
                                             className="form-input text-white-dark"
@@ -1651,11 +1651,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="hotelprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             PRN NO
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="hotelprn"
                                             type="text"
                                             placeholder="PRN"
                                             className="form-input text-white-dark"
@@ -1664,11 +1664,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="hotelcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             City
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="hotelcity"
                                             type="text"
                                             placeholder="City Name"
                                             className="form-input text-white-dark"
@@ -1677,11 +1677,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="hoteldate" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Check-In Date
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="hoteldate"
                                             type="date"
                                             className="form-input text-white-dark"
                                             value={inputValues.date3}
@@ -1689,11 +1689,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
                                         <select
-                                            id="ctnSelect1"
+                                            id="hotelspoc"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name3}
                                             onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
@@ -1721,11 +1721,11 @@ const dashborad: React.FC = () => {
                                 <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Flight Booking</h6>
                                 <form className="space-y-5 ml-2 item-center">
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="bookingflight" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Booking ID
                                         </label>
                                         <input
-                                            id="horizontalEmail"
+                                            id="bookingflight"
                                             type="text"
                                             placeholder="Booking ID "
                                             className="form-input text-white-dark"
@@ -1734,11 +1734,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="flightprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             PRN NO
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="flightprn"
                                             type="text"
                                             placeholder="PRN"
                                             className="form-input text-white-dark"
@@ -1747,11 +1747,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="flightcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             City
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="flightcity"
                                             type="text"
                                             placeholder="City Name"
                                             className="form-input text-white-dark"
@@ -1760,11 +1760,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="flightdate" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Journey Date
                                         </label>
                                         <input
-                                            id="horizontalPassword"
+                                            id="flightdate"
                                             type="date"
                                             className="form-input text-white-dark"
                                             value={inputValues.date4}
@@ -1772,11 +1772,11 @@ const dashborad: React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <label htmlFor="flightspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
                                         <select
-                                            id="ctnSelect1"
+                                            id="flightspoc"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name4}
                                             onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
