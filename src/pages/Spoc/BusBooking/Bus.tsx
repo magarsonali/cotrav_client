@@ -419,7 +419,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -461,7 +461,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -504,7 +504,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -589,7 +589,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //pending admin approval
@@ -633,7 +633,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -765,7 +765,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     //Paid Bills
@@ -809,7 +809,7 @@ const Bus : React.FC = () => {
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 

@@ -97,8 +97,8 @@ const Taxi: React.FC = () => {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const [booking, setBooking] = useState([]);
-    const access_token = sessionStorage.getItem('access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
+    const access_token = sessionStorage.getItem('admin_access_token');
+    const admin_id = sessionStorage.getItem('admin_admin_id');
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -217,7 +217,7 @@ const Taxi: React.FC = () => {
                 if (response.ok && data.success === '0') {
                     alert('No Data Found');
                 }
-                console.log(data);
+                // console.log(data);
 
                 return data.response.Bookings;
             }
@@ -562,7 +562,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));

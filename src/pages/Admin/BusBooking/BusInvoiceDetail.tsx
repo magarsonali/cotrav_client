@@ -381,7 +381,7 @@ const UnbilledBusDetail : React.FC = () => {
                                                     ))} */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.assign_time)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Type</td>

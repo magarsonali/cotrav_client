@@ -75,7 +75,7 @@ const Bus: React.FC = () => {
     const [search, setSearch] = useState('');
     
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('approver1_access_token');
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -161,7 +161,7 @@ const loderData = async () => {
             setloading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-        console.error('Error fetching data:', error);
+        // console.error('Error fetching data:', error);
         setloading(false); // Ensure loading state is set to false in case of error
     }
 };
@@ -190,7 +190,7 @@ const loderData = async () => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -209,7 +209,7 @@ const loderData = async () => {
                 console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -257,7 +257,7 @@ const loderData = async () => {
                
             
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -276,7 +276,7 @@ const loderData = async () => {
                 console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
@@ -338,7 +338,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -420,7 +420,7 @@ const loderData = async () => {
             }
         }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -506,7 +506,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -589,7 +589,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -670,7 +670,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -751,7 +751,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -832,7 +832,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -913,7 +913,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -993,7 +993,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -1074,7 +1074,7 @@ const loderData = async () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     
@@ -1175,7 +1175,7 @@ const loderData = async () => {
             }
         }
     } catch (error) {
-        console.error('Error cancelling booking:', error);
+        // console.error('Error cancelling booking:', error);
         // Handle error, e.g., display a generic error message
         Swal.fire({
             title: 'Error',
@@ -1252,7 +1252,7 @@ const loderData = async () => {
         }
       }
     } catch (error) {
-      console.error('Error accepting booking:', error);
+    //   console.error('Error accepting booking:', error);
       // Handle error, e.g., display a generic error message
       Swal.fire({
         title: 'Error',

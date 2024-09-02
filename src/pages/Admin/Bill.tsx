@@ -50,7 +50,7 @@ const Bills: React.FC = () => {
 
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = sessionStorage.getItem("access_token");
+    const access_token = sessionStorage.getItem("admin_access_token");
 
     const [loading, setLoading] = useState(true); 
     useEffect(() => {

@@ -267,7 +267,7 @@ const UnbilledTrainDetail : React.FC = () => {
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_assign_time}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5">Coach Type</td>

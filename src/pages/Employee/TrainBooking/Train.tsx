@@ -424,13 +424,13 @@ const Train = () => {
         ) : (
         <div className="panel" id="simple">
             <div className="mb-5">
-            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                  <div className="ltr:ml-auto rtl:mr-auto">
                      <button className="btn btn-success test2 mr-2 w-auto" onClick={handleAdd}>
                             Add Train Booking
                       </button>
                  </div>
-            </div>
+            </div> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 font-bold justify-center flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
