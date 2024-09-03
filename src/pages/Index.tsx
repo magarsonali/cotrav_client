@@ -28,23 +28,34 @@ const LoginWithOTP = () => {
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
-    
+    const [showMessage , setshowMessage] =useState(true);
 
+    // useEffect(() => {
+    //     if (location.state?.message) {
+    //         setMessage(location.state.message);
+    //         const fadeTimer = setTimeout(() => {
+    //             setFadeOut(true);
+    //             const removeMessageTimer = setTimeout(() => {
+    //                 setMessage('');
+    //                 setFadeOut(true);
+    //                 navigate(location.pathname, { replace: true, state: {} });
+    //             }, 1000);
+    //             return () => clearTimeout(removeMessageTimer);
+    //         }, 1000);
+    //         return () => clearTimeout(fadeTimer);
+    //     }
+    // }, [location.state, navigate]);
     useEffect(() => {
-        if (location.state?.message) {
-            setMessage(location.state.message);
-            const fadeTimer = setTimeout(() => {
-                setFadeOut(true);
-                const removeMessageTimer = setTimeout(() => {
-                    setMessage('');
-                    setFadeOut(false);
-                    navigate(location.pathname, { replace: true, state: {} });
-                }, 1000);
-                return () => clearTimeout(removeMessageTimer);
-            }, 5000);
-            return () => clearTimeout(fadeTimer);
+        if (message) {
+            setshowMessage(true);
+    
+            const timer = setTimeout(() => {
+                setshowMessage(false);
+            }, 5000); // 5000 milliseconds = 5 seconds
+    
+            return () => clearTimeout(timer); // Clean up timer on component unmount
         }
-    }, [location.state, navigate]);
+    }, [message]);
 
     useEffect(() => {
         if (location.state?.message2) {
@@ -57,7 +68,7 @@ const LoginWithOTP = () => {
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000);
                 return () => clearTimeout(removeMessageTimer);
-            }, 5000);
+            }, 3000);
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
@@ -76,141 +87,32 @@ const LoginWithOTP = () => {
     };
     const userRole = 'employee';
     sessionStorage.setItem('userRole', userRole);
-    // const handleLogin = async (event: any) => {
-    //     event.preventDefault();
-
-    //     if (!isChecked) {
-    //         setError('You must accept the terms and conditions.');
-    //         return;
-    //     }
-
-    //     if (!showOtp) {
-    //         // Validate email
-    //         const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
-    //             // Replace with actual email validation endpoint
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/x-www-form-urlencoded',
-    //             },
-    //             body: new URLSearchParams({
-    //                 email: email,
-    //             }).toString(),
-    //         });
-    //         const responseData = await response.json();
-
-    //         if (responseData.success === '1') {
-    //             // Email is valid
-    //             setEmailValidated(true);
-    //             setShowOtp(true);
-    //             setMessage('Please enter OTP.');
-    //             setError('');
-    //         } else {
-    //             setError('Invalid email address.');
-    //             setEmailValidated(false);
-    //         }
-    //     } else {
-    //         // OTP Validation
-    //         const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/x-www-form-urlencoded',
-    //             },
-    //             body: new URLSearchParams({
-    //                 email: email,
-    //                 otp: otp,
-    //             }).toString(),
-    //         });
-    //         const responseData = await response.json();
-
-    //         if (responseData.success === '0') {
-    //             setError('Email id or OTP incorrect');
-    //         } else if (response.ok) {
-    //             const employeeData = responseData.response.Employee;
-                
-    //             const employeeEmail = employeeData.employee_email;
-    //             const employeeOTP = employeeData.validation_code;
-
-    //             if (employeeEmail === email && employeeOTP === otp) {
-    //                 sessionStorage.setItem('access_token', responseData.response.access_token);
-    //                 sessionStorage.setItem('token_timestamp', Date.now().toString());
-    //                 sessionStorage.setItem('userName', employeeData.employee_name);
-    //                 sessionStorage.setItem('userEmail', employeeData.employee_email);
-    //                 sessionStorage.setItem('admin_id', employeeData.admin_id);
-    //                 sessionStorage.setItem('group_id', employeeData.group_id);
-    //                 sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
-    //                 sessionStorage.setItem('contact', employeeData.employee_contact);
-    //                 const spoc = responseData.response.SPOC;
-    //                 const approver1 = responseData.response.Approver1;
-    //                 const approver2 = responseData.response.Approver2;
-    //                 const admin = responseData.response.Admin;
-    
-    //                 if (spoc && spoc.access_token) {
-    //                     sessionStorage.setItem('spoc_access_token', spoc.access_token);
-    //                     sessionStorage.setItem('has_assessment_codes', spoc.has_assessment_codes);
-    //                     sessionStorage.setItem('has_auth_level', spoc.has_auth_level);
-    //                     sessionStorage.setItem('spoc_group_id', spoc.group_id);
-    //                     sessionStorage.setItem('spoc_subgroup_id', spoc.subgroup_id);
-    //                     sessionStorage.setItem('has_single_employee', spoc.has_single_employee);
-    //                     sessionStorage.setItem('spoc_admin_id', spoc.admin_id);
-    //                     sessionStorage.setItem('spoc_is_radio', spoc.is_radio);
-    //                     sessionStorage.setItem('spoc_is_local', spoc.is_local);
-    //                     sessionStorage.setItem('spoc_is_outstation', spoc.is_outstation);
-    //                     sessionStorage.setItem('spoc_is_bus', spoc.is_bus);
-    //                     sessionStorage.setItem('spoc_is_train', spoc.is_train);
-    //                     sessionStorage.setItem('spoc_is_hotel', spoc.is_hotel);
-    //                     sessionStorage.setItem('spoc_is_meal', spoc.is_meal);
-    //                     sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
-    //                     sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
-
-    //                 }
-    //                 if (approver1 && approver1.access_token) {
-    //                     sessionStorage.setItem('approver1_access_token', approver1.access_token);
-    //                     sessionStorage.setItem('has_single_employee', approver1.has_single_employee);
-    //                 }
-    //                 if (approver2 && approver2.access_token) {
-    //                     sessionStorage.setItem('approver2_access_token', approver2.access_token);
-    //                     sessionStorage.setItem('has_single_employee', approver2.has_single_employee);
-    //                 }
-    //                 if (admin && admin.access_token) {
-    //                     sessionStorage.setItem('admin_access_token', admin.access_token);
-    //                     sessionStorage.setItem('admin_admin_id', admin.admin_id);
-    //                     sessionStorage.setItem('has_single_employee', admin.has_single_employee);
-                      
-    //                 }
-
-    //                 navigate('/Employee/Dashboard');
-    //             } else {
-    //                 setError('OTP incorrect');
-    //             }
-    //         } else {
-    //             setError('Invalid OTP. Please try again.');
-    //         }
-    //     }
-    // };
+ 
     const [validationCode, setValidationCode] = useState<number | null>(null); 
     const [storedResponseData, setStoredResponseData] = useState<any | null>(null);
-    const [timer, setTimer] = useState<number>(0);
-    const [isOtpExpired, setIsOtpExpired] = useState(false);
+    const [otpExpiration, setOtpExpiration] = useState<number | null>(null);
+    const [showResendOtp, setShowResendOtp] = useState<boolean>(false);
+    const [resendOtpMessage, setResendOtpMessage] = useState<string | null>(null);
+    const [timeLeft, setTimeLeft] = useState<number | null>(null);
+    
     useEffect(() => {
-        let intervalId: NodeJS.Timeout | null = null;
-
-        if (timer > 0) {
-            intervalId = setInterval(() => {
-                setTimer(prevTimer => {
-                    if (prevTimer <= 1) {
-                        clearInterval(intervalId!);
-                        setIsOtpExpired(true);
-                        return 0;
-                    }
-                    return prevTimer - 1;
-                });
+        if (otpExpiration) {
+            const interval = setInterval(() => {
+                const currentTime = Date.now();
+                const timeRemaining = Math.max(0, otpExpiration - currentTime);
+                setTimeLeft(Math.ceil(timeRemaining / 1000)); // convert milliseconds to seconds
+    
+                if (timeRemaining <= 0) {
+                    clearInterval(interval);
+                    setShowResendOtp(true);
+                    // setError('OTP has expired. Please request a new one.');
+                }
             }, 1000);
+    
+            return () => clearInterval(interval); // Clean up interval on component unmount
         }
+    }, [otpExpiration]);   
 
-        return () => {
-            if (intervalId) clearInterval(intervalId);
-        };
-    }, [timer])
     const handleLogin = async (event: any) => {
         event.preventDefault();
     
@@ -238,21 +140,25 @@ const LoginWithOTP = () => {
                 setValidationCode(responseData.response.Employee.validation_code);
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
-                // setTimer(60); // 1 minutes timer
-                // setIsOtpExpired(false);
+                const expirationTime = Date.now() + 1* 60 * 1000; // OTP valid for 5 minutes
+                setOtpExpiration(expirationTime);
+                setResendOtpMessage(null);
                 setShowOtp(true);
+                setShowResendOtp(false);
                 setMessage('Please enter the OTP sent to your email.');
                 setError('');
             } else {
                 setError('Invalid email address.');
-            } 
-        } 
-        else {
-            // OTP Validation and Login
-            // if (isOtpExpired) {
-            //     setError('OTP has expired. Please request a new OTP.');
-            //     return;
-            // }
+            }
+        } else {
+            const currentTime = Date.now();
+
+            if (otpExpiration && currentTime > otpExpiration) {
+                // OTP has expired
+                setShowResendOtp(true);
+                // setError('OTP has expired. Please request a new one.');
+                return;
+            }
             if (validationCode === parseInt(otp) && storedResponseData) {
                 // OTP matches, proceed with login actions (e.g., setting sessionStorage)
                 sessionStorage.setItem('access_token', storedResponseData.response.access_token); 
@@ -301,8 +207,9 @@ const LoginWithOTP = () => {
                         sessionStorage.setItem('has_single_employee', admin.has_single_employee);
                       
                     }
-
+                    
                     navigate('/Employee/Dashboard');
+                    
                 } else {
                     setError('OTP incorrect');
                 }
@@ -313,7 +220,44 @@ const LoginWithOTP = () => {
         
         
     };
-    const handleBack = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  
+    const resendOtp = async () => {
+        if (!email) {
+          console.error('Email is required to resend OTP');
+          return;
+        }
+      
+        try {
+          // Call the API to resend the OTP
+          const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+              email: email,
+            }).toString(),
+          });
+      
+          const responseData = await response.json();
+      
+          if (responseData.success === '1') {
+            // OTP resent successfully
+            setValidationCode(responseData.response.Employee.validation_code);
+            setOtpExpiration(Date.now() + 1 * 60 * 1000); // Reset expiration time
+            setIsOtpSent(true);
+            setTimeLeft(60); // Reset timer
+            setResendOtpMessage('OTP has been resent. Please check your email.');
+            setMessage('');
+          } else {
+            setResendOtpMessage('Failed to resend OTP. Please try again.');
+          }
+        } catch (error) {
+          console.error('Failed to resend OTP:', error);
+          setResendOtpMessage('Failed to resend OTP. Please try again.');
+        }
+      };
+      const handleBack = (event: React.MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault(); // Prevent default anchor behavior
         setShowOtp(false); // Hide OTP section
         setEmailValidated(false); // Reset email validation
@@ -395,6 +339,20 @@ const LoginWithOTP = () => {
                                                 {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
                                             </button>
                                         </div>
+                                        {timeLeft !== null && (
+                                            <div className="text-red-500 text-xs mt-2" style={{textAlign:'right'}}>
+                                                {timeLeft > 0 ? `OTP expires in ${timeLeft} seconds` : <a
+                                            href="#"
+                                            onClick={(e) => {
+                                                e.preventDefault(); // Prevent default anchor behavior
+                                                resendOtp(); // Call the function to resend OTP
+                                            }}
+                                            className="text-blue-500 underline "
+                                            >
+                                            Resend OTP
+                                            </a>}
+                                            </div>
+                                        )}
                                     </div>
                                 )}
 
@@ -407,11 +365,12 @@ const LoginWithOTP = () => {
                                 </p>
 
                                 {/* Success Message */}
-                                {message && (
+                                {showMessage && showOtp && (
                                     <div className={`alert alert-success`} role="alert">
                                         {message}
                                     </div>
                                 )}
+                               
                                 {!showOtp && (
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                         Verify Email
@@ -437,18 +396,17 @@ const LoginWithOTP = () => {
             </div> */}
 
                                 {/* Back Anchor Tag - Only display when OTP is shown */}
-                                {/* Back Anchor Tag - Only display when OTP is shown */}
-    {showOtp && (
-        <div className="text-center mt-4">
-            <a
-                href="#"
-                onClick={handleBack}
-                className="text-primary underline transition hover:text-black dark:hover:text-white"
-            >
-                Back
-            </a>
-        </div>
-    )}
+                                {showOtp && (
+                                    <div className="text-center mt-4">
+                                        <a
+                                            href="#"
+                                            onClick={handleBack}
+                                            className="text-primary underline transition hover:text-black dark:hover:text-white"
+                                        >
+                                            Back
+                                        </a>
+                                    </div>
+                                )}
                             </form>
 
                             <div className="relative my-7 text-center md:mb-9">
