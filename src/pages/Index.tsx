@@ -28,6 +28,7 @@ const LoginWithOTP = () => {
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
+    const [validationCode, setValidationCode] = useState(''); // Add this line
 
     useEffect(() => {
         if (location.state?.message) {
@@ -75,117 +76,141 @@ const LoginWithOTP = () => {
     };
     const userRole = 'employee';
     sessionStorage.setItem('userRole', userRole);
-    const handleLogin = async (event: any) => {
+    const handleLogin = async (event: React.FormEvent) => {
         event.preventDefault();
-
+      
         if (!isChecked) {
-            setError('You must accept the terms and conditions.');
-            return;
+          setError('You must accept the terms and conditions.');
+          return;
         }
-
-        if (!showOtp) {
-            // Validate email
-            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
-                // Replace with actual email validation endpoint
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: new URLSearchParams({
-                    email: email,
-                }).toString(),
-            });
-            const responseData = await response.json();
-
-            if (responseData.success === '1') {
-                // Email is valid
-                setEmailValidated(true);
-                setShowOtp(true);
-                setMessage('Please enter OTP.');
-                setError('');
+      
+        try {
+          // Prepare the request body with email and optionally OTP if provided
+          const bodyParams = new URLSearchParams({
+            email: email,
+          });
+      
+          if (showOtp) {
+            bodyParams.append('otp', otp);
+          }
+      
+          const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: bodyParams.toString(),
+          });
+      
+          if (!response.ok) {
+            // If the response status is not OK (e.g., 4xx or 5xx), throw an error
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+      
+          const responseData = await response.json();
+          console.log('API response:', responseData);
+      
+          if (responseData.success === '1') {
+            if (!showOtp) {
+              // Email validated successfully, now show OTP input
+              const data = responseData.response.Employee;
+              const validation = data.validation_code;
+              console.log('Validation code received:', validation);
+      
+              setEmailValidated(true);
+              setValidationCode(validation); // Store validation code
+              setShowOtp(true); // Show OTP input
+              setMessage('Please enter OTP.');
+              setError('');
             } else {
-                setError('Invalid email address.');
-                setEmailValidated(false);
-            }
-        } else {
-            // OTP Validation
-            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: new URLSearchParams({
-                    email: email,
-                    otp: otp,
-                }).toString(),
-            });
-            const responseData = await response.json();
-
-            if (responseData.success === '0') {
-                setError('Email id or OTP incorrect');
-            } else if (response.ok) {
+              // Ensure validationCode is treated as a string
+              const trimmedOtp = otp.trim();
+              const trimmedValidationCode = String(validationCode).trim(); // Convert validationCode to string
+      
+              console.log('trimmedValidationCode:', trimmedValidationCode);
+              console.log('trimmedOtp:', trimmedOtp);
+      
+              if (trimmedOtp === trimmedValidationCode) {
+                // OTP matches the validation code, proceed with login
                 const employeeData = responseData.response.Employee;
                 const spoc = responseData.response.SPOC;
                 const approver1 = responseData.response.Approver1;
                 const approver2 = responseData.response.Approver2;
                 const admin = responseData.response.Admin;
-
-                const employeeEmail = employeeData.employee_email;
-                const employeeOTP = employeeData.validation_code;
-
-                if (employeeEmail === email && employeeOTP === otp) {
-                    sessionStorage.setItem('access_token', responseData.response.access_token);
-                    sessionStorage.setItem('token_timestamp', Date.now().toString());
-                    sessionStorage.setItem('userName', employeeData.employee_name);
-                    sessionStorage.setItem('userEmail', employeeData.employee_email);
-                    sessionStorage.setItem('admin_id', employeeData.admin_id);
-                    sessionStorage.setItem('group_id', employeeData.group_id);
-                    sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
-                    sessionStorage.setItem('contact', employeeData.employee_contact);
-
-                    if (spoc && spoc.access_token) {
-                        sessionStorage.setItem('spoc_access_token', spoc.access_token);
-                        sessionStorage.setItem('has_assessment_codes', spoc.has_assessment_codes);
-                        sessionStorage.setItem('has_auth_level', spoc.has_auth_level);
-                        sessionStorage.setItem('spoc_group_id', spoc.group_id);
-                        sessionStorage.setItem('spoc_subgroup_id', spoc.subgroup_id);
-                        sessionStorage.setItem('has_single_employee', spoc.has_single_employee);
-                        sessionStorage.setItem('spoc_admin_id', spoc.admin_id);
-                        sessionStorage.setItem('spoc_is_radio', spoc.is_radio);
-                        sessionStorage.setItem('spoc_is_local', spoc.is_local);
-                        sessionStorage.setItem('spoc_is_outstation', spoc.is_outstation);
-                        sessionStorage.setItem('spoc_is_bus', spoc.is_bus);
-                        sessionStorage.setItem('spoc_is_train', spoc.is_train);
-                        sessionStorage.setItem('spoc_is_hotel', spoc.is_hotel);
-                        sessionStorage.setItem('spoc_is_meal', spoc.is_meal);
-                        sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
-                        sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
-
-                    }
-                    if (approver1 && approver1.access_token) {
-                        sessionStorage.setItem('approver1_access_token', approver1.access_token);
-                        sessionStorage.setItem('has_single_employee', approver1.has_single_employee);
-                    }
-                    if (approver2 && approver2.access_token) {
-                        sessionStorage.setItem('approver2_access_token', approver2.access_token);
-                        sessionStorage.setItem('has_single_employee', approver2.has_single_employee);
-                    }
-                    if (admin && admin.access_token) {
-                        sessionStorage.setItem('admin_access_token', admin.access_token);
-                        sessionStorage.setItem('admin_admin_id', admin.admin_id);
-                        sessionStorage.setItem('has_single_employee', admin.has_single_employee);
-                      
-                    }
-
-                    navigate('/Employee/Dashboard');
-                } else {
-                    setError('OTP incorrect');
+      
+                // Store session data
+                sessionStorage.setItem('access_token', responseData.response.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
+                sessionStorage.setItem('userName', employeeData.employee_name);
+                sessionStorage.setItem('userEmail', employeeData.employee_email);
+                sessionStorage.setItem('admin_id', employeeData.admin_id);
+                sessionStorage.setItem('group_id', employeeData.group_id);
+                sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
+                sessionStorage.setItem('contact', employeeData.employee_contact);
+      
+                // Store tokens for different roles if available
+                if (spoc && spoc.access_token) {
+                  sessionStorage.setItem('spoc_access_token', spoc.access_token);
+                  sessionStorage.setItem('has_assessment_codes', spoc.has_assessment_codes);
+                  sessionStorage.setItem('has_auth_level', spoc.has_auth_level);
+                  sessionStorage.setItem('spoc_group_id', spoc.group_id);
+                  sessionStorage.setItem('spoc_subgroup_id', spoc.subgroup_id);
+                  sessionStorage.setItem('has_single_employee', spoc.has_single_employee);
+                  sessionStorage.setItem('spoc_admin_id', spoc.admin_id);
+                  sessionStorage.setItem('spoc_is_radio', spoc.is_radio);
+                  sessionStorage.setItem('spoc_is_local', spoc.is_local);
+                  sessionStorage.setItem('spoc_is_outstation', spoc.is_outstation);
+                  sessionStorage.setItem('spoc_is_bus', spoc.is_bus);
+                  sessionStorage.setItem('spoc_is_train', spoc.is_train);
+                  sessionStorage.setItem('spoc_is_hotel', spoc.is_hotel);
+                  sessionStorage.setItem('spoc_is_meal', spoc.is_meal);
+                  sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
+                  sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
                 }
-            } else {
+      
+                if (approver1 && approver1.access_token) {
+                  sessionStorage.setItem('approver1_access_token', approver1.access_token);
+                  sessionStorage.setItem('has_single_employee', approver1.has_single_employee);
+                  sessionStorage.setItem('approver1_admin_id', approver1.admin_id);
+                }
+      
+                if (approver2 && approver2.access_token) {
+                  sessionStorage.setItem('approver2_access_token', approver2.access_token);
+                  sessionStorage.setItem('approver2_admin_id', approver2.admin_id);
+                  sessionStorage.setItem('has_single_employee', approver2.has_single_employee);
+                }
+      
+                if (admin && admin.access_token) {
+                  sessionStorage.setItem('admin_access_token', admin.access_token);
+                  sessionStorage.setItem('admin_admin_id', admin.admin_id);
+                  sessionStorage.setItem('has_single_employee', admin.has_single_employee);
+                }
+      
+                navigate('/Employee/Dashboard');
+              } else {
+                // OTP does not match the validation code
                 setError('Invalid OTP. Please try again.');
+              }
             }
+          } else {
+            if (!showOtp) {
+              setError('Invalid email address.');
+            } else {
+              setError('Invalid OTP. Please try again.');
+            }
+          }
+        } catch (err) {
+          console.error('Login error:', err); // Log the error to the console
+          setError('An error occurred during login. Please try again.');
         }
-    };
+      };
+      
+      
+      
+      
+      
+    
+    
 
     return (
         <div>

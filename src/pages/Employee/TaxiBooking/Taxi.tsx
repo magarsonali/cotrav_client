@@ -9,6 +9,7 @@ import { IRootState } from '../../../store';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import IconLoader from '../../../components/Icon/IconLoader';
 import {API_BASE_URL} from '../../API';
+import useAuth from '../../UseAuth';
 
 interface RowData {
     [key: string]: string;
@@ -24,7 +25,8 @@ interface RowData {
 
 }
 
-const Taxi = () => {
+const Taxi: React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

@@ -27,18 +27,16 @@ const dashboard : React.FC = () => {
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
     const access_token = sessionStorage.getItem('approver2_access_token');
-    const admin_id = sessionStorage.getItem('admin_id')=='1';
+    const admin_id = sessionStorage.getItem('approver2_admin_id')=='1';
     useEffect(() => {
         loderData();
     }, []);
     const loderData = async () => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
+            setLoading(true); 
 
             if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // const access_token = '0db0cc83b9f5e681cf886c7988af1cb2';
-
+               
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
@@ -50,11 +48,11 @@ const dashboard : React.FC = () => {
                     body: formData.toString(),
                 });
 
-                setLoading(false); // Set loading state to false when data fetching is complete
+                setLoading(false);
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+            setLoading(false); 
         }
     };
     useEffect(() => {
@@ -83,10 +81,7 @@ const dashboard : React.FC = () => {
                 const data = await response.json();
                 // console.log(data);
                 const total = data.response.TotalBookings;
-                // console.log(total);
-                // console.log(data.response.TotalBookings);
-
-                //pending taxi
+               
                 const totalbooking = total.total_active_users;
                 // console.log(pending_taxi);
                 setCard1(totalbooking);

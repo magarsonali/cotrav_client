@@ -13,9 +13,10 @@ import ReactApexChart from 'react-apexcharts';
 import { colors } from 'react-select/dist/declarations/src/theme';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import useAuth from '../UseAuth';
 
-const access_token=sessionStorage.getItem("access_token");
-const dashboard = () => {
+const dashboard : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 

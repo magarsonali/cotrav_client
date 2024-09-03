@@ -7,6 +7,7 @@ import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { Tab } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import {API_BASE_URL} from '../../API';
+import useAuth from '../../UseAuth';
 interface RowData {
     [key: string]: string;
     bookingId: string;
@@ -17,7 +18,8 @@ interface RowData {
     companyStatus: string;
     taxivaxiStatus: string;
 }
-const Train = () => {
+const Train : React.FC = () => {
+    useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
