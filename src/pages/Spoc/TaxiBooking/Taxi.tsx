@@ -2089,8 +2089,8 @@ const OrderSorting: React.FC = () => {
                                                         { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                                                         { accessor: 'invoice_created', title: 'Invoice Date |Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.invoice_created) },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true },
-                                                        { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true },
+                                                        { accessor: 'spoc_accept_time', title: 'SPOC Clearness Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)  },
+                                                        { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time) },
 
                                                         {
                                                             accessor: 'Deatils',

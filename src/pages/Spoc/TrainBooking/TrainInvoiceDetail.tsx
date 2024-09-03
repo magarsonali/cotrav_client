@@ -6,6 +6,7 @@ import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
+import moment from 'moment';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -296,6 +297,26 @@ const Detail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+      const formatDateTime = (dateTimeStr: string) => {
+        // Split the date and time parts
+        const parts = dateTimeStr.split('::');
+      
+        if (parts.length < 2) {
+            return 'Invalid date range'; // Handle case where format is incorrect
+        }
+      
+        // Process each part
+        const formattedParts = parts.map(part => {
+            // Parse the date-time string using moment
+            const dateTime = moment(part.trim(), 'YYYY-MM-DD HH:mm');
+          
+            // Format the date-time
+            return dateTime.format('DD MMM YYYY | HH:mm');
+        });
+    
+        // Ensure the parts are in the correct order (start date first)
+        return formattedParts.reverse().join(' To ');
+    };
     return (
         <div className="panel">
             {status==='1'&& (
@@ -416,7 +437,7 @@ const Detail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.time_range}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         {Data &&(
                                         <tr>

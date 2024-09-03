@@ -726,6 +726,8 @@ const Hotel = () => {
                                                             render: (rowData) => {
                                                                 if (rowData.status_company === 'Approved') {
                                                                     return <span style={{ color: 'green' }}>Approved</span>;
+                                                                } else if (rowData.status_company === 'Rejected | Approver') {
+                                                                    return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | Approver') {
                                                                     return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                                 } else if (rowData.status_company === 'Cancelled | SPOC') {

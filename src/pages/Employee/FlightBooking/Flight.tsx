@@ -735,8 +735,9 @@ const Flight = () => {
                                                             return <span style={{ color: 'Black' }}>NA</span>;
                                                         }else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'Orange    ' }}>Pending</span>;
+                                                        } else if (rowData.status_tv === "Rejected") {
+                                                            return <span style={{ color: 'Red' }}>Rejected</span>;
                                                         }
-                                                        
                                                         
                                                     },
                                                  },

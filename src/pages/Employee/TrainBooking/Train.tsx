@@ -716,7 +716,9 @@ const Train = () => {
                                                     if (rowData.status_company === 'Approved') {
                                                         return <span style={{ color: 'green' }}>Approved</span>;
                                                     
-                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
+                                                    }  else if (rowData.status_company === 'Rejected | Approver') {
+                                                        return <span style={{ color: 'red' }}>Rejected | Approver</span>;
+                                                    }else if (rowData.status_company === 'Cancelled | Approver') {
                                                         return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
@@ -734,6 +736,8 @@ const Train = () => {
                                                         return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
                                                     } else if (rowData.status_tv === 'NA') {
                                                         return <span style={{ color: 'Black' }}>NA</span>;
+                                                    }else if (rowData.status_tv === 'Pending') {
+                                                        return <span style={{ color: 'orange' }}>Pending</span>;
                                                     }
                                                    
                                                     
