@@ -82,8 +82,8 @@ const Group : React.FC = () => {
     const [subgroupName, setSubgroupName] = useState('');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const access_token = sessionStorage.getItem('admin_access_token');
-    const budget = sessionStorage.getItem('budget');
-    const Admin_id = sessionStorage.getItem('admin_admin_id');
+    const budget = sessionStorage.getItem('spoc_budget');
+    const Admin_id = sessionStorage.getItem('spoc_admin_id');
     const navigate = useNavigate();
 
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -287,6 +287,30 @@ const Group : React.FC = () => {
                         // console.log('Success Message:', message);
                         setModal2(false);
                         window.location.reload();
+                        setInputValues({
+                            group_auth_email: '',
+        group_auth_contact: '',
+        approve_password: '',
+        auth_name: '',
+        approve_id: '',
+        group_name: '',
+
+        group_auth_email2: '',
+        auth_name2: '',
+        group_name2: '',
+                        });
+                        setCheckboxValues({
+                            is_bus: false,
+                            is_train: false,
+                            is_flight: false,
+                            is_local: false,
+                            is_outstation: false,
+                            is_hotel: false,
+                            is_radio: false,
+                            is_meal: false,
+                            is_frro: false,
+                        });
+
                         navigate('/Admin/Group', { state: { message } });
                     } else {
                         const message2 = data.error;

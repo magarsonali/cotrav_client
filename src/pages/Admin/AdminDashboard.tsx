@@ -1380,7 +1380,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    {/* <div className="grid grid lg:grid-cols-3">
+                    <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
@@ -1631,7 +1631,7 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div> */}
+                    </div>
                     <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">

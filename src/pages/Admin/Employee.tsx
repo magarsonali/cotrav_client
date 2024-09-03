@@ -237,7 +237,7 @@ const Employee: React.FC = () => {
     };
     const handleSumbit = async () => {
         try {
-            console.log('hello');
+            // console.log('hello');
             if (access_token) {
                 if (!validateForm()) return;
                 const formData = new URLSearchParams();
@@ -256,7 +256,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
                     headers: {
@@ -303,7 +303,12 @@ const Employee: React.FC = () => {
         if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
         if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
         if (!inputValues.people_contact) newErrors.people_contact = 'Contact Number is required';
-        if (!inputValues.people_email) newErrors.people_email = 'Email is required';
+        // if (!inputValues.people_email) newErrors.people_email = 'Email is required';
+        if (!inputValues.people_email) {
+            newErrors.people_email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
+            newErrors.people_email = 'Email is invalid';
+        }
         if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
@@ -334,7 +339,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -359,7 +364,24 @@ const Employee: React.FC = () => {
                         const message = data.response.message; // Corrected access to the success message
                         console.log('Success Message:', message);
                         setModal2(false);
-                        // window.location.reload();
+                        window.location.reload();
+                        setInputValues({
+                            people_name: '',
+                            people_email: '',
+                            people_cid: '',
+                            people_contact: '',
+                            gender: '',
+                            date_of_birth: '',
+                            aadhar_card_number: '',
+                            is_active: '',
+                            spoc_name: '',
+                            Location: '',
+                            Age: '',
+                            band: '',
+                            department: '',
+                            designation: '',
+                            id: '',
+                        })
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;

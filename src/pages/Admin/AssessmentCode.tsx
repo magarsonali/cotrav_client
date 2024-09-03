@@ -87,6 +87,7 @@ const Assessment : React.FC = () => {
         To_Date: '',
         status: '',
     });
+    
     const handleEditClick = (rowData: any) => {
         setInputValues({
             Assessment_Code: rowData.assessment_code,
@@ -194,6 +195,16 @@ const Assessment : React.FC = () => {
                         // console.log('Success Message:', message);
                         setModal2(false);
                         window.location.reload();
+                        setInputValues({
+                            Assessment_Code: '',
+                            assessment_id: '',
+                            Service_To: '',
+                            Service_From: '',
+                            Code_Desc: '',
+                            From_Date: '',
+                            To_Date: '',
+                            status: '',
+                        });
                         navigate('/Admin/AssessmentCode', { state: { message} });
                     } else {
                         const message2 = data.error;

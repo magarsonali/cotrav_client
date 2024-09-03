@@ -26,6 +26,7 @@ const Header: React.FC = () => {
     // console.log(userRole);
     const userName = sessionStorage.getItem('userName');
     const userEmail = sessionStorage.getItem('userEmail');
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -177,6 +178,9 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
+{has_assessment_codes && (
+
+
                 <li className={`menu nav-item relative ${selected === '/Admin/AssessmentCode' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/AssessmentCode')}>
                     <NavLink to="/Admin/AssessmentCode" className="nav-link">
@@ -186,6 +190,7 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
+)}
                 <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Group')}>
                     <NavLink to="/Admin/Group" className="nav-link">

@@ -315,9 +315,20 @@ const OrderSorting : React.FC = () => {
         if (!inputValues.user_id) newErrors.user_id = 'Employee ID is required';
         if (!inputValues.user_name) newErrors.user_name = 'Employee Name is required';
         if (!inputValues.user_contact) newErrors.user_contact = 'Contact Number is required';
-        if (!inputValues.email) newErrors.email = 'Email is required';
+      
         if (!inputValues.status) newErrors.status = 'Status is required';
-        if (!inputValues.username) newErrors.username = 'Username is required';
+        if (!inputValues.email) {
+            newErrors.email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.email)) {
+            newErrors.email = 'Email is invalid';
+        }
+    
+        if (!inputValues.username) {
+            newErrors.username = 'Username is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.username)) {
+            newErrors.username = 'Username is invalid';
+        }
+        
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
         if (!inputValues.user_cid) newErrors.user_cid = 'ID is required';
         if (!inputValues.group_id) newErrors.group_id = 'subgroup is required';
@@ -377,8 +388,33 @@ const OrderSorting : React.FC = () => {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
                         setModal2(false);
-                        // window.location.reload();
-                        // navigate('/Admin/Spoc', { state: { message } });
+                        window.location.reload();
+                        setInputValues({
+                            user_name: '',
+                            group_id: '',
+                            subgroup_id: '',
+                            username: '',
+                            user_cid: '',
+                            email: '',
+                            user_contact: '',
+                            status: '',
+                            user_id: '',
+                            gender: '',
+                            subgroup_name: '',
+                            date_of_birth:'',
+                        })
+                        setCheckboxValues({
+                            is_bus: false,
+        is_train: false,
+        is_flight: false,
+        is_local: false,
+        is_outstation: false,
+        is_hotel: false,
+        is_radio: false,
+        is_meal: false,
+        is_frro: false,  
+                        })
+                        navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
                         
@@ -442,9 +478,34 @@ const OrderSorting : React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        // console.log('Success Message:', message);
+                        console.log('Success Message:', message);
                         setModal1(false);
                         window.location.reload();
+                        setInputValues({
+                            user_name: '',
+                            group_id: '',
+                            subgroup_id: '',
+                            username: '',
+                            user_cid: '',
+                            email: '',
+                            user_contact: '',
+                            status: '',
+                            user_id: '',
+                            gender: '',
+                            subgroup_name: '',
+                            date_of_birth:'',
+                        })
+                        setCheckboxValues({
+                            is_bus: false,
+                            is_train: false,
+                            is_flight: false,
+                            is_local: false,
+                            is_outstation: false,
+                            is_hotel: false,
+                            is_radio: false,
+                            is_meal: false,
+                            is_frro: false,
+                        })
                         navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
@@ -643,7 +704,9 @@ const OrderSorting : React.FC = () => {
                                                                         className="form-input"
                                                                         value={inputValues.email}
                                                                         onChange={(e) => handleInputChange('email', e.target.value)}
+                                                                    required
                                                                     />
+                                                                    
                                                                 </div>
                                                                 {errors.email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.email}</div>}
                                                                 <div className="flex sm:flex-row flex-col center">
@@ -657,6 +720,7 @@ const OrderSorting : React.FC = () => {
                                                                         className="form-input"
                                                                         value={inputValues.username}
                                                                         onChange={(e) => handleInputChange('username', e.target.value)}
+                                                                    required
                                                                     />
                                                                 </div>
                                                                 {errors.username && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.username}</div>}
