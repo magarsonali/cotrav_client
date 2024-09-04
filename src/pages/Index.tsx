@@ -115,7 +115,12 @@ const LoginWithOTP = () => {
 
     const handleLogin = async (event: any) => {
         event.preventDefault();
-    
+        
+        if (userRole !== 'employee') {
+            setError('This login method is only available for employees.');
+            return;
+        }
+         
         if (!isChecked) {
           setError('You must accept the terms and conditions.');
           return;
@@ -134,10 +139,13 @@ const LoginWithOTP = () => {
             });
     
             const responseData = await response.json();
-    
+            const data= responseData.response.Employee;
+            const validation_otp=data.validation_code;
+
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
                 setValidationCode(responseData.response.Employee.validation_code);
+            
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
                 const expirationTime = Date.now() + 1* 60 * 1000; // OTP valid for 5 minutes
@@ -147,18 +155,21 @@ const LoginWithOTP = () => {
                 setShowResendOtp(false);
                 setMessage('Please enter the OTP sent to your email.');
                 setError('');
+                
             } else {
                 setError('Invalid email address.');
             }
+            console.log(validation_otp)
         } else {
             const currentTime = Date.now();
-
+        
             if (otpExpiration && currentTime > otpExpiration) {
                 // OTP has expired
                 setShowResendOtp(true);
                 // setError('OTP has expired. Please request a new one.');
                 return;
             }
+           
             if (validationCode === parseInt(otp) && storedResponseData) {
                 // OTP matches, proceed with login actions (e.g., setting sessionStorage)
                 sessionStorage.setItem('access_token', storedResponseData.response.access_token); 
@@ -213,6 +224,7 @@ const LoginWithOTP = () => {
                 } else {
                     setError('OTP incorrect');
                 }
+                // console.log(validationCode);
         
            
         }
@@ -240,7 +252,10 @@ const LoginWithOTP = () => {
           });
       
           const responseData = await response.json();
-      
+         
+          const data= responseData.response.Employee;
+          const validation_otp=data.validation_code;
+
           if (responseData.success === '1') {
             // OTP resent successfully
             setValidationCode(responseData.response.Employee.validation_code);
@@ -252,6 +267,7 @@ const LoginWithOTP = () => {
           } else {
             setResendOtpMessage('Failed to resend OTP. Please try again.');
           }
+          console.log(validation_otp)
         } catch (error) {
           console.error('Failed to resend OTP:', error);
           setResendOtpMessage('Failed to resend OTP. Please try again.');
