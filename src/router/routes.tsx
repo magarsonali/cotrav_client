@@ -416,7 +416,7 @@ const routes = [
     {
         path: '/',
         element: <Index />,
-        layout: 'blank',
+        // layout: 'blank',
     },
     //spoc
     {
