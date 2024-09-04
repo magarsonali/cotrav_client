@@ -85,8 +85,7 @@ const LoginWithOTP = () => {
             setError('');
         }
     };
-    const userRole = 'employee';
-    sessionStorage.setItem('userRole', userRole);
+    
  
     const [validationCode, setValidationCode] = useState<number | null>(null); 
     const [storedResponseData, setStoredResponseData] = useState<any | null>(null);
@@ -115,12 +114,7 @@ const LoginWithOTP = () => {
 
     const handleLogin = async (event: any) => {
         event.preventDefault();
-        
-        if (userRole !== 'employee') {
-            setError('This login method is only available for employees.');
-            return;
-        }
-         
+    
         if (!isChecked) {
           setError('You must accept the terms and conditions.');
           return;
@@ -142,10 +136,10 @@ const LoginWithOTP = () => {
             const data= responseData.response.Employee;
             const validation_otp=data.validation_code;
 
+    
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
                 setValidationCode(responseData.response.Employee.validation_code);
-            
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
                 const expirationTime = Date.now() + 1* 60 * 1000; // OTP valid for 5 minutes
@@ -155,14 +149,13 @@ const LoginWithOTP = () => {
                 setShowResendOtp(false);
                 setMessage('Please enter the OTP sent to your email.');
                 setError('');
-                
             } else {
                 setError('Invalid email address.');
             }
-            console.log(validation_otp)
+            console.log(validation_otp);
         } else {
             const currentTime = Date.now();
-        
+
             if (otpExpiration && currentTime > otpExpiration) {
                 // OTP has expired
                 setShowResendOtp(true);
@@ -171,6 +164,7 @@ const LoginWithOTP = () => {
             }
            
             if (validationCode === parseInt(otp) && storedResponseData) {
+
                 // OTP matches, proceed with login actions (e.g., setting sessionStorage)
                 sessionStorage.setItem('access_token', storedResponseData.response.access_token); 
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
@@ -218,13 +212,14 @@ const LoginWithOTP = () => {
                         sessionStorage.setItem('has_single_employee', admin.has_single_employee);
                       
                     }
+                    const userRole = 'employee';
+    sessionStorage.setItem('userRole', userRole);
                     
                     navigate('/Employee/Dashboard');
                     
                 } else {
                     setError('OTP incorrect');
                 }
-                // console.log(validationCode);
         
            
         }
@@ -252,7 +247,6 @@ const LoginWithOTP = () => {
           });
       
           const responseData = await response.json();
-         
           const data= responseData.response.Employee;
           const validation_otp=data.validation_code;
 
@@ -272,6 +266,7 @@ const LoginWithOTP = () => {
           console.error('Failed to resend OTP:', error);
           setResendOtpMessage('Failed to resend OTP. Please try again.');
         }
+       
       };
       const handleBack = (event: React.MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault(); // Prevent default anchor behavior
@@ -302,13 +297,18 @@ const LoginWithOTP = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-16 pt-6 sm:px-6 lg:max-w-[667px]">
+                    <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-20 pt-6 sm:px-6 lg:max-w-[667px]">
                         <div className="w-full max-w-[440px] lg:mt-16">
                             <div className="mb-10">
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
                                 </h1>
-                                <p className="text-base font-bold leading-normal text-white-dark ">Enter your email and password to login</p>
+                                {!showOtp && (
+                                <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>
+                                )}
+                                 {showOtp && (
+                                <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>
+                                )}
                             </div>
                             <form className="space-y-5 dark:text-white">
                                 {/* Email Input Section */}
@@ -425,7 +425,7 @@ const LoginWithOTP = () => {
                                 )}
                             </form>
 
-                            <div className="relative my-7 text-center md:mb-9">
+                            {/* <div className="relative my-7 text-center md:mb-9">
                                 <span className="absolute inset-x-0 top-1/2 h-px w-full -translate-y-1/2 bg-white-light dark:bg-white-dark"></span>
                                 <span className="relative bg-white px-2 font-bold uppercase text-white-dark dark:bg-dark dark:text-white-light">or</span>
                             </div>
@@ -475,7 +475,7 @@ const LoginWithOTP = () => {
                                         </Link>
                                     </li>
                                 </ul>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </div>

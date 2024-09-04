@@ -21,6 +21,9 @@
     font-size: 8px;
     
 }
+.pb-20{
+    padding-bottom: 13rem !important; 
+}
 .forget-pb-16{
     padding-bottom: 11rem;
 }
@@ -385,6 +388,10 @@ label{
 .active-nav-item {
     background-color:#503faa!important;
     color:#785eff !important;
+}
+.custom-footer-home{
+    background-color:#503faa!important;
+    /* color:#785eff !important; */
 }
 .link{
     color: blue;
