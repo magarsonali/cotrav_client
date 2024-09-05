@@ -35,16 +35,13 @@ const Header: React.FC = () => {
 
     const { t } = useTranslation();
     const handleLogout = () => {
-        // Perform logout logic here, such as clearing session storage
-        sessionStorage.removeItem('access_token');
-        sessionStorage.removeItem('spoc_access_token');
-        sessionStorage.removeItem('admin_access_token');
-        sessionStorage.removeItem('approver2_access_token');
-        sessionStorage.removeItem('approver1_access_token');
-        sessionStorage.removeItem('currentRole');
-        sessionStorage.removeItem('userRole');
-        sessionStorage.removeItem('user');
+        // Clear all items from session storage
+        sessionStorage.clear();
+    
+        // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
+        // window.location.href = '/';  // Redirect to login page after logout
     };
+    
 
     const access_token = sessionStorage.getItem('access_token');
     const Train = sessionStorage.getItem('is_train') == '1';
@@ -132,12 +129,12 @@ const Header: React.FC = () => {
 
                                         <span className='px-3 font-semibold'>{t('About us')}</span>
                                     </div>
-                                </NavLink><NavLink to="" className="">
+                                </NavLink><NavLink to="/" className="">
                                     <div className="flex items-center">
 
                                         <span className='px-3 font-semibold'>{t('Login')}</span>
                                     </div>
-                                </NavLink><NavLink to="" className="">
+                                </NavLink><NavLink to="/sign_up" className="">
                                     <div className="flex items-center">
 
                                         <span className='px-3 font-semibold'>{t('Sign up')}</span>
