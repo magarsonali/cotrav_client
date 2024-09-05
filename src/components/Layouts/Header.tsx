@@ -43,6 +43,7 @@ const Header: React.FC = () => {
         sessionStorage.removeItem('approver1_access_token');
         sessionStorage.removeItem('currentRole');
         sessionStorage.removeItem('userRole');
+        sessionStorage.removeItem('user');
     };
 
     const access_token = sessionStorage.getItem('access_token');

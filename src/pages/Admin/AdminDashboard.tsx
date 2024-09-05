@@ -64,7 +64,8 @@ const dashborad: React.FC = () => {
         dispatch(setPageTitle('Dashborad'));
     }, [dispatch]);
 
-    const [loading, setLoading] = useState(true); // State to track loading
+    const [loading, setLoading] = useState(true); // State to track loading\
+    
     const access_token = sessionStorage.getItem('admin_access_token');
 
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
