@@ -53,7 +53,7 @@ const LoginWithOTP = () => {
 
             const timer = setTimeout(() => {
                 setshowMessage(false);
-            }, 5000); // 5000 milliseconds = 5 seconds
+            }, 15000); // 5000 milliseconds = 5 seconds
 
             return () => clearTimeout(timer); // Clean up timer on component unmount
         }
@@ -142,10 +142,12 @@ const LoginWithOTP = () => {
 
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
+                  sessionStorage.setItem('selectedRoute', '');
                 setValidationCode(responseData.response.Employee.validation_code);
+                console.log(responseData.response.Employee.validation_code);
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
-                const expirationTime = Date.now() + 1 * 60 * 1000; // OTP valid for 5 minutes
+                const expirationTime = Date.now() + 3 * 60 * 1000; // OTP valid for 5 minutes
                 setOtpExpiration(expirationTime);
                 setResendOtpMessage(null);
                 setShowOtp(true);
@@ -169,6 +171,7 @@ const LoginWithOTP = () => {
 
             if (validationCode === parseInt(otp) && storedResponseData) {
                 // OTP matches, proceed with login actions (e.g., setting sessionStorage)
+                sessionStorage.setItem('selectedRoute', '/Employee/Dashboard');
                 sessionStorage.setItem('access_token', storedResponseData.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
                 sessionStorage.setItem('userName', storedResponseData.response.Employee.employee_name);
@@ -232,7 +235,7 @@ const LoginWithOTP = () => {
         setError('');
     }
     const handleRole = async (event: any) => {
-       
+        
         event.preventDefault();
         const userRole = selectedRole;
         window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
@@ -263,7 +266,7 @@ const LoginWithOTP = () => {
             default:
                 console.error(`Unknown user role: ${userRole}`); // Handle invalid roles
         }
-        sessionStorage.setItem('selectedRoute', '');    
+            
         
         if (selectedRole === 'admin') {
             sessionStorage.setItem('userRole', userRole);
@@ -471,11 +474,11 @@ const LoginWithOTP = () => {
             });
 
             const responseData = await response.json();
-
+            
             if (responseData.success === '1') {
                 // OTP resent successfully
                 setValidationCode(responseData.response.Employee.validation_code);
-                setOtpExpiration(Date.now() + 1 * 60 * 1000); // Reset expiration time
+                setOtpExpiration(Date.now() + 3 * 60 * 1000); // Reset expiration time
                 setIsOtpSent(true);
                 setTimeLeft(60); // Reset timer
                 setResendOtpMessage('OTP has been resent. Please check your email.');
@@ -500,11 +503,16 @@ const LoginWithOTP = () => {
         setError(''); // Clear any existing errors
         setMessage(''); // Clear any success messages
     };
+    const formatTime = (seconds: number) => {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return `${minutes}:${remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds}`;
+    };
     return (
         <div>
-            <div className="relative flex min-h-screen items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
-                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[758px] lg:flex-row lg:gap-10 xl:gap-0">
-                    <div
+            <div className="relative flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat px-6 py-10 dark:bg-[#060818] sm:px-16 " style={{ backgroundColor: '#e3ebfa' }}>
+                <div className="relative w-full max-w-[870px]  ">
+                    {/* <div
                         className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] "
                         style={{ backgroundColor: '#e3ebfa' }}
                     >
@@ -520,9 +528,9 @@ const LoginWithOTP = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-20 pt-6 sm:px-6 lg:max-w-[667px]">
-                        <div className="w-full max-w-[440px] lg:mt-16">
+                    </div> */}
+                    <div className="relative flex w-full flex-col items-center justify-center bg-white/60 backdrop-blur-lg gap-6 px-4 pb-20 pt-6 sm:px-6 lg:max-w-[667px]">
+                        <div className="mx-auto w-full max-w-[440px]">
                             <div className="mb-10">
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
@@ -580,7 +588,7 @@ const LoginWithOTP = () => {
                                         {timeLeft !== null && (
                                             <div className="text-red-500 text-xs mt-2" style={{ textAlign: 'right' }}>
                                                 {timeLeft > 0 ? (
-                                                    `OTP expires in ${timeLeft} seconds`
+                                                    formatTime(timeLeft)
                                                 ) : (
                                                     <a
                                                         href="#"
@@ -756,19 +764,46 @@ const LoginWithOTP = () => {
                                 )}
 
                                 {error && <div className="text-red-500 text-xs">{error}</div>}
-                                {selectedRole &&(
+                                <div className="text-center dark:text-white">
+                                    {selectedRole && (
+                                        <Link
+                                            to="/Forgot"
+                                            className="text-primary underline transition hover:text-black dark:hover:text-white"
+                                        >
+                                            Forgot Password
+                                        </Link>
+                                    )}
+                                    {selectedRole && selectUser && ' | '}
+                                    {selectUser && (
+                                        <a
+                                            href="#"
+                                            onClick={handleBack}
+                                            className="text-primary underline transition hover:text-black dark:hover:text-white"
+                                        >
+                                            Back
+                                        </a>
+                                    )}
+                                </div>
+                                {/* {selectedRole &&(
                                 
                                 <div className="text-center dark:text-white">
-                <Link
-                    to="/Forgot"
-                    className="text-primary underline transition hover:text-black dark:hover:text-white"
-                >
-                    Forgot Password
-                </Link>{' '}
-               
-            </div>
+                                    <Link
+                                        to="/Forgot"
+                                        className="text-primary underline transition hover:text-black dark:hover:text-white"
+                                    >
+                                        Forgot Password |
+                                    </Link>{' '}
+                                
+                                </div>
                                 )}
-
+                                {selectUser && (
+                                    <div className="text-center mt-4">
+                                        <a href="#" onClick={handleBack} className="text-primary underline transition hover:text-black dark:hover:text-white">
+                                            Back
+                                        </a>
+                                    </div>
+                                )} */}
+                               
                                 {/* Back Anchor Tag - Only display when OTP is shown */}
                                 {showOtp && (
                                     <div className="text-center mt-4">
@@ -784,13 +819,7 @@ const LoginWithOTP = () => {
                                         </a>
                                     </div>
                                 )}
-                                {selectUser && (
-                                    <div className="text-center mt-4">
-                                        <a href="#" onClick={handleBack} className="text-primary underline transition hover:text-black dark:hover:text-white">
-                                            Back
-                                        </a>
-                                    </div>
-                                )}
+                                
                             </form>
 
                             {/* <div className="relative my-7 text-center md:mb-9">
@@ -853,3 +882,4 @@ const LoginWithOTP = () => {
 };
 
 export default LoginWithOTP;
+

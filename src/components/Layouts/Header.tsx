@@ -80,7 +80,7 @@ const Header: React.FC = () => {
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
-                <div className="relative bg-white flex w-full items-center px-5 py-2.5 dark:bg-black">
+                <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
                     {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
                    <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
@@ -124,7 +124,7 @@ const Header: React.FC = () => {
 
                                     <span className='px-3  font-semibold'>{t('Home')}</span>
                                 </div>
-                            </NavLink><NavLink to="" className="">
+                            </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
                                     <div className="flex items-center">
 
                                         <span className='px-3 font-semibold'>{t('About us')}</span>
@@ -139,7 +139,7 @@ const Header: React.FC = () => {
 
                                         <span className='px-3 font-semibold'>{t('Sign up')}</span>
                                     </div>
-                                </NavLink><NavLink to="" className="">
+                                </NavLink><NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
                                     <div className="flex items-center">
 
                                         <span className='px-3 font-semibold'>{t('Contact Us')}</span>

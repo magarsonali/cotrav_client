@@ -403,6 +403,14 @@ label{
     background-color: #785eff;
     color: white;
 }
+.footer a h1{
+    color:white !important;
+  text-shadow: 2px 2px 4px black !important;
+  font-size: 14px;
+}
+.footer-border{
+    border-top:2px solid rgba(245, 245, 245, 0.436);
+}
 /* styles.css */
 .green-text {
     color: green;
@@ -437,3 +445,13 @@ border-radius: 0px !important;
      .details-button{
         background-color:#785eff !important;
      }
+.footer-list{
+    text-decoration: none !important;
+    list-style: none !important;
+    font-size:medium;
+}
+
+.icon{
+    width: 25px !important;
+    height: 23px !important;
+}
