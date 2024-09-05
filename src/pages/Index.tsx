@@ -139,6 +139,7 @@ const LoginWithOTP = () => {
     
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
+                sessionStorage.setItem('selectedRoute', ''); 
                 setValidationCode(responseData.response.Employee.validation_code);
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
@@ -164,7 +165,7 @@ const LoginWithOTP = () => {
             }
            
             if (validationCode === parseInt(otp) && storedResponseData) {
-
+               
                 // OTP matches, proceed with login actions (e.g., setting sessionStorage)
                 sessionStorage.setItem('access_token', storedResponseData.response.access_token); 
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
