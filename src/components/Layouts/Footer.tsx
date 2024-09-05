@@ -70,7 +70,7 @@ const Footer = () => {
                     </a>
                 </div>
             )}
-<div className=''>
+{/* <div className=''>
             <div className="table-background test w-full">
                 <div className="grid grid sm:grid-cols-4">
                     <div>
@@ -238,7 +238,7 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-            </div>
+            </div> */}
             <div className="text-center test pt-2">
                 <a href="https://cotrav.co/disclaimer" target="_blank" className="p-2 link custom-hover-test">
                     Disclaimer

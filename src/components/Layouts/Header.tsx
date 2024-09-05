@@ -43,6 +43,7 @@ const Header: React.FC = () => {
         sessionStorage.removeItem('approver1_access_token');
         sessionStorage.removeItem('currentRole');
         sessionStorage.removeItem('userRole');
+        sessionStorage.removeItem('user');
     };
 
     const access_token = sessionStorage.getItem('access_token');
@@ -84,8 +85,10 @@ const Header: React.FC = () => {
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-2.5 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
+                    {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
                    <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                               style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />
+                               style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />):(
+                                <>
                     {UserRole1  && (
                                 <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                 onClick={() => handleSelect('/Admin/Dashboard')}style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
@@ -103,8 +106,8 @@ const Header: React.FC = () => {
                         {UserRole5 &&(
                                 <Link to="/Employee/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Employee/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
                     )}
-                        
-                    
+                        </>
+                )}
                         <button
                             type="button"
                             className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
@@ -115,47 +118,43 @@ const Header: React.FC = () => {
                             <IconMenu className="w-5 h-5" />
                         </button>
                     </div>
-
+                   
                     <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex items-center space-x-1.5 lg:space-x-2 rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className="sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-                        <NavLink to="" className="">
-                        <div className="flex items-center">
+                        {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
+                        <><NavLink to="" className="">
+                                <div className="flex items-center">
+
+                                    <span className='px-3  font-semibold'>{t('Home')}</span>
+                                </div>
+                            </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 font-semibold'>{t('About us')}</span>
+                                    </div>
+                                </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 font-semibold'>{t('Login')}</span>
+                                    </div>
+                                </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 font-semibold'>{t('Sign up')}</span>
+                                    </div>
+                                </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 font-semibold'>{t('Contact Us')}</span>
+                                    </div>
+                                </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 font-semibold'>{t('Support')}</span>
+                                    </div>
+                                </NavLink></>
+                        ):(
                        
-                            <span className='px-3  font-semibold'>{t('Home')}</span>
-                        </div>
-                    </NavLink>
-                    <NavLink to="" className="">
-                        <div className="flex items-center">
-                       
-                            <span className='px-3 font-semibold'>{t('About us')}</span>
-                        </div>
-                    </NavLink>
-                    <NavLink to="" className="">
-                        <div className="flex items-center">
-                       
-                            <span className='px-3 font-semibold'>{t('Login')}</span>
-                        </div>
-                    </NavLink>
-                    <NavLink to="" className="">
-                        <div className="flex items-center">
-                       
-                            <span className='px-3 font-semibold'>{t('Sign up')}</span>
-                        </div>
-                    </NavLink>
-                    <NavLink to="" className="">
-                        <div className="flex items-center">
-                       
-                            <span className='px-3 font-semibold'>{t('Contact Us')}</span>
-                        </div>
-                    </NavLink>
-                    <NavLink to="" className="">
-                        <div className="flex items-center">
-                       
-                            <span className='px-3 font-semibold'>{t('Support')}</span>
-                        </div>
-                    </NavLink>
-                       
-                        {UserRole5 && UserRole1 && UserRole2 && UserRole3 && UserRole4 && (
 
                         <div className="dropdown shrink-0 flex">
                             <Dropdown
@@ -199,6 +198,7 @@ const Header: React.FC = () => {
                         )}
                     </div>
                 </div>
+                <div>
                 {UserRole1 && (
                     <div className="testMenu">
                         <ul className=" font-bold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
@@ -665,6 +665,7 @@ const Header: React.FC = () => {
                     </ul>
                         </div>
                 )}
+                </div>
             </div>
         </header>
     );
