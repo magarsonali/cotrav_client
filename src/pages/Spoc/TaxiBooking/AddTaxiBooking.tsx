@@ -367,9 +367,9 @@ const AddTaxiBookings: React.FC = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [packages2, setPackage2] = useState<Package[]>([]);
-    const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
-    const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([]);
-    const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([]);
+    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
+    const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
+    const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
     const validateForm = (Details: any) => {
         let valid = true;
         const newErrors: Partial<InputState> = {};

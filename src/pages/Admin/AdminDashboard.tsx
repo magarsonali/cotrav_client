@@ -613,7 +613,10 @@ const dashborad: React.FC = () => {
                                 show: false,
                             },
                             legend: {
-                                show: false, // Hide the legend
+                                show: true, // Hide the legend
+                                position:'bottom',
+
+                                
                             },
                         },
                         series: values2,

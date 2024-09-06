@@ -101,7 +101,7 @@ const Taxi: React.FC = () => {
                 formData.append('type', type);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`https://demo.taxivaxi.com/api/employee/getAllEmployeeBookings`, {
+                  const response = await fetch(`${API_BASE_URL}/employee/getAllEmployeeBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
