@@ -134,7 +134,7 @@ const dashborad: React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response.Employees;
-                console.log(data);
+                // console.log(data);
                 setSpoc(data);
             }
         } catch (error) {
@@ -613,7 +613,10 @@ const dashborad: React.FC = () => {
                                 show: false,
                             },
                             legend: {
-                                show: false, // Hide the legend
+                                show: true, // Hide the legend
+                                position:'bottom',
+
+                                
                             },
                         },
                         series: values2,

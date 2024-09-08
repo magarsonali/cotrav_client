@@ -11,6 +11,7 @@ import IconEye from '../components/Icon/IconEye';
 import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { API_BASE_URL } from './API';
 
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
@@ -128,7 +129,7 @@ const LoginWithOTP = () => {
 
         if (!emailValidated) {
             // Email Verification (Sending OTP)
-            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
+            const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -142,9 +143,9 @@ const LoginWithOTP = () => {
 
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
-                  sessionStorage.setItem('selectedRoute', '');
+                sessionStorage.setItem('selectedRoute', '/Employee/Dashboard');
                 setValidationCode(responseData.response.Employee.validation_code);
-                console.log(responseData.response.Employee.validation_code);
+                // console.log(responseData.response.Employee.validation_code);
                 setEmailValidated(true);
                 setStoredResponseData(responseData);
                 const expirationTime = Date.now() + 3 * 60 * 1000; // OTP valid for 5 minutes
@@ -248,23 +249,65 @@ const LoginWithOTP = () => {
         const test = localStorage.setItem('userRole', userRole);
         let loginURL = '';
         switch (userRole) {
-          
+            case 'employee':
+                loginURL = `${API_BASE_URL}/employee/employeeLogin`;
+                break;
             case 'admin':
-                loginURL = 'https://demo.taxivaxi.com/api/login';
+                loginURL = `${API_BASE_URL}/login`;
                 break;
             case 'spoc':
-                loginURL = 'https://demo.taxivaxi.com/api/spoclogin';
+                loginURL = `${API_BASE_URL}/spoclogin`;
                 break;
             case 'approver1':
-                loginURL = 'https://demo.taxivaxi.com/api/authonelogin';
+                loginURL = `${API_BASE_URL}/authonelogin`;
                 break;
             case 'approver2':
-                loginURL = 'https://demo.taxivaxi.com/api/approver2/login';
+                loginURL = `${API_BASE_URL}/approver2/login`;
                 break;
             default:
                 console.error(`Unknown user role: ${userRole}`); // Handle invalid roles
         }
-            
+        if (selectedRole === 'employee') {
+            const formData = new URLSearchParams();
+            formData.append('email', email);
+            formData.append('otp', otp);
+
+            const response = await fetch(loginURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+            const responseData = await response.json();
+            if (responseData.success == '0') {
+                setError('Email id incorrect');
+            }
+            if (response.ok) {
+                const employeeData = responseData.response.Employee;
+                //console.log(employeeData);
+                const employeeEmail = employeeData.employee_email;
+                const employeeOTP = employeeData.validation_code;
+
+                if (employeeEmail === email && employeeOTP === otp) {
+                    // navigate ('/Employee_dashboard');
+
+                    sessionStorage.setItem('access_token', responseData.response.access_token);
+                    sessionStorage.setItem('token_timestamp', Date.now().toString());
+                    sessionStorage.setItem('userName', employeeData.employee_name);
+                    sessionStorage.setItem('userEmail', employeeData.employee_email);
+                    sessionStorage.setItem('admin_id', employeeData.admin_id);
+                    sessionStorage.setItem('group_id', employeeData.group_id);
+                    sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
+                    // console.log(employeeData.employee_email); 
+                    navigate ('/Employee/Dashboard');                   // window.location.reload();
+                } else {
+                    setError('Username or OTP incorrect');
+                }
+            } else {
+                setError('Invalid OTP. Please try again.');
+            }
+        }    
         
         if (selectedRole === 'admin') {
             sessionStorage.setItem('userRole', userRole);
@@ -280,7 +323,7 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const data = await response.json();
-            console.log(data);
+            console.log(data);  
 
             // console.log(responseData);
 
@@ -323,7 +366,7 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
 
             // console.log(responseData);
 
@@ -385,7 +428,7 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
             // console.log(userRole);
             if (responseData.error) {
                 setError(responseData.error);
@@ -461,7 +504,7 @@ const LoginWithOTP = () => {
 
         try {
             // Call the API to resend the OTP
-            const response = await fetch('https://demo.taxivaxi.com/api/employee/employeeLogin', {
+            const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -618,7 +661,38 @@ const LoginWithOTP = () => {
                                     </select>
                                 </div>
                              )}
-                                
+                                  {selectedRole === 'employee' && (
+                                    <div>
+                                        <label htmlFor="OTP" className="text-sm">
+                                            OTP
+                                        </label>
+                                        <div className="relative text-white-dark">
+                                            <input
+                                                id="OTP"
+                                                type={showPassword ? 'text' : 'password'}
+                                                // type="text"
+                                                placeholder="Enter OTP"
+                                                className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                value={otp}
+                                                onChange={(e) => setOtp(e.target.value)}
+                                            />
+                                            <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                                                <IconLockDots fill={true} />
+                                            </span>
+                                            <button
+                                                type="button"
+                                                className="absolute end-4 top-1/2 -translate-y-1/2"
+                                                onClick={togglePasswordVisibility}
+                                            >
+                                               {showPassword ? (
+                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
+                                                            ) : (
+                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
+                                                            )}
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
                                 {selectedRole === 'admin' && (
                                     <div>
                                         <label htmlFor="Password" className="text-sm">

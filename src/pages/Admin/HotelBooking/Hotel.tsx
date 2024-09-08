@@ -1289,6 +1289,7 @@ const Hotel : React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
+    
     return (
         <div>
                <div className="mb-5">

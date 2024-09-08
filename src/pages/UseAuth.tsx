@@ -19,7 +19,10 @@ const useAuth = (timeout: number = 30* 60 * 1000) => { // Default timeout is 3 m
 
       if (currentTime - tokenTime > timeout) {
         sessionStorage.removeItem('access_token');
+        sessionStorage.clear();
         sessionStorage.removeItem('token_timestamp');
+        sessionStorage.removeItem('userRole');
+        sessionStorage.removeItem('Role');
         navigate('/');
       }
     };

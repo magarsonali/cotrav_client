@@ -1316,7 +1316,54 @@ const Hotel : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Hotel/AddBooking`);
     };
-
+    const handleAccept = async (rowData: RowData) => {
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoiceId);
+                
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    text: 'Are you sure you want to approve this taxi booking?',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+    
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/hotels/spocClearHotelInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        // Update state or handle successful approval
+                        // Swal.fire('Approved!', 'The booking has been approved.', 'success');
+    
+                        // Update state to show comments
+                        // Assuming you have a state update function like setVisibleButtons
+                        setVisibleButtons(prevState => ({
+                            ...prevState,
+                            [referenceNo]: true,
+                        }));
+    
+                        // Optionally, update comments or other UI elements
+                    } else {
+                        Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
     return (
         <div>
              <div className="mb-5">
@@ -1964,10 +2011,20 @@ const Hotel : React.FC = () => {
                                                         { accessor: 'room_type_name', title: 'Room Type', sortable: true },
                                                         { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
                                                         {
-                                                            accessor: 'status_company',
+                                                            accessor: 'Approve_booking',
                                                             title: 'Approve',
-                                                            sortable: true,
-                                                            render: (rowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
+                                                            sortable: false,
+                                                            render: (rowData: RowData) => (
+                                                                <div>
+                                                                    {!visibleButtons[rowData.reference_no] ? (
+                                                                        <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                            Approve
+                                                                        </button>
+                                                                    ) : (
+                                                                        <span style={{ color: 'green' }}>Approved</span>
+                                                                    )}
+                                                                </div>
+                                                            ),
                                                         },
                                                         {
                                                             accessor: 'comments',

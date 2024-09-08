@@ -119,7 +119,7 @@ const AddHotelBookings : React.FC = () => {
         pickupDateTime: '',
         taxiType: '',
         bookingReason: '',
-        numberOfEmployees: '',
+        numberOfEmployees: '1',
         employee: '',
         nearby_location: '',
         numberOfDays: '',
@@ -140,7 +140,7 @@ const AddHotelBookings : React.FC = () => {
             [fieldName]: value,
         }));
     };
-    const [employeeOptions, setEmployeeOptions] = useState<number[]>([]);
+    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
     const [hotelTime, setHotelTime] = useState<InputState>({
         Location: '',
         From_city: '',
@@ -150,7 +150,7 @@ const AddHotelBookings : React.FC = () => {
         pickupDateTime: '',
         taxiType: '',
         bookingReason: '',
-        numberOfEmployees: '',
+        numberOfEmployees: '1',
         employee: '',
         nearby_location: '',
         numberOfDays: '',
@@ -258,6 +258,7 @@ const AddHotelBookings : React.FC = () => {
         setHotelTime(newInputValues);
     
         if (fieldName === 'room_occupancy') {
+            setEmployeeOptions([1]);
             if (value === 'Single') {
                 setEmployeeOptions([1]);
             } else {
@@ -1275,6 +1276,7 @@ const formatForApi = (dateString: string) => {
                                 <select
                                     id="numberOfEmployees"
                                     className="form-select text-white-dark"
+                                    value={numberOfEmployees} // Set the default value to 1
                                     // value={inputValues.numberOfEmployees || ''}
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                 >

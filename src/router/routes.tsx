@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 
 const Index = lazy(() => import('../pages/Index'));
+const Signup = lazy(() => import('../pages/signup'));
 //ADMIN
 const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -416,6 +417,11 @@ const routes = [
     {
         path: '/',
         element: <Index />,
+        // layout: 'blank',
+    },
+    {
+        path: '/sign_up',
+        element: <Signup/>,
         // layout: 'blank',
     },
     //spoc
