@@ -155,8 +155,8 @@ const LoginWithOTP = () => {
                 setMessage('Please enter the OTP sent to your email.');
                 setError('');
             } else {
-                setError('Invalid email address.');
-                setrole(true);
+                setError('Email not found Please select role');
+                setSelectUser(true);
             }
             // console.log(validationCode);
         } else {
@@ -203,19 +203,21 @@ const LoginWithOTP = () => {
                     sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
                     sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
                     sessionStorage.setItem('spoc_budget', spoc.budget);
+                    // console.log(spoc.has_single_employee);
                 }
                 if (approver1 && approver1.access_token) {
                     sessionStorage.setItem('approver1_access_token', approver1.access_token);
-                    sessionStorage.setItem('has_single_employee', approver1.has_single_employee);
+                    sessionStorage.setItem('has_assessment_codes', approver1.has_assessment_codes);
                 }
                 if (approver2 && approver2.access_token) {
                     sessionStorage.setItem('approver2_access_token', approver2.access_token);
-                    sessionStorage.setItem('has_single_employee', approver2.has_single_employee);
+                    sessionStorage.setItem('approver2_admin_id', approver2.admin_id);
+                    sessionStorage.setItem('has_assessment_codes', approver2.has_assessment_codes);
                 }
                 if (admin && admin.access_token) {
                     sessionStorage.setItem('admin_access_token', admin.access_token);
                     sessionStorage.setItem('admin_admin_id', admin.admin_id);
-                    sessionStorage.setItem('has_single_employee', admin.has_single_employee);
+                    sessionStorage.setItem('has_assessment_codes', admin.has_assessment_codes);
                 }
                 const userRole = 'employee';
                 sessionStorage.setItem('userRole', userRole);
@@ -237,9 +239,7 @@ const LoginWithOTP = () => {
         event.preventDefault();
         const userRole = selectedRole;
         window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
-        // Replace with actual role fetched from the backend
-        //console.log(userRole);
-        // Store the user role in local storage
+       
         if (!isChecked) {
             setError('You must accept the terms and conditions.');
             return;
@@ -288,19 +288,17 @@ const LoginWithOTP = () => {
                 
                 const responseData = data.response.admin;
                
-                // console.log(responseData);
+               
                 sessionStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email
                 sessionStorage.setItem('access_token', data.response.access_token);
                 sessionStorage.setItem('admin_access_token', data.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('is_bus', data.response.admin.is_bus);
-                sessionStorage.setItem('is_train', data.response.admin.is_train);
-                sessionStorage.setItem('is_flight', data.response.admin.is_flight);
-                sessionStorage.setItem('is_hotel', data.response.admin.is_hotel);
+                
                 sessionStorage.setItem('admin_id', data.response.admin_id);
                 sessionStorage.setItem('admin_admin_id', data.response.admin_id);
                 sessionStorage.setItem('budget',responseData.budget);
+                sessionStorage.setItem('admin_budget',responseData.budget);
                 sessionStorage.setItem('contact',responseData.contact);
                 sessionStorage.setItem('corporate_name',responseData.corporate_name);
                 sessionStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
@@ -441,7 +439,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('approver2_access_token', responseData.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
                 sessionStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
-                sessionStorage.setItem('approver2_admin_id',  Data.admin_id); // Assuming responseData contains user's name
+                sessionStorage.setItem('approver2_admin_id',Data.admin_id); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
                 sessionStorage.setItem('contact', Data.contact_no);
                 sessionStorage.setItem('user_cid', Data.cid);
@@ -510,9 +508,9 @@ const LoginWithOTP = () => {
     };
     return (
         <div>
-            <div className="relative flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat px-6 py-10 dark:bg-[#060818] sm:px-16 " style={{ backgroundColor: '#e3ebfa' }}>
-                <div className="relative w-full max-w-[870px]  ">
-                    {/* <div
+             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
+                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[500px] lg:flex-row lg:gap-10 xl:gap-0">
+                    <div
                         className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] "
                         style={{ backgroundColor: '#e3ebfa' }}
                     >
@@ -528,15 +526,17 @@ const LoginWithOTP = () => {
                                 </div>
                             </div>
                         </div>
-                    </div> */}
-                    <div className="relative flex w-full flex-col items-center justify-center bg-white/60 backdrop-blur-lg gap-6 px-4 pb-20 pt-6 sm:px-6 lg:max-w-[667px]">
-                        <div className="mx-auto w-full max-w-[440px]">
+                    </div>
+                    <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-10 pt-4 sm:px-6 lg:max-w-[667px]">
+                        <div className="w-full max-w-[440px] lg:mt-16">
                             <div className="mb-10">
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
                                 </h1>
-                                {!showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
+                                {!showOtp && !selectUser
+                                && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
                                 {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
+                                {selectUser && <p className="text-base font-bold leading-normal text-white-dark ">Enter email and password  </p>}
                             </div>
                             <form className="space-y-5 dark:text-white">
                                 {/* Email Input Section */}
@@ -880,4 +880,3 @@ const LoginWithOTP = () => {
 };
 
 export default LoginWithOTP;
-
