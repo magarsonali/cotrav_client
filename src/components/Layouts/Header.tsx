@@ -76,7 +76,8 @@ const Header: React.FC = () => {
         //     setSelected(loc);
         // }
     }, []);
-
+    const [menuVisible, setMenuVisible] = useState(false);
+    
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
@@ -107,49 +108,49 @@ const Header: React.FC = () => {
                 )}
                         <button
                             type="button"
-                            className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
-                            onClick={() => {
-                                dispatch(toggleSidebar());
-                            }}
+                            // className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
+                            // onClick={() => {
+                            //     dispatch(toggleSidebar());
+                            // }}
                         >
-                            <IconMenu className="w-5 h-5" />
+                            {/* <IconMenu className="w-5 h-5" /> */}
                         </button>
                     </div>
                    
-                    <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex items-center space-x-1.5 lg:space-x-2 rtl:space-x-reverse dark:text-[#d0d2d6]">
+                    <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className="sm:ltr:mr-auto sm:rtl:ml-auto"></div>
                         {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
                         <><NavLink to="" className="">
                                 <div className="flex items-center">
 
-                                    <span className='px-3  font-semibold'>{t('Home')}</span>
+                                    <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
                                 </div>
                             </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
                                     <div className="flex items-center">
 
-                                        <span className='px-3 font-semibold'>{t('About us')}</span>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
                                     </div>
                                 </NavLink><NavLink to="/" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-3 font-semibold'>{t('Login')}</span>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
                                     </div>
                                 </NavLink>
                                 <NavLink to="/sign_up" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-3 font-semibold'>{t('Sign up')}</span>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
                                     </div>
                                 </NavLink>
                                 <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-3 font-semibold'>{t('Contact Us')}</span>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
                                     </div>
                                 </NavLink><NavLink to="" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-3 font-semibold'>{t('Support')}</span>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
                                     </div>
                                 </NavLink></>
                         ):(
