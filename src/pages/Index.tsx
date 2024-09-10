@@ -223,7 +223,7 @@ const LoginWithOTP = () => {
                 const userRole = 'employee';
                 sessionStorage.setItem('userRole', userRole);
                 const defaultuser = 'user';
-                sessionStorage.setItem('user',defaultuser);
+                sessionStorage.setItem('user', defaultuser);
 
                 navigate('/Employee/Dashboard');
             } else {
@@ -231,16 +231,15 @@ const LoginWithOTP = () => {
             }
         }
     };
-    const hideOtp =async(event :any)=>{
+    const hideOtp = async (event: any) => {
         setSelectUser(true);
         setError('');
-    }
+    };
     const handleRole = async (event: any) => {
-        
         event.preventDefault();
         const userRole = selectedRole;
         window.dispatchEvent(new Event('storage')); // Notify other tabs of the change
-       
+
         if (!isChecked) {
             setError('You must accept the terms and conditions.');
             return;
@@ -299,16 +298,16 @@ const LoginWithOTP = () => {
                     sessionStorage.setItem('admin_id', employeeData.admin_id);
                     sessionStorage.setItem('group_id', employeeData.group_id);
                     sessionStorage.setItem('subgroup_id', employeeData.subgroup_id);
-                    // console.log(employeeData.employee_email); 
-                    navigate ('/Employee/Dashboard');                   // window.location.reload();
+                    // console.log(employeeData.employee_email);
+                    navigate('/Employee/Dashboard'); // window.location.reload();
                 } else {
                     setError('Username or OTP incorrect');
                 }
             } else {
                 setError('Invalid OTP. Please try again.');
             }
-        }    
-        
+        }
+
         if (selectedRole === 'admin') {
             sessionStorage.setItem('userRole', userRole);
             const formData = new URLSearchParams();
@@ -323,34 +322,31 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const data = await response.json();
-            console.log(data);  
+            console.log(data);
 
             // console.log(responseData);
 
             if (data.success === '1') {
-                
                 const responseData = data.response.admin;
-               
-               
+
                 sessionStorage.setItem('userName', responseData.name); // Assuming responseData contains user's name
                 sessionStorage.setItem('userEmail', responseData.admin_email); // Assuming responseData contains user's email
                 sessionStorage.setItem('access_token', data.response.access_token);
                 sessionStorage.setItem('admin_access_token', data.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
-                
+
                 sessionStorage.setItem('admin_id', data.response.admin_id);
                 sessionStorage.setItem('admin_admin_id', data.response.admin_id);
-                sessionStorage.setItem('budget',responseData.budget);
-                sessionStorage.setItem('admin_budget',responseData.budget);
-                sessionStorage.setItem('contact',responseData.contact);
-                sessionStorage.setItem('corporate_name',responseData.corporate_name);
+                sessionStorage.setItem('budget', responseData.budget);
+                sessionStorage.setItem('admin_budget', responseData.budget);
+                sessionStorage.setItem('contact', responseData.contact);
+                sessionStorage.setItem('corporate_name', responseData.corporate_name);
                 sessionStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
-              
+
                 navigate('/Admin/Dashboard');
-            }
-            else if (data.error) {
+            } else if (data.error) {
                 setError(data.error);
-            } 
+            }
         }
         if (selectedRole === 'spoc') {
             sessionStorage.setItem('userRole', userRole);
@@ -384,7 +380,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('is_hotel', Data.is_hotel);
                 sessionStorage.setItem('is_flight', Data.is_flight);
                 sessionStorage.setItem('is_radio', Data.is_radio);
-                
+
                 sessionStorage.setItem('spoc_is_train', Data.is_train);
                 sessionStorage.setItem('spoc_is_local', Data.is_local);
                 sessionStorage.setItem('spoc_is_outstation', Data.is_outstation);
@@ -406,13 +402,12 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('has_auth_level', Data.has_auth_level);
                 sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
                 sessionStorage.setItem('corporate_name', Data.corporate_name);
-            //    console.log( responseData.response.access_token);
-           
+                //    console.log( responseData.response.access_token);
+
                 navigate(`/Spoc/Dashboard`);
-            }
-            else if (responseData.error) {
+            } else if (responseData.error) {
                 setError(responseData.error);
-            } 
+            }
         }
         if (selectedRole === 'approver1') {
             const formData = new URLSearchParams();
@@ -436,20 +431,20 @@ const LoginWithOTP = () => {
             if (response.ok) {
                 sessionStorage.setItem('userRole', userRole);
                 const Data = responseData.response.user;
-            sessionStorage.setItem('access_token', responseData.response.access_token);
-            sessionStorage.setItem('approver1_access_token', responseData.response.access_token);
-            sessionStorage.setItem('token_timestamp', Date.now().toString());
-            sessionStorage.setItem('userName',  Data.name); 
-            sessionStorage.setItem('approver1_admin_id',  Data.admin_id); // Assuming responseData contains user's name
-            sessionStorage.setItem('userEmail',  Data.email);
-            sessionStorage.setItem('contact', Data.contact_no);
-            sessionStorage.setItem('user_cid', Data.cid);
-            sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
+                sessionStorage.setItem('access_token', responseData.response.access_token);
+                sessionStorage.setItem('approver1_access_token', responseData.response.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
+                sessionStorage.setItem('userName', Data.name);
+                sessionStorage.setItem('approver1_admin_id', Data.admin_id); // Assuming responseData contains user's name
+                sessionStorage.setItem('userEmail', Data.email);
+                sessionStorage.setItem('contact', Data.contact_no);
+                sessionStorage.setItem('user_cid', Data.cid);
+                sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
                 // console.log(Data.cid);
                 // console.log(Data.contact_no);
-             
-                   navigate('/Approver1/Dashboard');
-               
+
+                navigate('/Approver1/Dashboard');
+
                 // // window.location.reload();
             } else {
                 setError('Invalid Password. Please try again.');
@@ -475,26 +470,25 @@ const LoginWithOTP = () => {
                 setError(responseData.error);
             } else {
                 // window.location.href = "/approval2_dashboard";
-                
+
                 const Data = responseData.response.user;
                 sessionStorage.setItem('userRole', userRole);
                 sessionStorage.setItem('access_token', responseData.response.access_token);
                 sessionStorage.setItem('approver2_access_token', responseData.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('userName',  Data.name); // Assuming responseData contains user's name
-                sessionStorage.setItem('approver2_admin_id',Data.admin_id); // Assuming responseData contains user's name
-                sessionStorage.setItem('userEmail',  Data.email); // Assuming responseData contains user's email
+                sessionStorage.setItem('userName', Data.name); // Assuming responseData contains user's name
+                sessionStorage.setItem('approver2_admin_id', Data.admin_id); // Assuming responseData contains user's name
+                sessionStorage.setItem('userEmail', Data.email); // Assuming responseData contains user's email
                 sessionStorage.setItem('contact', Data.contact_no);
                 sessionStorage.setItem('user_cid', Data.cid);
                 sessionStorage.setItem('has_assessment_codes', Data.has_assessment_codes);
-               
+
                 navigate(`/Approver2/Dashboard`);
             }
             // else {
             //   setError('Invalid Password. Please try again.');
             // }
         }
-    
     };
     const resendOtp = async () => {
         if (!email) {
@@ -515,7 +509,7 @@ const LoginWithOTP = () => {
             });
 
             const responseData = await response.json();
-            
+
             if (responseData.success === '1') {
                 // OTP resent successfully
                 setValidationCode(responseData.response.Employee.validation_code);
@@ -551,8 +545,8 @@ const LoginWithOTP = () => {
     };
     return (
         <div>
-             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
-                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[200px] lg:flex-row lg:gap-10 xl:gap-0">
+            <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
+                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[500px] lg:flex-row lg:gap-10 xl:gap-0">
                     <div
                         className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] "
                         style={{ backgroundColor: '#e3ebfa' }}
@@ -561,9 +555,9 @@ const LoginWithOTP = () => {
 
                         <div className="ltr:xl:-skew-x-[14deg] rtl:xl:skew-x-[14deg]">
                             <div>
-                                <Link to="/" className="w-48 block lg:w-72 ms-10 " style={{ marginTop: '-50%' }}>
+                                {/* <Link to="/" className="w-48 block lg:w-72 ms-10 " style={{ marginTop: '-50%' }}>
                                     <img src="/assets/images/taxivaxi_logo.svg" alt="Logo" className="w-full" />
-                                </Link>
+                                </Link> */}
                                 <div className=" hidden w-full max-w-[430px] lg:block item-center ">
                                     <img src="/assets/images/auth/signin.svg" alt="Cover Image" className="w-full" />
                                 </div>
@@ -576,10 +570,9 @@ const LoginWithOTP = () => {
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
                                 </h1>
-                                {!showOtp && !selectUser
-                                && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
+                                {!showOtp && !selectUser && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
                                 {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
-                                {selectUser && <p className="text-base font-bold leading-normal text-white-dark ">Enter email and password  </p>}
+                                {selectUser && <p className="text-base font-bold leading-normal text-white-dark ">Enter email and password </p>}
                             </div>
                             <form className="space-y-5 dark:text-white">
                                 {/* Email Input Section */}
@@ -646,22 +639,22 @@ const LoginWithOTP = () => {
                                         )}
                                     </div>
                                 )}
-                             {selectUser && !showOtp && (
-                                <div>
-                                    <label htmlFor="UserRole" className="text-sm">
-                                        User Role
-                                    </label>
-                                    <select id="UserRole" value={selectedRole} onChange={(e) => handleEvent(e.target.value)} className="form-select-sm w-full h-full text-white-dark">
-                                        <option value="">Select Login Type (Admin/SPOC Others)</option>
-                                        <option value="admin">Admin</option>
-                                        {/* <option value="employee">Employee</option> */}
-                                        <option value="spoc">Spoc</option>
-                                        <option value="approver1">Approver1(ROM)</option>
-                                        <option value="approver2">Approver2(ZOM)</option>
-                                    </select>
-                                </div>
-                             )}
-                                  {selectedRole === 'employee' && (
+                                {selectUser && !showOtp && (
+                                    <div>
+                                        <label htmlFor="UserRole" className="text-sm">
+                                            User Role
+                                        </label>
+                                        <select id="UserRole" value={selectedRole} onChange={(e) => handleEvent(e.target.value)} className="form-select-sm w-full h-full text-white-dark">
+                                            <option value="">Select Login Type (Admin/SPOC Others)</option>
+                                            <option value="admin">Admin</option>
+                                            {/* <option value="employee">Employee</option> */}
+                                            <option value="spoc">Spoc</option>
+                                            <option value="approver1">Approver1(ROM)</option>
+                                            <option value="approver2">Approver2(ZOM)</option>
+                                        </select>
+                                    </div>
+                                )}
+                                {selectedRole === 'employee' && (
                                     <div>
                                         <label htmlFor="OTP" className="text-sm">
                                             OTP
@@ -679,16 +672,8 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
-                                            <button
-                                                type="button"
-                                                className="absolute end-4 top-1/2 -translate-y-1/2"
-                                                onClick={togglePasswordVisibility}
-                                            >
-                                               {showPassword ? (
-                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
-                                                            ) : (
-                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
-                                                            )}
+                                            <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={togglePasswordVisibility}>
+                                                {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
                                             </button>
                                         </div>
                                     </div>
@@ -717,8 +702,8 @@ const LoginWithOTP = () => {
                                         </div>
                                     </div>
                                 )}
-                              
-                              {selectedRole === 'spoc' && (
+
+                                {selectedRole === 'spoc' && (
                                     <div>
                                         <label htmlFor="Password" className="text-sm">
                                             Password
@@ -736,17 +721,9 @@ const LoginWithOTP = () => {
                                             <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                                 <IconLockDots fill={true} />
                                             </span>
-                                            <button
-                                            type="button"
-                                            className="absolute end-4 top-1/2 -translate-y-1/2"
-                                            onClick={togglePasswordVisibility}
-                                        >
-                                          {showPassword ? (
-                                                            <FontAwesomeIcon icon={faEye} style={{width:'13px'}} />
-                                                            ) : (
-                                                                <FontAwesomeIcon icon={faEyeSlash} style={{width:'13px'}} />
-                                                            )}
-                                        </button>
+                                            <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={togglePasswordVisibility}>
+                                                {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -798,7 +775,7 @@ const LoginWithOTP = () => {
                                         </div>
                                     </div>
                                 )}
-                            
+
                                 {/* Checkbox for Terms & Conditions */}
                                 <p className="text-center">
                                     <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
@@ -820,14 +797,10 @@ const LoginWithOTP = () => {
                                     </button>
                                 )}
                                 {/* Submit Button */}
-                                {selectUser && ( 
-                                <button
-                type="submit"
-                className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
-                onClick={handleRole}
-            >
-                Login
-            </button>
+                                {selectUser && (
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleRole}>
+                                        Login
+                                    </button>
                                 )}
                                 {showOtp && (
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
@@ -838,20 +811,13 @@ const LoginWithOTP = () => {
                                 {error && <div className="text-red-500 text-xs">{error}</div>}
                                 <div className="text-center dark:text-white">
                                     {selectedRole && (
-                                        <Link
-                                            to="/Forgot"
-                                            className="text-primary underline transition hover:text-black dark:hover:text-white"
-                                        >
+                                        <Link to="/Forgot" className="text-primary underline transition hover:text-black dark:hover:text-white">
                                             Forgot Password
                                         </Link>
                                     )}
                                     {selectedRole && selectUser && ' | '}
                                     {selectUser && (
-                                        <a
-                                            href="#"
-                                            onClick={handleBack}
-                                            className="text-primary underline transition hover:text-black dark:hover:text-white"
-                                        >
+                                        <a href="#" onClick={handleBack} className="text-primary underline transition hover:text-black dark:hover:text-white">
                                             Back
                                         </a>
                                     )}
@@ -875,7 +841,7 @@ const LoginWithOTP = () => {
                                         </a>
                                     </div>
                                 )} */}
-                               
+
                                 {/* Back Anchor Tag - Only display when OTP is shown */}
                                 {showOtp && (
                                     <div className="text-center mt-4">
@@ -884,14 +850,13 @@ const LoginWithOTP = () => {
                                         </a>
                                     </div>
                                 )}
-                                {role && !selectUser &&(
+                                {role && !selectUser && (
                                     <div className="text-center mt-4">
                                         <a href="#" onClick={hideOtp} className="text-primary underline transition hover:text-black dark:hover:text-white">
                                             Select Role
                                         </a>
                                     </div>
                                 )}
-                                
                             </form>
 
                             {/* <div className="relative my-7 text-center md:mb-9">
