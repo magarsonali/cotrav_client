@@ -159,7 +159,7 @@ const LoginWithOTP = () => {
                 setError('Email not found Please select role');
                 setSelectUser(true);
             }
-            // console.log(validationCode);
+            console.log(validationCode);
         } else {
             const currentTime = Date.now();
 
@@ -546,7 +546,7 @@ const LoginWithOTP = () => {
     return (
         <div>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
-                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[500px] lg:flex-row lg:gap-10 xl:gap-0">
+                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[2px] lg:flex-row lg:gap-10 xl:gap-0">
                     <div
                         className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] "
                         style={{ backgroundColor: '#e3ebfa' }}

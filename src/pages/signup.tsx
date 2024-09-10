@@ -75,16 +75,17 @@ const RecoverIdBox = () => {
             }
 
             const formData = new URLSearchParams();
-            // const client_type = 'client';
+            const base_url = API_BASE_URL;
             formData.append('company_name', InputValues.Company_name);
             formData.append('location', InputValues.Location);
             formData.append('name', InputValues.contact_person);
             formData.append('contact', InputValues.contact);
             formData.append('email', InputValues.email);
             formData.append('remark', InputValues.remark);
-            formData.append('client_type', clientType); // Use the selected client typ
+            formData.append('client_type', clientType); 
+            formData.append('base_url', base_url); 
             formData.append('lead_source', '');
-            console.log(formData.toString());
+            // console.log(formData.toString());
 
             const response = await fetch(`${API_BASE_URL}/companySignupRequest`, {
                 method: 'POST',
@@ -140,7 +141,7 @@ const RecoverIdBox = () => {
                 <img src="/assets/images/auth/polygon-object.svg" alt="image" className="absolute bottom-0 end-[28%]" /> */}
                 <div className="relative w-full max-w-[670px] rounded-md bg-[linear-gradient(45deg,#fff9f9_0%,rgba(255,255,255,0)_25%,rgba(255,255,255,0)_75%,_#fff9f9_100%)] p-2 dark:bg-[linear-gradient(52.22deg,#0E1726_0%,rgba(14,23,38,0)_18.66%,rgba(14,23,38,0)_51.04%,rgba(14,23,38,0)_80.07%,#0E1726_100%)]">
                     <div className="panel">
-                        <h5 className="mb-4 text-lg font-medium justify-center text-center">Sign Up</h5>
+                        <h5 className="mb-4 text-lg font-medium justify-center text-center">Sign up</h5>
                         <Tab.Group>
                             <Tab.List className="mt-3 flex flex-wrap justify-between space-x-2 rtl:space-x-reverse ">
                                 <Tab as={Fragment}>
