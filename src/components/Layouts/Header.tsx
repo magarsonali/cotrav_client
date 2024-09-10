@@ -135,12 +135,12 @@ const Header: React.FC = () => {
                                         <span className='px-3 font-semibold'>{t('Login')}</span>
                                     </div>
                                 </NavLink>
-                                {/* <NavLink to="/sign_up" className="">
+                                <NavLink to="/sign_up" className="">
                                     <div className="flex items-center">
 
                                         <span className='px-3 font-semibold'>{t('Sign up')}</span>
                                     </div>
-                                </NavLink> */}
+                                </NavLink>
                                 <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
                                     <div className="flex items-center">
 
