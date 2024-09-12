@@ -76,7 +76,7 @@ const Header: React.FC = () => {
         //     setSelected(loc);
         // }
     }, []);
-    const [menuVisible, setMenuVisible] = useState(false);
+    
     
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>

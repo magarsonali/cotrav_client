@@ -378,8 +378,8 @@ const fetchData1 = async () => {
         ) : (
         <div className="p-6 panel">
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">PENDING FOR APPROVAL</h5>
-        <div className="grid sm:grid-cols-1 lg:grid-cols-6 w-auto  h ">
-        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+        <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
@@ -401,7 +401,7 @@ const fetchData1 = async () => {
                                 </div>
                             </div>
                         </div>
-            <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
@@ -447,7 +447,7 @@ const fetchData1 = async () => {
                         </div>
             </div>
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TOMMOROW</h5>
-            <div className="grid  lg:grid-cols-6 h">
+            <div className="grid  lg:grid-cols-6 ">
             <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">

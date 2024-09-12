@@ -1,7 +1,7 @@
 import PerfectScrollbar from 'react-perfect-scrollbar';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { toggleSidebar } from '../../store/themeConfigSlice';
 import AnimateHeight from 'react-animate-height';
 import { IRootState } from '../../store';
@@ -31,15 +31,72 @@ import IconMenuUsers from '../Icon/Menu/IconMenuUsers';
 import IconMenuPages from '../Icon/Menu/IconMenuPages';
 import IconMenuAuthentication from '../Icon/Menu/IconMenuAuthentication';
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faHotel, faMoneyBill, faPeopleGroup, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup } from '@fortawesome/free-solid-svg-icons';
+import Dropdown from '../Dropdown';
+import IconLogout from '../Icon/IconLogout';
+import IconUser from '../Icon/IconUser';
 
 const Sidebar = () => {
+    const userName = sessionStorage.getItem('userName');
+    const userEmail = sessionStorage.getItem('userEmail');
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+
+    const themeConfig = useSelector((state: IRootState) => state.themeConfig);
+    const dispatch = useDispatch();
+
+    const { t } = useTranslation();
+    const handleLogout = () => {
+        // Clear all items from session storage
+        sessionStorage.clear();
+    
+        // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
+        // window.location.href = '/';  // Redirect to login page after logout
+    };
+    
+
+    const access_token = sessionStorage.getItem('access_token');
+    const Train = sessionStorage.getItem('is_train') == '1';
+    const Bus = sessionStorage.getItem('is_bus') == '1';
+    const Hotel = sessionStorage.getItem('is_hotel') == '1';
+    const Flight = sessionStorage.getItem('is_flight') == '1';
+    const Admin_id = sessionStorage.getItem('admin_id') == '1';
+    // const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
+    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
+    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
+    // console.log(location.pathname);
+    // const defaultRoute = location.pathname ;
+    let [selected, setSelected] = useState<any>('');
+    
+    const handleSelect = (route:string) => {
+        setSelected(route); 
+        sessionStorage.setItem('selectedRoute', route);
+    };
+    useEffect(() => {
+        const loc = location.pathname;
+        const storedRoute = sessionStorage.getItem('selectedRoute');
+        
+        if (storedRoute=="" || storedRoute==null) {
+            setSelected(loc);
+        } else {
+            setSelected(storedRoute);
+        }
+        // if(loc=="/Admin/Dashboard" || loc=="/Spoc/Dashboard" || loc=="/Approver1/Dashboard" || loc=="/Approver2/Dashboard" || loc=="/Employee/Dashboard" ){
+        //     setSelected(loc);
+        // }
+    }, []);
     const [currentMenu, setCurrentMenu] = useState<string>('');
     const [errorSubMenu, setErrorSubMenu] = useState(false);
-    const themeConfig = useSelector((state: IRootState) => state.themeConfig);
+    // const themeConfig = useSelector((state: IRootState) => state.themeConfig);
     const semidark = useSelector((state: IRootState) => state.themeConfig.semidark);
     const location = useLocation();
-    const dispatch = useDispatch();
-    const { t } = useTranslation();
+    // const dispatch = useDispatch();
+    // const { t } = useTranslation();
     const toggleMenu = (value: string) => {
         setCurrentMenu((oldValue) => {
             return oldValue === value ? '' : value;
@@ -92,622 +149,593 @@ const Sidebar = () => {
                         </button>
                     </div>
                     <PerfectScrollbar className="h-[calc(100vh-80px)] relative">
-                        <ul className="relative font-semibold space-y-0.5 p-4 py-0">
-                            {/* <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'dashboard' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('dashboard')}>
+                    <div className="shadow-sm">
+                <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
+                    <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
+                    {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
+                   <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                               style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />):(
+                                <>
+                    {UserRole1  && (
+                                <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                onClick={() => handleSelect('/Admin/Dashboard')}style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
+                    )}
+                        {UserRole2 &&(
+                                <Link to="/Spoc/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                onClick={() => handleSelect('/Spoc/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
+                    )}
+                        {UserRole3 &&(
+                                <Link to="/Approver1/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"  onClick={() => handleSelect('/Approver1/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
+                    )}
+                        {UserRole4 &&(
+                                <Link to="/Approver2/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Approver2/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
+                    )}
+                        {UserRole5 &&(
+                                <Link to="/Employee/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Employee/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
+                    )}
+                        </>
+                )}
+                        <button
+                            type="button"
+                            // className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
+                            // onClick={() => {
+                            //     dispatch(toggleSidebar());
+                            // }}
+                        >
+                            {/* <IconMenu className="w-5 h-5" /> */}
+                        </button>
+                    </div>
+                   
+                    <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
+                        <div className="sm:ltr:mr-auto sm:rtl:ml-auto"></div>
+                        {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
+                        <><NavLink to="" className="">
+                                <div className="flex items-center">
+
+                                    <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
+                                </div>
+                            </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
                                     <div className="flex items-center">
-                                        <IconMenuDashboard
-                                         className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('dashboard')}</span>
+
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
                                     </div>
+                                </NavLink><NavLink to="/" className="">
+                                    <div className="flex items-center">
 
-                                    <div className={currentMenu !== 'dashboard' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
                                     </div>
-                                </button>
+                                </NavLink>
+                                <NavLink to="/sign_up" className="">
+                                    <div className="flex items-center">
 
-                                <AnimateHeight duration={300} height={currentMenu === 'dashboard' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/">{t('sales')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/analytics">{t('analytics')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/finance">{t('finance')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/crypto">{t('crypto')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li> */}
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
+                                    </div>
+                                </NavLink>
+                                <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
+                                    <div className="flex items-center">
 
-                            {/* <h2 className="py-3 px-7 flex items-center uppercase font-extrabold bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08] -mx-4 mb-1">
-                                <IconMinus className="w-4 h-5 flex-none hidden" />
-                                <span>{t('apps')}</span>
-                            </h2> */}
-                            
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
+                                    </div>
+                                </NavLink><NavLink to="" className="">
+                                    <div className="flex items-center">
 
-                            <li className="nav-item">
-                                <ul>
+                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
+                                    </div>
+                                </NavLink></>
+                        ):(
+                       
+
+                        <div className="dropdown shrink-0 flex">
+                            <Dropdown
+                                offset={[0, 8]}
+                                placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                                btnClassName="relative group block"
+                                button={<img   className={`w-9 h-9 rounded-full object-cover saturate-50 group-hover:saturate-100 ${selected === ' ' ? 'active-nav-item' : ''}`}
+                                onClick={() => handleSelect('')} src="/assets/images/user-profile.jpeg" alt="userProfile" />}
+                            >
+                                <ul className="text-dark dark:text-white-dark !py-0 w-[230px] font-semibold dark:text-white-light/90">
+                                    <li>
+                                        <div className="flex items-center px-4 py-4">
+                                            <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
+                                            <div className="ltr:pl-4 rtl:pr-4 truncate">
+                                                <h4 className="text-base">{userName}</h4>
+                                                <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white">
+                                                    {userEmail}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                  
+                                   
+                                    <li>
+                                        <Link to="/users/profile" >
+                                            <IconUser className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 shrink-0" />
+                                            Profile
+                                        </Link>
+                                    </li>
                                     
-                                    <li className="nav-item">
-                                        <NavLink to="/" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuChat className="nav-icon-color shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('Home')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                    <li className="nav-item">
-                                        <NavLink to="/" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuMailbox className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('About us')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                    <li className="nav-item">
-                                        <NavLink to="/apps/todolist" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuTodo className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('todo_list')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                    <li className="nav-item">
-                                        <NavLink to="/apps/notes" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuNotes className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('notes')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                    <li className="nav-item">
-                                        <NavLink to="/apps/scrumboard" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuScrumboard className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('scrumboard')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                    <li className="nav-item">
-                                        <NavLink to="/apps/contacts" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuContacts className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('contacts')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
 
-                                    <li className="menu nav-item">
-                                        <button type="button" className={`${currentMenu === 'invoice' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('invoice')}>
-                                            <div className="flex items-center">
-                                                <IconMenuInvoice className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('invoice')}</span>
-                                            </div>
-
-                                            <div className={currentMenu !== 'invoice' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                                <IconCaretDown />
-                                            </div>
-                                        </button>
-
-                                        <AnimateHeight duration={300} height={currentMenu === 'invoice' ? 'auto' : 0}>
-                                            <ul className="sub-menu text-gray-500">
-                                                <li>
-                                                    <NavLink to="/apps/invoice/list">{t('list')}</NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink to="/apps/invoice/preview">{t('preview')}</NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink to="/apps/invoice/add">{t('add')}</NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink to="/apps/invoice/edit">{t('edit')}</NavLink>
-                                                </li>
-                                            </ul>
-                                        </AnimateHeight>
-                                    </li>
-
-                                    <li className="nav-item">
-                                        <NavLink to="/apps/calendar" className="group">
-                                            <div className="flex items-center">
-                                                <IconMenuCalendar className="group-hover:!text-primary shrink-0" />
-                                                <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('calendar')}</span>
-                                            </div>
-                                        </NavLink>
+                                    <li className="border-t border-white-light dark:border-white-light/10">
+                                        <Link to="/" className="text-danger !py-3" onClick={handleLogout}>
+                                            <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
+                                            Sign Out
+                                        </Link>
                                     </li>
                                 </ul>
-                            </li>
+                            </Dropdown>
+                        </div>
+                        )}
+                    </div>
+                </div>
+                <div>
+                {UserRole1 && (
+                    <div className="testMenu">
+                        <ul className=" font-bold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                
+                <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Dashboard')}>
+                    <NavLink to="/Admin/Dashboard" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Dashboard' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Dashboard' ? 'active-text-color' : ''}`}>{t('Dashboard')}</span>
+                        
+                        </div>
+                    </NavLink>
+                </li>
+                <li className={`menu nav-item relative ${selected === '/Admin/Rates' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Rates')}>
+                    <NavLink to="/Admin/Rates" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faCircleDollarToSlot} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Rates' ? 'active-icon-color' : ''}`}  />
+                        <span className={`px-1 test nav-color ${selected === '/Admin/Rates' ? 'active-text-color' : ''}`}>{t('Rates')}</span>
+                            
+                        </div>
+                    </NavLink>
+                </li>
+{has_assessment_codes && (
 
-                            <h2 className="py-3 px-7 flex items-center uppercase font-extrabold bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08] -mx-4 mb-1">
-                                <IconMinus className="w-4 h-5 flex-none hidden" />
-                                <span>{t('user_interface')}</span>
-                            </h2>
 
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'component' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('component')}>
-                                    <div className="flex items-center">
-                                        <IconMenuComponents className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('components')}</span>
-                                    </div>
+                <li className={`menu nav-item relative ${selected === '/Admin/AssessmentCode' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/AssessmentCode')}>
+                    <NavLink to="/Admin/AssessmentCode" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faCode} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/AssessmentCode' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/AssessmentCode' ? 'active-text-color' : ''}`}>{t('Assessment')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+)}
+                <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Group')}>
+                    <NavLink to="/Admin/Group" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faUserGroup} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                <li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/SubGroup')}>
+                    <NavLink to="/Admin/SubGroup" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faPeopleGroup} style={{width:'15px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Spoc')}>
+                    <NavLink to="/Admin/Spoc" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Spoc' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Spoc' ? 'active-text-color' : ''}`}>{t('User')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+            
+                <li className={`menu nav-item relative ${selected === '/Admin/Employee' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Employee')}>
+                    <NavLink to="/Admin/Employee" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Employee' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Employee' ? 'active-text-color' : ''}`}>{t('Employee')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                
+            
+                
+                {Admin_id &&(
+                    <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/TaxiEmployee')}>
+                    <NavLink to="/Admin/TaxiEmployee" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/TaxiEmployee' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/TaxiEmployee' ? 'active-text-color' : ''}`}>{t('Taxi Employee')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+            )}
+                <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Taxi')}>
+                    <NavLink to="/Admin/Taxi" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} >{t('Taxi')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                    
+                
+                   
+                    <li className={`menu nav-item relative ${selected === '/Admin/Bus' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Bus')}>
+                    <NavLink to="/Admin/Bus" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faBusSimple} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Bus' ? 'active-icon-color' : ''}`}  />
+                        <span className={`px-1 test nav-color ${selected === '/Admin/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+             
 
-                                    <div className={currentMenu !== 'component' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'component' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/components/tabs">{t('tabs')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/accordions">{t('accordions')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/modals">{t('modals')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/cards">{t('cards')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/carousel">{t('carousel')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/countdown">{t('countdown')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/counter">{t('counter')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/sweetalert">{t('sweet_alerts')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/timeline">{t('timeline')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/notifications">{t('notifications')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/media-object">{t('media_object')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/list-group">{t('list_group')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/pricing-table">{t('pricing_tables')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/components/lightbox">{t('lightbox')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'element' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('element')}>
-                                    <div className="flex items-center">
-                                        <IconMenuElements className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('elements')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'element' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'element' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/elements/alerts">{t('alerts')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/avatar">{t('avatar')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/badges">{t('badges')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/breadcrumbs">{t('breadcrumbs')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/buttons">{t('buttons')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/buttons-group">{t('button_groups')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/color-library">{t('color_library')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/dropdown">{t('dropdown')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/infobox">{t('infobox')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/jumbotron">{t('jumbotron')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/loader">{t('loader')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/pagination">{t('pagination')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/popovers">{t('popovers')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/progress-bar">{t('progress_bar')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/search">{t('search')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/tooltips">{t('tooltips')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/treeview">{t('treeview')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/elements/typography">{t('typography')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <li className="menu nav-item">
-                                <NavLink to="/charts" className="group">
-                                    <div className="flex items-center">
-                                        <IconMenuCharts className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('charts')}</span>
+                    
+                    
+                    <li className={`menu nav-item relative ${selected === '/Admin/Train' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Train')}>
+                    <NavLink to="/Admin/Train" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faSubway} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Train' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+              
+                  
+                    <li className={`menu nav-item relative ${selected === '/Admin/Hotel' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Hotel')}>
+                    <NavLink to="/Admin/Hotel" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faHotel} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} >{t('Hotel')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                    
+                    
+                   
+                    <li className={`menu nav-item relative ${selected === '/Admin/Flight' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Flight')}>
+                    <NavLink to="/Admin/Flight" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Flight' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('FLight')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                                        {/* {Admin_id &&(
+                    <li className="menu nav-item relative">
+                    <NavLink to="/Admin/Meals" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faBowlFood} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
+                            <span className="px-1 test nav-color">{t('Meals')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+            )}
+            {Admin_id &&(
+                    <li className="menu nav-item relative">
+                    <NavLink to="/Admin/Water-Bottel-Booking" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faBottleWater} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
+                        <span className="px-1 test nav-color">{t('Water Bottle')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+            )} */}
+            
+                    <li className={`menu nav-item relative ${selected === '/Admin/Bills' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Admin/Bills')}>
+                    <NavLink to="/Admin/Bills" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faMoneyBill} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Bills' ? 'active-icon-color' : ''}`}  />
+                            <span className={`px-1 test nav-color ${selected === '/Admin/Bills' ? 'active-text-color' : ''}`}>{t('Bills')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                </ul>
+                    </div>
+                )}
+                {UserRole2 && (
+                    <div className="testMenu">
+                        
+                        <ul
+                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
+                            <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Dashboard')} >
+                                <NavLink to="/Spoc/Dashboard" className="nav-link  ">
+                                    <div className="flex items-center nav-item">
+                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Dashboard' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Spoc/Dashboard' ? 'active-text-color' : ''}`} >{t('Dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>
 
-                            <li className="menu nav-item">
-                                <NavLink to="/widgets" className="group">
+                            {/* {Admin_id && (
+                                <li className="menu nav-item relative">
+                                    <NavLink to="/Spoc/Employee" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faUser} style={{ width: '11px' }} className="nav-icon-color shrink-0" />
+                                            <span className="px-1 test nav-color">{t('Employee')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            )} */}
+                            {Admin_id && (
+                                <li className="menu nav-item relative">
+                                    <NavLink to="/Spoc/TaxiEmployee"  className="nav-link ">
+                                        <div className="flex items-center">
+                                            <IconMenuDocumentation className="nav-icon-color shrink-0" />
+                                            <span className="px-1 test nav-color">{t('Taxi Employee')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            )}
+                            <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Taxi')}>
+                                <NavLink to="/Spoc/Taxi"  className="nav-link ">
+
                                     <div className="flex items-center">
-                                        <IconMenuWidgets className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('widgets')}</span>
+                                        <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Taxi' ? 'active-icon-color' : ''}`}  />
+                                        <span  className={`px-1 test nav-color ${selected === '/Spoc/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                                     </div>
                                 </NavLink>
                             </li>
 
-                            <li className="menu nav-item">
-                                <NavLink to="/font-icons" className="group">
+                            {/* {Bus && ( */}
+                                <li  className={`menu nav-item relative ${selected === '/Spoc/Bus' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Bus')}>
+                                    <NavLink to="/Spoc/Bus"  className="nav-link ">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faBus} style={{ width: '15px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Bus' ? 'active-icon-color' : ''}`} />
+                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            {/* )} */}
+
+                            {/* {Train && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Train' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Train')}>
+                                    <NavLink to="/Spoc/Train"  className="nav-link ">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faTrain} style={{ width: '12px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Train' ? 'active-icon-color' : ''}`}    />
+                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            {/* )} */}
+                            {/* {Hotel && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Hotel' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Hotel')}>
+                                    <NavLink to="/Spoc/Hotel"  className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faHotel} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Hotel' ? 'active-icon-color' : ''}`}  />
+                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            {/* )} */}
+
+                            {/* {Flight && ( */}
+                                <li  className={`menu nav-item relative ${selected === '/Spoc/Flight' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Spoc/Flight')}>
+                                    <NavLink to="/Spoc/Flight" className="nav-link ">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Flight' ? 'active-icon-color' : ''}`}    />
+
+                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            {/* )} */}
+                        
+                        
+                        </ul>
+                    </div>
+                )}
+                {UserRole3 && (
+                    <div className="testMenu">
+                        <ul
+                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Dashboard')}>
+                                <NavLink to="/Approver1/Dashboard" className="nav-link">
                                     <div className="flex items-center">
-                                        <IconMenuFontIcons className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('font_icons')}</span>
+                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Dashboard' ? 'active-icon-color' : ''}`} />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>
 
-                            <li className="menu nav-item">
-                                <NavLink to="/dragndrop" className="group">
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Taxi' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Taxi')}>
+                                <NavLink to="/Approver_1/Taxi" className="nav-link">
                                     <div className="flex items-center">
-                                        <IconMenuDragAndDrop className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('drag_and_drop')}</span>
+                                        <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Taxi' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Bus' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Bus')}>
+                                <NavLink to="/Approver_1/Bus" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faBus} style={{ width: '15px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Bus' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Train' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Train')}>
+                                <NavLink to="/Approver_1/Train" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faTrainSubway} style={{ width: '11px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Train' ? 'active-icon-color' : ''}`} />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                                     </div>
                                 </NavLink>
                             </li>
 
-                            <h2 className="py-3 px-7 flex items-center uppercase font-extrabold bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08] -mx-4 mb-1">
-                                <IconMinus className="w-4 h-5 flex-none hidden" />
-                                <span>{t('tables_and_forms')}</span>
-                            </h2>
-
-                            <li className="menu nav-item">
-                                <NavLink to="/tables" className="group">
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Hotel' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Hotel')}>
+                                <NavLink to="/Approver_1/Hotel" className="nav-link">
                                     <div className="flex items-center">
-                                        <IconMenuTables className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('tables')}</span>
+                                        <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Hotel' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                                     </div>
                                 </NavLink>
                             </li>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'datalabel' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('datalabel')}>
+                            <li className={`menu nav-item relative ${selected === '/Approver1/Flight' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver1/Flight')}>
+                                <NavLink to="/Approver_1/Flight" className="nav-link">
                                     <div className="flex items-center">
-                                        <IconMenuDatatables className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('datatables')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'datalabel' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'datalabel' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/datatables/basic">{t('basic')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/advanced">{t('advanced')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/skin">{t('skin')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/order-sorting">{t('order_sorting')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/multi-column">{t('multi_column')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/multiple-tables">{t('multiple_tables')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/alt-pagination">{t('alt_pagination')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/checkbox">{t('checkbox')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/range-search">{t('range_search')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/export">{t('export')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/datatables/column-chooser">{t('column_chooser')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'forms' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('forms')}>
-                                    <div className="flex items-center">
-                                        <IconMenuForms className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('forms')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'forms' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'forms' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/forms/basic">{t('basic')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/input-group">{t('input_group')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/layouts">{t('layouts')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/validation">{t('validation')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/input-mask">{t('input_mask')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/select2">{t('select2')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/touchspin">{t('touchspin')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/checkbox-radio">{t('checkbox_and_radio')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/switches">{t('switches')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/wizards">{t('wizards')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/file-upload">{t('file_upload')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/quill-editor">{t('quill_editor')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/markdown-editor">{t('markdown_editor')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/date-picker">{t('date_and_range_picker')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/forms/clipboard">{t('clipboard')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <h2 className="py-3 px-7 flex items-center uppercase font-extrabold bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08] -mx-4 mb-1">
-                                <IconMinus className="w-4 h-5 flex-none hidden" />
-                                <span>{t('user_and_pages')}</span>
-                            </h2>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'users' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('users')}>
-                                    <div className="flex items-center">
-                                        <IconMenuUsers className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('users')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'users' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'users' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/users/profile">{t('profile')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/users/user-account-settings">{t('account_settings')}</NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'page' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('page')}>
-                                    <div className="flex items-center">
-                                        <IconMenuPages className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('pages')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'page' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'page' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/pages/knowledge-base">{t('knowledge_base')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/pages/contact-us-boxed" target="_blank">
-                                                {t('contact_us_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/pages/contact-us-cover" target="_blank">
-                                                {t('contact_us_cover')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/pages/faq">{t('faq')}</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/pages/coming-soon-boxed" target="_blank">
-                                                {t('coming_soon_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/pages/coming-soon-cover" target="_blank">
-                                                {t('coming_soon_cover')}
-                                            </NavLink>
-                                        </li>
-                                        <li className="menu nav-item">
-                                            <button
-                                                type="button"
-                                                className={`${
-                                                    errorSubMenu ? 'open' : ''
-                                                } w-full before:bg-gray-300 before:w-[5px] before:h-[5px] before:rounded ltr:before:mr-2 rtl:before:ml-2 dark:text-[#888ea8] hover:bg-gray-100 dark:hover:bg-gray-900`}
-                                                onClick={() => setErrorSubMenu(!errorSubMenu)}
-                                            >
-                                                {t('error')}
-                                                <div className={`${errorSubMenu ? 'rtl:rotate-90 -rotate-90' : ''} ltr:ml-auto rtl:mr-auto`}>
-                                                    <IconCaretsDown fill={true} className="w-4 h-4" />
-                                                </div>
-                                            </button>
-                                            <AnimateHeight duration={300} height={errorSubMenu ? 'auto' : 0}>
-                                                <ul className="sub-menu text-gray-500">
-                                                    <li>
-                                                        <a href="/pages/error404" target="_blank">
-                                                            {t('404')}
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="/pages/error500" target="_blank">
-                                                            {t('500')}
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="/pages/error503" target="_blank">
-                                                            {t('503')}
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </AnimateHeight>
-                                        </li>
-
-                                        <li>
-                                            <NavLink to="/pages/maintenence" target="_blank">
-                                                {t('maintenence')}
-                                            </NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <li className="menu nav-item">
-                                <button type="button" className={`${currentMenu === 'auth' ? 'active' : ''} nav-link group w-full`} onClick={() => toggleMenu('auth')}>
-                                    <div className="flex items-center">
-                                        <IconMenuAuthentication className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('authentication')}</span>
-                                    </div>
-
-                                    <div className={currentMenu !== 'auth' ? 'rtl:rotate-90 -rotate-90' : ''}>
-                                        <IconCaretDown />
-                                    </div>
-                                </button>
-
-                                <AnimateHeight duration={300} height={currentMenu === 'auth' ? 'auto' : 0}>
-                                    <ul className="sub-menu text-gray-500">
-                                        <li>
-                                            <NavLink to="/auth/boxed-signin" target="_blank">
-                                                {t('login_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/boxed-signup" target="_blank">
-                                                {t('register_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/boxed-lockscreen" target="_blank">
-                                                {t('unlock_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/boxed-password-reset" target="_blank">
-                                                {t('recover_id_boxed')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/cover-login" target="_blank">
-                                                {t('login_cover')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/cover-register" target="_blank">
-                                                {t('register_cover')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/cover-lockscreen" target="_blank">
-                                                {t('unlock_cover')}
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to="/auth/cover-password-reset" target="_blank">
-                                                {t('recover_id_cover')}
-                                            </NavLink>
-                                        </li>
-                                    </ul>
-                                </AnimateHeight>
-                            </li>
-
-                            <h2 className="py-3 px-7 flex items-center uppercase font-extrabold bg-white-light/30 dark:bg-dark dark:bg-opacity-[0.08] -mx-4 mb-1">
-                                <IconMinus className="w-4 h-5 flex-none hidden" />
-                                <span>{t('supports')}</span>
-                            </h2>
-
-                            <li className="menu nav-item">
-                                <NavLink to="https://vristo.sbthemes.com" target="_blank" className="nav-link group">
-                                    <div className="flex items-center">
-                                        <IconMenuDocumentation className="group-hover:!text-primary shrink-0" />
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('documentation')}</span>
+                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Flight' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                     </div>
                                 </NavLink>
                             </li>
                         </ul>
+                    </div>
+                )}
+                {UserRole4 && (
+                    <div className="testMenu">
+                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                            <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver2/Dashboard')}>
+                                <NavLink to="/Approver2/Dashboard" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver2/Dashboard' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver2/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver_2/Taxi' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver_2/Taxi')}>
+                                <NavLink to="/Approver_2/Taxi" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Taxi' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver_2/Bus' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver_2/Bus')}>
+                                <NavLink to="/Approver_2/Bus" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faBus} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Bus' ? 'active-icon-color' : ''}`} />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver_2/Train' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver_2/Train')}>
+                                <NavLink to="/Approver_2/Train" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faTrainSubway} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Train' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver_2/Hotel' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver_2/Hotel')}>
+                                <NavLink to="/Approver_2/Hotel" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Hotel' ? 'active-icon-color' : ''}`}  />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                            <li className={`menu nav-item relative ${selected === '/Approver_2/Flight' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Approver_2/Flight')}>
+                                <NavLink to="/Approver_2/Flight" className="nav-link">
+                                    <div className="flex items-center">
+                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`} />
+                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                    </div>
+                                </NavLink>
+                            </li>
+                        </ul>
+                    </div>
+                )}
+                {UserRole5 && (
+                    <div className='testMenu'>
+                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Dashboard')}>
+                    <NavLink to="/Employee/Dashboard" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Dashboard' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+
+                
+                    <li  className={`menu nav-item relative ${selected === '/Employee/Taxi' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Taxi')}>
+                    <NavLink to="/Employee/Taxi" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Taxi' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                
+                <li  className={`menu nav-item relative ${selected === '/Employee/Bus' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Bus')}>
+                    <NavLink to="/Employee/Bus" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faBusSimple} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Bus' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                
+                    <li  className={`menu nav-item relative ${selected === '/Employee/Train' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Train')}>
+                    <NavLink to="/Employee/Train" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faTrainSubway} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Train' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                
+    
+                    <li  className={`menu nav-item relative ${selected === '/Employee/Hotel' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Hotel')}>
+                    <NavLink to="/Employee/Hotel" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faHotel} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Hotel' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                        </div>
+                    </NavLink>
+                </li>
+                <li  className={`menu nav-item relative ${selected === '/Employee/Flight' ? 'active-nav-item' : ''}`}
+                    onClick={() => handleSelect('/Employee/Flight')}>
+                    <NavLink to="/Employee/Flight" className="nav-link">
+                        <div className="flex items-center">
+                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Flight' ? 'active-icon-color' : ''}`} />
+                            <span className={`px-1 test nav-color ${selected === '/Employee/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                        </div>
+                    </NavLink>
+                </li>   
+                
+                    </ul>
+                        </div>
+                )}
+                </div>
+            </div>
                     </PerfectScrollbar>
                 </div>
             </nav>

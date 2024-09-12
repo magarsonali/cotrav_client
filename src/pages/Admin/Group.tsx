@@ -484,7 +484,7 @@ const Group : React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Name<span>*</span>
                                                     </label>
@@ -497,7 +497,7 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('group_name2', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Authenticator Name<span>*</span>
                                                     </label>
@@ -510,7 +510,7 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('auth_name2', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Authenticator Email<span>*</span>
                                                     </label>
@@ -523,7 +523,7 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('group_auth_email2', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tour Type<span>*</span>
                                                     </label>
@@ -616,7 +616,7 @@ const Group : React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Name<span>*</span>
                                                     </label>
@@ -634,7 +634,7 @@ const Group : React.FC = () => {
                                                     {errors.group_name}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Name<span>*</span>
                                                     </label>
@@ -652,7 +652,7 @@ const Group : React.FC = () => {
                                                     {errors.auth_name}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Email<span>*</span>
                                                     </label>
@@ -670,7 +670,7 @@ const Group : React.FC = () => {
                                                     {errors.group_auth_email}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Employee ID<span>*</span>
                                                     </label>
@@ -688,7 +688,7 @@ const Group : React.FC = () => {
                                                     {errors.approve_id}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
                                                     </label>
@@ -706,7 +706,7 @@ const Group : React.FC = () => {
                                                     {errors.group_auth_contact}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
                                                     </label>
@@ -724,13 +724,13 @@ const Group : React.FC = () => {
                                                     {errors.approve_password}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle    ">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 ml-2">
                                                         Tour Type<span>*</span>
                                                     </label>
                                                     <div className="Row">
                                                         <div className="grid grid-cols-3 get-text-middle">
-                                                            <label className="inline-flex  ">
+                                                            <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -789,7 +789,7 @@ const Group : React.FC = () => {
                                                     </div>
                                                 </div>
                                             </form>
-                                            <div className="mt-8 flex items-center  justify-end">
+                                            <div className="mt-8 flex sm:items-center  justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
