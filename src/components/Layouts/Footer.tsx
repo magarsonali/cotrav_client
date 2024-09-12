@@ -167,7 +167,7 @@ const Footer = () => {
             <div className="text-center test pt-1">
             {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && (
                 <div className="text-center">
-                    <a href="https://cotrav.co/customer-care" target="_blank" className="p-2 custom-hover">
+                    <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
                         Customer Care
                     </a>
                     <a href="https://cotrav.co/escalation-matrix" target="_blank" className="p-2 pl-2 custom-hover">
