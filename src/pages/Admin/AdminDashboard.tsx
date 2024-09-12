@@ -1080,7 +1080,7 @@ const dashborad: React.FC = () => {
                 </div>
             ) : (
                 <div className="panel">
-                    <div className="grid grid lg:grid-cols-4">
+                    <div className="grid grid lg:grid-cols-4 sm:grid-cols-4 md:grid-cols- ">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
@@ -1141,7 +1141,7 @@ const dashborad: React.FC = () => {
                         {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
                     </div>
 
-                    <div className="grid grid lg:grid-cols-2">
+                    <div className="grid grid lg:grid-cols-2 md:grid-cols-2 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
@@ -1184,7 +1184,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="grid grid lg:grid-cols-3">
+                    <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
@@ -1239,7 +1239,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="grid grid lg:grid-cols-3">
+                    <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
@@ -1280,7 +1280,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="grid grid lg:grid-cols-2">
+                    <div className="grid grid lg:grid-cols-2 md:grid-cols-2  sm:grid-cols-2 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
@@ -1329,7 +1329,7 @@ const dashborad: React.FC = () => {
                         </div>
 
                     </div>
-                    <div className="grid grid lg:grid-cols-3">
+                    <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
@@ -1388,7 +1388,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 mb-5 text-center">Search Taxi Booking</h6>
-                                <form className="space-y-5 ml-2 item-center">
+                                <form className="space-y-5 ml-2 item-center ">
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Booking ID

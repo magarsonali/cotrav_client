@@ -118,6 +118,7 @@ const AddTaxiBookings: React.FC = () => {
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
     const access_token = sessionStorage.getItem('spoc_access_token');
     const admin_id = sessionStorage.getItem('spoc_admin_id');
+    const spoc_admin_id = sessionStorage.getItem('spoc_admin_id')=='1';
     const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
     const group_id = sessionStorage.getItem('spoc_group_id');
     const user_type = sessionStorage.getItem('userRole');
@@ -1670,11 +1671,25 @@ const AddTaxiBookings: React.FC = () => {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+    
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1684,22 +1699,49 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+    
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+    
+            date.setMinutes(selectedMinutes);
+    
             const formattedDate = formatDate(date);
-            handleInputChange('pickupDateTime', formattedDate);
+            handleInputChange('pickup_time_from', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+    
+    
     const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+    
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1709,22 +1751,48 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+    
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+    
+            date.setMinutes(selectedMinutes);
+    
             const formattedDate = formatDate(date);
-            handleInputChange('pickupDateTime2', formattedDate);
+            handleInputChange('pickup_time_from2', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+    
     const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+    
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1734,12 +1802,24 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+    
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+    
+            date.setMinutes(selectedMinutes);
+    
             const formattedDate = formatDate(date);
-            handleInputChange('pickupDateTime3', formattedDate);
+            handleInputChange('pickup_time_from3', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+    
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1811,6 +1891,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
+                        {spoc_admin_id && (
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1822,6 +1903,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
+                        )}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
@@ -2421,7 +2503,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 minDate: getCurrentDateTime(),
                                                 onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
                                             }}
-                                            value={value || inputValues.pickupDateTime} // Set value once
+                                            value={value || inputValues.pickupDateTime2} // Set value once
                                             placeholder="DD-MM-YYYY"
                                             className="form-input"
                                             onChange={onChange} // Set onChange

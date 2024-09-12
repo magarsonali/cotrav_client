@@ -23,18 +23,18 @@ const Footer = () => {
             <div className=" p-2 table-background footer test w-full" >
                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
                     <div className='sm:col-span-1  md:col-span-3 lg:col-span-3  '>
-                        <h1 className=" px-10 p-3 font-semibold px-3 text-lg ">Follow Us</h1>
+                        <h1 className=" px-10 p-3 font-semibold px-3 footer_font_label ">Follow Us</h1>
                         <div className=" p-3 float-left footer-border ">
                            
                                 <ul>
                                     <li className='p-1 '>
                                        <a href="https://www.instagram.com/cotravofficial/" target='_blank' className="flex "> 
-                                       <IconInstagram className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1'>INSTAGRAM</span>
+                                       <IconInstagram className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Instagram</span>
                                        </a>
                                     </li>
                                     <li className='p-1 '>
                                         <a href="https://x.com/cotravofficial" target='_blank' className='flex'>
-                                        <IconTwitter fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1'>TWITTER</span>
+                                        <IconTwitter fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Twitter</span>
 
                                         </a>
                                         
@@ -42,15 +42,15 @@ const Footer = () => {
                                
                             
                                     <li className='p-1 '>
-                                    <a href="https://www.instagram.com/cotravofficial/" target='_blank' className='flex'>
-                                    <IconFacebook fill={true} className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1'>FACEBOOK</span>
+                                    <a href="https://www.facebook.com/Cotravofficial/" target='_blank' className='flex'>
+                                    <IconFacebook fill={true} className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Facbook</span>
 
                                     </a>
                                         
                                     </li>
                                     <li className='p-1 '>
                                     <a href="https://www.linkedin.com/company/cotravofficial" target='_blank' className='flex'>
-                                    <IconLinkedin fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1'>LINKEDIN</span>
+                                    <IconLinkedin fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Linkedin</span>
                                     </a>
                                         
                                     </li>
@@ -60,26 +60,26 @@ const Footer = () => {
                     </div >
 
                     <div className='sm:col-span-1  md:col-span-3 lg:col-span-3 '>
-                        <h1 className=" p-3  font-semibold px-2 text-lg">Contents</h1>
+                        <h1 className=" p-3  font-semibold px-2 footer_font_label">Contents</h1>
                         <div className=" p-3 float-left footer-border">
                             <ul className=' footer-list'>
                                 <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/" target="_blank" className="p-2 footer_font">
                                     Home
                                 </a>
                                 </li>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/about-cotrav/" target="_blank" className="p-2 footer_font">
                                     About us
                                 </a>
                            </li>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="/" target="_blank" className="p-2 footer_font">
                                     Login
                                 </a>
                             </li>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="/sign_up" target="_blank" className="p-2 footer_font">
                                     Sign up
                                 </a>
                             </li>
@@ -87,41 +87,41 @@ const Footer = () => {
                         </div>
                     </div>
                     <div className='sm:col-span-1  md:col-span-3 lg:col-span-3 '>
-                        <h1 className=" p-3 font-semibold px-2 text-lg ">Support</h1>
+                        <h1 className=" p-3 font-semibold px-2 footer_font_label">Support</h1>
                         <div className=" p-3 float-left footer-border">
                            
                            <ul className=' footer-list'>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/contact-us" target="_blank" className="p-2 footer_font">
                                 Contact Us
                                 </a>
                             </li>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/support/" target="_blank" className="p-2 footer_font">
                                 Support Center
                                 </a>
                             </li>
                             
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/getting-started/" target="_blank" className="p-2 footer_font">
                                 Getting Started
                                 </a>
                             </li>
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/how-does-it-work/" target="_blank" className="p-2 footer_font">
                                 How does it work
                                 </a>
                           
                             </li>
                             
                             <li>
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/faqs/" target="_blank" className="p-2 footer_font">
                                 Faqs
                                 </a>
                            </li>
                            <li>
                           
-                                <a href="" target="_blank" className="p-2">
+                                <a href="https://cotrav.co/manual/" target="_blank" className="p-2 footer_font">
                                 User Manual
                                 </a>
                            
@@ -133,16 +133,16 @@ const Footer = () => {
                         </div>
                     </div>
                     <div className='sm:col-span-1  md:col-span-3 lg:col-span-3 '>
-                        <div> <h1 className=" p-3 font-semibold px-2 text-lg ">Get in Touch</h1>
+                        <div> <h1 className=" p-3 font-semibold px-2 footer_font_label ">Get in Touch</h1>
                         <div className='p-3 float-left  footer-border'>
                             <ul className='footer-list'>
                             <li className="p-1 flex items-start">
                             <a href="https://maps.app.goo.gl/CcAsTKhiRRcgkPB36" target="_blank" rel="noopener noreferrer" className="flex">
                                 <div className="icon-container">
-                                <FontAwesomeIcon icon={faLocationDot        } className="icon" />
+                                <FontAwesomeIcon icon={faLocationDot} className="icon" />
                                 </div>
                                 <div className="text-container ml-3">
-                                <span className="float-justify">
+                                <span className="float-justify footer_font">
                                    <b> BAI Infosolutions Private Limited</b><br />
                                     6th Floor, Unit No. 603, Global Business Park, Tower B,<br />
                                     Gurugram, Haryana 122002
@@ -151,10 +151,10 @@ const Footer = () => {
                             </a>
                             </li>
                                 <li  className='p-1 flex'>
-                                    <a className='flex'> <FontAwesomeIcon icon={faPhone} className='icon'/>&nbsp;&nbsp;&nbsp;<span >0124-423-4958</span></a>
+                                    <a className='flex'> <FontAwesomeIcon icon={faPhone} className='icon footer_font'/>&nbsp;&nbsp;&nbsp;<span >0124-423-4958</span></a>
                                 </li>
                                 <li  className='p-1 '>
-                                    <a href="mailto:info@cotrav.co" target="_blank"  className='flex'><FontAwesomeIcon icon={faEnvelope}  className='icon'/> &nbsp;&nbsp;&nbsp;<span >info@cotrav.co </span>  </a>
+                                    <a href="mailto:info@cotrav.co" target="_blank"  className='flex footer_font'><FontAwesomeIcon icon={faEnvelope}  className='icon'/> &nbsp;&nbsp;&nbsp;<span >info@cotrav.co </span>  </a>
                                 </li>
                             </ul>
                          </div>   
@@ -173,7 +173,7 @@ const Footer = () => {
                     <a href="https://cotrav.co/escalation-matrix" target="_blank" className="p-2 pl-2 custom-hover">
                         Escalation Matrix
                     </a>
-                    <a href="#" target="blank" className="p-2 pl-2 custom-hover">
+                    <a href="	https://cotrav.co/relationship-manager/" target="blank" className="p-2 pl-2 custom-hover">
                         Relationship Manager
                     </a>
                     {UserRole1 && (
@@ -208,7 +208,7 @@ const Footer = () => {
                     Disclaimer
                 </a>
                 |
-                <a href="https://cotrav.co/terms-conditions" target="_blank" className="p-2 pl-2 link custom-hover-test">
+                <a href="https://cotrav.co/terms-and-conditions" target="_blank" className="p-2 pl-2 link custom-hover-test">
                     Terms And Conditions
                 </a>
                 |

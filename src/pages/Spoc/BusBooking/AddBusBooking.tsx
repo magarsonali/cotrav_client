@@ -121,19 +121,7 @@ const AddBusBookings: React.FC = () => {
         }));
     };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
-    // const getCurrentDateTime = () => new Date();
-    // const handleDateChange = (field: any) => (date: any) => {
-    //     const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-    //     setInputValues({ ...inputValues, pickup_time_to: formattedDate });
-    //     setValue(field, formattedDate);
-    //     clearErrors(field);
-    // };
-    // const handleDateChange2 = (field: any) => (date: any) => {
-    //     const formattedDate = date[0] ? date[0].toISOString().slice(0, 16).replace('T', ' ') : ''; // Format the date as needed
-    //     setInputValues({ ...inputValues, pickup_time_from: formattedDate });
-    //     setValue(field, formattedDate);
-    //     clearErrors(field);
-    // };
+    
 
     const [inputValues, setInputValues] = useState({
         pickupCity: '',
@@ -310,8 +298,7 @@ const AddBusBookings: React.FC = () => {
                     label: Assessment_city.name,
                 }));
                 setOptions(formatted);
-                // console.log(options);
-                // setAsseCity(data2); // Set the fetched cities to state
+              
             }
         } catch (error) {
             // console.error('Error fetching :', error);
@@ -622,14 +609,7 @@ const AddBusBookings: React.FC = () => {
         });
     };
 
-    // const formatDate = (date: Date) => {
-    //     const year = date.getFullYear();
-    //     const month = String(date.getMonth() + 1).padStart(2, '0');
-    //     const day = String(date.getDate()).padStart(2, '0');
-    //     const hours = String(date.getHours()).padStart(2, '0');
-    //     const minutes = String(date.getMinutes()).padStart(2, '0');
-    //     return `${year}-${month}-${day}T${hours}:${minutes}`;
-    // };
+  
     const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
 
     const getCurrentDateTime = () => {
@@ -641,11 +621,25 @@ const AddBusBookings: React.FC = () => {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes()}`;
-
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+    
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -655,12 +649,24 @@ const AddBusBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+    
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+    
+            date.setMinutes(selectedMinutes);
+    
             const formattedDate = formatDate(date);
             handleInputChange('pickup_time_from', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+    
    
    
     const [minDateTo, setMinDateTo] = useState<any | null>(null);

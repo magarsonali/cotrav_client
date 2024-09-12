@@ -106,15 +106,15 @@ const Header: React.FC = () => {
                     )}
                         </>
                 )}
-                        <button
+                        {/* <button
                             type="button"
-                            // className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
-                            // onClick={() => {
-                            //     dispatch(toggleSidebar());
-                            // }}
+                            className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 lg:hidden"
+                            onClick={() => {
+                                dispatch(toggleSidebar());
+                            }}
                         >
-                            {/* <IconMenu className="w-5 h-5" /> */}
-                        </button>
+                            <IconMenu className="w-5 h-5" />
+                        </button> */}
                     </div>
                    
                     <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
