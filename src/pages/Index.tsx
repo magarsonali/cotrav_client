@@ -558,7 +558,7 @@ const LoginWithOTP = () => {
                                 {/* <Link to="/" className="w-48 block lg:w-72 ms-10 " style={{ marginTop: '-50%' }}>
                                     <img src="/assets/images/taxivaxi_logo.svg" alt="Logo" className="w-full" />
                                 </Link> */}
-                                <div className=" hidden w-full max-w-[430px] lg:block item-center ">
+                                <div className="hidden w-full max-w-[430px] lg:block item-center ">
                                     <img src="/assets/images/auth/signin.svg" alt="Cover Image" className="w-full" />
                                 </div>
                             </div>
@@ -779,7 +779,7 @@ const LoginWithOTP = () => {
                                 {/* Checkbox for Terms & Conditions */}
                                 <p className="text-center">
                                     <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
-                                    <a href="#" style={{ color: 'blue' }}>
+                                    <a href="https://cotrav.co/terms-and-conditions" style={{ color: 'blue' }}>
                                         Terms & Conditions
                                     </a>
                                 </p>
