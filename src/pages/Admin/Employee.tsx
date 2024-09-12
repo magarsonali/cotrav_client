@@ -636,7 +636,7 @@ const Employee: React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID
                                                     </label>
@@ -649,7 +649,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Name
                                                     </label>
@@ -662,7 +662,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Email
                                                     </label>
@@ -674,7 +674,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
@@ -692,7 +692,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
@@ -714,7 +714,7 @@ const Employee: React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth
                                                     </label>
@@ -726,7 +726,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
                                                     </label>
@@ -738,7 +738,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('band', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Department
                                                     </label>
@@ -750,7 +750,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('department', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
@@ -763,7 +763,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
                                                     </label>
@@ -780,7 +780,7 @@ const Employee: React.FC = () => {
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
@@ -798,7 +798,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.aadhar_card_number}</div>}
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
@@ -820,7 +820,7 @@ const Employee: React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Is Active
                                                     </label>
@@ -886,7 +886,7 @@ const Employee: React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Name<span>*</span>
                                                     </label>
@@ -900,7 +900,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.people_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_name}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID<span>*</span>
                                                     </label>
@@ -914,7 +914,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_cid}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
@@ -932,7 +932,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Email<span>*</span>
                                                     </label>
@@ -947,7 +947,7 @@ const Employee: React.FC = () => {
                                                 </div>
                                                 {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_email}</div>}
 
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
@@ -969,7 +969,7 @@ const Employee: React.FC = () => {
                                                 </div>
                                                 {errors.spoc_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.spoc_name}</div>}
 
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
@@ -992,7 +992,7 @@ const Employee: React.FC = () => {
                                                     </select>
                                                 </div>
                                                 {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.Location}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth<span>*</span>
                                                     </label>
@@ -1005,7 +1005,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.date_of_birth}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
                                                     </label>
@@ -1023,7 +1023,7 @@ const Employee: React.FC = () => {
                                                     </select>
                                                 </div>
                                                 {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
-                                                <div className="flex sm:flex-row flex-col center get-text-middle">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
