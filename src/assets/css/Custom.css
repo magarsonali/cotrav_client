@@ -214,8 +214,10 @@
 .input-width{
     width: 70% !important;
 }
+@media (min-width: 768px){
 .label_width{
     width: 39% !important;
+}
 }
 .label_width_employee{
     width: 10% !important;
