@@ -219,8 +219,10 @@
     width: 39% !important;
 }
 }
+@media (min-width: 768px){
 .label_width_employee{
     width: 10% !important;
+}
 }
 .button_adjustment{
     float: right !important;

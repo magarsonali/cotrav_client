@@ -1451,7 +1451,7 @@ const formatDate = (dateString: string) => {
                     <Tab.Panels>
                         <Tab.Panel>
                             <Tab.Group>
-                                <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
@@ -1752,13 +1752,13 @@ const formatDate = (dateString: string) => {
                         </Tab.Panel>
                         <Tab.Panel>
                             <Tab.Group>
-                            <Tab.List className="mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
+                            <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -1770,7 +1770,7 @@ const formatDate = (dateString: string) => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -1782,7 +1782,7 @@ const formatDate = (dateString: string) => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -1794,7 +1794,7 @@ const formatDate = (dateString: string) => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -1807,10 +1807,10 @@ const formatDate = (dateString: string) => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2  lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
-                                                    Billed|Unpaid
+                                                    Billed | Unpaid
                                                 </button>
                                             )}
                                         </Tab>
@@ -1820,10 +1820,10 @@ const formatDate = (dateString: string) => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
-                                                    Billed|Paid
+                                                    Billed | Paid
                                                 </button>
                                             )}
                                         </Tab>

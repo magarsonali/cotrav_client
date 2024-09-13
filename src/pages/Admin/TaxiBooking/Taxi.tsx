@@ -1883,7 +1883,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 p-1 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -1895,7 +1895,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 p-2 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -1907,7 +1907,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -1919,7 +1919,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -1932,7 +1932,7 @@ useEffect(() => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -1945,7 +1945,7 @@ useEffect(() => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid

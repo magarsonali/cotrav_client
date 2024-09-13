@@ -734,10 +734,11 @@ return (
         <div className="panel" id="justify_pills">
             <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
 
-            <form className="space-y-2 p-5 center "  onSubmit={handleSubmit(OnSubmit)} >
+            <form className="md:space-y-2 md:p-5 center "  onSubmit={handleSubmit(OnSubmit)} >
                 
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
+                    <div className='lg:grid-rows-6'>
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Trip Type<span>*</span>
                         </label>
@@ -757,7 +758,136 @@ return (
                             {errors.Trip_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Trip_Type.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col center">
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Select Class<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <select id="class" 
+                            className="form-select text-white-dark" 
+                            {...register('class', { required: 'Select the Class' })}
+                            onChange={(e) => {handleSelectClass(e.target.value);clearErrors('class')}} 
+                            >
+                                <option value="">--Select--</option>
+                                <option value="Economy">Economy</option>
+                                <option value="Premium Economy">Premium Economy</option>
+                                <option value="Business">Business</option>
+                            </select>
+                            {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
+                        </div>
+                    </div>
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            From City<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="from_city"
+                        control={control}
+                        rules={{ required: 'Select the City' }}
+                        render={({ field }) => (
+                            <ReactGoogleAutocomplete
+                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                language="en"
+                                className="form-input"
+                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect('from_city', place)}}
+                                // options={{
+                                //     types: ['(cities)'],
+                                //     componentRestrictions: { country: 'in' },
+                                // }}
+                                onChange={()=> {clearErrors('from_city')}}
+                            />
+                        )}
+                        />
+                           {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
+                            {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
+                        </div>
+                    </div>
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            To City<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="to_city"
+                        control={control}
+                        rules={{ required: 'Select the City' }}
+                        render={({ field }) => (
+                            <ReactGoogleAutocomplete
+                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                language="en"
+                                className="form-input"
+                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect2('to_city', place)}}
+                                onChange={()=> {clearErrors('to_city')}}
+                                options={{
+                                    types: ['(cities)'],
+                                    componentRestrictions: { country: 'in' },
+                                }}
+                                
+
+                            />
+                        )}
+                        />
+                           {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
+                            {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
+                        </div>
+                    </div>
+                    {has_assessment_codes && (
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            Assessment City<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="assessment_city"
+                        control={control}
+                        rules={{ required: 'Select the Assessment City' }}
+                        render={({ field }) => (
+                        <Select
+                            id="assessment_city"
+                            className="Select input text-white-dark"
+                            value={options.find(option => option.value === inputValues.assessment_city) }
+                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city');field.onChange(selectedOption);clearErrors('assessment_city')}}
+                            options={options}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                            
+                            />
+                        )}
+                        />
+                           {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                            
+                        </div>
+                    </div>
+                    )}
+                     {hasSingleEmployee === 0 && (
+                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle ">
+                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                Number Of Employee<span>*</span>
+                            </label>
+                            <div className="sm:flex-row flex-col center w-full">
+                                <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
+                                    
+                                     
+                                <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                            </div>
+                        </div>
+                    )}
+                    </div>
+
+                    <div className='lg:grid-rows-6'>
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Departure Datetime<span>*</span>
                         </label>
@@ -795,27 +925,7 @@ return (
                                {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                         </div>
                     </div>
-                    
-
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Select Class<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <select id="class" 
-                            className="form-select text-white-dark" 
-                            {...register('class', { required: 'Select the Class' })}
-                            onChange={(e) => {handleSelectClass(e.target.value);clearErrors('class')}} 
-                            >
-                                <option value="">--Select--</option>
-                                <option value="Economy">Economy</option>
-                                <option value="Premium Economy">Premium Economy</option>
-                                <option value="Business">Business</option>
-                            </select>
-                            {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Comment<span>*</span>
                         </label>
@@ -833,37 +943,7 @@ return (
                                {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                         </div>
                     </div>
-                </div>
-
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            From City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="from_city"
-                        control={control}
-                        rules={{ required: 'Select the City' }}
-                        render={({ field }) => (
-                            <ReactGoogleAutocomplete
-                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                language="en"
-                                className="form-input"
-                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect('from_city', place)}}
-                                // options={{
-                                //     types: ['(cities)'],
-                                //     componentRestrictions: { country: 'in' },
-                                // }}
-                                onChange={()=> {clearErrors('from_city')}}
-                            />
-                        )}
-                        />
-                           {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Preferred Flight<span>*</span>
                         </label>
@@ -883,40 +963,7 @@ return (
                             {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
-                   
-                </div>
-
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            To City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="to_city"
-                        control={control}
-                        rules={{ required: 'Select the City' }}
-                        render={({ field }) => (
-                            <ReactGoogleAutocomplete
-                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                language="en"
-                                className="form-input"
-                                onPlaceSelected={(place) =>{field.onChange(place); handleSelect2('to_city', place)}}
-                                onChange={()=> {clearErrors('to_city')}}
-                                options={{
-                                    types: ['(cities)'],
-                                    componentRestrictions: { country: 'in' },
-                                }}
-                                
-
-                            />
-                        )}
-                        />
-                           {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
+                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Booking Reason/ Comment<span>*</span>
                         </label>
@@ -937,38 +984,8 @@ return (
                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
-                </div>
-                {has_assessment_codes && (
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                <div className="flex sm:flex-row flex-col center">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Assessment City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="assessment_city"
-                        control={control}
-                        rules={{ required: 'Select the Assessment City' }}
-                        render={({ field }) => (
-                        <Select
-                            id="assessment_city"
-                            className="Select input text-white-dark"
-                            value={options.find(option => option.value === inputValues.assessment_city) }
-                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city');field.onChange(selectedOption);clearErrors('assessment_city')}}
-                            options={options}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                            
-                            />
-                        )}
-                        />
-                           {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                            
-                        </div>
-                    </div>
-                    <div className="flex sm:flex-row flex-col center">
+                    {has_assessment_codes && (
+                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code<span>*</span>
                         </label>
@@ -996,35 +1013,9 @@ return (
                            
                         </div>
                     </div>
-                    
-                </div>
-                )}
-                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-            
-                    {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col ">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Number Of Employee<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
-                                    
-                                     
-                                <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                </select>
-                            </div>
-                        </div>
                     )}
                       {Return && (
-                        <div className="flex sm:flex-row flex-col center">
+                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                 Return Datetime<span>*</span>
                             </label>
@@ -1059,21 +1050,15 @@ return (
                 />
                                {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
                        
-                                {/* <input
-                                    id="Return_DateTime"
-                                    type="datetime-local"
-                                    className="form-input"
-                                    value={inputValues.Return_DateTime}
-                                    {...register('Return_DateTime', { required: 'Choose the Return Date' })}
-                                    onChange={(e) => {handleInputChange('Return_DateTime', e.target.value);clearErrors('Return_DateTime')}}
-                                    // onBlur={() => handleInputBlur('Return_DateTime')}
-                                    
-                                />
-                                   {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>} */}
+                               
                             </div>
                         </div>
                     )}
+                    </div>
+
+                
                 </div>
+
                 <hr />
                 <br />
                 {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
@@ -1089,13 +1074,13 @@ return (
                             //   const ageKey = `age${index + 1}` as keyof InputState;
                             //   const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
-                                 <div key={index} className="flex">
+                                 <div key={index} className="flex sm:flex-row flex-col">
                                 <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                     Employee {index + 1}
                                     <span>*</span>
                                 </label>
                                 <div className="grid lg:grid-cols-6 w-full">
-                                    <div>
+                                    <div className='mb-3'>
                                     <select
                                         id={`employee${index + 1}`}
                                         className="form-select text-white-dark"
@@ -1124,7 +1109,7 @@ return (
                                     )} */}
                                     {/* {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>} */}
                                     </div>
-                                    <div className="sm:flex-row flex-col center w-full">
+                                    <div className="sm:flex-row flex-col mb-3 center w-full">
                                         
                                         <input
                                             id={`contact_number${index + 1}`}
@@ -1146,7 +1131,7 @@ return (
                                     )} */}
                                       {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                     </div>
-                                    <div className="sm:flex-row flex-col center w-full">
+                                    <div className="sm:flex-row flex-col mb-3 center w-full">
                                         <input
                                             id={`age${index + 1}`}
                                             type="text"
@@ -1176,7 +1161,7 @@ return (
                                         )} */}
                                          {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                     </div>
-                                    <div className="sm:flex-row flex-col center w-full">
+                                    <div className="sm:flex-row flex-col mb-3 center w-full">
                                         <select
                                             id={`gender${index + 1}`}
                                             className="form-select text-white-dark"
@@ -1199,7 +1184,7 @@ return (
                                         )} */}
                                         {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                     </div>
-                                    <div className="sm:flex-row flex-col center w-full">
+                                    <div className="sm:flex-row flex-col mb-3 center w-full">
                                         <select
                                             id={`idProofType${index + 1}`}
                                             className="form-select text-white-dark"
@@ -1215,7 +1200,7 @@ return (
                                             <option value="Driving License">Driving License</option>
                                         </select>
                                        </div>
-                                    <div className="flex sm:flex-row flex-col center w-full">
+                                    <div className=" sm:flex-row flex-col mb-3 center w-full">
                                             <div className='grid sm:grid-rows-2'>
                                         <input
                                             id={`idCardNumber${index + 1}`}
