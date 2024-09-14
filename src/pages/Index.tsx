@@ -621,20 +621,16 @@ const LoginWithOTP = () => {
                                         </div>
                                         {timeLeft !== null && (
                                             <div className="text-red-500 text-xs mt-2" style={{ textAlign: 'right' }}>
-                                                {timeLeft > 0 ? (
-                                                    formatTime(timeLeft)
-                                                ) : (
-                                                    <a
-                                                        href="#"
-                                                        onClick={(e) => {
-                                                            e.preventDefault(); // Prevent default anchor behavior
-                                                            resendOtp(); // Call the function to resend OTP
-                                                        }}
-                                                        className="text-blue-500 underline "
-                                                    >
-                                                        Resend OTP
-                                                    </a>
-                                                )}
+                                                 {timeLeft > 0 ? `Resend OTP in ${formatTime(timeLeft)} ` : <a
+                                            href="#"
+                                            onClick={(e) => {
+                                                e.preventDefault(); // Prevent default anchor behavior
+                                                resendOtp(); // Call the function to resend OTP
+                                            }}
+                                            className="text-blue-500 underline "
+                                            >
+                                            Resend OTP
+                                            </a>}
                                             </div>
                                         )}
                                     </div>

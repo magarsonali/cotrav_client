@@ -665,7 +665,7 @@ const OrderSorting : React.FC = () => {
                                                     {activeTab === 1 && (
                                                         <div className="p-5">
                                                             <form className="space-y-3">
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Empolyee ID<span>*</span>
                                                                     </label>
@@ -679,7 +679,7 @@ const OrderSorting : React.FC = () => {
                                                                     />
                                                                 </div>
                                                                 {errors.user_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_id}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Name<span>*</span>
                                                                     </label>
@@ -693,7 +693,7 @@ const OrderSorting : React.FC = () => {
                                                                     />
                                                                 </div>
                                                                 {errors.user_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_name}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Email<span>*</span>
                                                                     </label>
@@ -709,7 +709,7 @@ const OrderSorting : React.FC = () => {
                                                                     
                                                                 </div>
                                                                 {errors.email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.email}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span>*</span>
                                                                     </label>
@@ -724,7 +724,7 @@ const OrderSorting : React.FC = () => {
                                                                     />
                                                                 </div>
                                                                 {errors.username && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.username}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Contact Number<span>*</span>
                                                                     </label>
@@ -749,7 +749,7 @@ const OrderSorting : React.FC = () => {
                                                     {activeTab === 2 && (
                                                         <div className="p-5">
                                                             <form className="space-y-3">
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Gender<span>*</span>
                                                                     </label>
@@ -767,7 +767,7 @@ const OrderSorting : React.FC = () => {
                                                                     </select>
                                                                 </div>
                                                                 {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Sub Group<span>*</span>
                                                                     </label>
@@ -788,7 +788,7 @@ const OrderSorting : React.FC = () => {
                                                                     </select>
                                                                 </div>
                                                                 {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.group_id}</div>}
-                                                                <div className="flex sm:flex-row flex-col center">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Acquire SPOC<span>*</span>
                                                                     </label>
@@ -809,7 +809,7 @@ const OrderSorting : React.FC = () => {
                                                                     </select>
                                                                 </div>
                                                                 {errors.user_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_cid}</div>}
-                                                                <div className="flex sm:flex-row flex-col">
+                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Status<span>*</span>
                                                                     </label>
@@ -827,7 +827,7 @@ const OrderSorting : React.FC = () => {
                                                                 </div>
                                                                 {errors.status && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.status}</div>}
                                                                 <div className="Row">
-                                                                    <div className="flex sm:flex-row flex-col center ">
+                                                                    <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle ">
                                                                         <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                             Service Type<span>*</span>
                                                                         </label>
@@ -961,7 +961,7 @@ const OrderSorting : React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC ID
                                                     </label>
@@ -973,7 +973,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocname" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC Name
                                                     </label>
@@ -985,7 +985,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC contact
                                                     </label>
@@ -997,7 +997,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Email
                                                     </label>
@@ -1009,7 +1009,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Birth Date
                                                     </label>
@@ -1021,7 +1021,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Base Location City
                                                     </label>
@@ -1033,7 +1033,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Department
                                                     </label>
@@ -1045,7 +1045,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
@@ -1057,7 +1057,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
                                                     </label>
@@ -1069,7 +1069,7 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Cost Centre Code
                                                     </label>
@@ -1082,7 +1082,7 @@ const OrderSorting : React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
                                                     </label>
@@ -1097,98 +1097,98 @@ const OrderSorting : React.FC = () => {
                                                         <option value="0">Deactivate</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-        Service Type
-    </label>
-    <div className="row">
-        <div className="grid grid-cols-4">
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_radio}
-                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
-                />
-                <span className="test2">Radio</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_local}
-                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
-                />
-                <span className="test2">Local</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_outstation}
-                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
-                />
-                <span className="test2">Outstation</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3 ml-2"
-                    checked={checkboxValues.is_bus}
-                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
-                />
-                <span className="test2">Bus</span>
-            </label>
-        </div>
-        <div className="grid grid-cols-5">
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_train}
-                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
-                />
-                <span className="test2">Train</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_hotel}
-                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
-                />
-                <span className="test2">Hotel</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_flight}
-                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
-                />
-                <span className="test2">Flight</span>
-            </label>
-            <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_meal}
-                    onChange={(e) => handleCheckboxChange('is_meal', e.target.checked)}
-                />
-                <span className="test2">Meals</span>
-            </label>
-            {/* <label className="inline-flex">
-                <input
-                    type="checkbox"
-                    className="form-checkbox w-3 h-3"
-                    checked={checkboxValues.is_frro}
-                    onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
-                />
-                <span className="test2">FRRO</span>
-            </label> */}
-        </div>
-    </div>
-</div>
+                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
+                                                    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Service Type
+                                                    </label>
+                                                    <div className="row">
+                                                        <div className=" grid-cols-4">
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_radio}
+                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Radio</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_local}
+                                                                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Local</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_outstation}
+                                                                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Outstation</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3 ml-2"
+                                                                    checked={checkboxValues.is_bus}
+                                                                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Bus</span>
+                                                            </label>
+                                                        </div>
+                                                        <div className=" grid-cols-5">
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_train}
+                                                                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Train</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_hotel}
+                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Hotel</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_flight}
+                                                                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Flight</span>
+                                                            </label>
+                                                            <label className="inline-flex mr-2">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_meal}
+                                                                    onChange={(e) => handleCheckboxChange('is_meal', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Meals</span>
+                                                            </label>
+                                                            {/* <label className="inline-flex">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_frro}
+                                                                    onChange={(e) => handleCheckboxChange('is_frro', e.target.checked)}
+                                                                />
+                                                                <span className="test2">FRRO</span>
+                                                            </label> */}
+                                                        </div>
+                                                    </div>
+                                                </div>
                                                 <div className="flex justify-end items-center mt-8">
                                                     <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
                                                         Cancel

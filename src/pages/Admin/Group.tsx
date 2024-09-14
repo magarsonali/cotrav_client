@@ -1,25 +1,19 @@
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { Fragment, useEffect, useState } from 'react';
-import sortBy from 'lodash/sortBy';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import { setPageTitle } from '../../store/themeConfigSlice';
-import IconBell from '../../components/Icon/IconBell';
 import { useLocation, useNavigate } from 'react-router-dom';
-import IconCode from '../../components/Icon/IconCode';
-import IconPencil from '../../components/Icon/IconPencil';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../components/Icon/IconX';
-import withReactContent from 'sweetalert2-react-content';
 import Swal from 'sweetalert2';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
-import IconDownload from '../../components/Icon/IconDownload';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
-import IconUsersGroup from '../../components/Icon/IconUsersGroup';
 import IconUsers from '../../components/Icon/IconUsers';
 import useAuth from '../UseAuth';
+
 interface Booking {
     budget: string;
     group_id: string;
@@ -839,44 +833,30 @@ const Group : React.FC = () => {
                     </div>
                     <div className="datatables">
                     <DataTable
-    highlightOnHover
-    className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-    records={recordsData}
-    columns={[
-        { accessor: 'group_name', title: 'Group Name', sortable: true },
-        { accessor: 'zone_name', title: 'Zone', sortable: true },
-        { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true },
-        { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
-        { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
-        { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
-        // // If you want to add the "Edit" column, ensure each item has a unique key
-        // {
-        //     accessor: 'edit',
-        //     title: 'Edit',
-        //     sortable: false,
-        //     render: (rowData: RowData) => {
-        //         return (
-        //             <div
-        //                 key={`edit-${rowData.group_auth_cid}`} // Using a unique value for the key, prefixed for extra uniqueness
-        //                 onClick={() => setModal1(true)}
-        //             >
-        //                 <IconPencil />
-        //             </div>
-        //         );
-        //     },
-        // },
-    ]}
-    totalRecords={initialRecords.length}
-    recordsPerPage={pageSize}
-    page={page}
-    onPageChange={(p) => setPage(p)}
-    recordsPerPageOptions={PAGE_SIZES}
-    onRecordsPerPageChange={setPageSize}
-    sortStatus={sortStatus}
-    onSortStatusChange={setSortStatus}
-    minHeight={200}
-    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-/>
+                        highlightOnHover
+                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                        records={recordsData}
+                        columns={[
+                            { accessor: 'group_name', title: 'Group Name', sortable: true },
+                            { accessor: 'zone_name', title: 'Zone', sortable: true },
+                            { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true },
+                            { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
+                            { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
+                            { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
+                        
+                        ]}
+                        totalRecords={initialRecords.length}
+                        recordsPerPage={pageSize}
+                        page={page}
+                        onPageChange={(p) => setPage(p)}
+                        recordsPerPageOptions={PAGE_SIZES}
+                        onRecordsPerPageChange={setPageSize}
+                        sortStatus={sortStatus}
+                        onSortStatusChange={setSortStatus}
+                        minHeight={200}
+                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        
+                    />
 
                     </div>
                 </div>
