@@ -1413,14 +1413,14 @@ const Bus: React.FC = () => {
                         <Tab.Panels>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                                    <Tab.List className="mt-3 flex flex-wrap  border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                              font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                              font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: UnAssigned
                                                 </button>
@@ -1432,7 +1432,7 @@ const Bus: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                            font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Active Bookings: Assigned
                                                 </button>
@@ -1444,7 +1444,7 @@ const Bus: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                            font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Archived Bookings
                                                 </button>
@@ -1456,7 +1456,7 @@ const Bus: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                          font-bold   dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                          font-bold   dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
                                                     Cancelled / Rejected Bookings
                                                 </button>
@@ -1718,13 +1718,13 @@ const Bus: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                                    <Tab.List className="mt-3 flex   border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -1734,9 +1734,9 @@ const Bus: React.FC = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -1746,9 +1746,9 @@ const Bus: React.FC = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -1758,9 +1758,9 @@ const Bus: React.FC = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -1770,10 +1770,10 @@ const Bus: React.FC = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold 
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -1783,10 +1783,10 @@ const Bus: React.FC = () => {
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${
+                                                    className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
