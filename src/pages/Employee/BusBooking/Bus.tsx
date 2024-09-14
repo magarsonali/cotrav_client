@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { IRootState } from '../../../store';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
@@ -39,7 +39,10 @@ const Bus : React.FC = () => {
     const [upcomingRecords, setUpcomingRecords] = useState<RowData[]>([]);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
     const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
-
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+   const [message2, setMessage2] = useState('');
+   const [fadeOut, setFadeOut] = useState(false);
     const [currentData, setCurrentRecordsData] = useState<RowData[]>([]);
     const [upcomingData, setUpcomingRecordsData] = useState<RowData[]>([]);
     const [archivedData, setArchivedRecordsData] = useState<RowData[]>([]);
@@ -47,6 +50,51 @@ const Bus : React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
     const access_token = sessionStorage.getItem('access_token');
+    useEffect(() => {
+        if (location.state && location.state.message) {
+            setMessage(location.state.message);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state && location.state.message2) {
+            setMessage2(location.state.message2);
+
+            // Start the fade-out effect after 5 seconds
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+
+                // Remove the message from the state after fade-out animation
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000); // Delay to allow fade-out animation to complete
+
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+
+            // Cleanup the timers on component unmount
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
     const [loading, setloading] = useState(true);
     useEffect(() => {
         loderData();
@@ -420,14 +468,27 @@ const Bus : React.FC = () => {
             </div>
         ) : (
         <div className="panel" id="simple">
+             <div>
+                        {message && (
+                            <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                                {message}
+                            </div>
+                        )}
+                        {message2 && (
+                            <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                                {message2}
+                            </div>
+                        )}
+                       
+                    </div>
             <div className="mb-5"> 
-            {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                  <div className="ltr:ml-auto rtl:mr-auto">
                         <button className="btn btn-success test2 mr-2 w-auto" onClick={handleAdd}>
                                                         Add Bus Booking
                         </button>
                  </div>
-            </div> */}
+            </div>
                 <Tab.Group>
                     <Tab.List className="mt-3 font-bold flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
                         <Tab as={Fragment}>
