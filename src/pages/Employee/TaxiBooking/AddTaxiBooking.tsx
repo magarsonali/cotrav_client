@@ -1,11 +1,24 @@
 import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
 // import { GoogleComponent } from 'react-google-autocomplete';
+import { Field, Form, Formik } from 'formik';
 import { Tab } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../API';
+import { useNavigate } from 'react-router-dom';
+import { useForm, SubmitHandler, Controller } from 'react-hook-form';
+import { SingleValue } from 'react-select';
+import Select from 'react-select';
+import Flatpickr from 'react-flatpickr';
+import 'flatpickr/dist/flatpickr.css';
+import moment from 'moment';
+import { useSelector } from 'react-redux';
+import { IRootState } from '../../../store';
+import useAuth from '../../UseAuth';
 interface InputState {
+    [key: string]: any;
     pickupLocation: string;
     pickupDateTime: string;
     taxiType: string;
@@ -13,32 +26,39 @@ interface InputState {
     expectedKmsUsage: string;
     suggestedPackage: string;
     selectedPackage: string;
-    assessmentCode: string;
-    assessmentCity: string;
     bookingReason: string;
+    bookingReason3: string;
     numberOfEmployees: string;
+
     pickupCity: string;
-    dropLocation: string;
+    id: string;
     employee: string;
     numberOfDays: string;
-    assess_code: string;
-    assess_city: string;
+    assessment_code: string;
+    assessment_city: string;
 
     pickupLocation2: string;
+    pickupLocation3: string;
+    pickupDateTime3: string;
     pickupDateTime2: string;
     taxiType2: string;
     suggestedPackage2: string;
     selectedPackage2: string;
-    assessmentCode2: string;
-    assessmentCity2: string;
     bookingReason2: string;
     numberOfEmployees2: string;
+    numberOfEmployees3: string;
     pickupCity2: string;
-    // dropLocation2: string;
+    dropLocation: string;
+    dropLocation3: string;
     employee2: string;
     numberOfDays2: string;
-    assess_code2: string;
-    assess_city2: string;
+    assessment_code2: string;
+    assessment_city2: string;
+    assessment_code3: string;
+    assessment_city3: string;
+    people_contact: string;
+    people_cid: string;
+    people_name: string;
 }
 interface Package {
     package_name: string;
@@ -55,8 +75,15 @@ interface Taxi {
 }
 interface Employee {
     people_name: string;
+    id: string;
     people_cid: string;
+    people_contact: string;
+    age: string;
+    gender: string;
+    id_proof_type: string;
+    id_proof_no: string;
 }
+
 interface Assessment {
     id: number;
     assessment_code: string;
@@ -66,151 +93,274 @@ interface Assessment_city {
     id: number;
     name: string;
 }
+interface AssessmentOption {
+    value: string;
+    label: string;
+}
 interface Prediction {
     description: string;
     place_id: string;
 }
-
-const AddTaxiBookings = () => {
+interface codeOption {
+    value: string;
+    label: string;
+}
+interface PickupOption {
+    value: string;
+    label: string;
+}
+const AddTaxiBookings: React.FC = () => {
+    useAuth();
+    const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
+    const [numberOfEmployees2, setNumberOfEmployees2] = useState(1);
+    const [numberOfEmployees3, setNumberOfEmployees3] = useState(1);
+    // const [suggestedPackage, setSuggestedPackage] = useState<>('');
     const access_token = sessionStorage.getItem('access_token');
     const admin_id = sessionStorage.getItem('admin_id');
+    const Employee_admin_id = sessionStorage.getItem('admin_id')=='1';
     const subgroup_id = sessionStorage.getItem('subgroup_id');
     const group_id = sessionStorage.getItem('group_id');
     const user_type = sessionStorage.getItem('userRole');
-    // const [pickupLocation , setPickupLocation]=useState(['']);
-    // console.log(subgroup_id);
-    // console.log(access_token);
-    const handleSelect = (place: any) => {};
+    const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
-    // Function to handle change in the number of employees dropdown
-    const handleNumberOfEmployeesChange = (e: any) => {
-        setNumberOfEmployees(parseInt(e.target.value));
+    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const is_local = sessionStorage.getItem('spoc_is_local') == '1';
+    const is_local_0 = sessionStorage.getItem('spoc_is_local') == '0';
+    const is_outstation = sessionStorage.getItem('spoc_is_outstation') == '1';
+    const is_outstation_0 = sessionStorage.getItem('spoc_s_outstation') == '0';
+    const is_radio = sessionStorage.getItem('spoc_is_radio') == '1';
+    const is_radio_0 = sessionStorage.getItem('spoc_is_radio') == '0';
+
+    const {
+        register,
+        setValue,
+        formState: { errors },
+        control,
+        clearErrors,
+    } = useForm();
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+    useEffect(() => {
+        const value = sessionStorage.getItem('has_single_employee');
+        setHasSingleEmployee(value !== null ? Number(value) : null);
+    }, []);
+    const [pickupLocation, setPickupLocation] = useState<string>('');
+    // const [city, setCity] = useState<string>('');
+
+    const handleSelect = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
+        console.log('handleSelect called with place:', place); // Check what place contains
+
+        let city = '';
+        const addressComponents = place.address_components;
+        if (addressComponents) {
+            for (let i = 0; i < addressComponents.length; i++) {
+                if (addressComponents[i].types.includes('locality')) {
+                    city = addressComponents[i].long_name;
+                    break;
+                }
+            }
+        }
+
+        const formattedAddress = place.formatted_address || '';
+        console.log('Formatted Address:', formattedAddress); // Check the address value
+        setPickupLocation(formattedAddress);
+
+        if (fieldName === 'pickupLocation') {
+            setInputValues((prevState) => ({
+                ...prevState,
+                pickupLocation: formattedAddress,
+            }));
+        } else {
+            setInputValues((prevState) => ({
+                ...prevState,
+                [fieldName]: formattedAddress,
+            }));
+        }
+
+        setReqErrors((prevState) => ({
+            ...prevState,
+            [fieldName]: '',
+        }));
     };
-    const [inputValues, setInputValues] = useState({
+    type Timer = ReturnType<typeof setTimeout>;
+
+    const debounce = <T extends (...args: any[]) => void>(func: T, delay: number): ((...args: Parameters<T>) => void) => {
+        let timer: Timer;
+
+        return function (...args: Parameters<T>) {
+            clearTimeout(timer);
+            timer = setTimeout(() => func(...args), delay);
+        };
+    };
+
+    const handleSelectDebounced = debounce(handleSelect, 300);
+
+    const [dropLocation, setDropLocation] = useState<string>('');
+    // const [city, setCity] = useState<string>('');
+
+    const handleSelect3 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
+        console.log('handleSelect called with place:', place); // Check what place contains
+
+        let city = '';
+        const addressComponents = place.address_components;
+        if (addressComponents) {
+            for (let i = 0; i < addressComponents.length; i++) {
+                if (addressComponents[i].types.includes('locality')) {
+                    city = addressComponents[i].long_name;
+                    break;
+                }
+            }
+        }
+
+        const formattedAddress = place.formatted_address || '';
+        console.log('Formatted Address:', formattedAddress); // Check the address value
+        setDropLocation(formattedAddress);
+
+        if (fieldName === 'dropLocation') {
+            setInputValues((prevState) => ({
+                ...prevState,
+                dropLocation: formattedAddress,
+            }));
+        } else {
+            setInputValues((prevState) => ({
+                ...prevState,
+                [fieldName]: formattedAddress,
+            }));
+        }
+
+        setReqErrors((prevState) => ({
+            ...prevState,
+            [fieldName]: '',
+        }));
+    };
+
+    const [pickUpLocation2, setPickupLocation2] = useState<string>('');
+    // const [city, setCity] = useState<string>('');
+
+    const handleSelect2 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
+        console.log('handleSelect called with place:', place); // Check what place contains
+
+        let city = '';
+        const addressComponents = place.address_components;
+        if (addressComponents) {
+            for (let i = 0; i < addressComponents.length; i++) {
+                if (addressComponents[i].types.includes('locality')) {
+                    city = addressComponents[i].long_name;
+                    break;
+                }
+            }
+        }
+
+        const formattedAddress = place.formatted_address || '';
+        console.log('Formatted Address:', formattedAddress); // Check the address value
+        setPickupLocation2(formattedAddress);
+
+        if (fieldName === 'pickupLocation2') {
+            setInputValues((prevState) => ({
+                ...prevState,
+                pickupLocation2: formattedAddress,
+            }));
+        } else {
+            setInputValues((prevState) => ({
+                ...prevState,
+                [fieldName]: formattedAddress,
+            }));
+        }
+
+        setReqErrors((prevState) => ({
+            ...prevState,
+            [fieldName]: '',
+        }));
+    };
+    const [selectedPackage, setSelectedPackage] = useState('');
+    const [selectedPackage2, setSelectedPackage2] = useState('');
+
+    const handleselected = (e: any) => {
+        const selectedId = e.target.value;
+        setSelectedPackage(selectedId);
+
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            selectedPackage: selectedId,
+        }));
+
+        if (reqerrors.selectedPackage) {
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                selectedPackage: '',
+            }));
+        }
+    };
+    const handleselected2 = (e: any) => {
+        const selectedId2 = e.target.value;
+        setSelectedPackage2(selectedId2);
+
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            selectedPackage2: selectedId2,
+        }));
+
+        if (reqerrors.selectedPackage2) {
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                selectedPackage2: '',
+            }));
+        }
+    };
+
+   
+    const [inputValues, setInputValues] = useState<InputState>({
         pickupCity: '',
         pickupLocation: '',
         pickupDateTime: '',
+        pickupDateTime3: '',
         taxiType: '',
         expectedHoursUsage: '8',
         expectedKmsUsage: '80',
         suggestedPackage: '',
         selectedPackage: '',
-        assessmentCode: '',
-        assessmentCity: '',
         bookingReason: '',
         numberOfEmployees: '',
         employee: '',
         dropLocation: '',
+        dropLocation3: '',
         numberOfDays: '',
-        assess_code: '',
-        assess_city: '',
-
+        assessment_code: '',
+        assessment_city: '',
+        people_cid: '',
+        people_contact: '',
+        people_name: '',
         pickupCity2: '',
+        pickupCity3: '',
         pickupLocation2: '',
+        pickupLocation3: '',
         pickupDateTime2: '',
         taxiType2: '',
         suggestedPackage2: '',
         selectedPackage2: '',
-        assessmentCode2: '',
-        assessmentCity2: '',
+        id: '',
         bookingReason2: '',
+        bookingReason3: '',
         numberOfEmployees2: '',
+        numberOfEmployees3: '',
         employee2: '',
-        // dropLocation2: '',
+        // dropLocation: '',
         numberOfDays2: '',
-        assess_code2: '',
-        assess_city2: '',
+        assessment_code2: '',
+        assessment_city2: '',
+        assessment_code3: '',
+        assessment_city3: '',
+       
     });
 
-    const [errors, setErrors] = useState({
-        pickupCity: '',
-        pickupLocation: '',
-        pickupDateTime: '',
-        taxiType: '',
-        assess_code: '',
-        assess_city: '',
-        suggestedPackage: '',
-        selectedPackage: '',
-        assessmentCode: '',
-        assessmentCity: '',
-        bookingReason: '',
-        numberOfEmployees: '',
-        employee: '',
-        dropLocation: '',
-        numberOfDays: '',
-
-        pickupCity2: '',
-        pickupLocation2: '',
-        pickupDateTime2: '',
-        taxiType2: '',
-        suggestedPackage2: '',
-        selectedPackage2: '',
-        assessmentCode2: '',
-        assessmentCity2: '',
-        bookingReason2: '',
-        numberOfEmployees2: '',
-        employee2: '',
-        // dropLocation2: '',
-        numberOfDays2: '',
-        assess_code2: '',
-        assess_city2: '',
-    });
-
-    // Function to handle input field change
     const handle = (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
             [fieldName]: value,
         }));
-    };
-
-    // Function to handle input field blur
-    const handleInputBlur = (fieldName: keyof InputState) => {
-        if (!inputValues[fieldName].trim()) {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: 'Please Put Something Here',
-            }));
-        } else {
-            setErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '', // Clear error message if field is not empty
-            }));
-        }
-    };
-    useEffect(() => {
-        handleLocalBookings();
-    }, []);
-
-    const handleLocalBookings = async () => {
-        try {
-            if (access_token) {
-                // const access_token ='33ebf68a8b294b1f2b63c4e0e3bcd03a';
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/addBooking', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const responseData = await response.json();
-                // const data = responseData.response.Groups;
-                // console.log(responseData);
-                // if (responseData["success"]==1) {
-                //     coloredToast(responseData["response"]["message"], ('success'));
-                // } else if(responseData["success"]==0) {
-                //     coloredToast(responseData["error"], ('danger'));
-                // }
-                // showNotification();
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
     };
     const [cities, setCities] = useState<City[]>([]);
     const [taxiType, setTaxiType] = useState<Taxi[]>([]);
@@ -218,107 +368,357 @@ const AddTaxiBookings = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [packages2, setPackage2] = useState<Package[]>([]);
+    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
+    const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
+    const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
+    const validateForm = (Details: any) => {
+        let valid = true;
+        const newErrors: Partial<InputState> = {};
 
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+        // Static validation
+        if (!inputValues.pickupCity) newErrors.pickupCity = 'Select Pickup City';
+        if (!inputValues.taxiType) newErrors.taxiType = 'Select Taxi Type';
+        if (!inputValues.pickupLocation) {
+            newErrors.pickupLocation = 'Pickup Location is required';
+            valid = false;
+        }
+        if (!inputValues.pickupDateTime) {
+            newErrors.pickupDateTime = 'Enter Pickup Date';
+            valid = false;
+        }
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
+            if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
+        }
 
+        if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
+        if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
+
+        // Dynamic employee validation
+       
+
+        setReqErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const validateForm2 = () => {
+        let valid = true;
+        const newErrors: Partial<InputState> = {};
+
+        // Static validation
+        if (!inputValues.pickupCity2) newErrors.pickupCity2 = 'Select Pickup City';
+        if (!inputValues.taxiType2) newErrors.taxiType2 = 'Select Taxi Type';
+        if (!inputValues.dropLocation) newErrors.dropLocation = 'Select Drop City';
+        if (!inputValues.numberOfDays2) newErrors.numberOfDays2 = 'Enter The Days';
+        if (!inputValues.pickupLocation2) {
+            newErrors.pickupLocation2 = 'Pickup Location is required';
+            valid = false;
+        }
+        if (!inputValues.pickupDateTime2) newErrors.pickupDateTime2 = 'Enter Pickup Date';
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city2) newErrors.assessment_city2 = 'Select Assessment City';
+            if (!inputValues.assessment_code2) newErrors.assessment_code2 = 'Select Assessment Code';
+        }
+
+        if (!inputValues.selectedPackage2) newErrors.selectedPackage2 = 'Select Package';
+        if (!inputValues.bookingReason2) newErrors.bookingReason2 = 'Enter Booking Reason';
+
+        // Dynamic employee validation
+       
+
+        setReqErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+    const validateForm3 = () => {
+        let valid = true;
+        const newErrors: Partial<InputState> = {};
+
+        // Static validation
+        if (!inputValues.pickupCity3) newErrors.pickupCity3 = 'Select Pickup City';
+       
+        if (!inputValues.dropLocation3) newErrors.dropLocation3 = 'Select Drop City';
+        if (!inputValues.pickupLocation3) {
+            newErrors.pickupLocation3 = 'Pickup Location is required';
+            valid = false;
+        }
+        if (!inputValues.bookingReason3) newErrors.bookingReason3 = 'Enter Booking Reason';
+        if (!inputValues.pickupDateTime3) newErrors.pickupDateTime3 = 'Enter Pickup Date';
+        if (has_assessment_codes) {
+            if (!inputValues.assessment_city3) newErrors.assessment_city3 = 'Select Assessment City';
+            if (!inputValues.assessment_code3) newErrors.assessment_code3 = 'Select Assessment Code';
+        }
+
+       
+
+      
+       
+
+        setReqErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+    const handleSubmit = async (event: any) => {
+     
+        event.preventDefault();
+        // if (!validateForm(employeeDetails)) return;
+       
+        // console.log('hello');
         try {
-            if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                // console.log(access_token);
-                // const token ='f1f3402b6adbcf051f458ade9733abbd';
-
+            setButtonDisabled(true); // Disable the button
+          if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                const tour_type = '1';
+                const days = '0';
+                const send_sms = '1';
+                const send_email = '1';
                 // const user_type  ='userRole';
+                const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                formData.append('has_single_employee', hasSingleEmployee);
                 formData.append('admin_id', admin_id);
+                formData.append('days', days);
                 formData.append('user_type', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
+                formData.append('tour_type', tour_type);
+                formData.append('city_id', inputValues.pickupCity);
+                formData.append('taxi_type_id', inputValues.taxiType);
+                formData.append('ass_code', inputValues.assessment_code);
+                formData.append('assessment_city', inputValues.assessment_city);
+                formData.append('rate_id', inputValues.selectedPackage);
+                formData.append('suggested_package', suggestedPackage.toString());
+                formData.append('expected_hrs', inputValues.expectedHoursUsage);
+                formData.append('expected_kms', inputValues.expectedKmsUsage);
+                formData.append('booking_type', inputValues.taxiType);
                 formData.append('reason_booking', inputValues.bookingReason);
                 formData.append('pickup_location', inputValues.pickupLocation);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
-
-                // console.log(inputValues.pickupDateTime);
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/addBooking', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
+                formData.append('employee_id_1', '');
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+                console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to add local taxi booking?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
                 });
 
-                const data = await response.json();
-                console.log(data);
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
 
-                //   if (response.ok) {
-                //     // Handle success, maybe show a success message
-                //     console.log('Booking added successfully!');
-                //   } else {
-                //     // Handle errors, maybe show an error message
-                //     console.error('Failed to add booking.');
-                //   }
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+
+                        navigate('/Employee/Taxi', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                    }
+                }
             }
         } catch (error) {
             console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
 
     const handleSubmit2 = async (e: any) => {
         e.preventDefault();
+        if (!validateForm2()) return;
 
         try {
+            setButtonDisabled(true); // Disable the button
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                // console.log(access_token);
-                // const token ='f1f3402b6adbcf051f458ade9733abbd';
+                const tour_type = '2';
 
                 // const user_type  ='userRole';
+                const send_sms = '1';
+                const send_email = '1';
+                const hasSingleEmployee = '1';
                 const formData = new URLSearchParams();
+                formData.append('has_single_employee', hasSingleEmployee.toString());
                 formData.append('access_token', access_token);
                 formData.append('admin_id', admin_id);
                 formData.append('user_type', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
-                formData.append('reason_booking', inputValues.bookingReason);
-                formData.append('pickup_location', inputValues.pickupLocation);
-                formData.append('pickup_datetime', inputValues.pickupDateTime);
+                formData.append('tour_type', tour_type);
+                formData.append('city_id', inputValues.pickupCity2);
+                formData.append('days', inputValues.numberOfDays2);
+                formData.append('taxi_type_id', inputValues.taxiType2);
+                formData.append('ass_code', inputValues.assessment_code2);
+                formData.append('assessment_city', inputValues.assessment_city2);
+                formData.append('suggested_package', inputValues.selectedPackage2);
+                formData.append('booking_type', inputValues.taxiType2);
+                formData.append('reason_booking', inputValues.bookingReason2);
+                formData.append('pickup_location', pickUpLocation2);
+                formData.append('drop_location', dropLocation);
+                formData.append('rate_id', selectedPackage2);
+                formData.append('pickup_datetime', inputValues.pickupDateTime2);
+                formData.append('no_of_seats', numberOfEmployees2.toString());
+                formData.append('employee_id_1', '');
+                formData.append('employee_contact_1', '');
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
 
                 // console.log(inputValues.pickupDateTime);
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/addBooking', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to add outstation taxi booking?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
                 });
 
-                const data = await response.json();
-                // console.log(data);
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
 
-                //   if (response.ok) {
-                //     // Handle success, maybe show a success message
-                //     console.log('Booking added successfully!');
-                //   } else {
-                //     // Handle errors, maybe show an error message
-                //     console.error('Failed to add booking.');
-                //   }
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+
+                        navigate('/Employee/Taxi', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                    }
+
+                    // console.log(data);
+                }
             }
         } catch (error) {
             console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
+    const handleSubmit3 = async (e: any) => {
+        e.preventDefault();
+       
+        if (!validateForm3()) return;
+        // console.log('hello');
 
+        try {
+            setButtonDisabled(true); // Disable the button
+           if (access_token && admin_id && subgroup_id && group_id && user_type ) {
+                const tour_type = '0';
+                const send_sms = '1';
+                const send_email = '1';
+                const days = '0';
+                const formData = new URLSearchParams();
+                // formData.append('has_single_employee', hasSingleEmployee.toString());
+                formData.append('access_token', access_token);
+                formData.append('days', days);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+                formData.append('group_id', group_id);
+                formData.append('subgroup_id', subgroup_id);
+                formData.append('tour_type', tour_type);
+                formData.append('city_id', inputValues.pickupCity3);
+               
+           
+                formData.append('ass_code', inputValues.assessment_code3);
+                formData.append('assessment_city', inputValues.assessment_city3);
+               
+                formData.append('reason_booking', inputValues.bookingReason3);
+                formData.append('drop_location', inputValues.dropLocation3);
+                formData.append('pickup_location',inputValues.pickupLocation3);
+               
+                formData.append('pickup_datetime', inputValues.pickupDateTime3);
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+                formData.append('no_of_seats', numberOfEmployees3.toString());
+             
+                formData.append('employee_id_1', '');
+                formData.append('employee_contact_1', '');
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+
+                // console.log(inputValues.pickupDateTime);
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    text: 'Are you sure you want to add Radio taxi booking?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
+
+                        navigate('/Employee/Taxi', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                    }
+
+                    // console.log(data);
+                }
+            }
+        } catch (error) {
+            console.error('Error adding booking:', error);
+        } finally {
+            setButtonDisabled(false); // Re-enable the button once the action is complete
+        }
+    };
+   
     useEffect(() => {
         fetchCities();
     }, []);
 
     // Function to fetch cities
+    const [Pickupoptions, setPickupOptions] = useState<PickupOption[]>([]);
     const fetchCities = async () => {
         try {
-            if (access_token) {
+            if(access_token){
+
+            
                 const formData = new URLSearchParams();
+                // const access_token ='0e208bda09491e3aa32160fdf19c8058';
                 formData.append('access_token', access_token);
 
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/hotels/getAllCities', {
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -326,87 +726,84 @@ const AddTaxiBookings = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
+                // console.log(data);
                 const data2 = data.response.Cities;
-                // console.log(data2);
-                setCities(data2); // Set the fetched cities to state
+                const formatted: PickupOption[] = data.response.Cities.map((city: any) => ({
+                    key: city.id,
+                    value: city.id,
+                    label: city.name,
+                }));
+                setPickupOptions(formatted);
+                // setCities(data2); // Set the fetched cities to state
+            
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
     };
-
-    useEffect(() => {
-        fetchEmployee();
-    }, []);
-
-    // Function to fetch cities
-    const fetchEmployee = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/employeeBySpoc', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.People;
-                // console.log(data2);
-                setEmployee(data2); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
+    const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
         }
     };
-    useEffect(() => {
-        fetchPackage();
-    }, []);
 
-    // Function to fetch cities
-    const fetchPackage = async () => {
-        try {
-            if (access_token && admin_id) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/getRateByCityAndTaxi', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                // const data2 = data.response.People;
-                // console.log(data2);
-                // setPackage(data); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
+    const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
         }
     };
+    const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, pickupCity3: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, pickupCity3: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
+  
+
     useEffect(() => {
         fetchCode();
     }, []);
 
-    // Function to fetch cities
+    // Function to fetch Assessment code
+    const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
     const fetchCode = async () => {
         try {
             if (access_token && admin_id && user_type) {
-                // const user_type = 'spoc';
-                // const admin_id='admin_id';
-                // const show_all_assessment_codes='1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user_type', user_type);
                 formData.append('admin_id', admin_id);
-                // formData.append('show_all_assessment_codes',show_all_assessment_codes);
 
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/getAllCodesByServiceDate', {
+                const response = await fetch(`${API_BASE_URL}/getAllCodesByServiceDate`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -415,18 +812,54 @@ const AddTaxiBookings = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.AssCodes;
-                // console.log(data2);
-                setCode(data2); // Set the fetched cities to state
+                const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
+                    key: Assessment.id,
+                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                }));
+                setcodeOptions(formatted);
+                // setCode(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
+        }
+    };
+    const handleCodeChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
+    const handleCodeChange2 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code2: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
         }
     };
     useEffect(() => {
         fetchAssCities();
     }, []);
 
-    // Function to fetch cities
+    // Function to fetch Assessment cities
+    const [options, setOptions] = useState<AssessmentOption[]>([]);
     const fetchAssCities = async () => {
         try {
             if (access_token && admin_id) {
@@ -435,7 +868,7 @@ const AddTaxiBookings = () => {
                 formData.append('access_token', access_token);
                 formData.append('admin_id', admin_id);
 
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/getAllAssessmentCities', {
+                const response = await fetch(`${API_BASE_URL}/getAllAssessmentCities`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -444,14 +877,49 @@ const AddTaxiBookings = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.Cities;
+                const formatted: AssessmentOption[] = data.response.Cities.map((Assessment_city: any) => ({
+                    key: Assessment_city.id,
+                    value: Assessment_city.name,
+                    label: Assessment_city.name,
+                }));
+                setOptions(formatted);
                 // console.log(data2);
-                setAsseCity(data2); // Set the fetched cities to state
+                // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching :', error);
         }
     };
-
+    const handleCityChange = (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
+    const handleCityChange2 = (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city2: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
     useEffect(() => {
         fetchTaxiType();
     }, []);
@@ -463,7 +931,7 @@ const AddTaxiBookings = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/getAllTaxiTypes', {
+                const response = await fetch(`${API_BASE_URL}/taxis/getAllTaxiTypes`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -474,22 +942,21 @@ const AddTaxiBookings = () => {
                 const data2 = data.response.TaxiTypes;
 
                 // console.log(data2);
-                setTaxiType(data2); // Set the fetched cities to state
+                setTaxiType(data2);
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
     };
-    const [packages, setPackage] = useState<Package[]>([]);
-    // const [showAlert, setShowAlert] = useState(false); // State to control the visibility of the alert box
 
-    // const [alertVisible, setAlertVisible] = useState(false); // State to control the visibility of the alert box
+    const [packages, setPackage] = useState<Package[]>([]);
+    const [suggestedPackage, setSuggestedPackage] = useState<Package[]>([]);
 
     const showAlert = async (type: number) => {
         if (type === 1) {
             await Swal.fire({
                 // icon: 'success',
-                title: 'Corporate.taxivaxi.com says',
+                title: 'demo.cotrav.co says',
                 text: 'No Package of this city found. Please select another',
                 padding: '2em',
                 customClass: 'sweet-alerts',
@@ -497,56 +964,100 @@ const AddTaxiBookings = () => {
             // setAlertVisible(true);
         }
     };
-    const handleInputChange = async (fieldName: any, value: any) => {
-        setInputValues({
-            ...inputValues,
-            [fieldName]: value,
+
+    const handleInputChange = async (fieldName: keyof InputState, value: any) => {
+        // console.log(`Updating ${name} to ${value}`); // Debugging log
+        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+        // if (fieldName === 'taxiType') {
+        //     setEmployeeDetails([1]);
+        //     if (value === '2') {
+        //         setEmployeeOptions([1, 2, 3, 4, 5, 6]);
+        //     } else {
+        //         setEmployeeOptions([1, 2, 3, 4]);
+        //     }
+        // }
+        // if (fieldName === 'taxiType2') {
+        //     if (value === '2') {
+        //         setEmployeeOptions2([1, 2, 3, 4, 5, 6]);
+        //     } else {
+        //         setEmployeeOptions2([1, 2, 3, 4]);
+        //     }
+        // }
+        if (fieldName === 'people_contact') {
+            const numericValue = value.replace(/\D/g, '');
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [fieldName]: numericValue,
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [fieldName]: value,
+            });
+        }
+        setReqErrors({
+            ...reqerrors,
+            [fieldName]: '',
         });
 
         // Fetch data when pickupCity or taxiType changes
         try {
             if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
-                if (access_token && admin_id && user_type) {
-                    // const user_type = 'spoc';
+                const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
+                const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
+                if (newPickupCity && newTaxiType) {
+                    if (access_token && admin_id) {
+                        const user_type = 'spoc';
 
-                    const tour_type = '1';
-                    const formData = new URLSearchParams();
-                    formData.append('city_id', fieldName === 'pickupCity' ? value : inputValues.pickupCity);
-                    formData.append('taxi_type_id', fieldName === 'taxiType' ? value : inputValues.taxiType);
-                    formData.append('tour_type', tour_type);
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('access_token', access_token);
+                        const tour_type = '1';
+                        const formData = new URLSearchParams();
+                        formData.append('city_id', newPickupCity);
+                        formData.append('taxi_type_id', newTaxiType);
+                        formData.append('tour_type', tour_type);
+                        formData.append('admin_id', admin_id);
+                        formData.append('user_type', user_type);
+                        formData.append('access_token', access_token);
 
-                    const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/getRateByCityAndTaxi', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                        // console.log('Form Data:', formData.toString());
 
-                    const data = await response.json();
-                    console.log(data);
+                        const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
 
-                    if (data.success === '1') {
-                        const data2 = data.response.Pkages;
-                        setPackage(data2);
+                        const data = await response.json();
+                        // console.log(data);
+
+                        if (data.success === '1') {
+                            const data2 = data.response.Pkages;
+                            console.log(data2);
+
+                            const data3 = data2[0].package_name;
+                            // console.log(dara);
+                            setSuggestedPackage(data3);
+                            console.log(data3);
+                            setPackage(data2);
+                        } else {
+                            setPackage([]);
+                            await showAlert(1); // Call showAlert function to display the alert
+                            // setPackage('false');
+                        }
+
+                        // console.log(inputValues.pickupCity);
+                        // console.log(inputValues.taxiType);
+                        if (!response.ok) {
+                            throw new Error('Failed to fetch data from API');
+                        }
+
+                        // Update state or do something with the response data if needed
                     } else {
-                        setPackage([]);
-                        await showAlert(1); // Call showAlert function to display the alert
-                        // setPackage('false');
+                        console.error('Access token is not defined');
                     }
-
-                    // console.log(inputValues.pickupCity);
-                    // console.log(inputValues.taxiType);
-                    if (!response.ok) {
-                        throw new Error('Failed to fetch data from API');
-                    }
-
-                    // Update state or do something with the response data if needed
-                } else {
-                    console.error('Access token is not defined');
                 }
             }
         } catch (error) {
@@ -555,58 +1066,261 @@ const AddTaxiBookings = () => {
 
         try {
             if (fieldName === 'pickupCity2' || fieldName === 'taxiType2') {
-                if (access_token && admin_id && user_type) {
-                    // const user_type = 'spoc';
+                const newPickupCity = fieldName === 'pickupCity2' ? value : inputValues.pickupCity2;
+                const newTaxiType = fieldName === 'taxiType2' ? value : inputValues.taxiType2;
 
-                    const tour_type = '2';
-                    const formData = new URLSearchParams();
-                    formData.append('city_id', fieldName === 'pickupCity2' ? value : inputValues.pickupCity2);
-                    formData.append('taxi_type_id', fieldName === 'taxiType2' ? value : inputValues.taxiType2);
-                    formData.append('tour_type', tour_type);
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('access_token', access_token);
+                // Check if both pickupCity2 and taxiType2 are selected
+                if (newPickupCity && newTaxiType) {
+                    if (access_token && admin_id && user_type) {
+                        const tour_type = '2';
+                        const formData = new URLSearchParams();
+                        formData.append('city_id', newPickupCity);
+                        formData.append('taxi_type_id', newTaxiType);
+                        formData.append('tour_type', tour_type);
+                        formData.append('admin_id', admin_id);
+                        formData.append('user_type', user_type);
+                        formData.append('access_token', access_token);
 
-                    const response = await fetch('https://demo.taxivaxi.com/reactapi/taxis/getRateByCityAndTaxi', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-                    console.log(inputValues.pickupCity2);
-                    console.log(inputValues.taxiType2);
-                    const data = await response.json();
-                    console.log(data);
+                        console.log(formData.toString());
 
-                    if (data.success === '1') {
-                        const data2 = data.response.Pkages;
-                        setPackage2(data2);
+                        const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
+
+                        const data = await response.json();
+                        console.log(data);
+
+                        if (data.success === '1') {
+                            const data2 = data.response.Pkages;
+                            setPackage2(data2);
+                        } else {
+                            setPackage2([]);
+                            await showAlert(1); // Call showAlert function to display the alert
+                        }
+
+                        if (!response.ok) {
+                            throw new Error('Failed to fetch data from API');
+                        }
+
+                        // Update state or do something with the response data if needed
                     } else {
-                        setPackage2([]);
-                        await showAlert(1); // Call showAlert function to display the alert
-                        // setPackage('false');
+                        console.error('Access token is not defined');
                     }
-
-                    // console.log(inputValues.pickupCity);
-                    // console.log(inputValues.taxiType);
-                    if (!response.ok) {
-                        throw new Error('Failed to fetch data from API');
-                    }
-
-                    // Update state or do something with the response data if needed
                 } else {
-                    console.error('Access token is not defined');
+                    console.log('Please select both pickupCity2 and taxiType2');
+                    // Handle case where one or both fields are not selected
                 }
             }
         } catch (error) {
             console.error('Error fetching:', error);
         }
+    }; const getCurrentDateTime = () => {
+        return new Date().toISOString(); // Assuming you want the current date and time in ISO format
+    };
+
+    const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+   
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
+   
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+   
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+   
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+   
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false);
+                }
+   
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+   
+            let selectedMinutes = roundMinutes(date.getMinutes());
+   
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+   
+            date.setMinutes(selectedMinutes);
+   
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime', formattedDate);
+            field.onChange(formattedDate);
+   
+            // Clear the pickupDateTime error when a valid date is selected
+            setReqErrors((prevErrors) => ({ ...prevErrors, pickupDateTime: '' }));
+        }
+    };
+   
+   
+   
+    const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+   
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+   
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+   
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+   
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+   
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+   
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+   
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+   
+            date.setMinutes(selectedMinutes);
+   
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime2', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+   
+    const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+   
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+   
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+   
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+   
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+   
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+   
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+   
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+   
+            date.setMinutes(selectedMinutes);
+   
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime3', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+   
+    const formatDate = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault();
+            return;
+        }
+
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+            e.preventDefault();
+            return;
+        }
+    };
+
+    const selectStyles = {
+        option: (styles: any, { isSelected }: any) => ({
+            ...styles,
+            fontSize: 10, // Change font size
+            color: isSelected ? 'black' : 'black', // Change text color
+            backgroundColor: isSelected ? 'lightgray' : 'white', // Change background color
+        }),
+        singleValue: (styles: any) => ({
+            ...styles,
+            fontSize: 10,
+            color: 'black', // Change text color of selected option in input box
+        }),
     };
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="text-xs font-semibold dark:text-white-light ml-2">ADD TAXI BOOKING</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2">ADD TAXI BOOKING</h5>
             </div>
             <div className="mb-5">
                 <Tab.Group>
@@ -615,7 +1329,7 @@ const AddTaxiBookings = () => {
                             {({ selected }) => (
                                 <button
                                     className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                     } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                 >
                                     Local
@@ -626,63 +1340,89 @@ const AddTaxiBookings = () => {
                             {({ selected }) => (
                                 <button
                                     className={`${
-                                        selected ? '!border-white-light !border-b-white text-primary !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                     } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                 >
                                     Outstation
                                 </button>
                             )}
                         </Tab>
+                        {/* {spoc_admin_id && ( */}
+                        <Tab as={Fragment}>
+                            {({ selected }) => (
+                                <button
+                                    className={`${
+                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                >
+                                    Radio
+                                </button>
+                            )}
+                        </Tab>
+                        {/* )}  */}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
-                        <form className="space-y-0.5 p-5 Add_form" onSubmit={handleSubmit}>
+                            <form className="md:space-y-0.5 md:p-5 ">
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    <div className="flex sm:flex-row flex-col center">
+                                   <div className='lg:grid-rows-6 '>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup City<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="pickupCity"
+                                                control={control}
+                                                // rules={{ required: 'Enter the Assessment Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="pickupCity"
+                                                        className="Select input text-white-dark"
+                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
+                                                        onChange={(selectedOption) => {
+                                                            handlePickupChange(selectedOption, 'pickupCity');
+                                                            field.onChange(selectedOption);
+                                                            clearErrors('pickupCity');
+                                                        }}
+                                                        options={Pickupoptions}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+                                            {reqerrors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.pickupCity)}</div>}
+                                        </div>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Taxi Type<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
-                                                onChange={(e) => handle('pickupCity', e.target.value)}
-                                                onBlur={() => handleInputBlur('pickupCity')}
-                                                // onChange={(e)=> handle}
-                                                required
+                                                value={inputValues.taxiType}
+                                                onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                                                // onBlur={() => handleInputBlur('taxiType')}
+                                                onInput={(e) => handle}
                                             >
-                                                <option value="">Select a city</option>
-                                                {cities.length > 0 &&
-                                                    cities.map((city) => (
-                                                        <option key={city.id} value={city.id}>
-                                                            {city.name}
+                                                <option value="">--Select--</option>
+                                                {taxiType.length > 0 &&
+                                                    taxiType.map((Taxi) => (
+                                                        <option key={Taxi.id} value={Taxi.id}>
+                                                            {Taxi.name}
                                                         </option>
                                                     ))}
                                             </select>
+                                            {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Expected kms Usage<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedKmsUsage"
-                                                type="number"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedKmsUsage}
-                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                onBlur={() => handleInputBlur('expectedKmsUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                   
-                                </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                    
-                                <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="pickupLocation" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -690,23 +1430,112 @@ const AddTaxiBookings = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
-                                                value={inputValues.pickupLocation}
-                                                onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation', e.target.value)}
-                                                country="country:in|country:ca" // Limit to US and Canada (optional)
-                                                onSelect={handleSelect}
-                                                // onBlur={() => handleInputBlur('pickupLocation')}
+                                                onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
+                                                options={{
+                                                    types: ['(cities)'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
+                                                // isSearchable={true}
                                             />
-                                            {/* <ul>
-                                                {predictions.map((prediction) => (
-                                                    <li key={prediction.place_id}>{prediction.description}</li>
-                                                ))}
-                                            </ul> */}
-
-                                            <div className="error test2 text-danger">{errors.pickupLocation}</div>
+                                            {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                         </div>
                                     </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup DateTime<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                        <Controller
+                                            name="pickup_time_from"
+                                            control={control}
+                                            defaultValue=""
+                                            rules={{ required: 'Choose the Pickup Date' }}
+                                            render={({ field }) => {
+                                                const { onChange, onBlur, name, ref, value } = field;
 
-                                    <div className="flex sm:flex-row flex-col center">
+                                                return (
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: true,
+                                                            dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                            time_24hr: true,
+                                                            minDate: getCurrentDateTime(),
+                                                            onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                                        }}
+                                                        value={value || inputValues.pickupDateTime} // Set value once
+                                                        placeholder="DD-MM-YYYY"
+                                                        className="form-input"
+                                                        onChange={onChange}
+                                                        onBlur={onBlur}
+                                                        name={name}
+                                                        ref={ref}
+                                                    />
+                                                );
+                                            }}
+                                        />
+                                        {reqerrors.pickupDateTime && <div className="error">{reqerrors.pickupDateTime}</div>}
+
+                                            {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
+                                        </div>
+                                        
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Booking Reason/ Comment<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <textarea
+                                                id="bookingReason"
+                                                // type="text"
+                                                placeholder="Reason/Comment For Booking"
+                                                className="textarea"
+                                                value={inputValues.bookingReason}
+                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                            />
+                                            {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
+                                        </div>
+                                    </div>  
+                                    {has_assessment_codes && (
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment Code<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_code"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment Code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_code"
+                                                            className="Select input text-white-dark"
+                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCodeChange(selectedOption, 'assessment_code');
+                                                                field.onChange(selectedOption);
+                                                                clearErrors('assessment_code');
+                                                            }}
+                                                            options={codeoptions}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
+                                            </div>
+                                    </div>
+                                    )}
+                                 
+                                    </div>
+
+                                    <div className='lg:grid-rows-6 '>
+                                    
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Expected Hours Usage<span>*</span>
                                         </label>
@@ -719,30 +1548,27 @@ const AddTaxiBookings = () => {
                                                 className="form-input"
                                                 value={inputValues.expectedHoursUsage}
                                                 onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
                                             />
                                         </div>
-                                    </div>        
-                                </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                <div className="flex sm:flex-row flex-col center">
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
+                                            Expected kms Usage<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <input
-                                                id="pickupDateTime"
-                                                type="datetime-local"
-                                                placeholder="Pickup DateTime"
+                                                id="expectedKmsUsage"
+                                                type="number"
+                                                // placeholder="Pickup Location"
                                                 className="form-input"
-                                                value={inputValues.pickupDateTime}
-                                                onChange={(e) => handleInputChange('pickupDateTime', e.target.value)}
-                                                onBlur={() => handleInputBlur('pickupDateTime')}
+                                                value={inputValues.expectedKmsUsage}
+                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
+                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
                                             />
-                                            <div className="error test2 text-danger">{errors.pickupDateTime}</div>
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Suggested Package<span>*</span>
                                         </label>
@@ -755,14 +1581,127 @@ const AddTaxiBookings = () => {
                                                 className="form-input"
                                                 value={packages.length > 0 ? packages[0].package_name : ''}
                                                 onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                onBlur={() => handleInputBlur('suggestedPackage')}
+                                                // onBlur={() => handleInputBlur('suggestedPackage')}
                                             />
-                                            <div className="error test2 text-danger">{errors.suggestedPackage}</div>
+
+                                            {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
                                         </div>
                                     </div>
+                                    {has_assessment_codes && (
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment City<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_city"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_city"
+                                                            className="Select input text-white-dark"
+                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
+                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCityChange(selectedOption, 'assessment_city');
+                                                                clearErrors('assessment_city');
+                                                                field.onChange(selectedOption);
+                                                            }}
+                                                            options={options}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            // message={formErrors.assessment_city}
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
+                                            </div>
+                                    </div>
+                                    )}
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Select Package<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
+                                                <option value="">--Select--</option>
+                                                {packages.map((pkg) => (
+                                                    <option key={pkg.id} value={pkg.id}>
+                                                        {pkg.package_name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
+                                        </div>
+                                    </div>
+                                    
+                                    </div>
                                 </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                <div className="flex sm:flex-row flex-col center">
+                               
+                                <hr></hr>
+                                <br></br>
+                               
+                                {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
+
+                                {has_auth_level && is_local && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && is_local && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </form>
+                        </Tab.Panel>
+                        <Tab.Panel>
+                            <form className="md:space-y-0.5 md:p-5 " onSubmit={handleSubmit2}>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                    <div className='lg:grid-rows-6 '>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup City<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="pickupCity2"
+                                                control={control}
+                                                // rules={{ required: 'Enter the Assessment Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="pickupCity2"
+                                                        className="Select input text-white-dark"
+                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
+                                                        onChange={(selectedOption) => {
+                                                            handlePickupChange1(selectedOption, 'pickupCity2');
+                                                            field.onChange(selectedOption);
+                                                            clearErrors('pickupCity2');
+                                                        }}
+                                                        options={Pickupoptions}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+                                            {reqerrors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity2}</div>}
+                                        </div>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Taxi Type<span>*</span>
                                         </label>
@@ -770,11 +1709,10 @@ const AddTaxiBookings = () => {
                                             <select
                                                 id="ctnSelect1"
                                                 className="form-select text-white-dark"
-                                                value={inputValues.taxiType}
-                                                onChange={(e) => handleInputChange('taxiType', e.target.value)}
-                                                onBlur={() => handleInputBlur('taxiType')}
+                                                value={inputValues.taxiType2}
+                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
+                                                // onBlur={() => handleInputBlur('taxiType2')}
                                                 onInput={(e) => handle}
-                                                required
                                             >
                                                 <option value="">--Select--</option>
                                                 {taxiType.length > 0 &&
@@ -784,209 +1722,62 @@ const AddTaxiBookings = () => {
                                                         </option>
                                                     ))}
                                             </select>
+                                            {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Selected Package<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleInputChange('selectedPackage', e.target.value)}
-                                                onBlur={() => handleInputBlur('selectedPackage')}
-                                                required
-                                            >
-                                                {packages.map((Package) => (
-                                                    <option key={Package.id} value={Package.package_name}>
-                                                        {Package.package_name}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                    </div>
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                        <div className="flex sm:flex-row flex-col center">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment City<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="ctnSelect1"
-                                                    className="form-select text-white-dark"
-                                                    onChange={(e) => handleInputChange('assess_city', e.target.value)}
-                                                    onBlur={() => handleInputBlur('assess_city')}
-                                                    required
-                                                >
-                                                    <option>--Select--</option>
-                                                    {asseCity.length > 0 &&
-                                                        asseCity.map((Assessment_city) => (
-                                                            <option key={Assessment_city.id} value={Assessment_city.name}>
-                                                                {Assessment_city.name}
-                                                            </option>
-                                                        ))}
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
-                                                value={inputValues.bookingReason}
-                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
-                                                onBlur={() => handleInputBlur('bookingReason')}
-                                            />
-                                            <div className="error test2 text-danger">{errors.bookingReason}</div>
-                                        </div>
-                                    </div>
-                                    </div>
-                                
-                                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                <div className="flex sm:flex-row flex-col center">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                                Assessmet Code<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="ctnSelect1"
-                                                    className="form-select text-white-dark"
-                                                    onChange={(e) => handleInputChange('assess_code', e.target.value)}
-                                                    onBlur={() => handleInputBlur('assess_code')}
-                                                    required
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    {code.length > 0 &&
-                                                        code.map((Assessment) => (
-                                                            <option key={Assessment.id} value={Assessment.assessment_code}>
-                                                                {Assessment.assessment_code} {Assessment.code_desc}
-                                                            </option>
-                                                        ))}
-                                                </select>
-                                            </div>
-                                        </div>
-                                    <div className="flex sm:flex-row flex-col center ">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Number Of Employee<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onBlur={() => handleInputBlur('numberOfEmployees')}
-                                                onChange={handleNumberOfEmployeesChange}
-                                                required
-                                            >
-                                                {/* <option></option> */}
-                                                <option>1</option>
-                                                <option>2</option>
-                                                <option>3</option>
-                                                <option>4</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div>
-                                <h5 className="text-xs  dark:text-white-light text-center">EMPLOYEE DETAILS</h5>
-
-                                    <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                                        {[...Array(numberOfEmployees)].map((_, index) => (
-                                            <div key={index} className="flex sm:flex-row flex-col center">
-                                                <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                                    Employee {index + 1}
-                                                    <span>*</span>
-                                                </label>
-                                                {/* <div className='input-width'> */}
-                                                <div className="grid lg:grid-cols-2 w-full">
-                                                    <select id={`employee${index + 1}`} className="form-select text-white-dark" required>
-                                                        <option value="">--Select--</option>
-                                                        {employee.length > 0 &&
-                                                            employee.map((Employee) => (
-                                                                <option key={Employee.people_cid} value={Employee.people_name}>
-                                                                    {Employee.people_name}| {Employee.people_cid}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                    <div className="sm:flex-row flex-col">
-                                                        <input
-                                                            id={`horizontalName${index + 1}`}
-                                                            type="text"
-                                                            placeholder="Contact Number"
-                                                            className="form-input"
-                                                            onChange={(e) => handleInputChange('employee', e.target.value)}
-                                                            onBlur={() => handleInputBlur('employee')}
-                                                        />
-                                                        <div className="error test2 text-danger">{errors.employee}</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            //  </div>
-                                        ))}
-                                    </div>
-                                    <div>
-                                        <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                                    </div>
-                                </div>
-
-                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                    <div className="ltr:ml-auto rtl:mr-auto">
-                                        <button type="submit" className="btn btn-primary mr-2">
-                                            Apply For Approval And Book
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </Tab.Panel>
-                        <Tab.Panel>
-                            <form className="space-y-2 p-5 Add_form" onSubmit={handleSubmit2}>
-                                <div className="grid lg:grid-cols-3 gap-5 p-2 mt-2">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleInputChange('pickupCity2', e.target.value)}
-                                                onBlur={() => handleInputBlur('pickupCity2')}
-                                                required
-                                            >
-                                                <option value="">Select a city</option>
-                                                {cities.length > 0 &&
-                                                    cities.map((city) => (
-                                                        <option key={city.id} value={city.name}>
-                                                            {city.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            {/* <div className="sm:flex-row flex-col center w-full"> */}
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
-                                                country="country:in|country:ca" // Limit to US and Canada (optional)
-                                                onChange={handleSelect}
+                                                // value={inputValues.pickupLocation2}
+                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
+                                                // country="country:in|country:ca"
+                                                onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
                                             />
-                                            <div className="error test2 text-danger">{errors.pickupLocation2}</div>
+                                            {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
+
+                                            {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+                                    {has_assessment_codes && (
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment Code<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_code2"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment Code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_code2"
+                                                            className="Select input text-white-dark"
+                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCodeChange2(selectedOption, 'assessment_code2');
+                                                                field.onChange(selectedOption);
+                                                                clearErrors('assessment_code2');
+                                                            }}
+                                                            options={codeoptions}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
+                                            </div>
+                                        </div>
+                                    )}
+                                     <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Drop Location<span>*</span>
                                         </label>
@@ -995,32 +1786,17 @@ const AddTaxiBookings = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
-                                                country="country:in|country:ca" // Limit to US and Canada (optional)
-                                                onChange={handleSelect}
+                                                // isSearchable={true}
+                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                             />
-                                            <div className="error test2 text-danger">{errors.dropLocation}</div>
+                                            {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
                                         </div>
                                     </div>
-                                </div>
-                                <div className="grid lg:grid-cols-3 gap-5 p-2">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="pickupDateTime"
-                                                type="date"
-                                                placeholder="Pickup DateTime"
-                                                className="form-input"
-                                                value={inputValues.pickupDateTime}
-                                                onChange={(e) => handleInputChange('pickupDateTime2', e.target.value)}
-                                                onBlur={() => handleInputBlur('pickupDateTime2')}
-                                            />
-                                            <div className="error test2 text-danger">{errors.pickupDateTime2}</div>
-                                        </div>
+                                    
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+
+                                    <div className='lg:grid-rows-6 '>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Number Of Days<span>*</span>
                                         </label>
@@ -1028,108 +1804,105 @@ const AddTaxiBookings = () => {
                                             <input
                                                 id="numberOfDays"
                                                 type="number"
-                                                placeholder="Pickup DateTime"
+                                                placeholder="No Of Days"
                                                 className="form-input"
-                                                value={inputValues.numberOfDays}
+                                                value={inputValues.numberOfDays2}
                                                 onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
-                                                onBlur={() => handleInputBlur('numberOfDays2')}
+                                                // onBlur={() => handleInputBlur('numberOfDays2')}
                                             />
-                                            <div className="error test2 text-danger">{errors.numberOfDays2}</div>
+                                            {reqerrors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.numberOfDays2}</div>}
+                                            {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Taxi Type<span>*</span>
+                                            Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.taxiType}
-                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
-                                                onBlur={() => handleInputBlur('taxiType2')}
-                                                onInput={(e) => handle}
-                                                required
-                                            >
+                                        <Controller
+                                name="pickup_time_from2"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
+
+                                    return (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickupDateTime2} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
+                                            {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
+                                        </div>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Select Package<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
                                                 <option value="">--Select--</option>
-                                                {taxiType.length > 0 &&
-                                                    taxiType.map((Taxi) => (
-                                                        <option key={Taxi.id} value={Taxi.name}>
-                                                            {Taxi.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-3 gap-5 p-2">
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Selected Package<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleInputChange('selectedPackage2', e.target.value)}
-                                                onBlur={() => handleInputBlur('selectedPackage2')}
-                                                required
-                                            >
-                                                {packages.map((Package) => (
-                                                    <option key={Package.id} value={Package.package_name}>
-                                                        {Package.package_name}
+                                                {packages2.map((Package2) => (
+                                                    <option key={Package2.id} value={Package2.id}>
+                                                        {Package2.package_name}
                                                     </option>
                                                 ))}
                                             </select>
+                                            {reqerrors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessmet Code<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleInputChange('assess_code2', e.target.value)}
-                                                onBlur={() => handleInputBlur('assess_code2')}
-                                                required
-                                            >
-                                                <option value="">--Select--</option>
-                                                {code.length > 0 &&
-                                                    code.map((Assessment) => (
-                                                        <option key={Assessment.id} value={Assessment.assessment_code}>
-                                                            {Assessment.assessment_code} {Assessment.code_desc}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col center">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Assessment City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => handleInputChange('assess_city2', e.target.value)}
-                                                onBlur={() => handleInputBlur('assess_city2')}
-                                                required
-                                            >
-                                                <option>--Select--</option>
-                                                {asseCity.length > 0 &&
-                                                    asseCity.map((Assessment_city) => (
-                                                        <option key={Assessment_city.id} value={Assessment_city.name}>
-                                                            {Assessment_city.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="grid lg:grid-cols-3 gap-5 p-2">
-                                    <div className="flex sm:flex-row flex-col center">
+                                    {has_assessment_codes && (
+                                         <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                             Assessment City<span>*</span>
+                                         </label>
+                                         <div className="sm:flex-row flex-col center w-full">
+                                             <Controller
+                                                 name="assessment_city2"
+                                                 control={control}
+                                                 rules={{ required: 'Enter the Assessment code' }}
+                                                 render={({ field }) => (
+                                                     <Select
+                                                         id="assessment_city2"
+                                                         className="Select input text-white-dark"
+                                                         {...register('assessment_city2', { required: 'Select the Assessment City' })}
+                                                         value={options.find((option) => option.value === inputValues.assessment_city2)}
+                                                         onChange={(selectedOption) => {
+                                                             handleCityChange2(selectedOption, 'assessment_city2');
+                                                             clearErrors('assessment_city2');
+                                                             field.onChange(selectedOption);
+                                                         }}
+                                                         options={options}
+                                                         isClearable
+                                                         placeholder="--Select--"
+                                                         classNamePrefix="select"
+                                                         // message={formErrors.assessment_city}
+                                                         styles={selectStyles}
+                                                     />
+                                                 )}
+                                             />
+                                             {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
+                                         </div>
+                                     </div>
+                                    )}
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
                                         </label>
@@ -1138,78 +1911,266 @@ const AddTaxiBookings = () => {
                                                 id="bookingReason"
                                                 // type="text"
                                                 placeholder="Reason/Comment For Booking"
-                                                className="form-textarea"
-                                                value={inputValues.bookingReason}
+                                                className="textarea"
+                                                value={inputValues.bookingReason2}
                                                 onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
-                                                onBlur={() => handleInputBlur('bookingReason2')}
+                                                // onBlur={() => handleInputBlur('bookingReason2')}
                                             />
-                                            <div className="error test2 text-danger">{errors.bookingReason2}</div>
+                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col center">
+                                    </div>
+                                </div>
+                               
+                                <hr></hr>
+                                <br></br>
+                           
+                                {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
+
+                                {has_auth_level && is_outstation && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2"  disabled={buttonDisabled}>
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && is_outstation && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </form>
+                        </Tab.Panel>
+                        <Tab.Panel>
+                            <form className="space-y-0.5 p-5 " onSubmit={handleSubmit3}>
+                                <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
+                                    <div className='lg:grid-rows-6 '>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Number Of Employee<span>*</span>
+                                            Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onBlur={() => handleInputBlur('numberOfEmployees2')}
-                                                onChange={handleNumberOfEmployeesChange}
-                                                required
-                                            >
-                                                {/* <option></option> */}
-                                                <option>1</option>
-                                                <option>2</option>
-                                                <option>3</option>
-                                                <option>4</option>
-                                            </select>
+                                            <Controller
+                                                name="pickupCity2"
+                                                control={control}
+                                                // rules={{ required: 'Enter the Assessment Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="pickupCity3"
+                                                        className="Select input text-white-dark"
+                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
+                                                        onChange={(selectedOption) => {
+                                                            handlePickupChange3(selectedOption, 'pickupCity3');
+                                                            field.onChange(selectedOption);
+                                                            clearErrors('pickupCity3');
+                                                        }}
+                                                        options={Pickupoptions}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+                                            {reqerrors.pickupCity3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity3}</div>}
                                         </div>
                                     </div>
-                                    {[...Array(numberOfEmployees)].map((_, index) => (
-                                        <div key={index} className="flex sm:flex-row flex-col center">
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="pickupLocation" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup Location<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
+                                                options={{
+                                                    types: ['(cities)'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
+                                                // isSearchable={true}
+                                            />
+                                            {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
+                                        </div>
+                                    </div>
+                                    {has_assessment_codes && (
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
                                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                                Employee {index + 1}
-                                                <span>*</span>
+                                                Assessment Code<span>*</span>
                                             </label>
-                                            {/* <div className='input-width'> */}
-                                            <div className="grid lg:grid-cols-2 w-full">
-                                                <select id={`employee${index + 1}`} className="form-select text-white-dark" required>
-                                                    <option>--Select--</option>
-                                                    {employee.length > 0 &&
-                                                        employee.map((Employee) => (
-                                                            <option key={Employee.people_cid} value={Employee.people_name}>
-                                                                {Employee.people_name}| {Employee.people_cid}
-                                                            </option>
-                                                        ))}
-                                                </select>
-                                                <div className="sm:flex-row flex-col center w-full ">
-                                                    <input
-                                                        id={`horizontalName${index + 1}`}
-                                                        type="text"
-                                                        placeholder="Contact Number"
-                                                        className="form-input"
-                                                        onChange={(e) => handleInputChange('employee2', e.target.value)}
-                                                        onBlur={() => handleInputBlur('employee2')}
-                                                    />
-                                                    <div className="error test2 text-danger">{errors.employee2}</div>
-                                                </div>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_code2"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment Code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_code2"
+                                                            className="Select input text-white-dark"
+                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCodeChange2(selectedOption, 'assessment_code3');
+                                                                field.onChange(selectedOption);
+                                                                clearErrors('assessment_code3');
+                                                            }}
+                                                            options={codeoptions}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
                                             </div>
                                         </div>
-                                        //  </div>
-                                    ))}
-                                </div>
-                                <div>
-                                    <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                                </div>
+                                     )} 
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Drop Location<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                // isSearchable={true}
+                                                onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
+                                            />
+                                            {reqerrors.dropLocation3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation3}</div>}
+                                        </div>
+                                    </div>
+                                    </div>
 
-                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-20 mt-6">
-                                    <div className="ltr:ml-auto rtl:mr-auto">
-                                        <button type="submit" className="btn btn-primary mr-2">
-                                            Apply For Approval And Book
-                                        </button>
+                                    <div className='lg:grid-rows-6 '>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Pickup DateTime<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                        <Controller
+                                name="pickup_time_from3"
+                                control={control}
+                                defaultValue="" // Default value
+                                rules={{ required: 'Choose the Pickup Date' }}
+                                render={({ field }) => {
+                                    const { onChange, onBlur, name, ref, value } = field;
+
+                                    return (
+                                        <Flatpickr
+
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
+                                                time_24hr: true, // Use 24-hour format
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: getCurrentDateTime(),
+                                                onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
+                                            }}
+                                            value={value || inputValues.pickupDateTime3} // Set value once
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={onChange} // Set onChange
+                                            onBlur={onBlur} // Set onBlur
+                                            name={name} // Set name
+                                            ref={ref} // Set ref
+                                        />
+                                    );
+                                }}
+                            />
+                                            {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
+                                        </div>
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Booking Reason/ Comment<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <textarea
+                                                id="bookingReason"
+                                                // type="text"
+                                                placeholder="Reason/Comment For Booking"
+                                                className="textarea"
+                                                value={inputValues.bookingReason3}
+                                                onChange={(e) => handleInputChange('bookingReason3', e.target.value)}
+                                                // onBlur={() => handleInputBlur('bookingReason2')}
+                                            />
+                                            {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
+                                        </div>
+                                    </div>
+                                    {has_assessment_codes && (
+                                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
+                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                            Assessment City<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="assessment_city3"
+                                                control={control}
+                                                rules={{ required: 'Enter the Assessment code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="assessment_city2"
+                                                        className="Select input text-white-dark"
+                                                        {...register('assessment_city3', { required: 'Select the Assessment City' })}
+                                                        value={options.find((option) => option.value === inputValues.assessment_city3)}
+                                                        onChange={(selectedOption) => {
+                                                            handleCityChange2(selectedOption, 'assessment_city3');
+                                                            clearErrors('assessment_city3');
+                                                            field.onChange(selectedOption);
+                                                        }}
+                                                        options={options}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        // message={formErrors.assessment_city}
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+                                            {reqerrors.assessment_city3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city3}</div>}
+                                        </div>
+                                    </div>
+                                    )}
+                                   
                                     </div>
                                 </div>
+                              
+                                
+
+                                <hr></hr>
+                                <br></br>
+                               
+                                {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
+
+                                {has_auth_level && is_radio && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
+                                                Apply For Approval And Book
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                                {has_auth_level2 && is_radio && (
+                                    <div className="flex justify-center">
+                                        <div>
+                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled} >
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
                             </form>
                         </Tab.Panel>
                     </Tab.Panels>

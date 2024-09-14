@@ -159,7 +159,7 @@ const LoginWithOTP = () => {
                 setError('Email not found Please select role');
                 setSelectUser(true);
             }
-            console.log(validationCode);
+            // console.log(validationCode);
         } else {
             const currentTime = Date.now();
 
@@ -225,7 +225,8 @@ const LoginWithOTP = () => {
                 const defaultuser = 'user';
                 sessionStorage.setItem('user', defaultuser);
 
-                navigate('/Employee/Dashboard');
+                navigate('/Employee/Dashboard', { replace: true });
+
             } else {
                 setError('OTP incorrect');
             }
@@ -343,7 +344,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('corporate_name', responseData.corporate_name);
                 sessionStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
 
-                navigate('/Admin/Dashboard');
+                navigate('/Admin/Dashboard', { replace: true });
             } else if (data.error) {
                 setError(data.error);
             }
