@@ -219,8 +219,10 @@
     width: 39% !important;
 }
 }
+@media (min-width: 768px){
 .label_width_employee{
     width: 10% !important;
+}
 }
 .button_adjustment{
     float: right !important;
@@ -463,3 +465,4 @@ border-radius: 0px !important;
 .footer_font_label{
     font-size: 20px !important;
 }
+
