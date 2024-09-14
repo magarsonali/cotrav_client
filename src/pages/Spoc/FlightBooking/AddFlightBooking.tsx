@@ -693,7 +693,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         date.setMinutes(selectedMinutes);
 
         const formattedDate = formatDate(date);
-        handleInputChange('pickup_time_from', formattedDate);
+        handleInputChange('departure_date', formattedDate);
         field.onChange(formattedDate); // Call field.onChange with the formatted date
     }
 };
@@ -772,9 +772,9 @@ return (
 
                                     return (
                                         <Flatpickr
-                                            data-enable-time
+                                           
                                             options={{
-                                                enableTime: true,
+                                                // enableTime: true,
                                                 dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
                                                 // time_24hr: true, // Use 24-hour format
                                                 position: isRtl ? 'auto right' : 'auto left',
@@ -1036,9 +1036,9 @@ return (
                     rules={{ required: 'Choose the Pickup Date' }}
                     render={({ field }) => (
                         <Flatpickr
-                            data-enable-time
+                            // data-enable-time
                             options={{
-                                enableTime: true,
+                                // enableTime: true,
                                 dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
                                 // time_24hr: true, // Use 24-hour format
                                 position: isRtl ? 'auto right' : 'auto left',
