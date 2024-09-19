@@ -62,7 +62,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                 if (access_token) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
-                    //console.log(booking_id);
+                
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
@@ -85,7 +85,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                     const  id = data.invoice_id;
                     setStatus(status);
                     setinvoice(id);
-                    // console.log(data);
+                   
                     const bookings = responseData.response.BookingDetail.People;
                    
                     setData(data);
@@ -94,7 +94,7 @@ const ActiveUnassignHotelDetail : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                // console.error('Error fetching data:', error);
+               
                 setLoading(false); // Set loading state to true while fetching data
             }
         };

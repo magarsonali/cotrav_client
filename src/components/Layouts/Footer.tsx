@@ -11,6 +11,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faLocation, faLocationDot, faMailBulk, faMailForward, faMailReply, faMapLocation, faMapMarked, faMapMarkedAlt, faMapPin, faMessage, faPhone, faVoicemail } from '@fortawesome/free-solid-svg-icons';
 
 const Footer = () => {
+    const defaultRoute = location.pathname ;
     const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
     const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
     const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
@@ -18,7 +19,7 @@ const Footer = () => {
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     return (
         <div className=" p-1  custom-footer">
-            {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 && (
+            {   defaultRoute == '/' && (
             <div>
             <div className=" p-2 table-background footer test w-full" >
                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -165,7 +166,7 @@ const Footer = () => {
             </div>
             )}
             <div className="text-center test pt-1">
-            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && (
+            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' &&(
                 <div className="text-center">
                     <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
                         Customer Care
