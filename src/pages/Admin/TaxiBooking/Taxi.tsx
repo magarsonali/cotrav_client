@@ -1622,7 +1622,7 @@ useEffect(() => {
                                                     className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                                                     records={unassignedRecordsData}
                                                     columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true },
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render:(rowData :RowData) => <td data-label='Booking ID'>{rowData.reference_no}</td>},
 
                                                         { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                         { accessor: 'user_name', title: 'Spoc Name', sortable: true },

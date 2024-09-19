@@ -465,4 +465,92 @@ border-radius: 0px !important;
 .footer_font_label{
     font-size: 20px !important;
 }
-
+@media (max-width: 768px) {
+    .datatables table thead {
+      display: none;
+    }
+  
+    .datatables table {
+      display: block;
+      width: 100%;
+      border:none !important; 
+    }
+    .mantine-1avyp1d{
+        width: 100% !important;
+    }
+    .datatables table tbody tr {
+      display: block;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+      border:none !important; 
+    }
+  
+    .datatables table tbody tr {
+      display: block;
+      position: relative;
+      padding: 10px;
+      /* border: 1px solid #ddd; */
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      /* overflow: hidden; */
+      border:none !important; 
+    }
+    .datatables td {
+        display: block;
+        padding: 10px;
+        border-bottom: 1px solid #ddd; /* Border between cells */
+        position: relative;
+        justify-content: space-between;
+        
+        
+    }
+    .datatables  td::before {
+      content: attr(data-label);
+      font-weight: bold;
+      /* position: relative;
+      left: 0;
+      top: 0;
+      width: 45%; */
+      display:inline-block;
+      margin-right:10px;
+      /* padding: 5px; */
+      /* background: #f0f0f0; */
+      color: #333;
+      /* border-bottom: 1px solid #ddd; */
+      /* box-sizing: border-box; */
+      text-align: left;
+      /* border:none !important;  */
+    }
+  
+    /* .datatables table tbody tr td {
+      padding-left: 50%;
+    } */
+  }
+  
+  /* For larger screens, reset styles */
+  @media (min-width: 769px) {
+    .datatables table {
+      display: table;
+      width: 100%;
+    }
+  
+    .datatables table thead {
+      display: table-header-group;
+    }
+  
+    .datatables table tbody tr {
+      display: table-row;
+    }
+  
+    .datatables table tbody tr td {
+      display: table-cell;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-bottom: none;
+      text-align: left;
+    }
+  
+    .datatables table tbody tr td::before {
+      content: none;
+    }
+  }
