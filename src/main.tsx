@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client'
 
 // Perfect Scrollbar
@@ -11,7 +11,7 @@ import './tailwind.css';
 import './i18n';
 
 // Router
-import { RouterProvider } from 'react-router-dom';
+import { RouterProvider, useNavigate } from 'react-router-dom';
 import router from './router/index';
 
 // Redux

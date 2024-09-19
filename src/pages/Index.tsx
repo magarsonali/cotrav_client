@@ -310,7 +310,7 @@ const LoginWithOTP = () => {
         }
 
         if (selectedRole === 'admin') {
-            sessionStorage.setItem('userRole', userRole);
+          
             const formData = new URLSearchParams();
             formData.append('username', email);
             formData.append('password', password);
@@ -323,7 +323,7 @@ const LoginWithOTP = () => {
                 body: formData.toString(),
             });
             const data = await response.json();
-            console.log(data);
+            // console.log(data);
 
             // console.log(responseData);
 
@@ -335,7 +335,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('access_token', data.response.access_token);
                 sessionStorage.setItem('admin_access_token', data.response.access_token);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
-
+                sessionStorage.setItem('userRole', userRole);
                 sessionStorage.setItem('admin_id', data.response.admin_id);
                 sessionStorage.setItem('admin_admin_id', data.response.admin_id);
                 sessionStorage.setItem('budget', responseData.budget);
@@ -350,7 +350,7 @@ const LoginWithOTP = () => {
             }
         }
         if (selectedRole === 'spoc') {
-            sessionStorage.setItem('userRole', userRole);
+            
             const formData = new URLSearchParams();
             formData.append('username', email);
             formData.append('password', password);
@@ -381,7 +381,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('is_hotel', Data.is_hotel);
                 sessionStorage.setItem('is_flight', Data.is_flight);
                 sessionStorage.setItem('is_radio', Data.is_radio);
-
+                sessionStorage.setItem('userRole', userRole);
                 sessionStorage.setItem('spoc_is_train', Data.is_train);
                 sessionStorage.setItem('spoc_is_local', Data.is_local);
                 sessionStorage.setItem('spoc_is_outstation', Data.is_outstation);
@@ -429,7 +429,7 @@ const LoginWithOTP = () => {
             if (responseData.error) {
                 setError(responseData.error);
             }
-            if (response.ok) {
+            if (responseData.success == '1') {
                 sessionStorage.setItem('userRole', userRole);
                 const Data = responseData.response.user;
                 sessionStorage.setItem('access_token', responseData.response.access_token);

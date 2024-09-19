@@ -57,6 +57,7 @@ const Header: React.FC = () => {
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     // console.log(location.pathname);
     const defaultRoute = location.pathname ;
+    // console.log(defaultRoute)
     let [selected, setSelected] = useState<any>('');
     
     const handleSelect = (route:string) => {
@@ -119,7 +120,7 @@ const Header: React.FC = () => {
                    
                     <div className="sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className="sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-                        {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
+                        {defaultRoute == '/' ? (
                         <><NavLink to="https://cotrav.co/" className="">
                                 <div className="flex items-center">
 
@@ -198,8 +199,9 @@ const Header: React.FC = () => {
                         )}
                     </div>
                 </div>
+                
                 <div>
-                {UserRole1 && (
+                {UserRole1 && defaultRoute !== '/' && (
                     <div className="testMenu">
                         <ul className=" font-bold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 
@@ -377,7 +379,7 @@ const Header: React.FC = () => {
                 </ul>
                     </div>
                 )}
-                {UserRole2 && (
+                {UserRole2 && defaultRoute !== '/' && (
                     <div className="testMenu">
                         
                         <ul
@@ -475,7 +477,7 @@ const Header: React.FC = () => {
                         </ul>
                     </div>
                 )}
-                {UserRole3 && (
+                {UserRole3 && defaultRoute !== '/' && (
                     <div className="testMenu">
                         <ul
                             className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
@@ -538,7 +540,7 @@ const Header: React.FC = () => {
                         </ul>
                     </div>
                 )}
-                {UserRole4 && (
+                {UserRole4 && defaultRoute !== '/' &&(
                     <div className="testMenu">
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
@@ -598,7 +600,7 @@ const Header: React.FC = () => {
                         </ul>
                     </div>
                 )}
-                {UserRole5 && (
+                {UserRole5 && defaultRoute !== '/' &&(
                     <div className='testMenu'>
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
@@ -666,6 +668,7 @@ const Header: React.FC = () => {
                         </div>
                 )}
                 </div>
+                
             </div>
         </header>
     );
