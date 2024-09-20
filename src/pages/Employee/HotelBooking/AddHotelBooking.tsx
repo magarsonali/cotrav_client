@@ -484,7 +484,7 @@ const formatForApi = (dateString: string) => {
                     const send_email ='1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
-                    // const user_type  ='userRole';
+                    const user_type  ='userRole';
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -548,13 +548,14 @@ const formatForApi = (dateString: string) => {
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
+                    console.log('hello');
                     const send_sms='1';
                     const send_email ='1';
 
-                    // const user_type  ='userRole';
+                    const user_type  ='userRole';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
-                    formData.append('has_single_employee', hasSingleEmployee.toString());
+                    // formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -591,7 +592,7 @@ const formatForApi = (dateString: string) => {
                     });
                  
                     if (confirmation.isConfirmed) {
-                        const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
+                        const response = await fetch(`${API_BASE_URL}/employee/addHotelBooking`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',

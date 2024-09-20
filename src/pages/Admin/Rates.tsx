@@ -141,10 +141,7 @@ const Rate : React.FC = () => {
     };
     useEffect
 
-    // const handleActionClick = (rowData: RowData) => {
-    //     // Navigate to home page with data
-    //     navigate(`/admin/taxi-bookings/active-assigned/view/${rowData.id}`, { state: { rowData } });
-    // };
+ 
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
