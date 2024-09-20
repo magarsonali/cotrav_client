@@ -521,7 +521,7 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
-
+                        // console.log(message);
                         navigate('/Employee/Taxi', { state: { message } });
                     } else {
                         const message2 = data.error;
@@ -1347,7 +1347,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {/* {spoc_admin_id && ( */}
+                         {Employee_admin_id && ( 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1359,7 +1359,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {/* )}  */}
+                     )}  
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
