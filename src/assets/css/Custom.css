@@ -486,7 +486,7 @@ border-radius: 0px !important;
     
   }
   .responsive-table tr{
-    border: 1px solid black !important;
+    border: 1px solid #7b7b7b !important;
   
   }
 
@@ -516,6 +516,10 @@ border-radius: 0px !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+   
+  }
+  .datatable-icon{
+margin-left: auto;
   }
 }
   

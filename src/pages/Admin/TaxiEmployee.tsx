@@ -1339,58 +1339,215 @@ const TaxiEmployee : React.FC = () => {
                     <div className="datatables">
                         <DataTable
                             highlightOnHover
-                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                             records={recordsData}
                             columns={[
-                                { accessor: 'people_name', title: 'Employee Name', sortable: true },
-                                { accessor: 'people_cid', title: 'Employee ID', sortable: true },
-                                { accessor: 'people_email', title: 'Employee Email', sortable: true },
-                                { accessor: 'people_contact', title: 'Employee Mobile', sortable: true },
-                                { accessor: 'age', title: 'Age', sortable: true },
-                                { accessor: 'group_name', title: 'Group Name', sortable: true },
-                                { accessor: 'subgroup_name', title: 'Region', sortable: true },
-                                { accessor: 'spoc_name', title: 'SPOC Name', sortable: true },
-                                { accessor: 'tagging_start_date', title: 'Start Date', sortable: true },
-                                { accessor: 'tagging_end_date', title: 'End Date', sortable: true },
+                                { accessor: 'people_name', title: 'Employee Name', sortable: true, render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Employee Name </span>
+                                          <span className="data">{row.people_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.people_name; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'people_cid', title: 'Employee ID', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Employee ID </span>
+                                          <span className="data">{row.people_cid}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.people_cid; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'people_email', title: 'Employee Email', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Employee Email </span>
+                                          <span className="data">{row.people_email}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.people_email; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'people_contact', title: 'Employee Mobile', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Employee Mobile </span>
+                                          <span className="data">{row.people_contact}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.people_contact; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'age', title: 'Age', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Age  </span>
+                                          <span className="data">{row.age}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.age; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'group_name', title: 'Group Name', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Group Name </span>
+                                          <span className="data">{row.group_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.group_name; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'subgroup_name', title: 'Region', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label"> Region</span>
+                                          <span className="data">{row.subgroup_name }</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_name; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'spoc_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Spoc Name </span>
+                                          <span className="data">{row.spoc_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.spoc_name; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'tagging_start_date', title: 'Start Date', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Start Date </span>
+                                          <span className="data">{row.tagging_start_date}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.tagging_start_date; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'tagging_end_date', title: 'End Date', sortable: true , render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">End Date </span>
+                                          <span className="data">{row.tagging_end_date}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.tagging_end_date; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
                                 {
                                     accessor: 'is_active',
                                     title: 'Status',
                                     sortable: true,
-                                    render: (rowData: RowData) => {
-                                        if (rowData.is_active === '1') {
-                                            return <span style={{ color: 'green' }}>Active</span>;
-                                        } else if (rowData.is_active === '0') {
-                                            return <span style={{ color: 'red' }}>InActive</span>;
+                                     render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        const statuslabel =() => {
+                                            if (rowData.is_active === '1') {
+                                                return <span style={{ color: 'green' }}>Active</span>;
+                                            } else if (rowData.is_active === '0') {
+                                                return <span style={{ color: 'red' }}>InActive</span>;
+                                            }
+                                            return null;
                                         }
-                                        return null;
-                                    },
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee Email </span>
+                                              <span className="data">{statuslabel()}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return statuslabel(); // or return an empty string, or a different JSX element
+                                        }
+                                      },
                                 },
                                 {
                                     accessor: '',
                                     title: 'Service Dates',
                                     sortable: true,
-                                    render: (rowData: RowData) => {
-                                        return (
-                                            <div className="flex">
-                                                <div onClick={() => handleEditClick(rowData)}>
-                                                    <IconPlus />
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee Email </span>
+                                              <span className="data"><div onClick={() => handleEditClick(rowData)}>
+                                                    <IconPlus className='datatable-icon'/>
                                                 </div>
                                                 <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                    <IconEye />
-                                                </div>
+                                                    <IconEye className='datatable-icon'/>
+                                                </div></span>
                                             </div>
-                                        );
-                                    },
+                                          );
+                                        } else {
+                                          return <div className='flex'><div onClick={() => handleEditClick(rowData)}>
+                                          <IconPlus />
+                                      </div>
+                                      <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                          <IconEye />
+                                      </div></div>; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                   
                                 },
                                 {
                                     accessor: 'edit',
                                     title: 'Edit',
                                     sortable: false,
-                                    render: (rowData) => (
-                                        <div onClick={() => handleEditClick(rowData)}>
-                                            <IconPencil />
-                                        </div>
-                                    ),
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Edit  </span>
+                                              <span className="data"onClick={() => handleEditClick(rowData)}>
+                                              <IconPencil className='datatable-icon' /></span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return <div onClick={() => handleEditClick(rowData)}>
+                                          <IconPencil />
+                                      </div>; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                    
                                 },
                             ]}
                             totalRecords={initialRecords.length}

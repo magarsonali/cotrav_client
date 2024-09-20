@@ -65,6 +65,7 @@ const OrderSorting: React.FC = () => {
     const Admin_id = sessionStorage.getItem('spoc_admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [errors, setErrors] = useState<Partial<InputState>>({});
+    const isMobileView = window.innerWidth <= 768;
     const [inputValues, setInputValues] = useState({
         subgroup_auth_email: '',
         subgroup_auth_contact: '',
@@ -717,15 +718,87 @@ const OrderSorting: React.FC = () => {
                     <div className="datatables">
                         <DataTable
                             highlightOnHover
-                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : ' responsive-table whitespace-wrap table-hover'}`}
                             records={recordsData}
                             columns={[
-                                { accessor: 'subgroup_name', title: 'Sub Group Name', sortable: true } as any,
-                                { accessor: 'group_name', title: 'Group Name', sortable: true } as any,
-                                { accessor: 'subgroup_auth_cid', title: 'Sub Group Auth Employee ID', sortable: true } as any,
-                                { accessor: 'subgroup_auth_name', title: 'Sub Group Auth Name', sortable: true } as any,
-                                { accessor: 'subgroup_auth_email', title: 'Sub Group Auth Email', sortable: true } as any,
-                                { accessor: 'subgroup_auth_contact', title: 'Sub Group Auth Contact', sortable: true } as any,
+                                { accessor: 'subgroup_name', title: 'Sub Group Name', sortable: true ,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Sub Group Name</span>
+                                          <span className="data">{row.subgroup_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_name; 
+                                    }
+                                  }, },
+                                { accessor: 'group_name', title: 'Group Name', sortable: true ,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Group Name</span>
+                                          <span className="data">{row.group_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.group_name; 
+                                    }
+                                  }, },
+                                { accessor: 'subgroup_auth_cid', title: 'Sub Group Auth Employee ID', sortable: true ,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Sub Group Auth Employee ID</span>
+                                          <span className="data">{row.subgroup_auth_cid}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_auth_cid; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'subgroup_auth_name', title: 'Sub Group Auth Name', sortable: true,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Sub Group Auth Name</span>
+                                          <span className="data">{row.subgroup_auth_name}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_auth_name; // or return an empty string, or a different JSX element
+                                    }
+                                  }, },
+                                { accessor: 'subgroup_auth_email', title: 'Sub Group Auth Email', sortable: true ,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Sub Group Auth Email</span>
+                                          <span className="data">{row.subgroup_auth_email}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_auth_email; // or return an empty string, or a different JSX element
+                                    }
+                                  },},
+                                { accessor: 'subgroup_auth_contact', title: 'Sub Group Auth Contact', sortable: true,render: (row) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                      return (
+                                        <div className="table-row">
+                                          <span className="label">Sub Group Auth Contact</span>
+                                          <span className="data">{row.subgroup_auth_contact}</span>
+                                        </div>
+                                      );
+                                    } else {
+                                      return row.subgroup_auth_contact; // or return an empty string, or a different JSX element
+                                    }
+                                  }, } ,
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}

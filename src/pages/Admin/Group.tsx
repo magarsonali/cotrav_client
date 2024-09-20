@@ -441,6 +441,7 @@ const Group : React.FC = () => {
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Group.xlsx');
       };
+      const isMobileView = window.innerWidth <= 768;
     
     return (
         <div>
@@ -834,15 +835,87 @@ const Group : React.FC = () => {
                     <div className="datatables">
                     <DataTable
                         highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                         records={recordsData}
                         columns={[
-                            { accessor: 'group_name', title: 'Group Name', sortable: true },
-                            { accessor: 'zone_name', title: 'Zone', sortable: true },
-                            { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true },
-                            { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true },
-                            { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true },
-                            { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true },
+                            { accessor: 'group_name', title: 'Group Name', sortable: true,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Group Name</span>
+                                      <span className="data">{row.group_name}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.group_name; // or return an empty string, or a different JSX element
+                                }
+                              }, },
+                            { accessor: 'zone_name', title: 'Zone', sortable: true,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Zone</span>
+                                      <span className="data">{row.zone_name}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.zone_name; // or return an empty string, or a different JSX element
+                                }
+                              }, },
+                            { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true ,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Group Auth Employee ID</span>
+                                      <span className="data">{row.group_auth_cid}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.group_auth_cid; // or return an empty string, or a different JSX element
+                                }
+                              },},
+                            { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true ,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Group Auth Name</span>
+                                      <span className="data">{row.group_auth_name}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.group_auth_name; // or return an empty string, or a different JSX element
+                                }
+                              }, },
+                            { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true ,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Group Auth Email</span>
+                                      <span className="data">{row.group_auth_email}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.group_auth_email; // or return an empty string, or a different JSX element
+                                }
+                              },},
+                            { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true ,render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Group Auth Contact</span>
+                                      <span className="data">{row.group_auth_contact}</span>
+                                    </div>
+                                  );
+                                } else {
+                                  return row.group_auth_contact; // or return an empty string, or a different JSX element
+                                }
+                              },},
                         
                         ]}
                         totalRecords={initialRecords.length}
