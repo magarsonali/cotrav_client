@@ -425,34 +425,7 @@ const AddHotelBookings : React.FC = () => {
     };
 
     //Employee Details
-    useEffect(() => {
-        fetchEmployee();
-    }, []);
-
-    const fetchEmployee = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.People;
-                // console.log(data2);
-                // const data3 = data2.people_cid();
-                // console.log(data);
-                setEmployee(data2); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
-        }
-    };
+   
   
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -552,7 +525,7 @@ const formatForApi = (dateString: string) => {
                     });
                  
                     if (confirmation.isConfirmed) {
-                        const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
+                        const response = await fetch(`${API_BASE_URL}/employee/addHotelBooking`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -564,7 +537,7 @@ const formatForApi = (dateString: string) => {
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
-                            navigate('/Spoc/Hotel', { state: { message } });
+                            navigate('/Employee/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
                             alert(message2);

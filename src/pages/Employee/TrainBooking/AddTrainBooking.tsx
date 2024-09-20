@@ -333,35 +333,7 @@ const AddTrainBookings : React.FC = () => {
           }
     };
 
-    //Employee Details
-    useEffect(() => {
-        fetchEmployee();
-    }, []);
-
-    const fetchEmployee = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-
-                const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-                const data2 = data.response.People;
-                // console.log(data2);
-                // const data3 = data2.people_cid();
-                // console.log(data);
-                setEmployee(data2); // Set the fetched cities to state
-            }
-        } catch (error) {
-            console.error('Error fetching :', error);
-        }
-    };
+   
     const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
       const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
@@ -411,7 +383,7 @@ const clearAllErrors = (index: number) => {
 const [buttonDisabled, setButtonDisabled] = useState(false);
     
     const OnSubmit = async () => {
-        if(!validateForm(employeeDetails)) return false;
+       
         try {
             setButtonDisabled(true); // Disable the button
           
@@ -477,7 +449,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     // console.log(inputValues.pickupDateTime);
                   
                     if (confirmation.isConfirmed) {
-                        const response = await fetch(`${API_BASE_URL}/trains/addTrainBooking`, {
+                        const response = await fetch(`${API_BASE_URL}/employee/addTrainBooking`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -489,9 +461,9 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         if (response.ok && data.success === "1") {
                            
                             const message = data.response.Message;
-                
+                            console.log(message);
                            
-                            navigate('/Spoc/Train', { state: { message } });
+                            navigate('/Employee/Train', { state: { message } });
                         } else {
                             const message2 = data.error;
                             alert(message2);
