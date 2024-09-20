@@ -58,25 +58,25 @@ const Header: React.FC = () => {
     // console.log(location.pathname);
     const defaultRoute = location.pathname ;
     // console.log(defaultRoute)
-    let [selected, setSelected] = useState<any>('');
-    
+    // let [selected, setSelected] = useState<any>('');
+    const selected =location.pathname;
     const handleSelect = (route:string) => {
-        setSelected(route); 
-        sessionStorage.setItem('selectedRoute', route);
+        // setSelected(defaultRoute); 
+        // sessionStorage.setItem('selectedRoute', defaultRoute);
     };
-    useEffect(() => {
-        const loc = location.pathname;
-        const storedRoute = sessionStorage.getItem('selectedRoute');
+    // useEffect(() => {
+    //     const loc = location.pathname;
+    //     const storedRoute = sessionStorage.getItem('selectedRoute');
         
-        if (storedRoute=="" || storedRoute==null) {
-            setSelected(loc);
-        } else {
-            setSelected(storedRoute);
-        }
-        // if(loc=="/Admin/Dashboard" || loc=="/Spoc/Dashboard" || loc=="/Approver1/Dashboard" || loc=="/Approver2/Dashboard" || loc=="/Employee/Dashboard" ){
-        //     setSelected(loc);
-        // }
-    }, []);
+    //     if (storedRoute=="" || storedRoute==null) {
+    //         setSelected(loc);
+    //     } else {
+    //         setSelected(storedRoute);
+    //     }
+    //     // if(loc=="/Admin/Dashboard" || loc=="/Spoc/Dashboard" || loc=="/Approver1/Dashboard" || loc=="/Approver2/Dashboard" || loc=="/Employee/Dashboard" ){
+    //     //     setSelected(loc);
+    //     // }
+    // }, []);
     
     
     return (

@@ -466,43 +466,57 @@ border-radius: 0px !important;
     font-size: 20px !important;
 }
 
-
-
-
-
-@media (max-width: 768px) {
-    .datatables tbody, .datatables tr {
-        display: block;
-        width: 100%;
-        margin-bottom: 10px;
-        border-bottom: 1px solid #eee; 
-        
-    }
-    .datatables td:last-child {
-        border-bottom: 1px solid #ddd;
-    }
-   
-    .datatables td {
-      
-        display: block;
-       
-        padding-left: 10%; 
-        position: relative;
-        white-space: nowrap;
-        
-    }
-    .datatables thead {
-        display: none; 
-    }
-    .datatables td::before {
-        content: attr(data-label); 
-        position: absolute;
-        left: 0;
-        width: 10%; 
-        padding: 5px;
-        font-weight: bold;
-       
-    }
-   
+.mantine-oqxib5 {
+    color: black !important;
     
 }
+
+
+@media only screen and (min-width: 768px) {
+    .mobile-only {
+      display: none;
+    }
+  }
+/* Mobile view only */
+@media only screen and (max-width: 768px) {
+  .responsive-table td {
+    display: flex;
+    flex-direction: column;
+
+    
+  }
+  .responsive-table tr{
+    border: 1px solid black !important;
+  
+  }
+
+  .responsive-table td .table-row {
+    display: flex;
+    /* flex-direction: column; */
+    flex-wrap: nowrap;
+  }
+  .responsive-table thead {
+    display: none;
+  }
+   /* .datatables td:last-child {
+        margin-bottom: 45px;
+    } */
+  .responsive-table td .label {
+    font-weight: bold;
+    width: 100%;
+    padding-right: 10px;
+    text-align: left;
+    white-space: nowrap;
+    border-right: 1px solid #ccc;
+  }
+
+  .responsive-table td .data {
+    width: 100%;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+  
+
