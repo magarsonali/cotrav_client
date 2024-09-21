@@ -477,7 +477,7 @@ const formatForApi = (dateString: string) => {
         // if(!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
-            if (hasSingleEmployee === 0) {
+           
                 if (access_token && Employee_admin_id && subgroup_id && group_id && user_type) {
                     const Employee_admin_id = '1';
                     const send_sms='1';
@@ -488,7 +488,7 @@ const formatForApi = (dateString: string) => {
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
-                    formData.append('has_single_employee', hasSingleEmployee.toString());
+                    // formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', Employee_admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -604,7 +604,7 @@ const formatForApi = (dateString: string) => {
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
-                            navigate('/Spoc/Hotel', { state: { message } });
+                            navigate('/Employee/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
                             alert(message2);
@@ -613,13 +613,13 @@ const formatForApi = (dateString: string) => {
                         //   console.log(data);
                     } //   console.log(data);
                 }
-            } else if (hasSingleEmployee === 1) {
+             else {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
                     const send_sms='1';
                     const send_email ='1';
                     formData.append('access_token', access_token);
-                    formData.append('has_single_employee', hasSingleEmployee.toString());
+                    // formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -658,7 +658,7 @@ const formatForApi = (dateString: string) => {
                     // console.log(inputValues.pickupDateTime);
 
                     if (confirmation.isConfirmed) {
-                        const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
+                        const response = await fetch(`${API_BASE_URL}employee/addHotelBooking`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -670,7 +670,7 @@ const formatForApi = (dateString: string) => {
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
-                            navigate('/Spoc/Hotel', { state: { message } });
+                            navigate('/Employee/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
                             alert(message2);

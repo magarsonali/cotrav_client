@@ -371,7 +371,7 @@ const AddTaxiBookings: React.FC = () => {
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
     const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
-    const validateForm = (Details: any) => {
+    const validateForm = () => {
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
@@ -460,6 +460,7 @@ const AddTaxiBookings: React.FC = () => {
     const handleSubmit = async (event: any) => {
      
         event.preventDefault();
+        if (!validateForm()) return;
         // if (!validateForm(employeeDetails)) return;
        
         // console.log('hello');
@@ -521,12 +522,13 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
-                        // console.log(message);
+                        console.log(message);
+
                         navigate('/Employee/Taxi', { state: { message } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
-                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
                     }
                 }
             }
@@ -601,14 +603,14 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
+                        console.log(message);
 
                         navigate('/Employee/Taxi', { state: { message } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
-                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
                     }
-
                     // console.log(data);
                 }
             }
@@ -685,12 +687,13 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
+                        console.log(message);
 
                         navigate('/Employee/Taxi', { state: { message } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
-                        // navigate('/Spoc/Taxi', { state: { message2 } });
+                        //  navigate('/Spoc/Bus', { state: { message2 } });
                     }
 
                     // console.log(data);

@@ -307,7 +307,7 @@ const AddBusBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
 
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                console.log('hello');
+                // console.log('hello');
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();
