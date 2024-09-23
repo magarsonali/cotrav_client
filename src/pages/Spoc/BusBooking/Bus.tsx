@@ -1782,7 +1782,7 @@ const handleComment = async (rowData: RowData) => {
                                                         }
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -1920,7 +1920,7 @@ const handleComment = async (rowData: RowData) => {
                                                         }
                                                       }, },
                                                       {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -2094,7 +2094,7 @@ const handleComment = async (rowData: RowData) => {
                                                         
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -2267,7 +2267,7 @@ const handleComment = async (rowData: RowData) => {
                                                       
                                                     },
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -2541,7 +2541,7 @@ const handleComment = async (rowData: RowData) => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2719,7 +2719,7 @@ const handleComment = async (rowData: RowData) => {
                                                     // { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -2898,7 +2898,7 @@ const handleComment = async (rowData: RowData) => {
 
 
                                                       {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -3078,7 +3078,7 @@ const handleComment = async (rowData: RowData) => {
                                                       }, },
 
                                                       {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -3232,7 +3232,7 @@ const handleComment = async (rowData: RowData) => {
                                                     // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                     {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {
@@ -3400,7 +3400,7 @@ const handleComment = async (rowData: RowData) => {
 
 
                                                       {
-                                                        accessor: 'actions',
+                                                        accessor: 'Details',
                                                         title: 'Details',
                                                         sortable: false,
                                                         render: (rowData) => {

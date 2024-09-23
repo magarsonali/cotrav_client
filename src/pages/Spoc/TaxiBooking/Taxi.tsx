@@ -1748,7 +1748,7 @@ const OrderSorting: React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -1922,7 +1922,7 @@ const OrderSorting: React.FC = () => {
                                                             // },
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2133,7 +2133,7 @@ const OrderSorting: React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2316,7 +2316,7 @@ const OrderSorting: React.FC = () => {
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2601,7 +2601,7 @@ const OrderSorting: React.FC = () => {
                                                             ),
                                                         },
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2795,7 +2795,7 @@ const OrderSorting: React.FC = () => {
                                                         // { accessor: 'taxivaxi_comment', title: 'Comment', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -2975,7 +2975,7 @@ const OrderSorting: React.FC = () => {
                                                           }, },
 
                                                           {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -3173,7 +3173,7 @@ const OrderSorting: React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -3338,7 +3338,7 @@ const OrderSorting: React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
@@ -3514,7 +3514,7 @@ const OrderSorting: React.FC = () => {
                                                           }, },
 
                                                           {
-                                                            accessor: 'actions',
+                                                            accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
                                                             render: (rowData) => {
