@@ -535,16 +535,12 @@ const Taxi: React.FC = () => {
             ) : (
                 <div className="panel" id="simple">
                     <div>
-                        {message && (
-                            <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                                {message}
-                            </div>
-                        )}
-                        {message2 && (
-                            <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                                {message2}
-                            </div>
-                        )}
+                    {message && (
+                <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                    {message}
+                </div>
+            )}
+                        
                         {/* The rest of your component */}
                     </div>
                     <div className="mb-5">
