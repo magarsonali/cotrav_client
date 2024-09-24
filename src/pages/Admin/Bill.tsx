@@ -256,7 +256,7 @@ const Bills: React.FC = () => {
             <div className="panel ">
           
                 <Tab.Group>
-                <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+                <Tab.List className="mt-3 flex flex-wrap font-bold justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
