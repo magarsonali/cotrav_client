@@ -1295,7 +1295,7 @@ const Bus: React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date
                                                     </label>
@@ -1308,7 +1308,7 @@ const Bus: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         To Date
                                                     </label>
@@ -1339,7 +1339,7 @@ const Bus: React.FC = () => {
                                                     </select>
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col center">
+                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
                                                     </label>
