@@ -1719,12 +1719,12 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Booking ID</span>
-                                                                      <span className="data">{row.reference_no}</span>
+                                                                      <span className="label">Cotrav Status</span>
+                                                                      <span className="data">{row.status_taxivaxi}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
@@ -1733,18 +1733,49 @@ const OrderSorting: React.FC = () => {
                                                             accessor: 'actions',
                                                             title: 'Cancel Booking',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => {
-                                                                const id = rowData.id;
-                                                                const isCancelled = cancelledIds.includes(id);
-
-                                                                return isCancelled ? (
-                                                                    <p style={{ color: 'red' }}>Cancelled</p>
-                                                                ) : (
-                                                                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                        Cancel
-                                                                    </button>
+                                                            render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const Rejectbooking=()=> {
+                                                                  const id = rowData.id;
+                                                                  const isCancelled = cancelledIds.includes(id);
+                                                          
+                                                                  return (
+                                                                      isCancelled ? (
+                                                                          <p style={{color:'red'}}>
+                                                                              Cancel
+                                                                          </p>
+                                                                          
+                                                                      ) : (
+                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleCancel(rowData)}>
+                                                                              Cancel
+                                                                          </button>
+                                                                      )
+                                                                  );
+                                                                  
+                                                              }
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cancel Booking</span>
+                                                                    <span className="data" >{Rejectbooking()}</span>
+                                                                  </div>
                                                                 );
+                                                              } else {
+                                                                return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                              }
                                                             },
+                                                            // render: (rowData: RowData) => {
+                                                            //     const id = rowData.id;
+                                                            //     const isCancelled = cancelledIds.includes(id);
+
+                                                            //     return isCancelled ? (
+                                                            //         <p style={{ color: 'red' }}>Cancelled</p>
+                                                            //     ) : (
+                                                            //         <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                                                            //             Cancel
+                                                            //         </button>
+                                                            //     );
+                                                            // },
                                                         },
 
                                                         {
