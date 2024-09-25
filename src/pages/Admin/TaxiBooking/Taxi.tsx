@@ -562,10 +562,12 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                // console.log(pendingBookings);
+                console.log(pendingBookings);
+                
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
+                  
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -650,7 +652,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                // console.log(Bookings);
+                // console.log(correctionBookings);
                 if (Array.isArray(correctionBookings)) {
                     setCorreactionRecords(correctionBookings);
                     setCorreactionRecordsData(correctionBookings.slice(0, pageSize));
