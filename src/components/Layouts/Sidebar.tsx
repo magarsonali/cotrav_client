@@ -56,7 +56,7 @@ const Sidebar = () => {
         // window.location.href = '/';  // Redirect to login page after logout
     };
     
-
+    const location = useLocation();
     const access_token = sessionStorage.getItem('access_token');
     const Train = sessionStorage.getItem('is_train') == '1';
     const Bus = sessionStorage.getItem('is_bus') == '1';
@@ -71,30 +71,16 @@ const Sidebar = () => {
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     // console.log(location.pathname);
     // const defaultRoute = location.pathname ;
-    let [selected, setSelected] = useState<any>('');
-    
+    const selected =location.pathname;
     const handleSelect = (route:string) => {
-        setSelected(route); 
-        sessionStorage.setItem('selectedRoute', route);
+      
     };
-    useEffect(() => {
-        const loc = location.pathname;
-        const storedRoute = sessionStorage.getItem('selectedRoute');
-        
-        if (storedRoute=="" || storedRoute==null) {
-            setSelected(loc);
-        } else {
-            setSelected(storedRoute);
-        }
-        // if(loc=="/Admin/Dashboard" || loc=="/Spoc/Dashboard" || loc=="/Approver1/Dashboard" || loc=="/Approver2/Dashboard" || loc=="/Employee/Dashboard" ){
-        //     setSelected(loc);
-        // }
-    }, []);
+ 
     const [currentMenu, setCurrentMenu] = useState<string>('');
     const [errorSubMenu, setErrorSubMenu] = useState(false);
     // const themeConfig = useSelector((state: IRootState) => state.themeConfig);
     const semidark = useSelector((state: IRootState) => state.themeConfig.semidark);
-    const location = useLocation();
+   
     // const dispatch = useDispatch();
     // const { t } = useTranslation();
     const toggleMenu = (value: string) => {
@@ -130,7 +116,7 @@ const Sidebar = () => {
     return (
         <div className={semidark ? 'dark' : ''}>
             <nav
-                className={`hideside sidebar fixed min-h-screen h-full top-0 bottom-0 w-[200px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] z-50 transition-all duration-300 ${semidark ? 'text-white-dark' : ''}`}
+                className={`hideside sidebar fixed min-h-screen h-full top-0 bottom-0 w-[260px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] z-50 transition-all duration-300 ${semidark ? 'text-white-dark' : ''}`}
             >
                 <div className="bg-white dark:bg-black h-full" style={{backgroundColor:"#785eff"}}>
                     <div className="flex justify-between items-center px-4 py-3">
@@ -169,58 +155,9 @@ const Sidebar = () => {
                         {UserRole5 &&(
                                 <Link to="/Employee/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Employee/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
                     )}
+                   
                         </>
                 )}
-                        {/* <button
-                            type="button"
-                            className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60"
-                            onClick={() => {
-                                dispatch(toggleSidebar());
-                            }}
-                        > */}
-                            {/* <IconMenu className="w-5 h-5" /> */}
-                        {/* </button> */}
-                    </div>
-                    {/* <div className='hideside absolute right-5 lg:hidden dropdown shrink-0 flex'> */}
-                    <div className='hideside absolute right-5 lg:hidden dropdown shrink-0 flex' style={{ top: '45%', transform: 'translateY(-50%)' }}>
-
-                    <Dropdown
-                                offset={[0, 8]}
-                                placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                                btnClassName="relative group block"
-                                button={<img   className={`w-9 h-9 rounded-full object-cover saturate-50 group-hover:saturate-100 ${selected === ' ' ? 'active-nav-item' : ''}`}
-                                onClick={() => handleSelect('')} src="/assets/images/user-profile.jpeg" alt="userProfile" />}
-                            >
-                                <ul className="text-dark dark:text-white-dark !py-0 w-[230px] font-semibold dark:text-white-light/90">
-                                    <li>
-                                        <div className="flex items-center px-4 py-4">
-                                            <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
-                                            <div className="ltr:pl-4 rtl:pr-4 truncate">
-                                                <h4 className="text-base">{userName}</h4>
-                                                <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white">
-                                                    {userEmail}
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </li>
-                                  
-                                   
-                                    <li>
-                                        <Link to="/users/profile" >
-                                            <IconUser className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 shrink-0" />
-                                            Profile
-                                        </Link>
-                                    </li>
-                                    
-
-                                    <li className="border-t border-white-light dark:border-white-light/10">
-                                        <Link to="/" className="text-danger !py-3" onClick={handleLogout}>
-                                            <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
-                                            Sign Out
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </Dropdown>
                     </div>
                     </div>
                     </div>
@@ -232,34 +169,34 @@ const Sidebar = () => {
                         <><NavLink to="" className="">
                                 <div className="flex items-center">
 
-                                    <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
+                                    <span className='p-2  sm:text-base font-semibold  nav-color'>{t('Home')}</span>
                                 </div>
                             </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                        <span className='p-2  sm:text-base font- nav-color'>{t('About us')}</span>
                                     </div>
                                 </NavLink><NavLink to="/" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
+                                        <span className='p-2  sm:text-base font-semibold nav-color'>{t('Login')}</span>
                                     </div>
                                 </NavLink>
                                 <NavLink to="/sign_up" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
+                                        <span className='p-2  sm:text-base font-semibold nav-color'>{t('Sign up')}</span>
                                     </div>
                                 </NavLink>
                                 <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
+                                        <span className='p-2  sm:text-base font-semibold nav-color'>{t('Contact Us')}</span>
                                     </div>
                                 </NavLink><NavLink to="" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
+                                        <span className='p-2 sm:text-base font-semibold nav-color'>{t('Support')}</span>
                                     </div>
                                 </NavLink></>
                         ):(
@@ -488,16 +425,16 @@ const Sidebar = () => {
                     </div>
                 )}
                 {UserRole2 && (
-                    <div className="testMenu">
+                    <div >
                         
                         <ul
                             className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
                             <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Spoc/Dashboard')} >
                                 <NavLink to="/Spoc/Dashboard" className="nav-link  ">
-                                    <div className="flex items-center nav-item">
+                                    <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Dashboard' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Spoc/Dashboard' ? 'active-text-color' : ''}`} >{t('Dashboard')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Dashboard' ? 'active-text-color' : ''}`} >{t('Dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -517,7 +454,7 @@ const Sidebar = () => {
                                     <NavLink to="/Spoc/TaxiEmployee"  className="nav-link ">
                                         <div className="flex items-center">
                                             <IconMenuDocumentation className="nav-icon-color shrink-0" />
-                                            <span className="px-1 test nav-color">{t('Taxi Employee')}</span>
+                                            <span className="lg:px-1 px-3 test nav-color">{t('Taxi Employee')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
@@ -528,7 +465,7 @@ const Sidebar = () => {
 
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span  className={`px-1 test nav-color ${selected === '/Spoc/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        <span  className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -539,7 +476,7 @@ const Sidebar = () => {
                                     <NavLink to="/Spoc/Bus"  className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faBus} style={{ width: '15px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Bus' ? 'active-icon-color' : ''}`} />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                            <span  className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
@@ -551,7 +488,7 @@ const Sidebar = () => {
                                     <NavLink to="/Spoc/Train"  className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faTrain} style={{ width: '12px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Train' ? 'active-icon-color' : ''}`}    />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                            <span  className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
@@ -562,7 +499,7 @@ const Sidebar = () => {
                                     <NavLink to="/Spoc/Hotel"  className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faHotel} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Hotel' ? 'active-icon-color' : ''}`}  />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                            <span  className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
@@ -575,7 +512,7 @@ const Sidebar = () => {
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Flight' ? 'active-icon-color' : ''}`}    />
 
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                            <span  className={`lg:px-1 px-3 test nav-color ${selected === '/Spoc/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
@@ -586,7 +523,7 @@ const Sidebar = () => {
                     </div>
                 )}
                 {UserRole3 && (
-                    <div className="testMenu">
+                    <div >
                         <ul
                             className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`}
@@ -594,7 +531,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver1/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Dashboard' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -604,7 +541,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_1/Taxi" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -613,7 +550,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_1/Bus" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faBus} style={{ width: '15px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Bus' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -622,7 +559,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_1/Train" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faTrainSubway} style={{ width: '11px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Train' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -632,7 +569,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_1/Hotel" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Hotel' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -641,7 +578,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_1/Flight" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Flight' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver1/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -649,14 +586,14 @@ const Sidebar = () => {
                     </div>
                 )}
                 {UserRole4 && (
-                    <div className="testMenu">
+                    <div >
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Approver2/Dashboard')}>
                                 <NavLink to="/Approver2/Dashboard" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver2/Dashboard' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver2/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver2/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -665,7 +602,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_2/Taxi" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver_2/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -674,7 +611,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_2/Bus" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faBus} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Bus' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver_2/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -683,7 +620,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_2/Train" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faTrainSubway} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Train' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver_2/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -692,7 +629,7 @@ const Sidebar = () => {
                                 <NavLink to="/Approver_2/Hotel" className="nav-link">
                                     <div className="flex items-center">
                                         <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Hotel' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver_2/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -700,8 +637,8 @@ const Sidebar = () => {
                     onClick={() => handleSelect('/Approver_2/Flight')}>
                                 <NavLink to="/Approver_2/Flight" className="nav-link">
                                     <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Flight' ? 'active-icon-color' : ''}`} />
+                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                     </div>
                                 </NavLink>
                             </li>
@@ -709,14 +646,14 @@ const Sidebar = () => {
                     </div>
                 )}
                 {UserRole5 && (
-                    <div className='testMenu'>
+                    <div>
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Employee/Dashboard')}>
                     <NavLink to="/Employee/Dashboard" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Dashboard' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -727,7 +664,7 @@ const Sidebar = () => {
                     <NavLink to="/Employee/Taxi" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Taxi' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -737,7 +674,7 @@ const Sidebar = () => {
                     <NavLink to="/Employee/Bus" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faBusSimple} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Bus' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -747,7 +684,7 @@ const Sidebar = () => {
                     <NavLink to="/Employee/Train" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faTrainSubway} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Train' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -758,7 +695,7 @@ const Sidebar = () => {
                     <NavLink to="/Employee/Hotel" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faHotel} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Hotel' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                         </div>
                     </NavLink>
                 </li>
@@ -767,7 +704,7 @@ const Sidebar = () => {
                     <NavLink to="/Employee/Flight" className="nav-link">
                         <div className="flex items-center">
                         <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Flight' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Employee/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                         </div>
                     </NavLink>
                 </li>   

@@ -516,7 +516,8 @@ border-radius: 0px !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-   
+    word-wrap: break-word;
+    white-space: normal;
   }
   .datatable-icon{
 margin-left: auto;
@@ -542,4 +543,9 @@ margin-left: auto;
     .hideheader {
         display: none !important; /* Hide header menu on smaller screens */
     }
+}
+@media only screen and (max-width: 768px){
+.panel{
+    padding: 8px !important;
+}
 }
