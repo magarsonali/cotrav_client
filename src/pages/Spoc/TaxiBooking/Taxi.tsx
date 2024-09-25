@@ -1671,7 +1671,7 @@ const OrderSorting: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Booking ID</span>
+                                                                  <span className="label">Booking Date</span>
                                                                   <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
@@ -1719,12 +1719,12 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Booking ID</span>
-                                                                      <span className="data"style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>
+                                                                      <span className="label">Cotrav Status</span>
+                                                                      <span className="data">{row.status_taxivaxi}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>;
+                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
@@ -1733,18 +1733,49 @@ const OrderSorting: React.FC = () => {
                                                             accessor: 'actions',
                                                             title: 'Cancel Booking',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => {
-                                                                const id = rowData.id;
-                                                                const isCancelled = cancelledIds.includes(id);
-
-                                                                return isCancelled ? (
-                                                                    <p style={{ color: 'red' }}>Cancelled</p>
-                                                                ) : (
-                                                                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                        Cancel
-                                                                    </button>
+                                                            render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const Rejectbooking=()=> {
+                                                                  const id = rowData.id;
+                                                                  const isCancelled = cancelledIds.includes(id);
+                                                          
+                                                                  return (
+                                                                      isCancelled ? (
+                                                                          <p style={{color:'red'}}>
+                                                                              Cancel
+                                                                          </p>
+                                                                          
+                                                                      ) : (
+                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleCancel(rowData)}>
+                                                                              Cancel
+                                                                          </button>
+                                                                      )
+                                                                  );
+                                                                  
+                                                              }
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cancel Booking</span>
+                                                                    <span className="data" >{Rejectbooking()}</span>
+                                                                  </div>
                                                                 );
+                                                              } else {
+                                                                return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                              }
                                                             },
+                                                            // render: (rowData: RowData) => {
+                                                            //     const id = rowData.id;
+                                                            //     const isCancelled = cancelledIds.includes(id);
+
+                                                            //     return isCancelled ? (
+                                                            //         <p style={{ color: 'red' }}>Cancelled</p>
+                                                            //     ) : (
+                                                            //         <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                                                            //             Cancel
+                                                            //         </button>
+                                                            //     );
+                                                            // },
                                                         },
 
                                                         {
@@ -2461,12 +2492,12 @@ const OrderSorting: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="label">Usage Type</span>
+                                                                  <span className="data">{row.tour_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'user_name', title: 'SPOC ID | Name	', sortable: true ,render: (row) => {
@@ -2474,12 +2505,12 @@ const OrderSorting: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="label">SPOC ID | Name</span>
+                                                                  <span className="data">{row.user_name}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'pickup_location', title: 'Pickup Location', sortable: true,render: (row) => {
@@ -2487,12 +2518,12 @@ const OrderSorting: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="label">Pickup Location</span>
+                                                                  <span className="data">{row.pickup_location}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return row.pickup_location; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'drop_location', title: 'Drop Location', sortable: true,render: (row) => {
@@ -2500,12 +2531,12 @@ const OrderSorting: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="label">Drop Location</span>
+                                                                  <span className="data">{row.drop_location}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return row.drop_location; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true,render: (row) => {
@@ -2551,41 +2582,66 @@ const OrderSorting: React.FC = () => {
                                                             accessor: 'Approve_booking',
                                                             title: 'Approve',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {!visibleButtons[rowData.reference_no] ? (
-                                                                        <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                            render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Approve Booking</span>
+                                                                    <span className="data" ><button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
                                                                             Approve
-                                                                        </button>
-                                                                    ) : (
-                                                                        <span style={{ color: 'green' }}>Approved</span>
-                                                                    )}
-                                                                </div>
-                                                            ),
+                                                                        </button></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                Approve
+                                                            </button>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            }, 
                                                         },
                                                         {
                                                             accessor: 'comments',
                                                             title: 'Comments',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {!visibleButtons[rowData.reference_no] ? (
-                                                                        <div>
-                                                                            <textarea
-                                                                                className="form-textarea-sm mb-2"
-                                                                                value={comments[rowData.reference_no] || ''}
-                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
-                                                                                placeholder="Enter comment"
-                                                                            ></textarea>
-                                                                            <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
-                                                                                Reject
-                                                                            </button>
-                                                                        </div>
-                                                                    ) : (
-                                                                        <div>{rowData.comment_client}</div>
-                                                                    )}
-                                                                </div>
-                                                            ),
+                                                            render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const Reject = () => {
+                                                                  return (
+                                                                      <div>
+                                                                          {!visibleButtons[rowData.reference_no] ? (
+                                                                              <div>
+                                                                                  <textarea
+                                                                                      className="form-textarea-sm mb-2"
+                                                                                      value={comments[rowData.reference_no] || ''}
+                                                                                      onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                      placeholder="Enter comment"
+                                                                                  ></textarea>
+                                                                                  <button
+                                                                                      className="btn btn-danger mr-2 datatable-icon"
+                                                                                      onClick={() => handleComment(rowData)}
+                                                                                  >
+                                                                                      Reject
+                                                                                  </button>
+                                                                              </div>
+                                                                          ) : (
+                                                                              <div>{rowData.comment_client}</div>
+                                                                          )}
+                                                                      </div>
+                                                                  );
+                                                              };
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Reject Booking</span>
+                                                                          <span className="data">{Reject()}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return Reject();
+                                                              }
+                                                          }
+                                                            
                                                         },
                                                         {
                                                             accessor: 'Details',
@@ -3250,12 +3306,6 @@ const OrderSorting: React.FC = () => {
                                                                   return row.reference_no; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
-                                                            // render: (rowData: RowData) => (
-                                                            //     <span>
-                                                            //         {rowData.bill_reference_no}|<br />
-                                                            //         {formatDate(rowData.bill_date)}
-                                                            //     </span>
-                                                            // ),
                                                         },
                                                         { accessor: 'tour_type', title: 'Usage Type', sortable: true,render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed

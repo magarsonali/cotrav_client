@@ -1744,24 +1744,38 @@ const handleComment = async (rowData: RowData) => {
                                                         accessor: 'Cancel_booking',
                                                         title: 'Cancel Booking',
                                                         sortable: false,
-                                                        render: (rowData: RowData) => {
-                                                            const id = rowData.id;
-                                                            const isCancelled = cancelledIds.includes(id);
-                                                    
+                                                        render: (rowData) => {
+                                                          const isMobileView = window.innerWidth <= 768;
+                                                          const Rejectbooking=()=> {
+                                                              const id = rowData.id;
+                                                              const isCancelled = cancelledIds.includes(id);
+                                                      
+                                                              return (
+                                                                  isCancelled ? (
+                                                                      <p style={{color:'red'}}>
+                                                                          Cancel
+                                                                      </p>
+                                                                      
+                                                                  ) : (
+                                                                    <button className="btn btn-danger datatable-icon" onClick={() => handleCancel(rowData)}>
+                                                                    Cancel
+                                                                </button>
+                                                                  )
+                                                              );
+                                                              
+                                                          }
+                                                          if (isMobileView) {
                                                             return (
-                                                                isCancelled ? (
-                                                                    <p style={{color:'red'}}>
-                                                                        Cancelled
-                                                                    </p>
-                                                                    
-                                                                ) : (
-                                                                    <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
-                                                                        Cancel
-                                                                    </button>
-                                                                )
+                                                              <div className="table-row">
+                                                                <span className="label">Cancel Booking</span>
+                                                                <span className="data" >{Rejectbooking()}</span>
+                                                              </div>
                                                             );
-                                                            
-                                                        }
+                                                          } else {
+                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                          }
+                                                        },
+                                                        
                                                     },
                                                     {
                                                         accessor: 'Details',
@@ -2486,41 +2500,86 @@ const handleComment = async (rowData: RowData) => {
                                                         accessor: 'Approve_booking',
                                                         title: 'Approve',
                                                         sortable: false,
-                                                        render: (rowData: RowData) => (
-                                                            <div>
-                                                                {!visibleButtons[rowData.reference_no] ? (
-                                                                    <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                        render: (rowData) => {
+                                                          const isMobileView = window.innerWidth <= 768;
+                                                          if (isMobileView) {
+                                                            return (
+                                                              <div className="table-row">
+                                                                <span className="label">Approve Booking</span>
+                                                                <span className="data" ><button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
                                                                         Approve
-                                                                    </button>
-                                                                ) : (
-                                                                    <span style={{ color: 'green' }}>Approved</span>
-                                                                )}
-                                                            </div>
-                                                        ),
+                                                                    </button></span>
+                                                              </div>
+                                                            );
+                                                          } else {
+                                                            return <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                            Approve
+                                                        </button>; // or return an empty string, or a different JSX element
+                                                          
+                                                          }},
                                                     },
                                                     {
                                                             accessor: 'comments',
                                                             title: 'Comments',
                                                             sortable: false,
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    {!visibleButtons[rowData.reference_no] ? (
-                                                                        <div>
-                                                                            <textarea
-                                                                                className="form-textarea-sm mb-2"
-                                                                                value={comments[rowData.reference_no] || ''}
-                                                                                onChange={(e) => handleCommentChange(e, rowData.reference_no)}
-                                                                                placeholder="Enter comment"
-                                                                            ></textarea>
-                                                                            <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
-                                                                                Reject
-                                                                            </button>
-                                                                        </div>
-                                                                    ) : (
-                                                                        <div>{rowData.comment_client}</div>
-                                                                    )}
-                                                                </div>
-                                                            ),
+                                                            render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const Reject = () => {
+                                                                  return (
+                                                                      <div>
+                                                                          {!visibleButtons[rowData.reference_no] ? (
+                                                                              <div>
+                                                                                  <textarea
+                                                                                      className="form-textarea-sm mb-2"
+                                                                                      value={comments[rowData.reference_no] || ''}
+                                                                                      onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                      placeholder="Enter comment"
+                                                                                  ></textarea>
+                                                                                  <button
+                                                                                      className="btn btn-danger mr-2 datatable-icon"
+                                                                                      onClick={() => handleComment(rowData)}
+                                                                                  >
+                                                                                      Reject
+                                                                                  </button>
+                                                                              </div>
+                                                                          ) : (
+                                                                              <div>{rowData.comment_client}</div>
+                                                                          )}
+                                                                      </div>
+                                                                  );
+                                                              };
+                                                          
+                                                              // Render based on screen size
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Reject Booking</span>
+                                                                          <span className="data">{Reject()}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return Reject();
+                                                              }
+                                                          }
+                                                            // render: (rowData: RowData) => (
+                                                            //     <div>
+                                                            //         {!visibleButtons[rowData.reference_no] ? (
+                                                            //             <div>
+                                                            //                 <textarea
+                                                            //                     className="form-textarea-sm mb-2"
+                                                            //                     value={comments[rowData.reference_no] || ''}
+                                                            //                     onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                            //                     placeholder="Enter comment"
+                                                            //                 ></textarea>
+                                                            //                 <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
+                                                            //                     Reject
+                                                            //                 </button>
+                                                            //             </div>
+                                                            //         ) : (
+                                                            //             <div>{rowData.comment_client}</div>
+                                                            //         )}
+                                                            //     </div>
+                                                            // ),
                                                         },
                                                         {
                                                             accessor: 'Details',
