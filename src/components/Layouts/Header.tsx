@@ -72,8 +72,7 @@ const Header: React.FC = () => {
                 <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
                     {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
-                   <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                               style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />):(
+                   <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />):(
                                 <>
                     {UserRole1  && (
                                 <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
@@ -92,17 +91,19 @@ const Header: React.FC = () => {
                         {UserRole5 &&(
                                 <Link to="/Employee/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Employee/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
                     )}
-                        </>
-                )}
-                        {/* <button
+                     <button
                             type="button"
-                            className="collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex lg:hidden  sm:hidden ltr:ml-2 rtl:mr-2 p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 lg:hidden"
+                            className="hideside  dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60  right-5 lg:hidden"
                             onClick={() => {
                                 dispatch(toggleSidebar());
                             }}
                         >
                             <IconMenu className="w-5 h-5" />
-                        </button> */}
+                        </button>
+                        </>
+                        
+                )}    
+                  {defaultRoute == '/' &&(
                         <button
                             type="button"
                             className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
@@ -112,16 +113,15 @@ const Header: React.FC = () => {
                         >
                             <IconMenu className="w-5 h-5" />
                         </button>
-
-
-
+                  )}
                     </div>
 
                    
-                    <div className="hideheader sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]" >
+                    <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]" >
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
+                        
                             {defaultRoute == '/' ? (
-                            <><NavLink to="https://cotrav.co/" className="">
+                            <div className='hideheader'><NavLink to="https://cotrav.co/" className="">
                                     <div className="flex items-center">
 
                                         <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
@@ -153,12 +153,12 @@ const Header: React.FC = () => {
 
                                             <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
                                         </div>
-                                    </NavLink></>
+                                    </NavLink></div>
                         
                         ):(
                        
 
-                        <div className="dropdown shrink-0 flex">
+                        <div className="  dropdown shrink-0 flex">
                             <Dropdown
                                 offset={[0, 8]}
                                 placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
@@ -382,7 +382,7 @@ const Header: React.FC = () => {
                     </div>
                 )}
                 {UserRole2 && defaultRoute !== '/' && (
-                    <div className="testMenu">
+                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
                         
                         <ul
                             className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
@@ -480,7 +480,7 @@ const Header: React.FC = () => {
                     </div>
                 )}
                 {UserRole3 && defaultRoute !== '/' && (
-                    <div className="testMenu">
+                    <div className="hideheader testMenu"style={{backgroundColor:"#785eff"}}>
                         <ul
                             className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`}
@@ -543,7 +543,7 @@ const Header: React.FC = () => {
                     </div>
                 )}
                 {UserRole4 && defaultRoute !== '/' &&(
-                    <div className="testMenu">
+                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Approver2/Dashboard')}>
@@ -603,7 +603,7 @@ const Header: React.FC = () => {
                     </div>
                 )}
                 {UserRole5 && defaultRoute !== '/' &&(
-                    <div className='testMenu'>
+                    <div className='hideheader testMenu'style={{backgroundColor:"#785eff"}}>
                         <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Employee/Dashboard')}>

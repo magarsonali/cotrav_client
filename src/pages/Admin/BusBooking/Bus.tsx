@@ -1130,10 +1130,13 @@ const Bus: React.FC = () => {
         // Navigate to home page with data
         navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
-    const handlePendingClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
+    const handlePendingClick = (rowData: RowData, index: number , id:any) => {
+      // console.log('Index:', index); // Log the index
+      // console.log('Row Data:', rowData); // Optional: log the row data as well
+   console.log('ID:', id);
+      // Navigate to home page with data and index
+      navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index ,id} });
+  };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
@@ -2630,28 +2633,42 @@ const Bus: React.FC = () => {
                                                         },
 
                                                         {
-                                                            accessor: 'actions',
-                                                            title: 'Details',
-                                                            sortable: false,
-                                                             render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
+                                                          accessor: 'actions',
+                                                          title: 'Details',
+                                                          sortable: false,
+                                                          render: (rowData, index) => { // Keep index as a second parameter
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const id = rowData.id; // Assuming id is part of rowData
+                                                      
+                                                              if (isMobileView) {
                                                                   return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Details </span>
-                                                                      <span className="data"><button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handlePendingClick(rowData)}>
-                                                                    Details
-                                                                </button></span>
-                                                                    </div>
+                                                                      <div className="table-row">
+                                                                          <span className="label">Employee Email </span>
+                                                                          <span className="data">
+                                                                              <button 
+                                                                                  className="btn btn-primary datatable-icon" 
+                                                                                  style={{ backgroundColor: '#785eff' }} 
+                                                                                  onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                              >
+                                                                                  Details
+                                                                              </button>
+                                                                          </span>
+                                                                      </div>
                                                                   );
-                                                                } else {
-                                                                  return <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePendingClick(rowData)}>
-                                                                  Details
-                                                              </button>; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                            
-                                                        },
+                                                              } else {
+                                                                  return (
+                                                                      <button 
+                                                                          className="btn btn-primary" 
+                                                                          style={{ backgroundColor: '#785eff' }} 
+                                                                          onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                      >
+                                                                          Details
+                                                                      </button>
+                                                                  );
+                                                              }
+                                                          },
+                                                      },
+                                                      
                                                     ]}
                                                     totalRecords={pendingRecords.length}
                                                     recordsPerPage={pageSize}

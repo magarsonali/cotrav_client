@@ -2438,7 +2438,7 @@ const Download = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2450,7 +2450,7 @@ const Download = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2462,7 +2462,7 @@ const Download = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -2474,7 +2474,7 @@ const Download = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2487,10 +2487,10 @@ const Download = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
-                                                    Billed|Unpaid
+                                                    Billed | Unpaid
                                                 </button>
                                             )}
                                         </Tab>
@@ -2500,10 +2500,10 @@ const Download = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     }
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
-                                                    Billed|Paid
+                                                    Billed | Paid
                                                 </button>
                                             )}
                                         </Tab>

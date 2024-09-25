@@ -62,8 +62,9 @@ interface InputState {
 const Detail : React.FC = () => {
     useAuth();
     const location = useLocation();
-    // const rowData = location.state?.rowData;
     
+    const {index, id } = location.state || {}; 
+    // console.log(index);
     const[rowData,setRowData]=useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
@@ -98,10 +99,12 @@ const Detail : React.FC = () => {
 const handlecomment=(e:any) =>{
     setComment(e);
 }
-const [currentBookingIndex, setCurrentBookingIndex] = useState(0);
+const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
 const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
-
 const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+
+// const bookingIds = id;
+// console.log(bookingIds);
 useEffect(() => {
     // Fetch data from API
     pendingData();
@@ -163,7 +166,39 @@ const handlePreviousBooking = () => {
       navigate(`/Admin/Taxi/view/${bookingIds[prevIndex]}`, { state: { rowData } });
     }
   };
-    
+     const renderNavigationButtons = () => {
+        const data = bookingIds.length-1;
+        // console.log(data);
+        const isLastBooking = currentBookingIndex === data;
+        // console.log(currentBookingIndex);
+        const isFirstBooking = currentBookingIndex === 0;
+        // console.log(bookingIds.length);
+
+        return (
+            <div className='flex justify-center gap-2'>
+               
+                {!isFirstBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                        <FontAwesomeIcon icon={faArrowLeft} />
+                    </div>
+                )}
+
+                <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                    Approve
+                </button>
+                <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                    Reject
+                </button>
+
+              
+                {!isLastBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                        <FontAwesomeIcon icon={faArrowRight} />
+                    </div>
+                )}
+            </div>
+        );
+    };
 
     useEffect(() => {
         const fetchData = async () => {
@@ -399,37 +434,10 @@ const handlePreviousBooking = () => {
             return 'text-black'; // default color
         }
       };
-      const renderNavigationButtons = () => {
-        const isLastBooking = currentBookingIndex === bookingIds.length - 1;
-        const isFirstBooking = currentBookingIndex === 0;
+    
+   
 
-        return (
-            <div className='flex justify-center gap-2'>
-                {/* Backward Arrow - Only show if not on the first booking */}
-                {!isFirstBooking && (
-                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
-                        <FontAwesomeIcon icon={faArrowLeft} />
-                    </div>
-                )}
-
-                <button type='submit' className='btn btn-outline-success' onClick={Approve}>
-                    Approve
-                </button>
-                <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
-                    Reject
-                </button>
-
-                {/* Forward Arrow - Only show if not on the last booking */}
-                {!isLastBooking && (
-                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
-                        <FontAwesomeIcon icon={faArrowRight} />
-                    </div>
-                )}
-            </div>
-        );
-    };
-
-      
+    // console.log('Index:', Index); // Log the index
     return (
         
         <div className="panel">
