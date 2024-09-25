@@ -1702,11 +1702,11 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data">{row.status_company}</span>
+                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_company; // or return an empty string, or a different JSX element
+                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
@@ -1719,12 +1719,12 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
+                                                                      <span className="label">Booking ID</span>
+                                                                      <span className="data">{row.reference_no}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
+                                                                  return row.reference_no; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
@@ -1926,32 +1926,25 @@ const OrderSorting: React.FC = () => {
                                                               return formatDate(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        {
+                                                          {
                                                             accessor: 'taxi_type_name',
                                                             title: 'Car | Driver Details',
-                                                            sortable: true,render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            sortable: true,
+                                                             render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Booking ID</span>
-                                                                      <span className="data">{row.reference_no}</span>
+                                                                      <span className="label">Car | Driver Details  </span>
+                                                                      <span className="data">{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                                                  return <span>{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
-                                                            // render: (rowData: RowData) => {
-                                                            //     return (
-                                                            //         <div>
-                                                            //             <p> {rowData.taxi_type_name}</p>
-                                                            //             <p> {rowData.driver_name}</p>
-                                                            //             <p> {rowData.driver_contact}</p>
-                                                            //         </div>
-                                                            //     );
-                                                            // },
-                                                        },
+                                                         
+                                                            },
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
@@ -2099,20 +2092,21 @@ const OrderSorting: React.FC = () => {
                                                               return formatDate(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        {
+                                                          {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
-                                                            sortable: true,render: (row) => {
+                                                            sortable: true,
+                                                            render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data">{row.status_company}</span>
+                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_company; // or return an empty string, or a different JSX element
+                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
@@ -2125,44 +2119,36 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
+                                                                      <span className="label">Booking ID</span>
+                                                                      <span className="data"style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
+                                                                  return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>;
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
                                                         },
                                                         // { accessor: 'taxi_type_name', title: 'Car|Driver Details', sortable: true },
                                                         {
-                                                            accessor: 'taxi_type_name',
-                                                            title: 'Car | Driver Details',
-                                                            sortable: true,render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Booking ID</span>
-                                                                      <span className="data">{row.reference_no}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return row.reference_no; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                            // render: (rowData: RowData) => {
-                                                            //     return (
-                                                            //         <div>
-                                                            //             <p> {rowData.taxi_type_name}</p>
-                                                            //             <p> {rowData.driver_name}</p>
-                                                            //             <p> {rowData.driver_contact}</p>
-                                                            //         </div>
-                                                            //     );
-                                                            // },
-                                                        },
-
+                                                          accessor: 'taxi_type_name',
+                                                          title: 'Car | Driver Details',
+                                                          sortable: true,
+                                                           render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Car | Driver Details  </span>
+                                                                    <span className="data">{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span>{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                       
+                                                          },
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
@@ -2310,20 +2296,21 @@ const OrderSorting: React.FC = () => {
                                                               return row.pickup_datetime; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        {
+                                                          {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
-                                                            sortable: true,render: (row) => {
+                                                            sortable: true,
+                                                            render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data">{row.status_company}</span>
+                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_company; // or return an empty string, or a different JSX element
+                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
@@ -2336,12 +2323,12 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
+                                                                      <span className="label">Booking ID</span>
+                                                                      <span className="data"style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
+                                                                  return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>;
                                                                 }
                                                               },
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
