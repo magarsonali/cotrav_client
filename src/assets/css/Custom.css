@@ -197,7 +197,7 @@
 }
 .nav-icon-color
 {
-    color: white ;
+    color: white !important;
 }
 .nav-item:hover .nav-color, 
 .nav-item:hover .nav-icon-color {
@@ -516,11 +516,36 @@ border-radius: 0px !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-   
+    word-wrap: break-word;
+    white-space: normal;
   }
   .datatable-icon{
 margin-left: auto;
   }
-}
-  
 
+}
+
+
+
+@media only screen and (min-width: 480px) {
+    .hideside {
+        display: none !important; /* Hide hamburger button on larger screens */
+    }
+    .hideheader {
+        display: flex !important; /* Show header menu on larger screens */
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .hideside {
+        display: block !important; /* Show hamburger button on smaller screens */
+    }
+    .hideheader {
+        display: none !important; /* Hide header menu on smaller screens */
+    }
+}
+@media only screen and (max-width: 768px){
+.panel{
+    padding: 8px !important;
+}
+}

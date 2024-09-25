@@ -79,7 +79,7 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
                     <div className="main-content flex flex-col ">
                         
                         <Header />
-                       
+                       <Sidebar />
                        
                         <Suspense>
                             <div className={`${themeConfig.animation} `}>{children}</div>
