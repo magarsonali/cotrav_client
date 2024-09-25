@@ -2279,7 +2279,7 @@ const loderData = async () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2291,7 +2291,7 @@ const loderData = async () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2303,7 +2303,7 @@ const loderData = async () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -2315,7 +2315,7 @@ const loderData = async () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2328,7 +2328,7 @@ const loderData = async () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -2341,7 +2341,7 @@ const loderData = async () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
@@ -2433,9 +2433,45 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true  , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Date </span>
+                                                        <span className="data">{formatDate(row.invoice_created)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true  , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -2556,10 +2592,58 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Date  </span>
+                                                        <span className="data">{formatDate(row.invoice_created)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                }, },
+                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">SPOC Clearance Date | Time </span>
+                                                        <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -2680,11 +2764,71 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
-                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.invoice_created)},
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.spoc_accept_time) },
-                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.admin_accept_time) },
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'invoice_created', title: 'Invoice Date', sortable: true  , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Date </span>
+                                                        <span className="data">{formatDate(row.invoice_created)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">SPOC Clearance Date | Time </span>
+                                                        <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Admin Clearance Date | Time </span>
+                                                        <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                  }
+                                                }, },
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -2805,11 +2949,59 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (rowData: RowData) => formatDate(rowData.invoice_created) },
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true ,  },
-                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
-                                                { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true   , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Admin Comment </span>
+                                                        <span className="data">{row.comment_client}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.comment_client; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Correction Requested By </span>
+                                                        <span className="data">{row.rejected_by}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.rejected_by; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -2943,8 +3135,32 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
@@ -3078,9 +3294,45 @@ const loderData = async () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true,render: (rowData: RowData) => formatDate(rowData.pickup_datetime_taxivaxi)},
-                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
-                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true ,render: (rowData: RowData) => formatDate(rowData.payment_date)},
+                                                { accessor: 'pickup_datetime_taxivaxi', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Pickup Date | Time </span>
+                                                        <span className="data">{formatDate(row.pickup_datetime_taxivaxi)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.pickup_datetime_taxivaxi); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'sub_total', title: 'Invoice Amount', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Invoice Amount </span>
+                                                        <span className="data">{row.sub_total}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
+                                                { accessor: 'payment_date', title: 'Payment Date', sortable: true , render: (row) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                    return (
+                                                      <div className="table-row">
+                                                        <span className="label">Payment Date  </span>
+                                                        <span className="data">{formatDate(row.payment_date)}</span>
+                                                      </div>
+                                                    );
+                                                  } else {
+                                                    return formatDate(row.payment_date); // or return an empty string, or a different JSX element
+                                                  }
+                                                },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',

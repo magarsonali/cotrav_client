@@ -2265,7 +2265,7 @@ const Flight: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2277,7 +2277,7 @@ const Flight: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2289,7 +2289,7 @@ const Flight: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -2301,7 +2301,7 @@ const Flight: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2314,7 +2314,7 @@ const Flight: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -2327,7 +2327,7 @@ const Flight: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
@@ -2451,7 +2451,7 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
@@ -2610,7 +2610,7 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
@@ -2808,7 +2808,7 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
@@ -2828,16 +2828,41 @@ const Flight: React.FC = () => {
                                                       return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true ,render: (rowData: RowData) => formatDate(rowData.admin_accept_time)},
+                                                { accessor: 'admin_accept_time', title: 'Admin Clearance Date | Time', sortable: true , render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Admin Clearance Date | Time  </span>
+                                                          <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                    }
+                                                  },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick6(rowData)}>
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                          return (
+                                                            <div className="table-row">
+                                                              <span className="label">Details</span>
+                                                              <span className="data"> <button className="btn btn-primary details-button datatable-icon" onClick={() => handleActionClick6(rowData)}>
                                                             Details
-                                                        </button>
-                                                    ),
+                                                        </button></span>
+                                                            </div>
+                                                          );
+                                                        } else {
+                                                          return   <button className="btn btn-primary details-button" onClick={() => handleActionClick6(rowData)}>
+                                                          Details
+                                                      </button>; // or return an empty string, or a different JSX element
+                                                        }
+                                                      } 
+                                                    
                                                 },
                                             ]}
                                             totalRecords={unbilledRecords.length}
@@ -2968,24 +2993,61 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return formatDate(row.sub_total); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true },
-                                                { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true },
+                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true, render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Admim Comment </span>
+                                                          <span className="data">{row.comment_client}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return row.comment_client; // or return an empty string, or a different JSX element
+                                                    }
+                                                  }, },
+                                                { accessor: 'rejected_by', title: 'Correction Requested By', sortable: true  , render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Correction Requested By  </span>
+                                                          <span className="data">{formatDate(row.rejected_by)}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return formatDate(row.rejected_by); // or return an empty string, or a different JSX element
+                                                    }
+                                                  },},
                                                 {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick7(rowData)}>
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                          return (
+                                                            <div className="table-row">
+                                                              <span className="label">Details</span>
+                                                              <span className="data"><button className="btn btn-primary details-button datatable-icon" onClick={() => handleActionClick7(rowData)}>
                                                             Details
-                                                        </button>
-                                                    ),
+                                                        </button></span>
+                                                            </div>
+                                                          );
+                                                        } else {
+                                                          return  <button className="btn btn-primary details-button" onClick={() => handleActionClick7(rowData)}>
+                                                          Details
+                                                      </button>; // or return an empty string, or a different JSX element
+                                                        }
+                                                      } 
+                                                   
                                                 },
                                             ]}
                                             totalRecords={pendingRecords.length}
@@ -3032,7 +3094,19 @@ const Flight: React.FC = () => {
                                                       return row.reference_no; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}`, },
+                                                { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true , render: (rowData) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Bill ID | Time  </span>
+                                                          <span className="data">{rowData.bill_reference_no} |<br/> {rowData.bill_date}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return <span>{rowData.bill_reference_no} |<br/> {rowData.bill_date}</span>; // or return an empty string, or a different JSX element
+                                                    }
+                                                  } },
                                                 { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
@@ -3104,7 +3178,7 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
@@ -3115,11 +3189,24 @@ const Flight: React.FC = () => {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick8(rowData)}>
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                          return (
+                                                            <div className="table-row">
+                                                              <span className="label">Details</span>
+                                                              <span className="data">  <button className="btn btn-primary details-button datatable-icon" onClick={() => handleActionClick8(rowData)}>
                                                             Details
-                                                        </button>
-                                                    ),
+                                                        </button></span>
+                                                            </div>
+                                                          );
+                                                        } else {
+                                                          return  <button className="btn btn-primary details-button" onClick={() => handleActionClick8(rowData)}>
+                                                          Details
+                                                      </button>; // or return an empty string, or a different JSX element
+                                                        }
+                                                      } 
+                                                   
                                                 },
                                             ]}
                                             totalRecords={billunpaidRecords.length}
@@ -3166,7 +3253,19 @@ const Flight: React.FC = () => {
                                                       return row.reference_no; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true,render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}`, },
+                                                { accessor: 'bill_reference_no | bill_date', title: 'Bill ID | Date', sortable: true, render: (rowData) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Bill ID | Time  </span>
+                                                          <span className="data">{rowData.bill_reference_no} |<br/> {formatDate(rowData.bill_date)}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return <span>{rowData.bill_reference_no} |<br/> {formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
+                                                    }
+                                                  }},
                                                 { accessor: 'user_name', title: 'SPOC   Name', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
@@ -3193,8 +3292,20 @@ const Flight: React.FC = () => {
                                                       return row.from_city; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'to_city', title: 'Drop location', sortable: true},
-                                                { accessor: 'booking_datetime', title: 'Booking Date|Time	', sortable: true , render: (row) => {
+                                                { accessor: 'to_city', title: 'Drop location', sortable: true, render: (rowData) => {
+                                                    const isMobileView = window.innerWidth <= 768;
+                                                    if (isMobileView) {
+                                                      return (
+                                                        <div className="table-row">
+                                                          <span className="label">Drop location  </span>
+                                                          <span className="data">{rowData.to_city}</span>
+                                                        </div>
+                                                      );
+                                                    } else {
+                                                      return <span>{rowData.to_city} </span>; // or return an empty string, or a different JSX element
+                                                    }
+                                                  }},
+                                                { accessor: 'booking_datetime', title: 'Booking Date | Time	', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
@@ -3207,7 +3318,7 @@ const Flight: React.FC = () => {
                                                       return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'departure_date', title: 'Pickup Date|Time	', sortable: true, render: (row) => {
+                                                { accessor: 'departure_date', title: 'Pickup Date | Time	', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
@@ -3226,7 +3337,7 @@ const Flight: React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Invoice Amount   </span>
-                                                          <span className="data">{formatDate(row.sub_total)}</span>
+                                                          <span className="data">{row.sub_total}</span>
                                                         </div>
                                                       );
                                                     } else {
@@ -3250,11 +3361,24 @@ const Flight: React.FC = () => {
                                                     accessor: 'details',
                                                     title: 'Details',
                                                     sortable: false,
-                                                    render: (rowData: RowData) => (
-                                                        <button className="btn btn-primary details-button" onClick={() => handleActionClick9(rowData)}>
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                          return (
+                                                            <div className="table-row">
+                                                              <span className="label">Details</span>
+                                                              <span className="data">  <button className="btn btn-primary details-button datatable-icon" onClick={() => handleActionClick9(rowData)}>
                                                             Details
-                                                        </button>
-                                                    ),
+                                                        </button></span>
+                                                            </div>
+                                                          );
+                                                        } else {
+                                                          return    <button className="btn btn-primary details-button" onClick={() => handleActionClick9(rowData)}>
+                                                          Details
+                                                      </button>; // or return an empty string, or a different JSX element
+                                                        }
+                                                      } 
+                                                   
                                                 },
                                             ]}
                                             totalRecords={billpaidRecords.length}
