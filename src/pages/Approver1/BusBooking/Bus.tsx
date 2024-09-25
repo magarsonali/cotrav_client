@@ -1731,7 +1731,7 @@ const Download = () => {
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Client Approval Status</span>
+                                                              <span className="label">Approve Booking</span>
                                                               <span className="data" >{renderAcceptButton(rowData)}</span>
                                                             </div>
                                                           );

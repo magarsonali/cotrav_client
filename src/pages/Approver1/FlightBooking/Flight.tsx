@@ -1275,7 +1275,7 @@ const Flight : React.FC = () => {
         return isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
         ) : (
-            <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+            <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
                 Approve
             </button>
         );

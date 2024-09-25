@@ -1342,7 +1342,7 @@ const Hotel: React.FC = () => {
           isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
           ) : (
-            <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+            <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
               Approve
             </button>
           )
@@ -1727,8 +1727,8 @@ const Download = () => {
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Booking Date | Time</span>
-                                                              <span className="data">`${row.room_type_name} | ${(row.room_type_name2)}`</span>
+                                                              <span className="label">Room Type</span>
+                                                              <span className="data">{row.room_type_name} | {(row.room_type_name2)}</span>
                                                             </div>
                                                           );
                                                         } else {

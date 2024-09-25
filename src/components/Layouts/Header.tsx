@@ -103,44 +103,58 @@ const Header: React.FC = () => {
                         >
                             <IconMenu className="w-5 h-5" />
                         </button> */}
+                        <button
+                            type="button"
+                            className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
+                            onClick={() => {
+                                dispatch(toggleSidebar());
+                            }}
+                        >
+                            <IconMenu className="w-5 h-5" />
+                        </button>
+
+
+
                     </div>
+
                    
-                    <div className="sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
-                        <div className="sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-                        {defaultRoute == '/' ? (
-                        <><NavLink to="https://cotrav.co/" className="">
-                                <div className="flex items-center">
-
-                                    <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
-                                </div>
-                            </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
+                    <div className="hideheader sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]" >
+                        <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
+                            {defaultRoute == '/' ? (
+                            <><NavLink to="https://cotrav.co/" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                        <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
                                     </div>
-                                </NavLink><NavLink to="/" className="">
-                                    <div className="flex items-center">
+                                </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
+                                        <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
-                                    </div>
-                                </NavLink>
-                                <NavLink to="/sign_up" className="">
-                                    <div className="flex items-center">
+                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                        </div>
+                                    </NavLink><NavLink to="/" className="">
+                                        <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
-                                    </div>
-                                </NavLink>
-                                <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
-                                    <div className="flex items-center">
+                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
+                                        </div>
+                                    </NavLink>
+                                    <NavLink to="/sign_up" className="">
+                                        <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
-                                    </div>
-                                </NavLink><NavLink to="https://cotrav.co/support/" className="">
-                                    <div className="flex items-center">
+                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
+                                        </div>
+                                    </NavLink>
+                                    <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
+                                        <div className="flex items-center">
 
-                                        <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
-                                    </div>
-                                </NavLink></>
+                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
+                                        </div>
+                                    </NavLink><NavLink to="https://cotrav.co/support/" className="">
+                                        <div className="flex items-center">
+
+                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
+                                        </div>
+                                    </NavLink></>
+                        
                         ):(
                        
 
@@ -184,12 +198,13 @@ const Header: React.FC = () => {
                             </Dropdown>
                         </div>
                         )}
+                    
                     </div>
                 </div>
                 
                 <div>
                 {UserRole1 && defaultRoute !== '/' && (
-                    <div className="testMenu">
+                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
                         <ul className=" font-bold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 
                 <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`}

@@ -1884,7 +1884,7 @@ const handleTabClick = (status:any) => {
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
-                                                                      <span className="label">Client Approval Status </span>
+                                                                      <span className="label">Details</span>
                                                                       <span className="data" ><button className="btn btn-primary details-button datatable-icon" onClick={() => handleActionClick2(rowData)}>
                                                                     Details
                                                                 </button></span>
