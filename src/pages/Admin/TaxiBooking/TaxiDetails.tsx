@@ -1,11 +1,16 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import IconLoader from '../../../components/Icon/IconLoader';
+import IconArrowBackward from '../../../components/Icon/IconArrowBackward';
+import IconArrowForward from '../../../components/Icon/IconArrowForward';
+import IconArrowLeft from '../../../components/Icon/IconArrowLeft';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -57,7 +62,9 @@ interface InputState {
 const Detail : React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    // const rowData = location.state?.rowData;
+    
+    const[rowData,setRowData]=useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('admin_access_token');
@@ -65,6 +72,8 @@ const Detail : React.FC = () => {
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
     const [status, setStatus]=useState('');
+    var paramsId  = useParams(); // Destructure 'id' from the params
+
     const [invoice_id, setInvoice]=useState('');
     const [loading, setLoading] = useState(true); // State to track loading
     const [Package, setPackage]=useState('');
@@ -89,15 +98,83 @@ const Detail : React.FC = () => {
 const handlecomment=(e:any) =>{
     setComment(e);
 }
+const [currentBookingIndex, setCurrentBookingIndex] = useState(0);
+const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+
+const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+useEffect(() => {
+    // Fetch data from API
+    pendingData();
+}, []);
+
+const pendingData = async () => {
+    try {
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminTaxiBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const responseData = await response.json();
+            const data = responseData.response;
+            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+            // setBookingIds(pendingBookings); 
+            if (Array.isArray(pendingBookings)) {
+                const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                setBookingIds(bookingIds); // Update state here
+                console.log(bookingIds); // Logs the array of booking IDs
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+};
+// console.log(bookingIds);
+
+const handleNextBooking = () => {
+    if (currentBookingIndex < bookingIds.length - 1) {
+      const nextIndex = currentBookingIndex + 1;
+      setCurrentBookingIndex(nextIndex);
+      console.log(currentBookingIndex);
+      setFetchBookingId(bookingIds[nextIndex]);
+      navigate(`/Admin/Taxi/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+    }
+  };
+// console.log('bookingid',fetchBookingId);
+ 
+const handlePreviousBooking = () => {
+    if (currentBookingIndex > 0) {
+      const prevIndex = currentBookingIndex - 1;
+      setCurrentBookingIndex(prevIndex);
+      console.log(currentBookingIndex);
+      setFetchBookingId(bookingIds[prevIndex]);
+      navigate(`/Admin/Taxi/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+    }
+  };
+    
+
     useEffect(() => {
         const fetchData = async () => {
             try {
+                // console.log('Use Effect')
                 setLoading(true); // Set loading state to true while fetching data
 
                 if (access_token) {
-                    // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
-                    //console.log(booking_id);
+                  
+                    const booking_id:any = paramsId.id;
+                 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
@@ -116,6 +193,8 @@ const handlecomment=(e:any) =>{
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    setRowData(data);
+                    // console.log(data)
                     const status = data.invoice_status;
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
@@ -135,10 +214,10 @@ const handlecomment=(e:any) =>{
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     
@@ -320,17 +399,43 @@ const handlecomment=(e:any) =>{
             return 'text-black'; // default color
         }
       };
-   
+      const renderNavigationButtons = () => {
+        const isLastBooking = currentBookingIndex === bookingIds.length - 1;
+        const isFirstBooking = currentBookingIndex === 0;
+
+        return (
+            <div className='flex justify-center gap-2'>
+                {/* Backward Arrow - Only show if not on the first booking */}
+                {!isFirstBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                        <FontAwesomeIcon icon={faArrowLeft} />
+                    </div>
+                )}
+
+                <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                    Approve
+                </button>
+                <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                    Reject
+                </button>
+
+                {/* Forward Arrow - Only show if not on the last booking */}
+                {!isLastBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                        <FontAwesomeIcon icon={faArrowRight} />
+                    </div>
+                )}
+            </div>
+        );
+    };
+
+      
     return (
         
         <div className="panel">
             
-            {status==='2'&& (
-             <div className='flex justify-center gap-2'>
-                    <button type='submit' className='btn btn-outline-success'onClick={Approve}>Approve</button>
-                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>Reject</button>
-                </div>
-            )}
+            {status === '2' && renderNavigationButtons()}
+
              <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
