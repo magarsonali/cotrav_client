@@ -368,9 +368,10 @@ const AddTaxiBookings: React.FC = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [packages2, setPackage2] = useState<Package[]>([]);
-    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
-    const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
+    const [employeeOptions, setEmployeeOptions] = useState<number>(1);
+    const [employeeOptions2, setEmployeeOptions2] = useState<number>(1);
     const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
+    // console.log('emplen',employee.length);
     const validateForm = (Details: any) => {
         let valid = true;
         const newErrors: Partial<InputState> = {};
@@ -1518,17 +1519,28 @@ const AddTaxiBookings: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
         if (fieldName === 'taxiType') {
             setEmployeeDetails([1]);
+            const employeeCount = value === '2' ? 6 : 4;
             if (value === '2') {
-                setEmployeeOptions([1, 2, 3, 4, 5, 6]);
+                // const employeeCount = employee.length;
+                // console.log('empc',employeeCount);
+                const limitedOptions = Math.min(employee.length, 6);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1, 2, 3, 4, 5, 6]);
             } else {
-                setEmployeeOptions([1, 2, 3, 4]);
+                // const employeeCount = 4;
+                // const limitedOptions = employeeOptions.slice(0, Math.min(employee.length, employeeCount));
+                const limitedOptions = Math.min(employee.length, 4);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1, 2, 3, 4]);
             }
         }
         if (fieldName === 'taxiType2') {
             if (value === '2') {
-                setEmployeeOptions2([1, 2, 3, 4, 5, 6]);
+                const limitedOptions = Math.min(employee.length, 6);
+                setEmployeeOptions2(limitedOptions);
             } else {
-                setEmployeeOptions2([1, 2, 3, 4]);
+                const limitedOptions = Math.min(employee.length, 4);
+                setEmployeeOptions2(limitedOptions);
             }
         }
         if (fieldName === 'people_contact') {
@@ -1666,7 +1678,10 @@ const AddTaxiBookings: React.FC = () => {
         } catch (error) {
             console.error('Error fetching:', error);
         }
-    }; const getCurrentDateTime = () => {
+    }; 
+    const optionsArray = Array.from({ length: employeeOptions }, (_, i) => i + 1);
+    const optionsArray2 = Array.from({ length: employeeOptions2 }, (_, i) => i + 1);
+    const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
@@ -1865,6 +1880,7 @@ const AddTaxiBookings: React.FC = () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
+    // console.log('emp',numberOfEmployees);
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -2074,7 +2090,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                                 >
                                                     {/* <option value="">--select--</option> */}
-                                                    {employeeOptions.map((option) => (
+                                                    {optionsArray.map((option) => (
                                                         <option key={option} value={option}>
                                                             {option}
                                                         </option>
@@ -2223,6 +2239,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                         <br />
                                         <div className="grid lg:grid-cols-1 p-2 gap-5 Add_form">
+                                            
                                             {[...Array(numberOfEmployees)].map((_, index) => {
                                                 const employeeKey = `employee${index + 1}` as keyof InputState;
                                                 const contactKey = `contact_number${index + 1}` as keyof InputState;
@@ -2539,7 +2556,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     onChange={(e) => handleNumberOfEmployeesChange2(e.target.value)}
                                                 >
                                                     {/* <option value="">--select--</option> */}
-                                                    {employeeOptions2.map((option) => (
+                                                    {optionsArray2.map((option) => (
                                                         <option key={option} value={option}>
                                                             {option}
                                                         </option>
