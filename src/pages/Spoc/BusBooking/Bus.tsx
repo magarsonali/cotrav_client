@@ -1217,6 +1217,10 @@ const Bus : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
+    const handleUnbilled = (rowData: RowData , index:number) => {
+      // Navigate to home page with data
+      navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData , index} });
+  };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');
     };
@@ -1735,29 +1739,7 @@ const handleComment = async (rowData: RowData) => {
                                                           },
                                                       
                                                     },
-                                                    // {
-                                                    //     accessor: 'Cancel_booking',
-                                                    //     title: 'Cancel Booking',
-                                                    //     sortable: false,
-                                                    //     render: (rowData) => {
-                                                    //         const isMobileView = window.innerWidth <= 768;
-                                                    //         if (isMobileView) {
-                                                    //           return (
-                                                    //             <div className="table-row">
-                                                    //               <span className="label">Cancel Booking  </span>
-                                                    //               <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
-                                                    //             Details
-                                                    //         </button></span>
-                                                    //             </div>
-                                                    //           );
-                                                    //         } else {
-                                                    //           return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
-                                                    //           Details
-                                                    //       </button>; // or return an empty string, or a different JSX element
-                                                    //         }
-                                                    //       },
-                                                       
-                                                    // },
+                                                   
                                                     {
                                                         accessor: 'Cancel_booking',
                                                         title: 'Cancel Booking',
@@ -2603,19 +2585,19 @@ const handleComment = async (rowData: RowData) => {
                                                             accessor: 'Details',
                                                             title: 'Details',
                                                             sortable: false,
-                                                            render: (rowData) => {
+                                                            render: (rowData,index) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilled(rowData,index)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilled(rowData,index)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }

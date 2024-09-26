@@ -1,11 +1,13 @@
 import { Dialog, Transition } from '@headlessui/react';
 import React, { Fragment, useEffect, useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import IconX from '../../../components/Icon/IconX';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import Swal from 'sweetalert2';
 import IconLoader from '../../../components/Icon/IconLoader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -43,7 +45,10 @@ interface InputState {
 const Detail: React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    const {index, id } = location.state || {}; 
+    // console.log(index);
+    const[rowData,setRowData]=useState(location.state?.rowData);
+    var paramsId  = useParams(); // Destructure 'id' from the params
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [Company, setCompany] = useState<Company[]>([]);
@@ -59,6 +64,106 @@ const Detail: React.FC = () => {
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
+    const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
+    const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+    const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+    
+    // const bookingIds = id;
+    // console.log(bookingIds);
+    useEffect(() => {
+        // Fetch data from API
+        pendingData();
+    }, []);
+    
+    const pendingData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+    
+                const response = await fetch(`${API_BASE_URL}/bus/getAllSpocBusBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+    
+                const responseData = await response.json();
+                const data = responseData.response;
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+                // setBookingIds(pendingBookings); 
+                if (Array.isArray(pendingBookings)) {
+                    const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                    setBookingIds(bookingIds); // Update state here
+                    console.log(bookingIds); // Logs the array of booking IDs
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    // console.log(bookingIds);
+    
+    const handleNextBooking = () => {
+        if (currentBookingIndex < bookingIds.length - 1) {
+          const nextIndex = currentBookingIndex + 1;
+          setCurrentBookingIndex(nextIndex);
+          console.log(currentBookingIndex);
+          setFetchBookingId(bookingIds[nextIndex]);
+          navigate(`/Spoc/Bus/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+        }
+      };
+    // console.log('bookingid',fetchBookingId);
+     
+    const handlePreviousBooking = () => {
+        if (currentBookingIndex > 0) {
+          const prevIndex = currentBookingIndex - 1;
+          setCurrentBookingIndex(prevIndex);
+          console.log(currentBookingIndex);
+          setFetchBookingId(bookingIds[prevIndex]);
+          navigate(`/Spoc/Bus/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+        }
+      };
+         const renderNavigationButtons = () => {
+            const data = bookingIds.length-1;
+            // console.log(data);
+            const isLastBooking = currentBookingIndex === data;
+            // console.log(currentBookingIndex);
+            const isFirstBooking = currentBookingIndex === 0;
+            // console.log(bookingIds.length);
+    
+            return (
+                <div className='flex justify-center gap-2'>
+                   
+                    {!isFirstBooking && (
+                        <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                            <FontAwesomeIcon icon={faArrowLeft} />
+                        </div>
+                    )}
+    
+                    <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                        Approve
+                    </button>
+                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                        Reject
+                    </button>
+    
+                  
+                    {!isLastBooking && (
+                        <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                            <FontAwesomeIcon icon={faArrowRight} />
+                        </div>
+                    )}
+                </div>
+            );
+        };
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -295,16 +400,7 @@ const Detail: React.FC = () => {
       };
     return (
         <div className="panel">
-            {Company.length > 0 && Company[0].status === '1' && (
-                <div className="flex justify-center gap-2">
-                    <button type="submit" className="btn btn-outline-success" onClick={Approve}>
-                        Approve
-                    </button>
-                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
-                        Reject
-                    </button>
-                </div>
-            )}
+            {Company.length > 0 && Company[0].status === '1' && renderNavigationButtons()}
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>

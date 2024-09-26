@@ -49,6 +49,7 @@ interface InputState {
 const ActiveUnassignBusDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
+    
     const {index, id } = location.state || {}; 
     // console.log(index);
     const[rowData,setRowData]=useState(location.state?.rowData);
