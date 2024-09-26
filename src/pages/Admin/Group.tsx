@@ -477,7 +477,7 @@ const Group : React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3">
                                             <form className="space-y-3">
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -609,30 +609,34 @@ const Group : React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
                                                         Group Name<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
                                                         placeholder="Group Name "
                                                         value={inputValues.group_name}
                                                         onChange={(e) => handleInputChange('group_name', e.target.value)}
-                                                        className="form-input"
+                                                        className="form-input "
                                                     />
-                                                </div>
-                                                {errors.group_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_name && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.group_name}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4  sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Name<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -641,16 +645,20 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                </div>
-                                                {errors.auth_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                     {errors.auth_name && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.auth_name}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                                </div>
+                                                
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className=" w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Email<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="email"
@@ -659,16 +667,19 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('group_auth_email', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                </div>
-                                                {errors.group_auth_email && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_auth_email && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
                                                     {errors.group_auth_email}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    </div>
+                                                </div> 
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Employee ID<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -677,16 +688,19 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                </div>
-                                                {errors.approve_id && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.approve_id && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
                                                     {errors.approve_id}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                                </div>
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -695,16 +709,18 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                </div>
-                                                {errors.group_auth_contact && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                    {errors.group_auth_contact && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.group_auth_contact}
                                                 </div>
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                              </div>
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -713,18 +729,22 @@ const Group : React.FC = () => {
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                </div>
-                                                {errors.approve_password && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                                     {errors.approve_password && (
+                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.approve_password}
                                                 </div>
+
                                             )}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle    ">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 ml-2">
+                                                    </div>
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
                                                         Tour Type<span>*</span>
                                                     </label>
-                                                    <div className="Row">
-                                                        <div className="grid grid-cols-3 get-text-middle">
+                                                    <div className="Row flex-wrap">
+                                                        <div className="get-text-middle">
+                                                            <div className='grid grid-cols-3'>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -734,7 +754,6 @@ const Group : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Local</span>
                                                             </label>
-
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -753,6 +772,7 @@ const Group : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Bus</span>
                                                             </label>
+                                                            
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -780,6 +800,7 @@ const Group : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Radio</span>
                                                             </label>
+                                                         </div>
                                                         </div>
                                                     </div>
                                                 </div>

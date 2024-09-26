@@ -381,7 +381,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         background-color: red; /* Error color */
     }
 
-    .form-input,.form-textarea{
+    .form-textarea{
         font-size: 10px;
         width: 70%;
         height: 28px;

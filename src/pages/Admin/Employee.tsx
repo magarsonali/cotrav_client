@@ -634,10 +634,10 @@ const Employee: React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID
                                                     </label>
                                                     <input
@@ -649,8 +649,8 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Name
                                                     </label>
                                                     <input
@@ -662,8 +662,8 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Email
                                                     </label>
                                                     <input
@@ -674,8 +674,8 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
                                                     <input
@@ -692,13 +692,13 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select input-width"
                                                         onChange={(e) => handleInputChange('Location', e.target.value)}
                                                         // onBlur={() => handleInputBlur('Location')}
                                                         // onChange={(e)=> handle}
@@ -714,8 +714,8 @@ const Employee: React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth
                                                     </label>
                                                     <input
@@ -726,8 +726,8 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
                                                     </label>
                                                     <input
@@ -738,8 +738,8 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('band', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Department
                                                     </label>
                                                     <input
@@ -750,8 +750,8 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('department', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
                                                     <input
@@ -763,13 +763,13 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select input-width"
                                                         value={inputValues.gender}
                                                         onChange={(e) => handleInputChange('gender', e.target.value)}
                                                         required
@@ -780,8 +780,8 @@ const Employee: React.FC = () => {
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
                                                     <input
@@ -797,14 +797,14 @@ const Employee: React.FC = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.aadhar_card_number}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                               
+                                                <div className="flex flex-row items-center w-full  gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select input-width"
                                                         onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                         // onBlur={() => handleInputBlur('Location')}
                                                         // onChange={(e)=> handle}
@@ -820,13 +820,13 @@ const Employee: React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Is Active
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select input-width"
                                                         value={inputValues.is_active}
                                                         onChange={(e) => handleInputChange('is_active', e.target.value)}
                                                         required
@@ -884,12 +884,13 @@ const Employee: React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Name<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="text"
@@ -898,12 +899,15 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('people_name', e.target.value)}
                                                         className="form-input"
                                                     />
+                                                     {errors.people_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_name}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.people_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_name}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="text"
@@ -912,12 +916,15 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('people_cid', e.target.value)}
                                                         className="form-input"
                                                     />
+                                                    {errors.people_cid && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_cid}</div>}
                                                 </div>
-                                                {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_cid}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="people_contact" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="people_contact"
                                                         type="text"
@@ -930,12 +937,15 @@ const Employee: React.FC = () => {
                                                             }
                                                         }}
                                                     />
+                                                      {errors.people_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_contact}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Email<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="email"
@@ -944,16 +954,20 @@ const Employee: React.FC = () => {
                                                         value={inputValues.people_email}
                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                     />
+                                                    {errors.people_email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_email}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_email}</div>}
+                                                
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select "
+                                                       
                                                         onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                         value={inputValues.spoc_name}
                                                         required
@@ -966,16 +980,19 @@ const Employee: React.FC = () => {
                                                                 </option>
                                                             ))}
                                                     </select>
+                                                    {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.spoc_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.spoc_name}</div>}
+                                                
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select"
                                                         onChange={(e) => handleInputChange('Location', e.target.value)}
                                                         // onBlur={() => handleInputBlur('Location')}
                                                         // onChange={(e)=> handle}
@@ -990,12 +1007,15 @@ const Employee: React.FC = () => {
                                                                 </option>
                                                             ))}
                                                     </select>
+                                                    {errors.Location && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.Location}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalCode_desc"
                                                         type="date"
@@ -1003,15 +1023,18 @@ const Employee: React.FC = () => {
                                                         value={inputValues.date_of_birth}
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
+                                                      {errors.date_of_birth && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.date_of_birth}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.date_of_birth}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select  "
                                                         value={inputValues.gender}
                                                         onChange={(e) => handleInputChange('gender', e.target.value)}
                                                         required
@@ -1021,12 +1044,15 @@ const Employee: React.FC = () => {
                                                         <option value="Female">Female</option>
                                                         <option value="Others">Others</option>
                                                     </select>
+                                                    {errors.gender && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.gender}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="aadhar_card_number" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="aadhar_card_number"
                                                         type="text"
@@ -1039,8 +1065,10 @@ const Employee: React.FC = () => {
                                                             }
                                                         }}
                                                     />
+                                                       {errors.aadhar_card_number && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.aadhar_card_number}</div>}
+                                             
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">
