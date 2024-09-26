@@ -263,12 +263,14 @@
     float:inline-end;
 }
 .form-input{
-    font-size: 10px;
-    width: 70%;
+    font-size: 10px !important;
+    width: 90% !important;
     height: 25px;
     /* float: right; */
     align-items: center;
 }
+
+
 .btn-success {
     width:auto !important;
     height: 25px !important;
@@ -289,11 +291,26 @@
 
 .form-select
 {
-    width: 70%;
+    width: 90% !important;
     height:20%;
     /* border-radius: 7px; */
     font-size: 10px;
 
+}
+/* @media only screen and (max-width: 480px){
+.form-select
+{
+    width: 75% !important;
+    height:20%;
+   
+    font-size: 10px;
+
+}
+} */
+@media only screen and (max-width: 480px){
+ .input-width{
+    width:73% !important;
+ }
 }
 label{
     font-size: 10px;
@@ -549,3 +566,6 @@ margin-left: auto;
     padding: 8px !important;
 }
 }
+
+
+
