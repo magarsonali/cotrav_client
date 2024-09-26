@@ -124,34 +124,34 @@ const Header: React.FC = () => {
                             <div className='hideheader'><NavLink to="https://cotrav.co/" className="">
                                     <div className="flex items-center">
 
-                                        <span className='px-1  text-sm sm:text-base font-semibold'>{t('Home')}</span>
+                                        <span className='px-3  text-sm sm:text-base font-semibold'>{t('Home')}</span>
                                     </div>
                                 </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
                                         <div className="flex items-center">
 
-                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('About us')}</span>
                                         </div>
                                     </NavLink><NavLink to="/" className="">
                                         <div className="flex items-center">
 
-                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Login')}</span>
+                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Login')}</span>
                                         </div>
                                     </NavLink>
                                     <NavLink to="/sign_up" className="">
                                         <div className="flex items-center">
 
-                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
+                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
                                         </div>
                                     </NavLink>
                                     <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
                                         <div className="flex items-center">
 
-                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
+                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
                                         </div>
                                     </NavLink><NavLink to="https://cotrav.co/support/" className="">
                                         <div className="flex items-center">
 
-                                            <span className='px-1 text-sm sm:text-base font-semibold'>{t('Support')}</span>
+                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Support')}</span>
                                         </div>
                                     </NavLink></div>
                         
