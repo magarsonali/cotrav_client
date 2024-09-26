@@ -1,8 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import Swal from 'sweetalert2';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
+interface InputState {
+    Comment: string;
+}
+
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -39,26 +48,170 @@ interface PackageData {
     invoice_status_str:string;
     taxivaxi_tax_charge:string;
     voucher: string;
-
+    reference_no:string;
+    booking_datetime:string;
+    auth_accept_time:string;
+    usage_type:string;
+    from_city:string;
+    to_city:string;
+    flight_type:string;
+    trip_type:string;
+    seat_type:string;
+    preferred_flight:string;
+    status:string;
+    assessment_code:string;
+    departure_date:string;
+    user_name:string;
+    user_contact:string;
+    reason_of_booking:string;
+    taxivaxi_assign_time:string;
+    flight_name:string;
+    flight_number:string;
+    ticket_no:string;
+    pnr_number:string;
+    comment_client:string;
+    taxivaxi_comment:string;
+    created:string;
 }
 
 const Detail : React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    const { index, id } = location.state || {};
+    // console.log(index);
+    const [rowData, setRowData] = useState(location.state?.rowData);
+    var paramsId = useParams(); // Destructure 'id' from the params
+    const navigate = useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    // const [companyData, setCompanyData] = useState<Company[]>([]);
-    const [loading, setLoading] = useState(true); // State to track loading
     const [Data, setData] = useState<PackageData>();
     const access_token = sessionStorage.getItem('spoc_access_token');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
+    const [isuueType, setIssueType] = useState([]);
+    const [rating, setRating] = useState(null);
+    const [Comment, setComment] = useState('');
+
+    const [status, setStatus] = useState('');
+    const [invoice_id, setInvoice] = useState('');
+    const [Package, setPackage] = useState('');
+
+    const [loading, setLoading] = useState(true); // State to track loading
+    const [modal1, setModal1] = useState(false);
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
+    const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+    const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const issues = (e: any) => {
+        setIssueType(e);
+        // console.log(e);
+    };
+    useEffect(() => {
+        // Fetch data from API
+        unbilliedData();
+    }, []);
+
+    const unbilliedData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/flights/getAllSpocFlightBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response;
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+              
+                if (Array.isArray(pendingBookings)) {
+                    const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                    setBookingIds(bookingIds); // Update state here
+                    // console.log(bookingIds); // Logs the array of booking IDs
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    // console.log(bookingIds);
+
+    const handleNextBooking = () => {
+        if (currentBookingIndex < bookingIds.length - 1) {
+            const nextIndex = currentBookingIndex + 1;
+            setCurrentBookingIndex(nextIndex);
+            // console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[nextIndex]);
+            navigate(`/Spoc/Flight/Invoice/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+        }
+    };
+    // console.log('bookingid',fetchBookingId);
+
+    const handlePreviousBooking = () => {
+        if (currentBookingIndex > 0) {
+            const prevIndex = currentBookingIndex - 1;
+            setCurrentBookingIndex(prevIndex);
+            // console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[prevIndex]);
+            navigate(`/Spoc/Flight/Invoice/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+        }
+    };
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length - 1;
+        // console.log(data);
+        const isLastBooking = currentBookingIndex === data;
+        // console.log(currentBookingIndex);
+        const isFirstBooking = currentBookingIndex === 0;
+        // console.log(bookingIds.length);
+
+        return (
+            <div className="flex justify-center gap-2">
+                {!isFirstBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                        <FontAwesomeIcon icon={faArrowLeft} />
+                    </div>
+                )}
+
+                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+                    Approve
+                </button>
+                <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                    Reject
+                </button>
+
+                {!isLastBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                        <FontAwesomeIcon icon={faArrowRight} />
+                    </div>
+                )}
+            </div>
+        );
+    };
+
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true);
                 if (access_token) {
-                    // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
+                    const booking_id: any = paramsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -78,20 +231,18 @@ const Detail : React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    const Packages = data.tour_type_name;
+                    setPackage(Packages);
+                    const status = data.invoice_status;
+                    const id = data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
-                    // const company = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(company);
+                    setStatus(status);
+                    setInvoice(id);
+                    setData(data);
+                    // console.log(id)
                     setData(data);
 
                     setPassengerData(bookings);
-                    // setCompanyData(company);
-
-                    // if (Array.isArray(bookings)) {
-                    //     setPassengerData(bookings[0]?.People || []);
-                    // } else {
-                    //     console.error('Error: Response data is not an array');
                     // }
                     setLoading(false);
                 }
@@ -100,10 +251,110 @@ const Detail : React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
+    const Approve = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    text: 'Are You Sure You Want To Approve This Flight Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/flights/spocClearFlightInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+                        // navigate('/Spoc/Taxi');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                const rejected_by = 'Spoc';
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+                formData.append('rejected_by', rejected_by);
+                formData.append('comment', InputValues.Comment);
+
+                console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    text: 'Are You Sure You Want To Reject This Flight Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/flights/spocCommentFlightInvoice
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+                        // navigate('/Spoc/Taxi');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     
@@ -183,12 +434,77 @@ const Detail : React.FC = () => {
       };
     return (
         <div className="panel">
+               {status === '1' && renderNavigationButtons()}
                {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
+                
         <div className="flex flex-wrap justify-center ">
+              <div className="mb-5">
+                        <Transition appear show={modal1} as={Fragment}>
+                            <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="flex min-h-screen items-start justify-center px-4">
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-lg font-bold">Comment</div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <div className="p-5">
+                                                    <div className="flex sm:flex-row flex-col center">
+                                                        <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Enter Your Comment
+                                                        </label>
+                                                        <input
+                                                            id="horizontalAssessmentCode"
+                                                            type="type"
+                                                            placeholder="Comment"
+                                                            value={InputValues.Comment}
+                                                            onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                            className="form-input"
+                                                            required
+                                                        />
+                                                    </div>
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                            Close
+                                                        </button>
+                                                        <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                            Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
             {Data && (
            <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
                  <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -200,61 +516,61 @@ const Detail : React.FC = () => {
                                     <tbody>
                                     <tr>
                                         <td className="mb-5 mr-5">Booking ID:</td>
-                                        <td className="mb-5 mr-5">{rowData.reference_no}</td>
+                                        <td className="mb-5 mr-5">{Data.reference_no}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Date | Time	:</td>
-                                        <td className="mb-5 mr-5">{formatDate(rowData.booking_datetime)}</td>
+                                        <td className="mb-5 mr-5">{formatDate(Data.booking_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Approval Date | Time	</td>
-                                        <td className="mb-5 mr-5">{formatDate(rowData.auth_accept_time)}</td>
+                                        <td className="mb-5 mr-5">{formatDate(Data.auth_accept_time)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Usage Type</td>
-                                        <td className="mb-5 mr-5">{rowData.usage_type}</td>
+                                        <td className="mb-5 mr-5">{Data.usage_type}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">From</td>
-                                        <td className="mb-5 mr-5">{rowData.from_city}</td>
+                                        <td className="mb-5 mr-5">{Data.from_city}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">To</td>
-                                        <td className="mb-5 mr-5">{rowData.to_city}</td>
+                                        <td className="mb-5 mr-5">{Data.to_city}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Flight Type</td>
-                                        <td className="mb-5 mr-5">{rowData.flight_type}</td>
+                                        <td className="mb-5 mr-5">{Data.flight_type}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Trip Type</td>
-                                        <td className="mb-5 mr-5">{rowData.trip_type}</td>
+                                        <td className="mb-5 mr-5">{Data.trip_type}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Seat Type	</td>
-                                        <td className="mb-5 mr-5">{rowData.seat_type}</td>
+                                        <td className="mb-5 mr-5">{Data.seat_type}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Preferred Flight</td>
-                                        <td className="mb-5 mr-5">{rowData.preferred_flight}</td>
+                                        <td className="mb-5 mr-5">{Data.preferred_flight}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5">Departure Date</td>
-                                        <td className="mb-5 mr-5">{formatDate(rowData.departure_date)}</td>
+                                        <td className="mb-5 mr-5">{formatDate(Data.departure_date)}</td>
                                     </tr>
                                     <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                     {has_assessment_codes&& (
                                     <tr>
                                         <td className="mb-5 mr-5">Assessment Code:</td>
-                                        <td className="mb-5 mr-5">{rowData.assessment_code}</td>
+                                        <td className="mb-5 mr-5">{Data.assessment_code}</td>
                                     </tr>
                                     )}
                                     <tr>
                                         <td className="mb-5 mr-5">Booking Reason</td>
-                                        <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                        <td className="mb-5 mr-5">{Data.reason_of_booking}</td>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -273,7 +589,7 @@ const Detail : React.FC = () => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Spoc Name </td>
-                                                <td className="mb-5 mr-5">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Spoc Contact Email</td>
@@ -281,7 +597,7 @@ const Detail : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Spoc Contact Number</td>
-                                                <td className="mb-5 mr-5">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5">{Data.user_contact}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -298,27 +614,27 @@ const Detail : React.FC = () => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                <td className="mb-5 mr-5">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                <td className="mb-5 mr-5">{formatDate(Data.taxivaxi_assign_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Flight Name</td>
-                                                <td className="mb-5 mr-5">{rowData.flight_name}</td>
+                                                <td className="mb-5 mr-5">{Data.flight_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Flight Number</td>
-                                                <td className="mb-5 mr-5">{rowData.flight_number}</td>
+                                                <td className="mb-5 mr-5">{Data.flight_number}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Ticket Number</td>
-                                                <td className="mb-5 mr-5">{rowData.ticket_no}</td>
+                                                <td className="mb-5 mr-5">{Data.ticket_no}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">PRN Number</td>
-                                                <td className="mb-5 mr-5">{rowData.pnr_number}</td>
+                                                <td className="mb-5 mr-5">{Data.pnr_number}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Boarding Time</td>
-                                                <td className="mb-5 mr-5">{formatDate(rowData.departure_date    )}</td>
+                                                <td className="mb-5 mr-5">{formatDate(Data.departure_date)}</td>
                                             </tr>
                                             
                                         </tbody>
@@ -337,11 +653,11 @@ const Detail : React.FC = () => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Company Comment</td>
-                                                <td className="mb-5 mr-5">{rowData.comment_client}</td>
+                                                <td className="mb-5 mr-5">{Data.comment_client}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                <td className="mb-5 mr-5">{rowData.taxivaxi_comment}</td>
+                                                <td className="mb-5 mr-5">{Data.taxivaxi_comment}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -362,7 +678,7 @@ const Detail : React.FC = () => {
                                         
                                             <tr>
                                                 <td className="mb-5 mr-5">Invoice Date | Time</td>
-                                                <td className="mb-5 mr-5">{formatDate(rowData.created)}</td>
+                                                <td className="mb-5 mr-5">{formatDate(Data.created)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Ticket Price</td>

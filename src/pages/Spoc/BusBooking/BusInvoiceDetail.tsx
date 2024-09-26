@@ -29,6 +29,25 @@ interface PackageData {
     assign_time: string;
     booking_status: string;
     user_email: string;
+    reference_no:string;
+    booking_datetime:string;
+    bus_type_priority_1:string;
+    bus_type_priority_2:string;
+    bus_type_priority_3:string;
+    auth_accept_time:string;
+    pickup_city:string;
+    drop_city:string;
+    assessment_code:string;
+    reason_of_booking:string;
+    invoice_created:string;
+    bus_type_allocated:string;
+    operator_name:string;
+    ticket_number:string;
+    pnr_number:string;
+    operator_contact:string;
+    boarding_point_taxivaxi:string;
+    pickup_datetime_taxivaxi:string;
+
 }
 interface Company {
     invoice_status_str: string;
@@ -96,11 +115,12 @@ const Detail: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+                // console.log(pendingBookings);
                 // setBookingIds(pendingBookings); 
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
-                    console.log(bookingIds); // Logs the array of booking IDs
+                    // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -110,14 +130,16 @@ const Detail: React.FC = () => {
         }
     };
     // console.log(bookingIds);
-    
+    const data2= bookingIds.length;
+    // console.log(data2);
     const handleNextBooking = () => {
-        if (currentBookingIndex < bookingIds.length - 1) {
+        if (currentBookingIndex < data2 - 1) {
           const nextIndex = currentBookingIndex + 1;
           setCurrentBookingIndex(nextIndex);
           console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[nextIndex]);
-          navigate(`/Spoc/Bus/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+          console.log(fetchBookingId);
+          navigate(`/Spoc/Bus/Invoice/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
       };
     // console.log('bookingid',fetchBookingId);
@@ -128,16 +150,17 @@ const Detail: React.FC = () => {
           setCurrentBookingIndex(prevIndex);
           console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[prevIndex]);
-          navigate(`/Spoc/Bus/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+          console.log(fetchBookingId);
+          navigate(`/Spoc/Bus/Invoice/view/${bookingIds[prevIndex]}`, { state: { rowData } });
         }
       };
          const renderNavigationButtons = () => {
             const data = bookingIds.length-1;
             // console.log(data);
             const isLastBooking = currentBookingIndex === data;
-            // console.log(currentBookingIndex);
+            // console.log(isLastBooking);
             const isFirstBooking = currentBookingIndex === 0;
-            // console.log(bookingIds.length);
+            // console.log(isFirstBooking);
     
             return (
                 <div className='flex justify-center gap-2'>
@@ -169,9 +192,8 @@ const Detail: React.FC = () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token) {
-                    // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
-                    //console.log(booking_id);
+                  
+                    const booking_id:any = paramsId.id;
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
@@ -213,10 +235,10 @@ const Detail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
 
     const Approve = async () => {
         try {
@@ -484,7 +506,7 @@ const Detail: React.FC = () => {
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Invoice Date</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.invoice_created)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Ticket Price</td>
@@ -557,11 +579,11 @@ const Detail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.bus_type_allocated}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Operator Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.operator_name}</td>
                                                     </tr>
                                                     {/* <tr>
                                                         <td className="mb-5 mr-5">Seat Number</td>
@@ -569,23 +591,23 @@ const Detail: React.FC = () => {
                                                     </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Ticket Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.ticket_number}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">PRN Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Operator Contact</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.operator_contact}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Boarding Point </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.boarding_point_taxivaxi}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Boarding Date |Time </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -602,7 +624,7 @@ const Detail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     {/* <tr>
                                                         <td className="mb-5 mr-5">Booking Reason</td>
@@ -610,25 +632,25 @@ const Detail: React.FC = () => {
                                                     </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Approval Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Bus Priority Requseted</td>
                                                         <td className="mb-5 mr-5 table-cell">
-                                                            {rowData.bus_type_priority_1}, {rowData.bus_type_priority_2}, {rowData.bus_type_priority_3}
+                                                            {Data.bus_type_priority_1}, {Data.bus_type_priority_2}, {Data.bus_type_priority_3}
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Pickup City</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5">Drop City</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                     </tr>
                                                     {passengerData.map((passenger, index) => (
                                                         <React.Fragment key={index}>
@@ -645,12 +667,12 @@ const Detail: React.FC = () => {
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5">Assessment Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5">Reason For Booking</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

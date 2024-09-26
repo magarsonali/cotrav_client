@@ -629,12 +629,13 @@ const Assessment : React.FC = () => {
                                             <IconX />
                                         </button>
                                     </div>
-                                    <div className="p-5">
+                                    <div className="p-5 ml-3">
                                         <form className="space-y-2" onSubmit={handleSubmit}>
-                                        <div className="flex flex-col sm:flex-row center get-text-middle">
-                                            <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <div className="flex flex-row items-center w-full gap-2  sm:gap-4">
+                                            <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Description<span>*</span>
                                             </label>
+                                            <div className="w-full sm:w-3/4">
                                             <input
                                                 id="horizontalCode_desc"
                                                 type="text"
@@ -643,18 +644,21 @@ const Assessment : React.FC = () => {
                                                 onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
                                                 className="form-input"
                                             />
-                                        </div>
+                                       
                                         {errors.Code_Desc && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0">
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
                                                 {errors.Code_Desc}
                                             </div>
                                         )}
+                                        </div>
+                                        </div>
 
                                             
-                                            <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                <label htmlFor="horizontalAssessment_Code" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                <label htmlFor="horizontalAssessment_Code" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Assessment Code<span>*</span>
                                                 </label>
+                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalAssessment_Code"
                                                     type="text"
@@ -664,34 +668,40 @@ const Assessment : React.FC = () => {
                                                     className="form-input"
                                                 />
                                                    {/* {errors.Assessment_Code && <div className="text-red-500 test2">{errors.Assessment_Code}</div>} */}
-                                            </div>
+                                            
                                             {errors.Assessment_Code && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.Assessment_Code}
                                             </div>
                                         )}
-                                            <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                <label htmlFor="horizontalFrom_Date" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        </div>
+                                        </div>
+                        
+                                            <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     From Date<span>*</span>
                                                 </label>
+                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalFrom_Date"
                                                     type="date"
-                                                    className="form-input"
+                                                    className="form-input "
                                                     value={inputValues.From_Date}
                                                     onChange={(e) => handleInputChange('From_Date', e.target.value)}
                                                 />
                                                
-                                            </div>
-                                            {errors.From_Date && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                           {errors.From_Date && (
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.From_Date}
                                             </div>
                                         )}
-                                            <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                <label htmlFor="horizontalTo_Date" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        </div>
+                                        </div>
+                                            <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     To Date<span>*</span>
                                                 </label>
+                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalTo_Date"
                                                     type="date"
@@ -700,38 +710,40 @@ const Assessment : React.FC = () => {
                                                     onChange={(e) => handleInputChange('To_Date', e.target.value)}
                                                     min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
                                                 />
-                                               
-                                            </div>
-                                           
                                             {errors.To_Date && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
                                                 {errors.To_Date}
                                             </div>
                                         )}
+                                        </div>
+                                        </div>
                                           
                                             
-                                            <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                <label htmlFor="horizontalService_From" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                <label htmlFor="horizontalService_From" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Service From Date<span>*</span>
                                                 </label>
+                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalService_From"
                                                     type="date"
-                                                    className="form-input"
+                                                    className="form-input "
                                                     value={inputValues.Service_From}
                                                     onChange={(e) => handleInputChange('Service_From', e.target.value)}
                                                 />
-                                              
-                                            </div>
+                                            
                                             {errors.Service_From && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.Service_From}
                                             </div>
                                         )}
-                                            <div className="flex sm:flex-row flex-col center get-text-middle">
-                                                <label htmlFor="horizontalService_To" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        </div>
+                                        </div>
+                                            <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                <label htmlFor="horizontalService_To" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Service To Date<span>*</span>
                                                 </label>
+                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalService_To"
                                                     type="date"
@@ -741,12 +753,13 @@ const Assessment : React.FC = () => {
                                                     min={inputValues.Service_From ? new Date(minToDate2).toISOString().split('T')[0] : ''}
                                                 />
                                               
-                                            </div>
                                             {errors.Service_To && (
-                                            <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">
+                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.Service_To}
                                             </div>
                                         )}
+                                        </div>
+                                        </div>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     Close
@@ -796,10 +809,10 @@ const Assessment : React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5  ml-3">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Assessment Code
                                                     </label>
                                                     <input
@@ -810,8 +823,8 @@ const Assessment : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Code Description
                                                     </label>
                                                     <input
@@ -822,8 +835,8 @@ const Assessment : React.FC = () => {
                                                         onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                    <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Valid Form
                                                     </label>
                                                     <input
@@ -834,8 +847,8 @@ const Assessment : React.FC = () => {
                                                         onChange={(e) => handleInputChange('From_Date', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full  gap-7 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Valid till
                                                     </label>
                                                     <input
@@ -847,8 +860,8 @@ const Assessment : React.FC = () => {
                                                         min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
                                                    />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
                                                     </label>
                                                     <select
@@ -911,10 +924,10 @@ const Assessment : React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Assessment Code
                                                     </label>
                                                     <input
@@ -925,8 +938,8 @@ const Assessment : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalCode_desc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Code Description
                                                     </label>
                                                     <input
@@ -937,8 +950,8 @@ const Assessment : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                    <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Service Start Date
                                                     </label>
                                                     <input
@@ -949,8 +962,8 @@ const Assessment : React.FC = () => {
                                                         onChange={(e) => handleInputChange('Service_From', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalvalidtill" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Service End Date
                                                     </label>
                                                     <input
@@ -1178,7 +1191,7 @@ const Assessment : React.FC = () => {
                     </div>
                 </div>
             )}
-            <div className="mb-5">
+            {/* <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
                     <Dialog as="div" open={modal4} onClose={() => setModal4(false)}>
                         <Transition.Child
@@ -1252,7 +1265,7 @@ const Assessment : React.FC = () => {
                         </div>
                     </Dialog>
                 </Transition>
-            </div>
+            </div> */}
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
                     <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
@@ -1286,7 +1299,7 @@ const Assessment : React.FC = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <table>
+                                            <table >
                                                 <thead>
                                                     <tr>
                                                         <th className="mb-5 mr-5">Sr No.</th>

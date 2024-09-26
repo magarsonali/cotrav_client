@@ -1226,27 +1226,27 @@ const formatDate = (dateString: string) => {
     };
     const  handleunbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const  handlePendingClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
     };
     const handleAccept = async (rowData: RowData) => {
         const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
