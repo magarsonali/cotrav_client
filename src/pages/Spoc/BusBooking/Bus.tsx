@@ -1217,9 +1217,11 @@ const Bus : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
     };
-    const handleUnbilled = (rowData: RowData , index:number) => {
+    const handleUnbilled = (rowData: RowData , index:number, id:any) => {
       // Navigate to home page with data
-      navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData , index} });
+      // console.log(index);
+      // console.log(id);
+      navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData , index, id} });
   };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');
@@ -2582,28 +2584,41 @@ const handleComment = async (rowData: RowData) => {
                                                             // ),
                                                         },
                                                         {
-                                                            accessor: 'Details',
-                                                            title: 'Details',
-                                                            sortable: false,
-                                                            render: (rowData,index) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
+                                                          accessor: 'actions',
+                                                          title: 'Details',
+                                                          sortable: false,
+                                                          render: (rowData, index) => { // Keep index as a second parameter
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const id = rowData.id; // Assuming id is part of rowData
+                                                      
+                                                              if (isMobileView) {
                                                                   return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilled(rowData,index)}>
-                                                                    Details
-                                                                </button></span>
-                                                                    </div>
+                                                                      <div className="table-row">
+                                                                          <span className="label">Employee Email </span>
+                                                                          <span className="data">
+                                                                              <button 
+                                                                                  className="btn btn-primary datatable-icon" 
+                                                                                  style={{ backgroundColor: '#785eff' }} 
+                                                                                  onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
+                                                                              >
+                                                                                  Details
+                                                                              </button>
+                                                                          </span>
+                                                                      </div>
                                                                   );
-                                                                } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilled(rowData,index)}>
-                                                                  Details
-                                                              </button>; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                           
-                                                        },
+                                                              } else {
+                                                                  return (
+                                                                      <button 
+                                                                          className="btn btn-primary" 
+                                                                          style={{ backgroundColor: '#785eff' }} 
+                                                                          onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
+                                                                      >
+                                                                          Details
+                                                                      </button>
+                                                                  );
+                                                              }
+                                                          },
+                                                      },
                                                     // {
                                                     //     accessor: 'Details',
                                                     //     title: 'Details',

@@ -29,6 +29,10 @@ interface RowData {
     taxivaxiStatus: string;
     status_tv:string;
     status_company:string;
+    booking_id:string;
+    pickup_location:string;
+    pickup_datetime:string;
+    reference_no:string;
 
 }
 
@@ -194,8 +198,8 @@ const Taxi: React.FC = () => {
         try {
             setloading(true);
             if (access_token) {
-                //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
-                const status = 'upcoming'; // Replace this with your actual status
+               
+                const status = 'upcoming'; 
                 const type = 'cab';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);

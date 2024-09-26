@@ -1251,6 +1251,7 @@ const Taxi: React.FC = () => {
       navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData, index ,id} });
   };
   
+  
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
