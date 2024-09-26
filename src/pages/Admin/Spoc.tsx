@@ -20,6 +20,7 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
+import { colors } from 'react-select/dist/declarations/src/theme';
 interface InputState {
     group_id: string;
     subgroup_id: string;
@@ -663,12 +664,13 @@ const OrderSorting : React.FC = () => {
 
                                                 <div>
                                                     {activeTab === 1 && (
-                                                        <div className="p-5">
+                                                        <div className="p-5 ml-3">
                                                             <form className="space-y-3">
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Empolyee ID<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <input
                                                                         id="horizontalEmail"
                                                                         type="text"
@@ -677,12 +679,15 @@ const OrderSorting : React.FC = () => {
                                                                         value={inputValues.user_id}
                                                                         onChange={(e) => handleInputChange('user_id', e.target.value)}
                                                                     />
+                                                                    {errors.user_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.user_id}</div>}
                                                                 </div>
-                                                                {errors.user_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_id}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
+                                                                </div>
+                                                                
+                                                                <div className="flex flex-row items-center w-full gap-8 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Name<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <input
                                                                         id="horizontalName"
                                                                         type="text"
@@ -691,12 +696,15 @@ const OrderSorting : React.FC = () => {
                                                                         value={inputValues.user_name}
                                                                         onChange={(e) => handleInputChange('user_name', e.target.value)}
                                                                     />
+                                                                     {errors.user_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.user_name}</div>}
                                                                 </div>
-                                                                {errors.user_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_name}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                </div>
+                                                               
+                                                                <div className="flex flex-row items-center w-full gap-5 gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Email<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <input
                                                                         id="horizontalEmail"
                                                                         type="email"
@@ -706,13 +714,15 @@ const OrderSorting : React.FC = () => {
                                                                         onChange={(e) => handleInputChange('email', e.target.value)}
                                                                     required
                                                                     />
-                                                                    
+                                                                     {errors.email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.email}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.email}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                             
+                                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <input
                                                                         id="horizontalUserName"
                                                                         type="email"
@@ -722,12 +732,15 @@ const OrderSorting : React.FC = () => {
                                                                         onChange={(e) => handleInputChange('username', e.target.value)}
                                                                     required
                                                                     />
+                                                                     {errors.username && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.username}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.username && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.username}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                               
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Contact Number<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <input
                                                                         id="horizontalContact"
                                                                         type="text"
@@ -741,18 +754,21 @@ const OrderSorting : React.FC = () => {
                                                                         }}
                                                                         onChange={(e) => handleInputChange('user_contact', e.target.value)}
                                                                     />
+                                                                     {errors.user_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.user_contact}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.user_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_contact}</div>}
+                                                               
                                                             </form>
                                                         </div>
                                                     )}
                                                     {activeTab === 2 && (
-                                                        <div className="p-5">
+                                                        <div className="p-5 ml-3">
                                                             <form className="space-y-3">
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Gender<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
                                                                         className="form-select text-white-dark"
@@ -765,12 +781,15 @@ const OrderSorting : React.FC = () => {
                                                                         <option value="Female">Female</option>
                                                                         <option value="Others">Others</option>
                                                                     </select>
+                                                                    {errors.gender && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.gender}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.gender}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                               
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Sub Group<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
                                                                         className="form-select text-white-dark"
@@ -786,12 +805,15 @@ const OrderSorting : React.FC = () => {
                                                                                 </option>
                                                                             ))}
                                                                     </select>
+                                                                    {errors.group_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.group_id}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.group_id}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Acquire SPOC<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
                                                                         className="form-select text-white-dark"
@@ -807,15 +829,18 @@ const OrderSorting : React.FC = () => {
                                                                                 </option>
                                                                             ))}
                                                                     </select>
+                                                                    {errors.user_cid && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.user_cid}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.user_cid && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.user_cid}</div>}
-                                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                               
+                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Status<span>*</span>
                                                                     </label>
+                                                                    <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
-                                                                        className="form-select text-white-dark"
+                                                                        className="form-select "
                                                                         value={inputValues.status}
                                                                         onChange={(e) => handleInputChange('status', e.target.value)}
                                                                         required
@@ -824,11 +849,13 @@ const OrderSorting : React.FC = () => {
                                                                         <option value="1">Activate</option>
                                                                         <option value="0">Deactivate</option>
                                                                     </select>
+                                                                    {errors.status && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.status}</div>}
+                                                                    </div>
                                                                 </div>
-                                                                {errors.status && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.status}</div>}
+                                                               
                                                                 <div className="Row">
-                                                                    <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle ">
-                                                                        <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                    <div className="flex flex-row items-center w-full gap-1 sm:gap-4 ">
+                                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                             Service Type<span>*</span>
                                                                         </label>
                                                                         <div className="row">
@@ -959,10 +986,10 @@ const OrderSorting : React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 ml-3 sm:ml-0">
                                             <form className="space-y-3">
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC ID
                                                     </label>
                                                     <input
@@ -973,8 +1000,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocname" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocname" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC Name
                                                     </label>
                                                     <input
@@ -985,8 +1012,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC contact
                                                     </label>
                                                     <input
@@ -997,8 +1024,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Email
                                                     </label>
                                                     <input
@@ -1009,8 +1036,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Birth Date
                                                     </label>
                                                     <input
@@ -1021,8 +1048,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Base Location City
                                                     </label>
                                                     <input
@@ -1033,8 +1060,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full  gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Department
                                                     </label>
                                                     <input
@@ -1045,8 +1072,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-2  sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
                                                     <input
@@ -1057,8 +1084,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
                                                     </label>
                                                     <input
@@ -1069,8 +1096,8 @@ const OrderSorting : React.FC = () => {
                                                         className="form-input"
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Cost Centre Code
                                                     </label>
                                                     <input
@@ -1082,13 +1109,13 @@ const OrderSorting : React.FC = () => {
                                                     />
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Status
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
+                                                        className="form-select input-width"
                                                         value={inputValues.status}
                                                         onChange={(e) => handleInputChange('status', e.target.value)}
                                                         required
@@ -1097,13 +1124,13 @@ const OrderSorting : React.FC = () => {
                                                         <option value="0">Deactivate</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalservice" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalservice" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Service Type
                                                     </label>
                                                     <div className="row">
-                                                        <div className=" grid-cols-4">
-                                                            <label className="inline-flex mr-2">
+                                                        <div className=" grid grid-cols-4">
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1112,7 +1139,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Radio</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1121,7 +1148,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Local</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1130,7 +1157,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Outstation</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-4">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3 ml-2"
@@ -1139,9 +1166,8 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Bus</span>
                                                             </label>
-                                                        </div>
-                                                        <div className=" grid-cols-5">
-                                                            <label className="inline-flex mr-2">
+                                                       
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1150,7 +1176,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Train</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1159,7 +1185,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Hotel</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -1168,7 +1194,7 @@ const OrderSorting : React.FC = () => {
                                                                 />
                                                                 <span className="test2">Flight</span>
                                                             </label>
-                                                            <label className="inline-flex mr-2">
+                                                            <label className="inline-flex ml-6">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"

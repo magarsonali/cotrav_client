@@ -482,40 +482,47 @@ const OrderSorting: React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
-                                            <form className="space-y-3 justify-center">
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        <div className="p-5 ml-3 ">
+                                            <form className="space-y-3 ">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sub Group Name<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
                                                         placeholder="Sub Group Name "
-                                                        className="form-input"
+                                                        className="form-input    "
                                                         value={inputValues.subgroup_name}
                                                         onChange={(e) => handleInputChange('subgroup_name', e.target.value)}
                                                     />
+                                                       {errors.subgroup_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_name}</div>}
+                                                       </div>
                                                 </div>
-                                                {errors.subgroup_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.subgroup_name}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Name<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
                                                         placeholder="Approver Name"
-                                                        className="form-input"
+                                                        className="form-input "
                                                         value={inputValues.auth_name}
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                     />
+                                                     {errors.auth_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.auth_name}</div>}
                                                 </div>
-                                                {errors.auth_name && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.auth_name}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Email<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -524,12 +531,15 @@ const OrderSorting: React.FC = () => {
                                                         value={inputValues.subgroup_auth_email}
                                                         onChange={(e) => handleInputChange('subgroup_auth_email', e.target.value)}
                                                     />
+                                                       {errors.subgroup_auth_email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.subgroup_auth_email}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.subgroup_auth_email && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.subgroup_auth_email}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group
+                                             <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Group<span>*</span>
                                                     </label>
+                                                    
+                                                    <div className="w-full sm:w-3/4">
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -545,12 +555,15 @@ const OrderSorting: React.FC = () => {
                                                                 </option>
                                                             ))}
                                                     </select>
+                                                    {errors.group_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.group_id}</div>}
                                                 </div>
-                                                {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.group_id}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -566,26 +579,32 @@ const OrderSorting: React.FC = () => {
                                                             }
                                                         }}
                                                     />
+                                                    {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_auth_contact}</div>}
                                                 </div>
-                                                {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.subgroup_auth_contact}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                </div>
+                                                
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
                                                         placeholder="Approver Password"
-                                                        className="form-input"
+                                                        className="form-input "
                                                         value={inputValues.approve_password}
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                     />
+                                                    {errors.approve_password && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.approve_password}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.approve_password && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.approve_password}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Empolyee ID<span>*</span>
                                                     </label>
+                                                    <div className="w-full sm:w-3/4">
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -594,14 +613,16 @@ const OrderSorting: React.FC = () => {
                                                         value={inputValues.approve_id}
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                     />
+                                                     {errors.approve_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.approve_id}</div>}
+                                                    </div>
                                                 </div>
-                                                {errors.approve_id && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.approve_id}</div>}
-                                                <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tour Type<span>*</span>
                                                     </label>
                                                     <div className="Row">
-                                                        <div className="grid sm:grid-cols-3 get-text-middle">
+                                                        <div className="grid  grid-cols-3 ">
                                                             <div>
                                                             <label className="inline-flex ml-2">
                                                                 <input
@@ -633,6 +654,7 @@ const OrderSorting: React.FC = () => {
                                                                 />
                                                                 <span className="test2">Bus</span>
                                                             </label>
+                                                            <br/>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -653,6 +675,7 @@ const OrderSorting: React.FC = () => {
                                                                 />
                                                                 <span className="test2">Flight</span>
                                                             </label>
+                                                            <br/>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
