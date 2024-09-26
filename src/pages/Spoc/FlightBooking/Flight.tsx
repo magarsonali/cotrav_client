@@ -623,7 +623,7 @@ const OrderSorting : React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending admin approval');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -1166,6 +1166,10 @@ const OrderSorting : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
+    const handlePendingClick = (rowData: RowData, index: number , id:any) => {
+     
+      navigate(`/Spoc/Flight/Invoice/view/${rowData.id}`, { state: { rowData, index ,id} });
+  };
  
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -2312,27 +2316,41 @@ const OrderSorting : React.FC = () => {
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
 
                                                         {
-                                                            accessor: 'Details',
-                                                            title: 'Details',
-                                                            sortable: false,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
+                                                          accessor: 'actions',
+                                                          title: 'Details',
+                                                          sortable: false,
+                                                          render: (rowData, index) => { // Keep index as a second parameter
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const id = rowData.id; // Assuming id is part of rowData
+                                                      
+                                                              if (isMobileView) {
                                                                   return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
-                                                                    Details
-                                                                </button></span>
-                                                                    </div>
+                                                                      <div className="table-row">
+                                                                         
+                                                                          <span className="data">
+                                                                              <button 
+                                                                                  className="btn btn-primary datatable-icon" 
+                                                                                  style={{ backgroundColor: '#785eff' }} 
+                                                                                  onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                              >
+                                                                                  Details
+                                                                              </button>
+                                                                          </span>
+                                                                      </div>
                                                                   );
-                                                                } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
-                                                                  Details
-                                                              </button>; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                        },
+                                                              } else {
+                                                                  return (
+                                                                      <button 
+                                                                          className="btn btn-primary" 
+                                                                          style={{ backgroundColor: '#785eff' }} 
+                                                                          onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                      >
+                                                                          Details
+                                                                      </button>
+                                                                  );
+                                                              }
+                                                          },
+                                                      },
                                                     ]}
                                                     totalRecords={unbilledRecords.length}
                                                     recordsPerPage={pageSize}

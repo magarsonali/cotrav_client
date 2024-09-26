@@ -1,9 +1,12 @@
 
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import Swal from 'sweetalert2';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -13,43 +16,198 @@ interface Passenger {
     id_proof_no: string;
     // Add other properties if needed
 }
-interface PackageData{
-    booking_status: any;
-    seat_type: string;
-    status: string;
-    flight_type: string;
-    trip_type: string;
-    preferred_flight:string;
-    reason_of_booking: string;
-    assessment_code:string;
-    usage_type: string;
-    departure_datetime: string;
-    total: string;
-    taxivaxi_charge: string;
-    taxivaxi_tax_charge: string;
-    sub_total: string;
-    voucher: string ;
-    invoice_status_str:string;
+interface PackageData {
+    rate_name: string; // Add other properties as needed
+    kms: string; // Add other properties as needed
+    hours: string;
+    km_rate: string;
+    hour_rate: string;
+    base_rate: string;
     user_email:string;
+    total:string;
+    tax_on_room: string;
+    taxivaxi_charge:string;
+    sub_total:string;
+    invoice_status_str:string;
+    taxivaxi_tax_charge:string;
+    voucher: string;
+    reference_no:string;
+    booking_datetime:string;
+    auth_accept_time:string;
+    usage_type:string;
+    from_city:string;
+    to_city:string;
+    flight_type:string;
+    trip_type:string;
+    seat_type:string;
+    preferred_flight:string;
+    status:string;
+    assessment_code:string;
+    departure_date:string;
+    user_name:string;
+    user_contact:string;
+    reason_of_booking:string;
+    taxivaxi_assign_time:string;
+    flight_name:string;
+    flight_number:string;
+    ticket_no:string;
+    pnr_number:string;
+    comment_client:string;
+    taxivaxi_comment:string;
+    created:string;
+    ticket_number:string;
+    departure_datetime_taxivaxi:string;
 }
-
+interface InputState {
+    Comment: string;
+}
 const ActiveUnassignFlightDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    const { index, id } = location.state || {};
+    // console.log(index);
+    var paramsId = useParams(); // Destructure 'id' from the params
+
+    const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const [loading, setLoading] = useState(true); // State to track loading
     const access_token = sessionStorage.getItem('admin_access_token');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
+    const [isuueType, setIssueType] = useState([]);
+    const [rating, setRating] = useState(null);
+    const [Comment, setComment] = useState('');
+    const [status, setStatus] = useState('');
+    var paramsId = useParams(); // Destructure 'id' from the params
+
+    const [invoice_id, setInvoice] = useState('');
+    const [loading, setLoading] = useState(true); // State to track loading
+    const [Package, setPackage] = useState('');
+    const navigate = useNavigate();
+    const [modal1, setModal1] = useState(false);
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const issues = (e: any) => {
+        setIssueType(e);
+        // console.log(e);
+    };
+    const handleRatingChange = (e: any) => {
+        setRating(e);
+        // console.log(e);
+    };
+    const handlecomment = (e: any) => {
+        setComment(e);
+    };
+    const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
+    const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+    const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+
+    // const bookingIds = id;
+    // console.log(bookingIds);
+    useEffect(() => {
+        // Fetch data from API
+        pendingData();
+    }, []);
+
+    const pendingData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminTaxiBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response;
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                // setBookingIds(pendingBookings);
+                if (Array.isArray(pendingBookings)) {
+                    const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                    setBookingIds(bookingIds); // Update state here
+                    console.log(bookingIds); // Logs the array of booking IDs
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    // console.log(bookingIds);
+
+    const handleNextBooking = () => {
+        if (currentBookingIndex < bookingIds.length - 1) {
+            const nextIndex = currentBookingIndex + 1;
+            setCurrentBookingIndex(nextIndex);
+            console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[nextIndex]);
+            navigate(`/Admin/Flight/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+        }
+    };
+    // console.log('bookingid',fetchBookingId);
+
+    const handlePreviousBooking = () => {
+        if (currentBookingIndex > 0) {
+            const prevIndex = currentBookingIndex - 1;
+            setCurrentBookingIndex(prevIndex);
+            console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[prevIndex]);
+            navigate(`/Admin/Flight/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+        }
+    };
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length - 1;
+        // console.log(data);
+        const isLastBooking = currentBookingIndex === data;
+        // console.log(currentBookingIndex);
+        const isFirstBooking = currentBookingIndex === 0;
+        // console.log(bookingIds.length);
+
+        return (
+            <div className="flex justify-center gap-2">
+                {!isFirstBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                        <FontAwesomeIcon icon={faArrowLeft} />
+                    </div>
+                )}
+
+                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+                    Approve
+                </button>
+                <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                    Reject
+                </button>
+
+                {!isLastBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                        <FontAwesomeIcon icon={faArrowRight} />
+                    </div>
+                )}
+            </div>
+        );
+    };
 
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if(access_token){
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                const booking_id = rowData.id;
+                if (access_token) {
+                    const booking_id: any = paramsId.id;
+
                 //console.log(booking_id);
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -68,10 +226,19 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                 }
 
                 const responseData = await response.json();
+               
                 const data = responseData.response.BookingDetail;
+                setRowData(data);
+                console.log(data)
+                const status = data.invoice_status;
+                const Packages = data.tour_type_name;
+                setPackage(Packages);
+                const id = data.invoice_id;
                 const bookings = responseData.response.BookingDetail.People;
-                // console.log('Passenger Data:', bookings); // Add this line to debug
+                setStatus(status);
+                setInvoice(id);
                 setData(data);
+                // console.log(id)
                 setPassengerData(bookings);
 
                 setLoading(false); // Set loading state to true while fetching data
@@ -82,10 +249,11 @@ const ActiveUnassignFlightDetail : React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
+
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     
@@ -140,6 +308,110 @@ const ActiveUnassignFlightDetail : React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+    const Approve = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    text: 'Are You Sure You Want To Approve This Taxi Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/flights/adminClearFlightInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        // const message = data.response.Message;
+                        window.location.reload();
+
+                        // navigate('/Admin/Taxi');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                const rejected_by = 'Admin';
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+                formData.append('rejected_by', rejected_by);
+                formData.append('comment', InputValues.Comment);
+
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    text: 'Are You Sure You Want To Reject This Taxi Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/flights/adminCommentFlightInvoice
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        // const message = data.response.Message;
+                        window.location.reload();
+
+                        // navigate('/Admin/Taxi');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -166,6 +438,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
     return (
 
         <div className="panel">
+                {status === '2' && renderNavigationButtons()}
             {Data &&(
                 <div>
                        {loading ? ( // Display loader if loading state is true
@@ -1165,61 +1438,61 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking ID</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Approval Date | Time </td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">From</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">To</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell ">Flight Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Trip Type</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Seat Type </td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Preferred Flight</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5">Departure Date</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                         </tr>
                                         )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1236,11 +1509,11 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5">Company Comment</td>
-                                                <td className="mb-5 mr-5">{rowData.comment_client}</td>
+                                                <td className="mb-5 mr-5">{Data.comment_client}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                <td className="mb-5 mr-5">{rowData.taxivaxi_comment}</td>
+                                                <td className="mb-5 mr-5">{Data.taxivaxi_comment}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1260,27 +1533,27 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Flight Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_name}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.flight_name}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Flight Number</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.flight_number}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.ticket_number}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">PRN Number</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Boarding Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime_taxivaxi}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.departure_datetime_taxivaxi}</td>
                                         </tr>
                                         
                                     </tbody>
@@ -1300,7 +1573,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                         
                                             <tr>
                                                 <td className="mb-5 mr-5">Invoice Date | Time</td>
-                                                <td className="mb-5 mr-5">{formatDate(rowData.created)}</td>
+                                                <td className="mb-5 mr-5">{formatDate(Data.created)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5">Ticket Price</td>
@@ -1349,11 +1622,11 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                             <tbody>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                 </tr>
                                                 {Data && (
                                                 <tr>

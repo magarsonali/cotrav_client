@@ -2857,7 +2857,7 @@ useEffect(() => {
                                                           if (isMobileView) {
                                                               return (
                                                                   <div className="table-row">
-                                                                      <span className="label">Employee Email </span>
+                                                                     
                                                                       <span className="data">
                                                                           <button 
                                                                               className="btn btn-primary datatable-icon" 
