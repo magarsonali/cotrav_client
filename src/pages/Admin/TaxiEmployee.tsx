@@ -604,7 +604,7 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Tagging Employee</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}}onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -833,7 +833,7 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
                                             <div className="text-sm ">Add New Employee</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}}  onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -1289,7 +1289,7 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">All Service Dates</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal4(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal4(false)}>
                                                 <IconX />
                                             </button>
                                         </div>

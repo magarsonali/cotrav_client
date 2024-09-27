@@ -605,7 +605,7 @@ const Group : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Add New Group</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
