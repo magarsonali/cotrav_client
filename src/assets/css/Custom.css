@@ -264,7 +264,7 @@
 }
 .form-input{
     font-size: 10px !important;
-    width: 90% !important;
+    width: 80% !important;
     height: 25px;
     /* float: right; */
     align-items: center;
@@ -291,7 +291,7 @@
 
 .form-select
 {
-    width: 90% !important;
+    width: 80% !important;
     height:20%;
     /* border-radius: 7px; */
     font-size: 10px;
@@ -369,7 +369,7 @@ label{
 }
 
 .Select{
-    width: 90% !important;
+    width: 80% !important;
     height: 28px !important;
     padding-top: 0px !important;
     padding-bottom: 0px !important;
@@ -565,6 +565,9 @@ margin-left: auto;
 .panel{
     padding: 8px !important;
 }
+}
+.mail_text{
+    font-size: 11px !important;
 }
 
 

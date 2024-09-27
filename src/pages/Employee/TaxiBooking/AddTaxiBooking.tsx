@@ -1350,7 +1350,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                         {/* {Employee_admin_id && (  */}
+                         {Employee_admin_id && ( 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1362,7 +1362,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                     {/* )}   */}
+                      )}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
