@@ -304,7 +304,7 @@ const Assessment : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 setLoading(false);
                 // console.log(responseData);
                 const data = responseData.response.AssCodes;

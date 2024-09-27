@@ -134,7 +134,7 @@ const Detail: React.FC = () => {
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
-                    console.log(bookingIds); // Logs the array of booking IDs
+                    // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -149,7 +149,7 @@ const Detail: React.FC = () => {
         if (currentBookingIndex < bookingIds.length - 1) {
             const nextIndex = currentBookingIndex + 1;
             setCurrentBookingIndex(nextIndex);
-            console.log(currentBookingIndex);
+            // console.log(currentBookingIndex);
             setFetchBookingId(bookingIds[nextIndex]);
             navigate(`/Admin/Taxi/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
@@ -160,7 +160,7 @@ const Detail: React.FC = () => {
         if (currentBookingIndex > 0) {
             const prevIndex = currentBookingIndex - 1;
             setCurrentBookingIndex(prevIndex);
-            console.log(currentBookingIndex);
+            // console.log(currentBookingIndex);
             setFetchBookingId(bookingIds[prevIndex]);
             navigate(`/Admin/Taxi/view/${bookingIds[prevIndex]}`, { state: { rowData } });
         }

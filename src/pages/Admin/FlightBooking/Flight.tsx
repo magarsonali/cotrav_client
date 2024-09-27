@@ -1119,7 +1119,7 @@ const Flight : React.FC = () => {
     const handlePendingClick = (rowData: RowData, index: number , id:any) => {
       // console.log('Index:', index); // Log the index
       // console.log('Row Data:', rowData); // Optional: log the row data as well
-   console.log('ID:', id);
+  //  console.log('ID:', id);
       // Navigate to home page with data and index
       navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index ,id} });
   };

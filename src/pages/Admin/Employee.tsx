@@ -279,19 +279,19 @@ const Employee: React.FC = () => {
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal1(false);
                         window.location.reload();
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        console.log('Error Message:', message2);
+                        // console.log('Error Message:', message2);
                         alert(message2);
                         // setModal1(false);
                         // window.location.reload();
                         // navigate('/Admin/Employee', { state: { message2 } });
                     }
-                    console.log(data);
+                    // console.log(data);
                 }
             }
         } catch (error) {
@@ -362,7 +362,7 @@ const Employee: React.FC = () => {
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal2(false);
                         window.location.reload();
                         setInputValues({
@@ -391,7 +391,7 @@ const Employee: React.FC = () => {
                         // // window.location.reload();
                         // navigate('/Admin/Employee', { state: { message2 } });
                     }
-                    console.log(data);
+                    // console.log(data);
                 }
             }
         } catch (error) {
@@ -578,7 +578,7 @@ const Employee: React.FC = () => {
         try {
             setButtonDisabled(true);
             const data = await fetchDownloadData();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {

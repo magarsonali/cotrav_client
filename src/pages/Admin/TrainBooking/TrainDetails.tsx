@@ -127,11 +127,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
-                    console.log(bookingIds); // Logs the array of booking IDs
+                    // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -146,7 +146,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         if (currentBookingIndex < bookingIds.length - 1) {
             const nextIndex = currentBookingIndex + 1;
             setCurrentBookingIndex(nextIndex);
-            console.log(currentBookingIndex);
+            // console.log(currentBookingIndex);
             setFetchBookingId(bookingIds[nextIndex]);
             navigate(`/Admin/Train/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
@@ -157,7 +157,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         if (currentBookingIndex > 0) {
             const prevIndex = currentBookingIndex - 1;
             setCurrentBookingIndex(prevIndex);
-            console.log(currentBookingIndex);
+            // console.log(currentBookingIndex);
             setFetchBookingId(bookingIds[prevIndex]);
             navigate(`/Admin/Train/view/${bookingIds[prevIndex]}`, { state: { rowData } });
         }
@@ -223,7 +223,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     console.log(data);
                     const status = company[0].status;
                     setStatus(status);
-                    console.log(status);
+                    // console.log(status);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const id = data.invoice_id;

@@ -1296,7 +1296,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
        const formData = new URLSearchParams();
        formData.append('access_token', access_token);
        formData.append('booking_id', id);
- console.log(formData.toString());
+//  console.log(formData.toString());
        // Show confirmation dialog
        const confirmation = await Swal.fire({
          title: 'Confirm Acceptance',

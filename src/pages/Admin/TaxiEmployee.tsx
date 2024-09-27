@@ -245,7 +245,7 @@ const TaxiEmployee : React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addTcsTaxiPeople`, {
                     method: 'POST',
                     headers: {
@@ -259,7 +259,7 @@ const TaxiEmployee : React.FC = () => {
 
                 if (response.ok && data.success === '1') {
                     const message = data.response.message; // Corrected access to the success message
-                    console.log('Success Message:', message);
+                    // console.log('Success Message:', message);
                     setModal2(false);
                     // window.location.reload();
                     navigate('/Admin/TaxiEmployee', { state: { message } });
@@ -326,7 +326,7 @@ const TaxiEmployee : React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editTcsTaxiPeople`, {
                     method: 'POST',
                     headers: {
@@ -340,7 +340,7 @@ const TaxiEmployee : React.FC = () => {
 
                 if (response.ok && data.success === '1') {
                     const message = data.response.message; // Corrected access to the success message
-                    console.log('Success Message:', message);
+                    // console.log('Success Message:', message);
                     setModal1(false);
                     // window.location.reload();
                     navigate('/Admin/TaxiEmployee', { state: { message } });
@@ -381,7 +381,7 @@ const TaxiEmployee : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 if (responseData.success === '1') {
                     setServiceDates(responseData.response.Dates);
                     setModal4(true);
@@ -519,7 +519,7 @@ const TaxiEmployee : React.FC = () => {
     const handleDownloadClick = async () => {
         try {
             const data = await fetchDownloadData();
-            console.log('Fetched data:', data);
+            // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {

@@ -106,7 +106,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
-                    console.log(bookingIds); // Logs the array of booking IDs
+                    // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -121,7 +121,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
         if (currentBookingIndex < bookingIds.length - 1) {
           const nextIndex = currentBookingIndex + 1;
           setCurrentBookingIndex(nextIndex);
-          console.log(currentBookingIndex);
+        //   console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[nextIndex]);
           navigate(`/Admin/Bus/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
@@ -132,7 +132,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
         if (currentBookingIndex > 0) {
           const prevIndex = currentBookingIndex - 1;
           setCurrentBookingIndex(prevIndex);
-          console.log(currentBookingIndex);
+        //   console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[prevIndex]);
           navigate(`/Admin/Bus/view/${bookingIds[prevIndex]}`, { state: { rowData } });
         }
@@ -407,7 +407,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
-      console.log(Company.length);
+    //   console.log(Company.length);
     return (
         <div className="panel">
               {Company.length > 0 && Company[0].status === '2' && renderNavigationButtons()

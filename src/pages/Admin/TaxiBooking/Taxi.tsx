@@ -562,7 +562,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
@@ -1246,7 +1246,7 @@ const Taxi: React.FC = () => {
     const handlePendingClick = (rowData: RowData, index: number , id:any) => {
       // console.log('Index:', index); // Log the index
       // console.log('Row Data:', rowData); // Optional: log the row data as well
-   console.log('ID:', id);
+  //  console.log('ID:', id);
       // Navigate to home page with data and index
       navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData, index ,id} });
   };

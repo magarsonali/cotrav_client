@@ -603,7 +603,7 @@ const handleTabClick = (status:any) => {
          if(InputValues.bookingtype === 'ServiceDate'){
             let fromDate = new Date(InputValues.fromdate);
             let toDate = new Date(InputValues.todate);
-        console.log(InputValues.bookingtype);
+        // console.log(InputValues.bookingtype);
         if(fromDate >= toDate){
             setError('SELECT THE DATES PROPERLY')
         }
@@ -614,7 +614,7 @@ const handleTabClick = (status:any) => {
             });
 
             filteredBookings.forEach(booking => {
-                console.log(booking);
+                // console.log(booking);
                 bookingData.push(booking);
                 // setArchivedData(booking);
             });

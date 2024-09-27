@@ -72,7 +72,8 @@ const Header: React.FC = () => {
                 <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
                     {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
-                   <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" />):(
+                    <Link to="/">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                    onClick={() => handleSelect('/')}style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>):(
                                 <>
                     {UserRole1  && (
                                 <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"

@@ -634,7 +634,7 @@ const onTypeChange = () => {
             const toDate = new Date(InputValues.todate);
 
             if (ServiceDate >= fromDate && ServiceDate <= toDate) {
-                console.log(one[i]);
+                // console.log(one[i]);
             
             }
         }

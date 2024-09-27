@@ -592,7 +592,7 @@ const Download = () => {
         filteredBookings.forEach(booking => {
             // console.log(booking);
              bookingData.push(booking);
-             console.log(bookingData);
+            //  console.log(bookingData);
             });
             setDownloadData(bookingData);
         }

@@ -1308,7 +1308,7 @@ const Flight : React.FC = () => {
                 // console.log(error);
             } else {
                 setError('');
-                console.log(InputValues.bookingtype);
+                // console.log(InputValues.bookingtype);
                 // console.log(one);
                 let filteredBookings = one.filter((booking: { booking_datetime: string }) => {
                     let bookingDate = new Date(booking.booking_datetime);
@@ -1318,7 +1318,7 @@ const Flight : React.FC = () => {
                 filteredBookings.forEach((booking) => {
                     // console.log(booking);
                     bookingData.push(booking);
-                    console.log(bookingData);
+                    // console.log(bookingData);
                 });
                 setDownloadData(bookingData);
             }
@@ -1326,7 +1326,7 @@ const Flight : React.FC = () => {
         if (InputValues.bookingtype === 'ServiceDate') {
             let fromDate = new Date(InputValues.fromdate);
             let toDate = new Date(InputValues.todate);
-            console.log(InputValues.bookingtype);
+            // console.log(InputValues.bookingtype);
             if (fromDate >= toDate) {
                 setError('SELECT THE DATES PROPERLY');
             } else {
@@ -1336,7 +1336,7 @@ const Flight : React.FC = () => {
                 });
 
                 filteredBookings.forEach((booking) => {
-                    console.log(booking);
+                    // console.log(booking);
                     bookingData.push(booking);
                     // setArchivedData(booking);
                 });

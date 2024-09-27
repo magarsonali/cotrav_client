@@ -12,9 +12,15 @@ import IconDollarSignCircle from '../components/Icon/IconDollarSignCircle';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import { API_BASE_URL } from './API';
+import { useDispatch } from 'react-redux';
+import { setPageTitle } from '../store/themeConfigSlice';
 
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(setPageTitle('Login'));
+    });
 
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
