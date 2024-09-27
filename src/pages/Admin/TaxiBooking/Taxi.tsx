@@ -1426,8 +1426,8 @@ useEffect(() => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date
                                                     </label>
                                                     <input
@@ -1439,8 +1439,8 @@ useEffect(() => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         To Date
                                                     </label>
                                                     <input
@@ -1453,8 +1453,8 @@ useEffect(() => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Date
                                                     </label>
                                                     <select
@@ -1469,8 +1469,8 @@ useEffect(() => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Employee
                                                     </label>
                                                     <select
@@ -1488,8 +1488,8 @@ useEffect(() => {
                                                             ))}
                                                     </select>
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
                                                     </label>
                                                     <select
@@ -2365,7 +2365,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 p-1 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:p-2 p-1 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2377,7 +2377,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 p-2 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:p-2 p-1 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2389,7 +2389,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-2 p-1 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -2401,7 +2401,7 @@ useEffect(() => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-2 p-1 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2414,7 +2414,7 @@ useEffect(() => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-2 p-1 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -2427,7 +2427,7 @@ useEffect(() => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent p-2 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-2 p-1 lg:p-3.5 lg:py-2 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid

@@ -603,16 +603,16 @@ const Profile: React.FC = () => {
                     </div>
                     {!DefaultUser && (
                     <div className="panel">
-                        <div className="flex items-center justify-between  mb-10">
+                        <div className="flex items-center justify-between  mb-10 ml-3">
                             <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
                         </div>
 
-                        <form className="space-y-5" onSubmit={handleSubmit}>
-                            <div className="flex sm:flex-row flex-col gap-10">
-                                <label htmlFor="currentPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                        <form className="space-y-5 ml-3" onSubmit={handleSubmit}>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="currentPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Current Password
                                 </label>
-                                <div className="relative">
+                                <div className="relative textin" >
                                     <input
                                         id="currentPassword"
                                         type={currentPasswordVisible ? 'text' : 'password'}
@@ -632,11 +632,11 @@ const Profile: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="flex sm:flex-row flex-col gap-10">
-                                <label htmlFor="newPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="newPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     New Password
                                 </label>
-                                <div className="relative">
+                                <div className="relative textin">
                                     <input
                                         id="newPassword"
                                         type={newPasswordVisible ? 'text' : 'password'}
@@ -656,11 +656,11 @@ const Profile: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="flex sm:flex-row flex-col gap-10">
-                                <label htmlFor="confirmPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2 label-font">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="confirmPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Confirm Password
                                 </label>
-                                <div className="relative">
+                                <div className="relative textin">
                                     <input
                                         id="confirmPassword"
                                         type={confirmPasswordVisible ? 'text' : 'password'}

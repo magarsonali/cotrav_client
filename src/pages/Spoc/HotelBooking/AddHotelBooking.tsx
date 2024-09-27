@@ -140,7 +140,7 @@ const AddHotelBookings : React.FC = () => {
             [fieldName]: value,
         }));
     };
-    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
+    const [employeeOptions, setEmployeeOptions] = useState<number>(1);
     const [hotelTime, setHotelTime] = useState<InputState>({
         Location: '',
         From_city: '',
@@ -258,14 +258,20 @@ const AddHotelBookings : React.FC = () => {
         setHotelTime(newInputValues);
     
         if (fieldName === 'room_occupancy') {
-            setEmployeeOptions([1]);
+            // setEmployeeOptions([1]);
             if (value === 'Single') {
-                setEmployeeOptions([1]);
+                const limitedOptions = Math.min(employee.length, 1);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1]);
             } else {
-                setEmployeeOptions([1, 2]);
+                const limitedOptions = Math.min(employee.length, 2);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1, 2]);
             }
         }
     };
+    const optionsArray = Array.from({ length: employeeOptions }, (_, i) => i + 1);
+
     
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
@@ -877,8 +883,8 @@ const formatForApi = (dateString: string) => {
             <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className='lg:grid-rows-6'>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Visiting City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -924,8 +930,8 @@ const formatForApi = (dateString: string) => {
                             </select> */}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                    <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                         Check-in Datetime<span>*</span>
                     </label>
                     <div className="sm:flex-row flex-col center w-full">
@@ -964,8 +970,8 @@ const formatForApi = (dateString: string) => {
                         )}
                     </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                    <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                         Check-Out DateTime<span>*</span>
                     </label>
                     <div className="sm:flex-row flex-col center w-full">
@@ -1015,8 +1021,8 @@ const formatForApi = (dateString: string) => {
                     </div>
                     </div>
                     {has_assessment_codes && (
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Assessment City<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1050,8 +1056,8 @@ const formatForApi = (dateString: string) => {
                     </div>
                     )}
                     {admin_id_1 && (
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 From City<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1081,7 +1087,7 @@ const formatForApi = (dateString: string) => {
                     )}
                     {admin_id_1 && (
                         <div className="flex sm:flex-row flex-col center">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Room Type 2<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1104,8 +1110,8 @@ const formatForApi = (dateString: string) => {
                             </div>
                         </div>
                     )}
-                      <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                      <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Booking Reason/ Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1128,8 +1134,8 @@ const formatForApi = (dateString: string) => {
                     </div>
 
                     <div className='lg:grid-rows-6'>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="room_occupancy" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Room Occupancy<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1151,8 +1157,8 @@ const formatForApi = (dateString: string) => {
                             {errors.room_occupancy && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.room_occupancy.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Nearby Location<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1182,8 +1188,8 @@ const formatForApi = (dateString: string) => {
                             {errors.nearby_location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.nearby_location.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Preferred Hotel<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1204,8 +1210,8 @@ const formatForApi = (dateString: string) => {
                         </div>
                     </div>
                     {has_assessment_codes && (
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Assessment Code<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1239,8 +1245,8 @@ const formatForApi = (dateString: string) => {
                     </div>
                     )}
                     {admin_id_1 && (
-                     <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                     <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Room Type 1<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1264,8 +1270,8 @@ const formatForApi = (dateString: string) => {
                     </div>
                     )}
                      {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                            <label htmlFor="numberOfEmployees" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="numberOfEmployees" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Number Of Employee<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1277,7 +1283,7 @@ const formatForApi = (dateString: string) => {
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                 >
                                     {/* /<option value="">--select--</option> */}
-                                    {employeeOptions.map((option) => (
+                                    {optionsArray.map((option) => (
                                         <option key={option} value={option}>
                                             {option}
                                         </option>
@@ -1311,8 +1317,8 @@ const formatForApi = (dateString: string) => {
                               const ageKey = `age${index + 1}` as keyof InputState;
                               const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
-                                 <div key={index} className="flex sm:flex-row mb-3 flex-col ">
-                                <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                 <div key={index} className="flex flex-row  w-full gap-4 ">
+                                <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/4_employee sm:ltr:mr-2 rtl:ml-2">
                                     Employee {index + 1}
                                     <span>*</span>
                                 </label>

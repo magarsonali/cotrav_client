@@ -530,11 +530,11 @@ const AddBusBookings: React.FC = () => {
             <div className="text-center">
                 <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD BUS BOOKINGS</h5>
             </div>
-            <form className="md:space-y-0.5 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
-                <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
+            <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
+                <div className="grid lg:grid-cols-2 ">
                     <div className="lg:grid-rows-6  ">
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Pickup City<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -568,8 +568,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.pickupLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupLocation.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Drop City/Location<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -601,8 +601,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.dropLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.dropLocation.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="pickup_time_from" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Pickup Time From<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -639,8 +639,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="pickup_time_to" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Pickup Time To<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -676,8 +676,8 @@ const AddBusBookings: React.FC = () => {
                             </div>
                         </div>
                         {has_assessment_codes && (
-                            <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            <div className="flex flex-row items-center w-full gap-4 mt-3">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Assessment Code<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
@@ -708,8 +708,8 @@ const AddBusBookings: React.FC = () => {
                                 </div>
                             </div>
                         )}
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Boarding Point<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -747,8 +747,8 @@ const AddBusBookings: React.FC = () => {
                     </div>
 
                     <div className="lg:grid-rows-6 ">
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Bus Type Priority 1<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -772,8 +772,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.busPriority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_1.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Bus Type Priority 2<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -797,8 +797,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.busPriority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_2.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Bus Type Priority 3<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -822,8 +822,8 @@ const AddBusBookings: React.FC = () => {
                                 {errors.busPriority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_3.message)}</p>}
                             </div>
                         </div>
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Preferred Bus (If Any)<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -844,8 +844,8 @@ const AddBusBookings: React.FC = () => {
                             </div>
                         </div>
                         {has_assessment_codes && (
-                            <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                <label htmlFor="Assessment1" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            <div className="flex flex-row items-center w-full gap-4 mt-3">
+                                <label htmlFor="Assessment1" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Assessment City<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full ">
@@ -877,8 +877,8 @@ const AddBusBookings: React.FC = () => {
                                 </div>
                             </div>
                         )}
-                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-3">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Booking Reason/ Comment<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
