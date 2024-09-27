@@ -738,7 +738,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('band', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Department
                                                     </label>
@@ -750,7 +750,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('department', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>

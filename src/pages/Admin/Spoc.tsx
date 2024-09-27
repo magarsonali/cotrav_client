@@ -718,7 +718,7 @@ const OrderSorting : React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                              
-                                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span>*</span>
                                                                     </label>
@@ -736,7 +736,7 @@ const OrderSorting : React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                                
-                                                                <div className="flex flex-row items-center w-full gap-4">
+                                                                <div className="flex flex-row items-center w-full gap-5 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Contact Number<span>*</span>
                                                                     </label>

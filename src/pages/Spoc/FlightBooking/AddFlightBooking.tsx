@@ -738,8 +738,8 @@ return (
                 
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className='lg:grid-rows-6'>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Trip Type<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -758,8 +758,8 @@ return (
                             {errors.Trip_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Trip_Type.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Select Class<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -776,8 +776,8 @@ return (
                             {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             From City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -803,8 +803,8 @@ return (
                             {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             To City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -833,8 +833,8 @@ return (
                         </div>
                     </div>
                     {has_assessment_codes && (
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -863,8 +863,8 @@ return (
                     </div>
                     )}
                      {hasSingleEmployee === 0 && (
-                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle ">
-                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-5 ">
+                            <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                                 Number Of Employee<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -889,7 +889,7 @@ return (
                     <div className='lg:grid-rows-6'>
                     <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Departure Date<span>*</span>
+                            Departure Datetime<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller
@@ -925,8 +925,8 @@ return (
                                {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -943,8 +943,8 @@ return (
                                {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Preferred Flight<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -963,8 +963,8 @@ return (
                             {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                         </div>
                     </div>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Booking Reason/ Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -985,8 +985,8 @@ return (
                         </div>
                     </div>
                     {has_assessment_codes && (
-                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1017,7 +1017,7 @@ return (
                       {Return && (
                         <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Return Date<span>*</span>
+                                Return Datetime<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                             <Controller
@@ -1074,8 +1074,8 @@ return (
                             //   const ageKey = `age${index + 1}` as keyof InputState;
                             //   const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
-                                 <div key={index} className="flex sm:flex-row flex-col">
-                                <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                 <div key={index} className="flex flex-row  w-full  gap-4">
+                                <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/2_employee sm:ltr:mr-2 rtl:ml-2">
                                     Employee {index + 1}
                                     <span>*</span>
                                 </label>

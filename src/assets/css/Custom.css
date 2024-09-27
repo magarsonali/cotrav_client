@@ -118,7 +118,7 @@
 .Add_form{
     float: inherit !important;
     padding-right: 0px !important;
-    margin-left: 55px !important;
+    margin-left: 10px !important;
 }
 
 
@@ -244,7 +244,7 @@
 }
 .form-select 
 {
-    height: 28px !important;
+    height: 25px !important;
     padding-top: 0px !important;
     padding-bottom: 0px !important;
     font-size: 10px !important;
