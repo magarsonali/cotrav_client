@@ -224,6 +224,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('userRole', userRole);
                 const defaultuser = 'user';
                 sessionStorage.setItem('user', defaultuser);
+                
 
                 navigate('/Employee/Dashboard', { replace: true });
 
@@ -343,6 +344,7 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('contact', responseData.contact);
                 sessionStorage.setItem('corporate_name', responseData.corporate_name);
                 sessionStorage.setItem('has_assessment_codes', responseData.has_assessment_codes);
+               
 
                 navigate('/Admin/Dashboard', { replace: true });
             } else if (data.error) {

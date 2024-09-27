@@ -1118,7 +1118,7 @@ const formatForApi = (dateString: string) => {
                 </div>
                 {is_hotel_0 && <h6 className="red-text text-center">You do not have access to request Hotel Booking.</h6>}
 
-                {has_auth_level && is_hotel && (
+                {/* {has_auth_level && is_hotel && ( */}
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
@@ -1126,8 +1126,8 @@ const formatForApi = (dateString: string) => {
                             </button>
                         </div>
                     </div>
-                )}
-                {has_auth_level2  && is_hotel&& (
+                {/* )} */}
+                {/* {has_auth_level2  && is_hotel&& (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2"  onClick={validateForm}   disabled={buttonDisabled}>
@@ -1135,7 +1135,7 @@ const formatForApi = (dateString: string) => {
                             </button>
                         </div>
                     </div>
-                )}
+                )} */}
             </form>
         </div>
     );

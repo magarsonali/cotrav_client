@@ -19,10 +19,41 @@ interface Passenger {
 }
 interface PackageData {
     booking_status: string;
-    reference_no:string;
+    rate_name: string; // Add other properties as needed
+    kms: string; // Add other properties as needed
+    hours: string;
+    km_rate: string;
+    hour_rate: string;
+    pnr_number:string;
+    pickup_datetime_taxivaxi:string;
+    base_rate: string;
     user_email: string;
-    requested_to_time: string;
-    requested_from_time: string;
+    reference_no:string;
+    booking_datetime:string;
+    boarding_point_taxivaxi:string;
+    auth_accept_time:string;
+    coach_type_priority_1:string;
+    coach_type_priority_2:string;
+    coach_type_priority_3:string;
+    to_city:string;
+    boarding_point:string;
+    preferred_trains:string;
+    time_range:string;
+    assessment_code:string;
+    from_city:string;
+    reason_of_booking:string;
+    taxivaxi_assign_time:string;
+    coach_type_allocated:string;
+    train_name:string;
+    quota:string;
+    train_number:string;
+    user_name:string;
+    user_contact:string;
+    taxivaxi_comment:string;
+    requested_to_time:string;
+    requested_from_time:string;
+    date_of_journey:string;
+    comment_client:string;
 }
 interface Company {
     total_ex_surcharge: string;
@@ -81,7 +112,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminTaxiBookings`, {
+                const response = await fetch(`${API_BASE_URL}/trains/getAllAdminTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -96,7 +127,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                // setBookingIds(pendingBookings);
+                console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
@@ -189,7 +220,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const bookings = responseData.response.BookingDetail.People;
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(company);
+                    console.log(data);
                     const status = company[0].status;
                     setStatus(status);
                     console.log(status);
@@ -305,7 +336,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         window.location.reload();
 
-                        navigate('/Admin/Train');
+                        // navigate('/Admin/Train');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -361,7 +392,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                         const message = data.response.Message;
                         window.location.reload();
 
-                        navigate('/Admin/Train', { state: { message } });
+                        // navigate('/Admin/Train', { state: { message } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -480,15 +511,15 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Booking ID:</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Booking Date | Time :</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -499,29 +530,29 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Pickup Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Preferred Trains</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -542,12 +573,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5">Assessment Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                     </tr>
                                                                 )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Reason For Booking</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -564,11 +595,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Company Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -591,31 +622,31 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Coach Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.coach_type_allocated}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Train Name</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Train Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Quota Used</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.quota}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">PRN Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Boarding Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Boarding Date Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_datetime_taxivaxi}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -684,11 +715,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5">Spoc Name </td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                     </tr>
                                                                     {Data && (
                                                                         <tr>
@@ -752,7 +783,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Assigned' && (
+                            {Data.booking_status === 'Assigned' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -764,60 +795,60 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Booking Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Approval Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Coach Priority Requested</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Preferred Trains</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.date_of_journey}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.date_of_journey}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Booking Status</td>
-                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.booking_status)}`}>{rowData.booking_status}</td>
+                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{rowData.booking_status}</td>
                                                                 </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5">Assessment Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                     </tr>
                                                                 )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Reason for Booking</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -834,11 +865,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Company Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -917,35 +948,35 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Assign Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Coach Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.coach_type_allocated}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Train Name</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Train Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Quota Used</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.quota}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">PRN Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Boarding Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Boarding Date Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_datetime_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_datetime_taxivaxi}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -962,11 +993,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -1041,15 +1072,15 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking ID:</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking Date | Time :</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1060,29 +1091,29 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.coach_type_priority_1}
+                                                                    {Data.coach_type_priority_1}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_2}
+                                                                    {Data.coach_type_priority_2}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_3}
+                                                                    {Data.coach_type_priority_3}
                                                                 </td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Pickup Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Drop Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Trains</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                             </tr>
 
                                                             {Data && (
@@ -1104,12 +1135,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Assessment Code:</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Reason For Booking</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -1173,11 +1204,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -1210,11 +1241,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking Date | Time :</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1225,29 +1256,29 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.coach_type_priority_1}
+                                                                    {Data.coach_type_priority_1}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_2}
+                                                                    {Data.coach_type_priority_2}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_3}
+                                                                    {Data.coach_type_priority_3}
                                                                 </td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Pickup Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Drop Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Trains</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                             </tr>
 
                                                             {Data && (
@@ -1269,12 +1300,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Assessment Code:</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Reason For Booking</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -1338,11 +1369,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -1370,15 +1401,15 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking ID:</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking Date | Time :</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Approval Date | Time </td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1389,29 +1420,29 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.coach_type_priority_1}
+                                                                    {Data.coach_type_priority_1}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_2}
+                                                                    {Data.coach_type_priority_2}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_3}
+                                                                    {Data.coach_type_priority_3}
                                                                 </td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Pickup Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Drop Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Boarding Point</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Preferred Trains</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                             </tr>
 
                                                             {Data && (
@@ -1433,12 +1464,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Assessment Code:</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Reason For Booking</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -1502,11 +1533,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -1698,42 +1729,42 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell ">Booking ID</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.coach_type_priority_1}
+                                                                    {Data.coach_type_priority_1}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_2}
+                                                                    {Data.coach_type_priority_2}
                                                                     <br />
-                                                                    {rowData.coach_type_priority_3}
+                                                                    {Data.coach_type_priority_3}
                                                                 </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Drop City</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Preferred Boarding Point</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -1742,12 +1773,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5">Assessment Code:</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Booking Reason</td>
-                                                                <td className="mb-5 mr-5">{rowData.reason_of_booking}</td>
+                                                                <td className="mb-5 mr-5">{Data.reason_of_booking}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -1813,11 +1844,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Spoc Email:</td>

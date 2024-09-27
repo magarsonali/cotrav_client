@@ -52,7 +52,7 @@ const Profile: React.FC = () => {
     // const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
     // const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
     // const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
-    const user = sessionStorage.getItem('user');
+    const DefaultUser = sessionStorage.getItem('user');
     // console.log(user);
     const navigate = useNavigate();
     const [Taxi, setTaxi] = useState(0);
@@ -69,7 +69,6 @@ const Profile: React.FC = () => {
     const [newPasswordVisible, setNewPasswordVisible] = useState(false);
     const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
 
- 
     const togglePasswordVisibility = (field: any, isVisible: any) => {
         if (field === 'Current') {
             setCurrentPasswordVisible(isVisible);
@@ -88,7 +87,8 @@ const Profile: React.FC = () => {
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
-const userRole = sessionStorage.getItem('userRole');
+    const userRole = sessionStorage.getItem('userRole');
+    
     const UserRole2 = sessionStorage.getItem('spoc_access_token');
     const UserRole3 = sessionStorage.getItem('approver1_access_token');
     const UserRole4 = sessionStorage.getItem('approver2_access_token');
@@ -198,10 +198,10 @@ const userRole = sessionStorage.getItem('userRole');
         });
     };
     useEffect(() => {
-        if (user === 'user' && selectedRole) {
+        if (DefaultUser === 'user' && selectedRole) {
             fetchData();
         }
-    }, [selectedRole, user]);
+    }, [selectedRole, DefaultUser]);
 
     const fetchData = async () => {
         try {
@@ -254,135 +254,130 @@ const userRole = sessionStorage.getItem('userRole');
         }
     };
 
-useEffect(()=> {
- fetchdata2();
-},[]);
-const fetchdata2 = async () => {
-    try {
-        if(UserRole2){
-        if (access_token) {
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
+    useEffect(() => {
+        fetchdata2();
+    }, []);
+    const fetchdata2 = async () => {
+        try {
+            if (UserRole2) {
+                if (access_token) {
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
 
-            const response = await fetch(`${API_BASE_URL}/spocDashboard`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-            const responseData = await response.json();
-            const data = responseData.response.TotalBookings;
-            setBus(data.uc_bus_bookings_count || 0);
-        setTaxi(data.uc_taxi_bookings_count || 0);
-        setTrain(data.uc_train_bookings_count || 0);
-        setFlight(data.uc_flight_bookings_count || 0);
-        setHotel(data.uc_hotel_bookings_count || 0);
-        setTotal_uc(data.uc_total_bookings_count ||0);
-        setTotal_booking(data.total_bookings_count ||0);
-        setTotal_pa(data.pa_total_bookings_count ||0);
-        setTotal_tom(data.tom_total_bookings_count ||0);
-        setTotal_user(data.total_active_users ||0);
-        
-            // console.log(Bus);
-        }
-    }
-    else if(UserRole1){
-        if (access_token) {
-            const year = '2024';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-          
-            formData.append('year',year);
-           
-            console.log(formData.toString());
-            const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-            const responseData = await response.json();
-            const data = responseData.response.TotalBookings;
-            setBus(data.uc_bus_bookings_count || 0);
-            setTaxi(data.uc_taxi_bookings_count || 0);
-            setTrain(data.uc_train_bookings_count || 0);
-            setFlight(data.uc_flight_bookings_count || 0);
-            setHotel(data.uc_hotel_bookings_count || 0);
-            setTotal_uc(data.uc_total_bookings_count ||0);
-            setTotal_booking(data.total_bookings_count ||0);
-            setTotal_pa(data.pa_total_bookings_count ||0);
-            setTotal_tom(data.tom_total_bookings_count ||0);
-            setTotal_user(data.total_active_users ||0);
-        }
+                    const response = await fetch(`${API_BASE_URL}/spocDashboard`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const responseData = await response.json();
+                    const data = responseData.response.TotalBookings;
+                    setBus(data.uc_bus_bookings_count || 0);
+                    setTaxi(data.uc_taxi_bookings_count || 0);
+                    setTrain(data.uc_train_bookings_count || 0);
+                    setFlight(data.uc_flight_bookings_count || 0);
+                    setHotel(data.uc_hotel_bookings_count || 0);
+                    setTotal_uc(data.uc_total_bookings_count || 0);
+                    setTotal_booking(data.total_bookings_count || 0);
+                    setTotal_pa(data.pa_total_bookings_count || 0);
+                    setTotal_tom(data.tom_total_bookings_count || 0);
+                    setTotal_user(data.total_active_users || 0);
 
-    }
-    else if(UserRole3){
-        if (access_token) {
-            // If access_token exists, proceed with making the API call
-            //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            // console.log(access_token);
+                    // console.log(Bus);
+                }
+            } else if (UserRole1) {
+                if (access_token) {
+                    const year = '2024';
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
 
-            const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
+                    formData.append('year', year);
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+                    console.log(formData.toString());
+                    const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const responseData = await response.json();
+                    const data = responseData.response.TotalBookings;
+                    setBus(data.uc_bus_bookings_count || 0);
+                    setTaxi(data.uc_taxi_bookings_count || 0);
+                    setTrain(data.uc_train_bookings_count || 0);
+                    setFlight(data.uc_flight_bookings_count || 0);
+                    setHotel(data.uc_hotel_bookings_count || 0);
+                    setTotal_uc(data.uc_total_bookings_count || 0);
+                    setTotal_booking(data.total_bookings_count || 0);
+                    setTotal_pa(data.pa_total_bookings_count || 0);
+                    setTotal_tom(data.tom_total_bookings_count || 0);
+                    setTotal_user(data.total_active_users || 0);
+                }
+            } else if (UserRole3) {
+                if (access_token) {
+                    // If access_token exists, proceed with making the API call
+                    //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    // console.log(access_token);
+
+                    const response = await fetch(`${API_BASE_URL}/authoneHome`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const responseData = await response.json();
+                    const data = responseData.response.TotalBookings;
+                    setBus(data.uc_bus_bookings_count || 0);
+                    setTaxi(data.uc_taxi_bookings_count || 0);
+                    setTrain(data.uc_train_bookings_count || 0);
+                    setFlight(data.uc_flight_bookings_count || 0);
+                    setHotel(data.uc_hotel_bookings_count || 0);
+                    setTotal_uc(data.uc_total_bookings_count || 0);
+                    setTotal_booking(data.total_bookings_count || 0);
+                    setTotal_pa(data.pa_total_bookings_count || 0);
+                    setTotal_tom(data.tom_total_bookings_count || 0);
+                    setTotal_user(data.total_active_users || 0);
+                }
+            } else if (UserRole4) {
+                if (access_token) {
+                    // If access_token exists, proceed with making the API call
+                    //  const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+
+                    const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const responseData = await response.json();
+                    const data = responseData.response.TotalBookings;
+                    setBus(data.uc_bus_bookings_count || 0);
+                    setTaxi(data.uc_taxi_bookings_count || 0);
+                    setTrain(data.uc_train_bookings_count || 0);
+                    setFlight(data.uc_flight_bookings_count || 0);
+                    setHotel(data.uc_hotel_bookings_count || 0);
+                    setTotal_uc(data.uc_total_bookings_count || 0);
+                    setTotal_booking(data.total_bookings_count || 0);
+                    setTotal_pa(data.pa_total_bookings_count || 0);
+                    setTotal_tom(data.tom_total_bookings_count || 0);
+                    setTotal_user(data.total_active_users || 0);
+                }
             }
-
-            const responseData = await response.json();
-            const data = responseData.response.TotalBookings;
-            setBus(data.uc_bus_bookings_count || 0);
-            setTaxi(data.uc_taxi_bookings_count || 0);
-            setTrain(data.uc_train_bookings_count || 0);
-            setFlight(data.uc_flight_bookings_count || 0);
-            setHotel(data.uc_hotel_bookings_count || 0);
-            setTotal_uc(data.uc_total_bookings_count ||0);
-            setTotal_booking(data.total_bookings_count ||0);
-            setTotal_pa(data.pa_total_bookings_count ||0);
-            setTotal_tom(data.tom_total_bookings_count ||0);
-            setTotal_user(data.total_active_users ||0);
-
-    }
-}else if(UserRole4){
-    if (access_token) {
-        // If access_token exists, proceed with making the API call
-        //  const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-
-        const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
-        const responseData = await response.json();
-        const data = responseData.response.TotalBookings;
-        setBus(data.uc_bus_bookings_count || 0);
-        setTaxi(data.uc_taxi_bookings_count || 0);
-        setTrain(data.uc_train_bookings_count || 0);
-        setFlight(data.uc_flight_bookings_count || 0);
-        setHotel(data.uc_hotel_bookings_count || 0);
-        setTotal_uc(data.uc_total_bookings_count ||0);
-        setTotal_booking(data.total_bookings_count ||0);
-        setTotal_pa(data.pa_total_bookings_count ||0);
-        setTotal_tom(data.tom_total_bookings_count ||0);
-        setTotal_user(data.total_active_users ||0);
-
-}
-}
-    } catch (error) {}
-};
+        } catch (error) {}
+    };
 
     const location = useLocation();
     const [message, setMessage] = useState('');
@@ -447,19 +442,14 @@ const fetchdata2 = async () => {
                             </div>
 
                             <ul className="mt-5 flex flex-col max-w-[160px] m-auto space-y-4 font-semibold text-white-dark">
-                            {user && (
-            <button className="flex items-center gap-2">
-                <IconUser className="w-5 h-5 shrink-0" />
-                <select
-                    id="UserRole"
-                    className="form-select truncate w-full"
-                    value={selectedRole}
-                    onChange={handleRoleChange}
-                >
-                    {getRoleOptions()}
-                </select>
-            </button>
-        )}
+                                {DefaultUser && (
+                                    <button className="flex items-center gap-2">
+                                        <IconUser className="w-5 h-5 shrink-0" />
+                                        <select id="UserRole" className="form-select truncate w-full" value={selectedRole} onChange={handleRoleChange}>
+                                            {getRoleOptions()}
+                                        </select>
+                                    </button>
+                                )}
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconMail className="w-5 h-5 shrink-0" />
@@ -543,7 +533,7 @@ const fetchdata2 = async () => {
                     </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2   gap-8 mb-5 px-8 md:px-0 ">
-                    <div className="panel  ">
+                    <div className="panel">
                         <div className="mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
                         </div>
@@ -611,6 +601,7 @@ const fetchdata2 = async () => {
                             </div> */}
                         </div>
                     </div>
+                    {!DefaultUser && (
                     <div className="panel">
                         <div className="flex items-center justify-between  mb-10">
                             <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
@@ -696,6 +687,7 @@ const fetchdata2 = async () => {
                             </div>
                         </form>
                     </div>
+                    )}
                     {/* <div className="panel">
                         <div className="flex items-center justify-between mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Payment History</h5>

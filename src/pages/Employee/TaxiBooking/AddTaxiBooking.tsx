@@ -1649,7 +1649,7 @@ const AddTaxiBookings: React.FC = () => {
                                
                                 {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
 
-                                {has_auth_level && is_local && (
+                                {/* {has_auth_level && is_local && ( */}
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
@@ -1657,8 +1657,8 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
-                                {has_auth_level2 && is_local && (
+                                {/* )} */}
+                                {/* {has_auth_level2 && is_local && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
@@ -1666,7 +1666,7 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                )} */}
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
@@ -1930,7 +1930,7 @@ const AddTaxiBookings: React.FC = () => {
                            
                                 {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {has_auth_level && is_outstation && (
+                                {/* {has_auth_level && is_outstation && ( */}
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"  disabled={buttonDisabled}>
@@ -1938,8 +1938,8 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
-                                {has_auth_level2 && is_outstation && (
+                                {/* )} */}
+                                {/* {has_auth_level2 && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
@@ -1947,7 +1947,7 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                )} */}
                             </form>
                         </Tab.Panel>
                         <Tab.Panel>
@@ -2156,7 +2156,7 @@ const AddTaxiBookings: React.FC = () => {
                                
                                 {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {has_auth_level && is_radio && (
+                                {/* {has_auth_level && is_radio && ( */}
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
@@ -2164,8 +2164,8 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
-                                {has_auth_level2 && is_radio && (
+                                {/* )} */}
+                                {/* {has_auth_level2 && is_radio && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled} >
@@ -2173,7 +2173,7 @@ const AddTaxiBookings: React.FC = () => {
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                )} */}
                             </form>
                         </Tab.Panel>
                     </Tab.Panels>

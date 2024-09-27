@@ -918,7 +918,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                 {is_train_0 && <h6 className="red-text text-center">You do not have access to request Train Booking.</h6>}
 
 
-                {has_auth_level && is_train && (
+                {/* {has_auth_level && is_train && ( */}
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
@@ -926,8 +926,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             </button>
                                         </div>
                                     </div>
-                                )}
-                                {has_auth_level2 && is_train && (
+                                {/* )} */}
+                                {/* {has_auth_level2 && is_train && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   onClick={validateForm} disabled={buttonDisabled}>
@@ -935,7 +935,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                )} */}
             </form>
         </div>
     );

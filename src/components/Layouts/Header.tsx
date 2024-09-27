@@ -103,7 +103,7 @@ const Header: React.FC = () => {
                         </>
                         
                 )}    
-                  {defaultRoute == '/' || defaultRoute =='/sign_up' && (
+                  {(defaultRoute === '/' || defaultRoute === '/sign_up') &&(
                         <button
                             type="button"
                             className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
