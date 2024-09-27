@@ -889,7 +889,7 @@ return (
                     <div className='lg:grid-rows-6'>
                     <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                            Departure Datetime<span>*</span>
+                            Departure Date<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller
@@ -1017,7 +1017,7 @@ return (
                       {Return && (
                         <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
                             <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                Return Datetime<span>*</span>
+                                Return Date<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                             <Controller

@@ -907,7 +907,7 @@ const AddBusBookings: React.FC = () => {
 
                 {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-                {has_auth_level && is_bus && (
+                {/* {has_auth_level && is_bus && ( */}
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
@@ -915,8 +915,8 @@ const AddBusBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                )}
-                {has_auth_level2 && is_bus && (
+                {/* )} */}
+                {/* {has_auth_level2 && is_bus && (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
@@ -924,7 +924,7 @@ const AddBusBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                )}
+                )} */}
             </form>
         </div>
     );

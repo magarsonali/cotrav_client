@@ -639,8 +639,8 @@ const AddTaxiBookings: React.FC = () => {
                     </div>
 
                     <div className="lg:grid-rows-6">
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                        <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                 Departure Datetime<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -776,8 +776,8 @@ const AddTaxiBookings: React.FC = () => {
                             </div>
                         )}
                         {Return && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                            <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
+                                <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
                                     Return Datetime<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
@@ -821,7 +821,7 @@ const AddTaxiBookings: React.FC = () => {
 
                 {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
 
-                {has_auth_level && is_flight && (
+                {/* {has_auth_level && is_flight && ( */}
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
@@ -829,8 +829,8 @@ const AddTaxiBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                )}
-                {has_auth_level2 && is_flight && (
+                {/* )} */}
+                {/* {has_auth_level2 && is_flight && (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
@@ -838,7 +838,7 @@ const AddTaxiBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                )}
+                )} */}
             </form>
         </div>
     );
