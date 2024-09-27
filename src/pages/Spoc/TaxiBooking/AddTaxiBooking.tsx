@@ -1911,7 +1911,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {spoc_admin_id && (
+                        {/* {spoc_admin_id && ( */}
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1923,15 +1923,15 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        )} 
+                        {/* )}  */}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
                             <form className="md:space-y-0.5 md:p-5 ">
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                    <div className='lg:grid-rows-6 '>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -1942,7 +1942,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 render={({ field }) => (
                                                     <Select
                                                         id="pickupCity"
-                                                        className="Select input text-white-dark"
+                                                        className="Select input "
                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                         value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
                                                         onChange={(selectedOption) => {
@@ -1961,14 +1961,14 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.pickupCity)}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Taxi Type<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
                                                 id="ctnSelect1"
-                                                className="form-select text-white-dark"
+                                                className="form-select "
                                                 value={inputValues.taxiType}
                                                 onChange={(e) => handleInputChange('taxiType', e.target.value)}
                                                 // onBlur={() => handleInputBlur('taxiType')}
@@ -1985,8 +1985,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="pickupLocation" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2004,8 +2004,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2044,8 +2044,8 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     {has_assessment_codes && (
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Code<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
@@ -2056,7 +2056,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     render={({ field }) => (
                                                         <Select
                                                             id="assessment_code"
-                                                            className="Select input text-white-dark"
+                                                            className="Select input ml-0.5 sm:ml-0"
                                                             // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                             value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
                                                             onChange={(selectedOption) => {
@@ -2075,17 +2075,17 @@ const AddTaxiBookings: React.FC = () => {
                                                 {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
                                             </div>
                                     </div>
-                                    )}
-                                    {hasSingleEmployee === 0 && (
-                                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle ">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                     )} 
+                                     {hasSingleEmployee === 0 && (
+                                        <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Number Of Employee<span>*</span>
                                             </label>
 
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <select
                                                     id="ctnSelect1"
-                                                    className="form-select text-white-dark"
+                                                    className="form-select "
                                                     // onBlur={() => handleInputBlur('suggestedPackage')}
                                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                                 >
@@ -2108,8 +2108,8 @@ const AddTaxiBookings: React.FC = () => {
 
                                     <div className='lg:grid-rows-6 '>
                                     
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Expected Hours Usage<span>*</span>
                                         </label>
 
@@ -2125,8 +2125,8 @@ const AddTaxiBookings: React.FC = () => {
                                             />
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Expected kms Usage<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2141,8 +2141,8 @@ const AddTaxiBookings: React.FC = () => {
                                             />
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Suggested Package<span>*</span>
                                         </label>
 
@@ -2161,8 +2161,8 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     {has_assessment_codes && (
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment City<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
@@ -2173,7 +2173,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     render={({ field }) => (
                                                         <Select
                                                             id="assessment_city"
-                                                            className="Select input text-white-dark"
+                                                            className="Select input ml-0.5 sm:ml-0 "
                                                             {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                             value={options.find((option) => option.value === inputValues.assessment_city)}
                                                             onChange={(selectedOption) => {
@@ -2194,12 +2194,12 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                     </div>
                                     )}
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Select Package<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
+                                            <select id="ctnSelect1" className="form-select " onChange={handleselected}>
                                                 <option value="">--Select--</option>
                                                 {packages.map((pkg) => (
                                                     <option key={pkg.id} value={pkg.id}>
@@ -2210,8 +2210,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2273,14 +2273,14 @@ const AddTaxiBookings: React.FC = () => {
                                                 };
 
                                                 return (
-                                                    <div key={index} className="flex sm:flex-row flex-col ">
-                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                    <div key={index} className="flex flex-row  w-full gap-12 sm:gap-4 mt-5 ">
+                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/4_employee sm:ltr:mr-2 rtl:ml-2">
                                                             Employee {index + 1}
                                                             <span>*</span>
                                                         </label>
 
-                                                        <div className="grid lg:grid-cols-6 w-full">
-                                                            <div className='mb-3'>
+                                                        <div className="grid lg:grid-cols-6 w-full ">
+                                                            <div className='mb-1'>
                                                                 <select
                                                                     id={`employee${index + 1}`}
                                                                     className="form-select text-white-dark"
@@ -2306,7 +2306,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                                             </div>
 
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                            <div className="sm:flex-row flex-col mb-1 center w-full">
                                                                 <input
                                                                     id={`contact_number${index + 1}`}
                                                                     type="text"
@@ -2319,7 +2319,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
                                                             </div>
 
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                            <div className="sm:flex-row flex-col mb-1 center w-full">
                                                                 <input
                                                                     id={`age${index + 1}`}
                                                                     type="text"
@@ -2345,7 +2345,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
                                                             </div>
 
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                            <div className="sm:flex-row flex-col mb-1 center w-full">
                                                                 <select
                                                                     id={`gender${index + 1}`}
                                                                     className="form-select text-white-dark"
@@ -2360,7 +2360,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
                                                             </div>
 
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                            <div className="sm:flex-row flex-col mb-1 center w-full">
                                                                 <select
                                                                     id={`idProofType${index + 1}`}
                                                                     className="form-select text-white-dark"
@@ -2376,7 +2376,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 {reqerrors[idProofTypeKey] && <div className="error">{reqerrors[idProofTypeKey]}</div>}
                                                             </div>
 
-                                                            <div className=" sm:flex-row flex-col mb-3 center w-full">
+                                                            <div className=" sm:flex-row flex-col mb-1 center w-full">
                                                                 <div className="grid sm:grid-rows-2">
                                                                     <input
                                                                         id={`idCardNumber${index + 1}`}
@@ -2422,8 +2422,8 @@ const AddTaxiBookings: React.FC = () => {
                             <form className="md:space-y-0.5 md:p-5 " onSubmit={handleSubmit2}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className='lg:grid-rows-6 '>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2434,7 +2434,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 render={({ field }) => (
                                                     <Select
                                                         id="pickupCity2"
-                                                        className="Select input text-white-dark"
+                                                        className="Select input ml-0.5 sm:ml-0"
                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                         value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
                                                         onChange={(selectedOption) => {
@@ -2453,14 +2453,14 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-9  sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Taxi Type<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
                                                 id="ctnSelect1"
-                                                className="form-select text-white-dark"
+                                                className="form-select ml-1 sm:ml-0"
                                                 value={inputValues.taxiType2}
                                                 onChange={(e) => handleInputChange('taxiType2', e.target.value)}
                                                 // onBlur={() => handleInputBlur('taxiType2')}
@@ -2477,8 +2477,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2497,8 +2497,8 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     {has_assessment_codes && (
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Code<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
@@ -2528,30 +2528,30 @@ const AddTaxiBookings: React.FC = () => {
                                                 {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                             </div>
                                         </div>
-                                    )}
-                                     <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                       )} 
+                                     <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Drop Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
-                                                className="form-input"
+                                                className="form-input ml-0.5 sm:ml-0"
                                                 // isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                             />
                                             {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Number Of Employee<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <select
                                                     id="ctnSelect1"
-                                                    className="form-select text-white-dark"
+                                                    className="form-select ml-0.5 sm:ml-0"
                                                     // onBlur={() => handleInputBlur('numberOfEmployees2')}
                                                     onChange={(e) => handleNumberOfEmployeesChange2(e.target.value)}
                                                 >
@@ -2567,8 +2567,8 @@ const AddTaxiBookings: React.FC = () => {
                                     </div>
 
                                     <div className='lg:grid-rows-6 '>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Number Of Days<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2585,8 +2585,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2623,12 +2623,12 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Select Package<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
-                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
+                                            <select id="ctnSelect1" className="form-select ml-0.5 sm:ml-0" onChange={handleselected2}>
                                                 <option value="">--Select--</option>
                                                 {packages2.map((Package2) => (
                                                     <option key={Package2.id} value={Package2.id}>
@@ -2640,8 +2640,8 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     {has_assessment_codes && (
-                                         <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                         <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                         <div className="flex flex-row items-center w-full gap-10  sm:gap-4 mt-5">
+                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                              Assessment City<span>*</span>
                                          </label>
                                          <div className="sm:flex-row flex-col center w-full">
@@ -2672,10 +2672,10 @@ const AddTaxiBookings: React.FC = () => {
                                              {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
                                          </div>
                                      </div>
-                                    )}
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
+                                    )} 
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Booking Reason/ Comment<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <textarea
@@ -2707,13 +2707,13 @@ const AddTaxiBookings: React.FC = () => {
                                                 const contactKey2 = `contact_number${index + 1}` as keyof InputState;
 
                                                 return (
-                                                    <div key={index} className="flex sm:flex-row flex-col ">
-                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                    <div key={index} className="flex flex-row  w-full gap-12 sm:gap-4 mt-5 ">
+                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/4_employee sm:ltr:mr-2 rtl:ml-2">
                                                             Employee {index + 1}
                                                             <span>*</span>
                                                         </label>
 
-                                                        <div className="grid lg:grid-cols-6 w-full">
+                                                        <div className="grid lg:grid-cols-6 w-full ml-2 sm:ml-0">
                                                             <div  className='mb-3'>
                                                                 <select
                                                                     id={`employee2${index + 1}`}
@@ -2851,8 +2851,8 @@ const AddTaxiBookings: React.FC = () => {
                             <form className="space-y-0.5 p-5 " onSubmit={handleSubmit3}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className='lg:grid-rows-6 '>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-7 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2863,7 +2863,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 render={({ field }) => (
                                                     <Select
                                                         id="pickupCity3"
-                                                        className="Select input text-white-dark"
+                                                        className="Select input ml-2.5 sm:ml-0"
                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                         value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
                                                         onChange={(selectedOption) => {
@@ -2882,8 +2882,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupCity3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity3}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="pickupLocation" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2901,9 +2901,9 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
                                         </div>
                                     </div>
-                                    {/* {has_assessment_codes && ( */}
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    {has_assessment_codes && (
+                                    <div className="flex flex-row items-center w-full gap-8 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Code<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
@@ -2933,16 +2933,16 @@ const AddTaxiBookings: React.FC = () => {
                                                 {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
                                             </div>
                                         </div>
-                                    {/* )} */}
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                     )}
+                                    <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Drop Location<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
-                                                className="form-input"
+                                                className="form-input ml-1 sm:ml-0"
                                                 // isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
                                             />
@@ -2952,8 +2952,8 @@ const AddTaxiBookings: React.FC = () => {
                                     </div>
 
                                     <div className='lg:grid-rows-6 '>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup DateTime<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -2979,7 +2979,7 @@ const AddTaxiBookings: React.FC = () => {
                                             }}
                                             value={value || inputValues.pickupDateTime3} // Set value once
                                             placeholder="DD-MM-YYYY"
-                                            className="form-input"
+                                            className="form-input "
                                             onChange={onChange} // Set onChange
                                             onBlur={onBlur} // Set onBlur
                                             name={name} // Set name
@@ -2991,8 +2991,8 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
                                         </div>
                                     </div>
-                                    <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Booking Reason/ Comment<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -3008,9 +3008,9 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
                                         </div>
                                     </div>
-                                    {/* {has_assessment_codes && ( */}
-                                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                    {has_assessment_codes && (
+                                        <div className="flex flex-row items-center w-full gap-8 sm:gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Assessment City<span>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
@@ -3041,10 +3041,10 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.assessment_city3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city3}</div>}
                                         </div>
                                     </div>
-                                    {/* )} */}
+                                    )}
                                      {hasSingleEmployee === 0 && (
-                                        <div className="flex sm:flex-row flex-col md:items-center mt-5 md:get-text-middle">
-                                            <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                                        <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Number Of Employee<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
@@ -3078,14 +3078,16 @@ const AddTaxiBookings: React.FC = () => {
                                                 const employeeKey3 = `employee${index + 1}` as keyof InputState;
                                                 const contactKey3 = `contact_number${index + 1}` as keyof InputState;
 
-                                                return (
-                                                    <div key={index} className="flex ">
-                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="mb-0 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                
+                                
+                                            return (
+                                                    <div key={index} className="flex flex-row  w-full gap-12 sm:gap-4 mt-5 ">
+                                                        <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/4_employee sm:ltr:mr-2 rtl:ml-2">
                                                             Employee {index + 1}
                                                             <span>*</span>
                                                         </label>
 
-                                                        <div className="grid lg:grid-cols-6 w-full">
+                                                        <div className="grid lg:grid-cols-6 w-full ml-1 sm:ml-0">
                                                             <div className='mb-3'>
                                                                 <select
                                                                     id={`employee3${index + 1}`}
