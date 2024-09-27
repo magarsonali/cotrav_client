@@ -625,7 +625,7 @@ const Assessment : React.FC = () => {
                                 <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                         <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code</div>
-                                        <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                        <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}} onClick={() => setModal2(false)}>
                                             <IconX />
                                         </button>
                                     </div>
@@ -805,7 +805,7 @@ const Assessment : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Edit Assessment Code</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -920,7 +920,7 @@ const Assessment : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Add Service Date</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal3(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal3(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -1294,7 +1294,7 @@ const Assessment : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">All Service Dates</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal5(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal5(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
