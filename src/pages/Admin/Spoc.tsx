@@ -639,7 +639,7 @@ const OrderSorting : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
                                             <div className="text-lg font-bold">Add New User</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal2(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -718,7 +718,7 @@ const OrderSorting : React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                              
-                                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span>*</span>
                                                                     </label>
@@ -736,7 +736,7 @@ const OrderSorting : React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                                
-                                                                <div className="flex flex-row items-center w-full gap-5 sm:gap-4">
+                                                                <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Contact Number<span>*</span>
                                                                     </label>
@@ -982,7 +982,7 @@ const OrderSorting : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
                                             <div className="text-lg font-bold">Edit SPOC</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}}  onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
