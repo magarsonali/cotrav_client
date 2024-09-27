@@ -609,6 +609,9 @@ const AddBusBookings: React.FC = () => {
         });
     };
 
+    
+    
+
   
     const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
 
@@ -945,12 +948,11 @@ const AddBusBookings: React.FC = () => {
                                     // onBlur={() => handleInputBlur('suggestedPackage')}
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                 >
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
+                                    {Array.from({ length: employee.length }, (_, index) => (
+                                        <option key={index + 1} value={index + 1}>
+                                            {index + 1}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
                         </div>

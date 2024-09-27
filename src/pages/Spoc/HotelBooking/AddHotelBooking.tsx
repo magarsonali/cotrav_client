@@ -140,7 +140,7 @@ const AddHotelBookings : React.FC = () => {
             [fieldName]: value,
         }));
     };
-    const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
+    const [employeeOptions, setEmployeeOptions] = useState<number>(1);
     const [hotelTime, setHotelTime] = useState<InputState>({
         Location: '',
         From_city: '',
@@ -258,14 +258,20 @@ const AddHotelBookings : React.FC = () => {
         setHotelTime(newInputValues);
     
         if (fieldName === 'room_occupancy') {
-            setEmployeeOptions([1]);
+            // setEmployeeOptions([1]);
             if (value === 'Single') {
-                setEmployeeOptions([1]);
+                const limitedOptions = Math.min(employee.length, 1);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1]);
             } else {
-                setEmployeeOptions([1, 2]);
+                const limitedOptions = Math.min(employee.length, 2);
+                setEmployeeOptions(limitedOptions);
+                // setEmployeeOptions([1, 2]);
             }
         }
     };
+    const optionsArray = Array.from({ length: employeeOptions }, (_, i) => i + 1);
+
     
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
@@ -1277,7 +1283,7 @@ const formatForApi = (dateString: string) => {
                                     onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
                                 >
                                     {/* /<option value="">--select--</option> */}
-                                    {employeeOptions.map((option) => (
+                                    {optionsArray.map((option) => (
                                         <option key={option} value={option}>
                                             {option}
                                         </option>

@@ -1519,7 +1519,7 @@ const AddTaxiBookings: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
         if (fieldName === 'taxiType') {
             setEmployeeDetails([1]);
-            const employeeCount = value === '2' ? 6 : 4;
+            
             if (value === '2') {
                 // const employeeCount = employee.length;
                 // console.log('empc',employeeCount);

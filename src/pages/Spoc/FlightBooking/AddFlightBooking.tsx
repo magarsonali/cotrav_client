@@ -871,15 +871,11 @@ return (
                                 <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)} required>
                                     
                                      
-                                <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
+                                {Array.from({ length: employee.length }, (_, index) => (
+                                        <option key={index + 1} value={index + 1}>
+                                            {index + 1}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
                         </div>
@@ -887,8 +883,8 @@ return (
                     </div>
 
                     <div className='lg:grid-rows-6'>
-                    <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                        <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
                             Departure Datetime<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
