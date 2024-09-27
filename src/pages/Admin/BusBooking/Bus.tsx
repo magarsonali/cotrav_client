@@ -1298,8 +1298,8 @@ const Bus: React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date
                                                     </label>
                                                     <input
@@ -1311,8 +1311,8 @@ const Bus: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         To Date
                                                     </label>
                                                     <input
@@ -1325,8 +1325,8 @@ const Bus: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col center">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Date
                                                     </label>
                                                     <select
@@ -1342,8 +1342,8 @@ const Bus: React.FC = () => {
                                                     </select>
                                                 </div>
 
-                                                <div className="flex sm:flex-row flex-col  md:items-center md:get-text-middle">
-                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
                                                     </label>
                                                     <select
@@ -2143,7 +2143,7 @@ const Bus: React.FC = () => {
                                                 <button
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2155,7 +2155,7 @@ const Bus: React.FC = () => {
                                                 <button
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2167,7 +2167,7 @@ const Bus: React.FC = () => {
                                                 <button
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
@@ -2179,7 +2179,7 @@ const Bus: React.FC = () => {
                                                 <button
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2192,7 +2192,7 @@ const Bus: React.FC = () => {
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold 
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
@@ -2205,7 +2205,7 @@ const Bus: React.FC = () => {
                                                     className={`tab-button${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
