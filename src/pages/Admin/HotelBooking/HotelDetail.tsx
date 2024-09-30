@@ -198,7 +198,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
-
+// console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/hotels/viewHotelBooking`, {
                         method: 'POST',
                         headers: {
@@ -212,6 +212,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    // console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     const status = data.invoice_status;
                     const id = data.invoice_id;

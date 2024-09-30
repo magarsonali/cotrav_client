@@ -1259,7 +1259,7 @@ const formatDate = (dateString: string) => {
                 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are you sure you want to approve this taxi booking?',
+                    text: 'Are you sure you want to approve this train booking?',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',

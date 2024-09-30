@@ -1329,7 +1329,7 @@ const Hotel : React.FC = () => {
                 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are you sure you want to approve this taxi booking?',
+                    text: 'Are you sure you want to approve this hotel booking?',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1356,7 +1356,7 @@ const Hotel : React.FC = () => {
                             ...prevState,
                             [referenceNo]: true,
                         }));
-    
+                        // window.location.reload();
                         // Optionally, update comments or other UI elements
                     } else {
                         Swal.fire('Error!', 'There was an error approving the booking.', 'error');
@@ -2669,27 +2669,38 @@ const Hotel : React.FC = () => {
                                                               return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        {
+                                                          {
                                                             accessor: 'Approve_booking',
                                                             title: 'Approve',
                                                             sortable: false,
                                                             render: (rowData) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Approve Booking</span>
-                                                                    <span className="data" ><button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                  return (
+                                                                    <div className="table-row">
+                                                                      <span className="label">Approve  </span>
+                                                                      <span className="data"> {!visibleButtons[rowData.reference_no] ? (
+                                                                        <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
                                                                             Approve
-                                                                        </button></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
-                                                                Approve
-                                                            </button>; // or return an empty string, or a different JSX element
-                                                              }
-                                                            }, 
+                                                                        </button>
+                                                                    ) : (
+                                                                        <span style={{ color: 'green' }}>Approved</span>
+                                                                    )}</span>
+                                                                    </div>
+                                                                  );
+                                                                } else {
+                                                                  return <div>
+                                                                  {!visibleButtons[rowData.reference_no] ? (
+                                                                      <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                          Approve
+                                                                      </button>
+                                                                  ) : (
+                                                                      <span style={{ color: 'green' }}>Approved</span>
+                                                                  )}
+                                                              </div>; // or return an empty string, or a different JSX element
+                                                                }
+                                                              },
+                                                            
                                                         },
                                                         {
                                                             accessor: 'comments',
