@@ -584,7 +584,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the tain booking?',
+                        text: 'Are you sure you want to add the train booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',

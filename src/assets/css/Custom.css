@@ -569,6 +569,9 @@ margin-left: auto;
 .mail_text{
     font-size: 11px !important;
 }
+.userRole{
+    text-transform: capitalize !important;
 
+}
 
 
