@@ -1482,7 +1482,7 @@ const OrderSorting : React.FC = () => {
                                                     </button>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download Report
@@ -1516,7 +1516,7 @@ const OrderSorting : React.FC = () => {
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}
                         <div className="ltr:ml-auto rtl:mr-auto">
-                            <button className="btn btn-success test2 mr-2" onClick={handleAdd}>
+                            <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
                                 ADD TRAIN BOOKING
                             </button>
                         </div>
@@ -1605,7 +1605,7 @@ const OrderSorting : React.FC = () => {
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1838,7 +1838,7 @@ const OrderSorting : React.FC = () => {
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success test2 button_color mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1982,7 +1982,7 @@ const OrderSorting : React.FC = () => {
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success test2 button_color mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -2161,7 +2161,7 @@ const OrderSorting : React.FC = () => {
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success test2 button_color mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -2424,7 +2424,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -2659,7 +2659,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -2832,7 +2832,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -3016,7 +3016,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -3201,7 +3201,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -3359,7 +3359,7 @@ const OrderSorting : React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report

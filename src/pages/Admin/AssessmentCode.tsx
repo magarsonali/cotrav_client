@@ -1010,14 +1010,14 @@ const Assessment : React.FC = () => {
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1'/> Assessment Code </h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
-                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}  disabled={buttonDisabled}>
+                                <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick}  disabled={buttonDisabled}>
                                     Download&nbsp;Code&nbsp;List
                                 </button>
                             </div>
                             <div>
-                                <button className="btn btn-success btn-sm mr-2  " onClick={() => setModal2(true)}>
+                                <button className="btn btn-success button_color btn-sm mr-2  " onClick={() => setModal2(true)}>
                                     Add&nbsp;Assessment&nbsp;Code
                                 </button>
                             </div>

@@ -724,15 +724,15 @@ const OrderSorting: React.FC = () => {
                             <IconUsersGroup className="w-10 h-5 px-1" />
                             Sub Group
                         </h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2 grid lg:grid-cols-3">
                             <div>
-                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                <button className="btn btn-success  button_color test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                     Download&nbsp;SubGroup&nbsp;List
                                 </button>
                             </div>
                             <div>
-                                <button className="btn btn-success btn-sm mr-2 " onClick={() => setModal1(true)}>
-                                    Add&nbsp;New&nbsp;Sub&nbsp;Group
+                                <button className="btn btn-success btn-sm mr-2 button_color" onClick={() => setModal1(true)}>
+                                   &nbsp; Add&nbsp;New&nbsp;Sub&nbsp;Group&nbsp; &nbsp;
                                 </button>
                             </div>
                             <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />

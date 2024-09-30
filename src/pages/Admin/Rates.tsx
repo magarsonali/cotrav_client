@@ -208,12 +208,12 @@ const Rate : React.FC = () => {
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
                                 <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto gap-2">
                                 
-                        <button className="btn btn-success test2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                        <button className="btn btn-success button_color test2" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                   Download&nbsp;Rates
                                 </button>
                            
-                                    <button className="btn btn-success">Fare T&C</button>
-                                    <button className="btn btn-success">Signed Fare Docs</button>
+                                    <button className="btn btn-success button_color">Fare T&C</button>
+                                    <button className="btn btn-success button_color">Signed Fare Docs</button>
                                 </div>
                             </div>
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">

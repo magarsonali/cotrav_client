@@ -1252,14 +1252,14 @@ const OrderSorting : React.FC = () => {
                         <h5 className="font-semibold text-sm dark:text-white-light flex">
                             <IconUser className="w-10 h-5 px-1" /> SPOC
                         </h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2 grid lg:grid-cols-3">
                             <div>
-                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                <button className="btn btn-success test2 button_color mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                     Download&nbsp;User&nbsp;List
                                 </button>
                             </div>
                             <div>
-                                <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
+                                <button className="btn btn-success test2 mr-2  button_color" onClick={() => setModal2(true)}>
                                     Add&nbsp;New&nbsp;User
                                 </button>
                             </div>

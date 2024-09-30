@@ -1354,15 +1354,15 @@ const TaxiEmployee : React.FC = () => {
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/>Taxi Employees</h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2 grid lg:grid-cols-3">
                             <div>
-                                <button className="btn btn-success test2 mr-2" onClick={handleDownloadClick}>
+                                <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick}>
                                     Download&nbsp;Employee&nbsp;List
                                 </button>
                             </div>
                             <div>
-                                <button className="btn btn-success test2 mr-2 " onClick={() => setModal2(true)}>
-                                    {/* Add&nbsp;New&nbsp;Group */}Add&nbsp;Employee
+                                <button className="btn btn-success button_color test2 mr-2 " onClick={() => setModal2(true)}>
+                                    {/* Add&nbsp;New&nbsp;Group */}&nbsp;Add&nbsp;Employee&nbsp;
                                 </button>
                             </div>
                             <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
