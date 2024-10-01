@@ -453,13 +453,13 @@ const Profile: React.FC = () => {
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconMail className="w-5 h-5 shrink-0" />
-                                        <span className="ytruncate">{userEmail}</span>
+                                        <span className="ytruncate text-sm">{userEmail}</span>
                                     </button>
                                 </li>
 
                                 <li className="flex items-center gap-2">
                                     <IconPhone />
-                                    <span className="whitespace-nowrap" dir="ltr">
+                                    <span className="whitespace-nowrap text-sm" dir="ltr">
                                         {contact}
                                     </span>
                                 </li>
@@ -471,7 +471,7 @@ const Profile: React.FC = () => {
                             <h5 className="font-semibold text-lg dark:text-white-light">Upcoming Bookings</h5>
                         </div>
                         <div className="mb-5">
-                            <div className="table-responsive text-[#515365] dark:text-white-light font-semibold">
+                            <div className="table-responsive text-[#515365] text-sm dark:text-white-light font-semibold">
                                 <table className="whitespace-nowrap">
                                     <thead>
                                         <tr>
@@ -480,7 +480,7 @@ const Profile: React.FC = () => {
                                             <th>Upcoming</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="dark:text-white-dark">
+                                    <tbody >
                                         <tr>
                                             <td>Taxi</td>
                                             <td>
@@ -544,7 +544,7 @@ const Profile: React.FC = () => {
                                         <IconShoppingBag />
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">
+                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">
                                             Total Upcoming Bookings
                                             {/* <span className="block text-base text-[#515365] dark:text-white-light">$</span> */}
                                         </h6>
@@ -558,7 +558,7 @@ const Profile: React.FC = () => {
                                         <IconBook />
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">Total Active Users</h6>
+                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Active Users</h6>
                                         <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_user}</p>
                                     </div>
                                 </div>
@@ -569,7 +569,7 @@ const Profile: React.FC = () => {
                                         <IconTag />
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">Total Pending Bookings</h6>
+                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Pending Bookings</h6>
                                         <p className="ltr:ml-auto rtl:mr-auto text-info">{total_pa}</p>
                                     </div>
                                 </div>
@@ -580,7 +580,7 @@ const Profile: React.FC = () => {
                                         <IconCreditCard />
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">Total Bookings</h6>
+                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Bookings</h6>
                                         <p className="ltr:ml-auto rtl:mr-auto text-warning">{total_booking}</p>
                                     </div>
                                 </div>

@@ -1229,15 +1229,15 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
             // Show confirmation dialog
             const confirmation = await Swal.fire({
-                title: 'Confirm Cancellation',
-                text: 'Are you sure you want to cancel this booking?',
-                // icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, cancel it!',
-                customClass:'sweet-alerts',
-            });
+              title: 'Reject Booking',
+              text: 'Are you sure you want to reject this booking?',
+              // icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#3085d6',
+              confirmButtonText: 'Yes, cancel it!',
+              customClass:'sweet-alerts',
+          });
 
             if (confirmation.isConfirmed) {
                 // Proceed with cancellation

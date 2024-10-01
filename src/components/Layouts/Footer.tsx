@@ -155,7 +155,7 @@ const Footer = () => {
                                     <a className='flex'> <FontAwesomeIcon icon={faPhone} className='icon footer_font'/>&nbsp;&nbsp;&nbsp;<span >0124-423-4958</span></a>
                                 </li>
                                 <li  className='p-1 '>
-                                    <a href="mailto:info@cotrav.co" target="_blank"  className='flex footer_font'><FontAwesomeIcon icon={faEnvelope}  className='icon'/> &nbsp;&nbsp;&nbsp;<span >info@cotrav.co </span>  </a>
+                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@cotrav.co" target="_blank"  className='flex footer_font'><FontAwesomeIcon icon={faEnvelope}  className='icon'/> &nbsp;&nbsp;&nbsp;<span >info@cotrav.co </span>  </a>
                                 </li>
                             </ul>
                          </div>   
