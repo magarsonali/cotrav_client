@@ -1291,7 +1291,7 @@ const Bus: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Download Report</div>
+                                            <div className="text-lg  font-bold">Download Report</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -1368,7 +1368,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download Report
@@ -1471,7 +1471,7 @@ const Bus: React.FC = () => {
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1652,7 +1652,7 @@ const Bus: React.FC = () => {
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1785,7 +1785,7 @@ const Bus: React.FC = () => {
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1961,7 +1961,7 @@ const Bus: React.FC = () => {
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -2220,7 +2220,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -2401,7 +2401,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -2689,7 +2689,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -2894,7 +2894,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report
@@ -3096,7 +3096,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Booking&nbsp;Report
@@ -3276,7 +3276,7 @@ const Bus: React.FC = () => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                          Download&nbsp;Booking&nbsp;Report

@@ -171,12 +171,17 @@ const Header: React.FC = () => {
                                     <li>
                                         <div className="flex items-center px-4 py-4">
                                             <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
+                                          
                                             <div className="ltr:pl-4 rtl:pr-4 truncate">
                                                 <h4 className="text-base">{userName}</h4>
+                                                <h2 className="text-xs userRole">Role : {userRole}</h2>
                                                 <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white mail_text">
                                                     {userEmail}
                                                 </button>
-                                            </div>
+                                                
+                                                  
+                                               
+                                            </div> 
                                         </div>
                                     </li>
                                   

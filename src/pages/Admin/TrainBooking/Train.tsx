@@ -1404,7 +1404,7 @@ const formatDate = (dateString: string) => {
                                                     </button>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                                        className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download Report
@@ -1499,7 +1499,7 @@ const formatDate = (dateString: string) => {
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1674,7 +1674,7 @@ const formatDate = (dateString: string) => {
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1808,7 +1808,7 @@ const formatDate = (dateString: string) => {
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -1981,7 +1981,7 @@ const formatDate = (dateString: string) => {
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mr-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>
@@ -2238,7 +2238,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
@@ -2415,7 +2415,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
@@ -2703,7 +2703,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
@@ -2894,7 +2894,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
@@ -3074,7 +3074,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
@@ -3239,7 +3239,7 @@ const formatDate = (dateString: string) => {
                                                 <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download&nbsp;Report
