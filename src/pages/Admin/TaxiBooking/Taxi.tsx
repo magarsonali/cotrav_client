@@ -1185,11 +1185,11 @@ const Taxi: React.FC = () => {
                 // Show confirmation dialog
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment',
+                    title: 'Comment',
                     text: 'Are you sure you want to submit this comment?',
                     // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
+                    confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     customClass: 'sweet-alerts',
                     confirmButtonText: 'Yes, submit it!',
@@ -1283,14 +1283,15 @@ const handleAccept = async (rowData: RowData) => {
             formData.append('invoice_id', invoiceId);
             
             const confirmation = await Swal.fire({
-                title: 'Approve Booking',
-                text: 'Are you sure you want to approve this taxi booking?',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes!',
-                customClass: 'sweet-alerts',
-            });
+              title: 'Approve Booking',
+              // text: 'Are you sure you want to approve this taxi booking?',
+              html: '<span style="color: green;">Are you sure you want to approve this Taxi booking?</span>',
+              showCancelButton: true,
+              confirmButtonColor: '#008000',
+              cancelButtonColor: '#3085d6',
+              confirmButtonText: 'Yes!',
+              customClass: 'sweet-alerts',
+          });
 
             if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/taxis/adminClearInvoice`, {
@@ -2825,7 +2826,7 @@ useEffect(() => {
                                                                                 onChange={(e) => handleCommentChange(e, rowData.reference_no)}
                                                                                 placeholder="Enter comment"
                                                                             ></textarea>
-                                                                            <button className="btn btn-success mr-2 datatable-icon" onClick={() => handleComment(rowData)}>
+                                                                            <button className="btn btn-danger mr-2 datatable-icon" onClick={() => handleComment(rowData)}>
                                                                                 Submit
                                                                             </button>
                                                                         </div>

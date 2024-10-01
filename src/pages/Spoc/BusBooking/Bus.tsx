@@ -1345,16 +1345,15 @@ const handleComment = async (rowData: RowData) => {
             formData.append('rejected_by',rejected_by);
 
             const confirmation = await Swal.fire({
-                title: 'Reject',
-                text: 'Are you sure you want to submit this comment and reject the booking?',
-                // icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#d33',
-                // cancelButtonText:'No',
-                confirmButtonText: 'Yes, Reject it!',
-                customClass: 'sweet-alerts',
-            });
+              title: 'Comment',
+              text: 'Are you sure you want to submit this comment?',
+              // icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#3085d6',
+              customClass: 'sweet-alerts',
+              confirmButtonText: 'Yes, submit it!',
+          });
             if (confirmation.isConfirmed) {
                 const response = await fetch(`${API_BASE_URL}/bus/spocCommentBusInvoice`, {
                     method: 'POST',

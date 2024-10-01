@@ -1180,14 +1180,15 @@ const Bus: React.FC = () => {
                 formData.append('rejected_by', rejected_by);
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment Submission',
-                    text: 'Are you sure you want to submit this comment',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, submit it!',
-                });
+                  title: 'Comment',
+                  text: 'Are you sure you want to submit this comment?',
+                  // icon: 'warning',
+                  showCancelButton: true,
+                  confirmButtonColor: '#d33',
+                  cancelButtonColor: '#3085d6',
+                  customClass: 'sweet-alerts',
+                  confirmButtonText: 'Yes, submit it!',
+              });
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/bus/adminCommentBusInvoice`, {

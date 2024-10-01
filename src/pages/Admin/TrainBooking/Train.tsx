@@ -1171,14 +1171,15 @@ const formatDate = (dateString: string) => {
 
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Comment Submission',
-                    text: 'Are you sure you want to submit this comment?',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, submit it!',
-                });
+                  title: 'Comment',
+                  text: 'Are you sure you want to submit this comment?',
+                  // icon: 'warning',
+                  showCancelButton: true,
+                  confirmButtonColor: '#d33',
+                  cancelButtonColor: '#3085d6',
+                  customClass: 'sweet-alerts',
+                  confirmButtonText: 'Yes, submit it!',
+              });
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/trains/adminCommentTrainInvoice`, {
