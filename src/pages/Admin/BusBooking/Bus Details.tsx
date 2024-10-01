@@ -343,15 +343,16 @@ const ActiveUnassignBusDetail : React.FC = () => {
 
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Bus Booking',
-                    // icon: 'warning',
+                    title: 'Approve Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
+
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(

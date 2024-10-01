@@ -1253,14 +1253,16 @@ const Hotel : React.FC = () => {
                 formData.append('invoice_id', invoiceId);
                 
                 const confirmation = await Swal.fire({
-                    title: 'Approve Booking',
-                    text: 'Are you sure you want to approve this hotel booking?',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
-                    customClass: 'sweet-alerts',
-                });
+                  title: 'Approve Booking',
+                  // text: 'Are you sure you want to approve this taxi booking?',
+                  html: '<span style="color: green;">Are you sure you want to approve this Hotel booking?</span>',
+                  showCancelButton: true,
+                  confirmButtonColor: '#008000',
+                  cancelButtonColor: '#3085d6',
+                  confirmButtonText: 'Yes!',
+                  customClass: 'sweet-alerts',
+              });
+
     
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {

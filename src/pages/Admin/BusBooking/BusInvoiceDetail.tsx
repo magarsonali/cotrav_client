@@ -132,17 +132,18 @@ const UnbilledBusDetail : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice);
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Booking',
-                    text: 'Are You Sure You Want To Confirm Bus Booking',
-                    icon: 'warning',
+                    title: 'Approve Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
+
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {

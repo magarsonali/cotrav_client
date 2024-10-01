@@ -307,7 +307,7 @@ const Detail: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice_id);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
