@@ -242,7 +242,8 @@ const UnbilledHotelDetail : React.FC = () => {
             // console.log('Form Data:', formData.toString());
             const confirmation = await Swal.fire({
                 title: 'Approve Booking',
-                text: 'Are You Sure You Want To Approve This Hotel Booking',
+                // text: 'Are You Sure You Want To Approve This Hotel Booking',
+                html: '<span style="color: green;">Are you sure you want to approve this Hotel booking?</span>',
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#008000',

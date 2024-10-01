@@ -390,7 +390,8 @@ const Bus : React.FC = () => {
                 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are you sure you want to approve this taxi booking?',
+                    text: 'Are you sure you want to approve this booking?',
+                    html: '<span style="color: green;">Are you sure you want to approve this booking?</span>',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -1243,8 +1244,7 @@ const handleCancel = async (rowData: RowData) => {
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
-                // text: 'Are you sure you want to cancel this booking?',
-                html: '<span style="color: green;">Are you sure you want to approve this booking?</span>',
+                text: 'Are you sure you want to cancel this booking?',
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
