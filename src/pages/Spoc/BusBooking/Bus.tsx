@@ -1243,7 +1243,8 @@ const handleCancel = async (rowData: RowData) => {
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
-                text: 'Are you sure you want to cancel this booking?',
+                // text: 'Are you sure you want to cancel this booking?',
+                html: '<span style="color: green;">Are you sure you want to approve this booking?</span>',
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
