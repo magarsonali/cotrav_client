@@ -253,6 +253,9 @@
 .center{
     align-items: center !important ;
 }
+.btn {
+    --tw-shadow-colored: none !important;
+}
 .btn-danger{
     height: 30px;
         font-size: 8px;
@@ -275,6 +278,8 @@
     width:auto !important;
     height: 25px !important;
     font-size: 11px !important;
+    --tw-shadow-color:none !important;
+    border-color: #785eff !important;
  }
  .btn-danger{
     height: 25px !important;

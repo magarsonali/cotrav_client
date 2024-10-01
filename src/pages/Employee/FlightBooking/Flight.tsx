@@ -489,7 +489,7 @@ const Flight: React.FC = () => {
             <div className="mb-5">
             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                  <div className="ltr:ml-auto rtl:mr-auto">
-                     <button className="btn btn-success test2 mr-2 w-auto" onClick={handleAdd}>
+                     <button className="btn btn-success test2 mr-2 w-auto button_color" onClick={handleAdd}>
                             Add Flight Booking
                       </button>
                  </div>

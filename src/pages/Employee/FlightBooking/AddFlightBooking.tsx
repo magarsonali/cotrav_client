@@ -776,8 +776,8 @@ const AddTaxiBookings: React.FC = () => {
                             </div>
                         )}
                         {Return && (
-                            <div className="flex sm:flex-row flex-col md:items-center mb-5 md:get-text-middle">
-                                <label htmlFor="horizontalEmail" className="mb-0 label_width sm:ltr:mr-2 rtl:ml-2">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
                                     Return Date<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">

@@ -310,13 +310,12 @@ const Detail: React.FC = () => {
                 console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    // text: 'Are You Sure You Want To Approve This Train Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
                     html: '<span style="color: green;">Are you sure you want to approve this Train booking?</span>',
-                    // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes Approve!',
+                    confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
 

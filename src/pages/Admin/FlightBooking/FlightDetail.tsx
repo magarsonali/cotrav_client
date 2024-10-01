@@ -317,7 +317,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are You Sure You Want To Approve This Taxi Booking',
+                    text: 'Are You Sure You Want To Approve This Flight Booking',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -369,7 +369,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Taxi Booking',
+                    text: 'Are You Sure You Want To Reject This Flight Booking',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
