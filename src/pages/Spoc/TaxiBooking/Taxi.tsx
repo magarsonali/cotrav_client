@@ -1190,9 +1190,10 @@ const OrderSorting: React.FC = () => {
                 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are you sure you want to approve this taxi booking?',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to approve this taxi booking?</span>',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
@@ -1245,7 +1246,7 @@ const OrderSorting: React.FC = () => {
                     text: 'Are you sure you want to cancel this booking?',
                     // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
+                    confirmButtonColor: '#d33',
                     cancelButtonColor: '#d33',
                     // cancelButtonText:'No',
                     confirmButtonText: 'Yes, cancel it!',

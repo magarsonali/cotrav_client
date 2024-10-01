@@ -1330,8 +1330,9 @@ const Hotel : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     text: 'Are you sure you want to approve this taxi booking?',
+                    
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
+                    confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
