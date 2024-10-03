@@ -211,7 +211,7 @@ const Header: React.FC = () => {
                 <div>
                 {UserRole1 && defaultRoute !== '/' && (
                     <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
-                        <ul className=" font-bold  rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                        <ul className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 
                 <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Admin/Dashboard')}>
@@ -391,7 +391,7 @@ const Header: React.FC = () => {
                     <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
                         
                         <ul
-                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
+                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
                             <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Spoc/Dashboard')} >
                                 <NavLink to="/Spoc/Dashboard" className="nav-link  ">
@@ -488,7 +488,7 @@ const Header: React.FC = () => {
                 {UserRole3 && defaultRoute !== '/' && (
                     <div className="hideheader testMenu"style={{backgroundColor:"#785eff"}}>
                         <ul
-                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Approver1/Dashboard')}>
                                 <NavLink to="/Approver1/Dashboard" className="nav-link">
@@ -550,7 +550,7 @@ const Header: React.FC = () => {
                 )}
                 {UserRole4 && defaultRoute !== '/' &&(
                     <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
-                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                             <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Approver2/Dashboard')}>
                                 <NavLink to="/Approver2/Dashboard" className="nav-link">
@@ -610,7 +610,7 @@ const Header: React.FC = () => {
                 )}
                 {UserRole5 && defaultRoute !== '/' &&(
                     <div className='hideheader testMenu'style={{backgroundColor:"#785eff"}}>
-                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-t border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
+                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
                 <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
                     onClick={() => handleSelect('/Employee/Dashboard')}>
                     <NavLink to="/Employee/Dashboard" className="nav-link">
