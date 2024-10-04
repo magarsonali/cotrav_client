@@ -1,6 +1,6 @@
 import { Fragment, SetStateAction, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { IRootState } from '../../store';
 import { toggleRTL, toggleTheme, toggleSidebar } from '../../store/themeConfigSlice';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ const Header: React.FC = () => {
     const userName = sessionStorage.getItem('userName');
     const userEmail = sessionStorage.getItem('userEmail');
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
-
+const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
@@ -64,7 +64,49 @@ const Header: React.FC = () => {
         // console.log(selected);
         
     };
+    const [selectedRole, setSelectedRole] = useState<string>('');
+    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
+
+    useEffect(() => {
+        // window.location.reload();
+        const currentRole = sessionStorage.getItem('userRole') || '';
+        setSelectedRole(currentRole);
+
+        // Get available roles from session storage
+        const storedRoles = sessionStorage.getItem('availableRoles');
+        // console.log(storedRoles);
+        if (storedRoles) {
+            setAvailableRoles(JSON.parse(storedRoles));
+        }
+    }, []);
+
+   
+    const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        const newRole = event.target.value;
     
+        // Retrieve the available roles from session storage
+        const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+    
+        // Find the selected role's data
+        const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole);
+    
+        // Check if the role has a valid access token
+        if (roleData && roleData.data && roleData.data.access_token) {
+            // Set current role in sessionStorage and update state
+            sessionStorage.setItem('currentRole', newRole);
+            sessionStorage.setItem('userRole', newRole);
+            sessionStorage.setItem(`${newRole}_access_token`, roleData.data.access_token);
+            setSelectedRole(newRole);
+    
+            // Navigate to the respective role dashboard
+            navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
+    
+            // Refresh to apply the new role settings
+            // window.location.reload();
+        } else {
+            alert(`You Do Not Have Access For ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} Portal.`);
+        }
+    };
     
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
@@ -159,7 +201,20 @@ const Header: React.FC = () => {
                         ):(
                        
 
-                        <div className="  dropdown shrink-0 flex">
+                        <div className="  dropdown shrink-0 flex gap-2">
+                            <div className='flex h-full truncate '>
+                            <h2 className="text-xs userRole">Role : {userRole}</h2>
+                            {/* <button className="flex w-full h-full">
+                                  <h2 className='text-xs justify-between'>Role:</h2>
+                                    <select id="roleSelect" className="form-select truncate w-full h-full" value={selectedRole} onChange={(e) => handleRoleChange(e)}>
+                                        {availableRoles.map((role) => (
+                                            <option key={role.name} value={role.name.toLowerCase()}>
+                                                {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </button> */}
+                                </div>
                             <Dropdown
                                 offset={[0, 8]}
                                 placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}

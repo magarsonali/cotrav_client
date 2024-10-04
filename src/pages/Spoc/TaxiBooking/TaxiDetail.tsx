@@ -5,6 +5,7 @@ import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
+import IconShare from '../../../components/Icon/IconShare';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -135,7 +136,7 @@ const handlecomment=(e:any) =>{
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!'
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
                     method: 'POST',
                     headers: {
@@ -260,6 +261,9 @@ const handlecomment=(e:any) =>{
       };
     return (
         <div className="panel">
+        {/* <div className=''>
+            <IconShare/>
+        </div> */}
         <div className="flex flex-wrap justify-center  ">
         {Data && (
             <div>

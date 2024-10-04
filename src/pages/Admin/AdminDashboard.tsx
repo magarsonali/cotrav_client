@@ -112,7 +112,7 @@ const dashborad: React.FC = () => {
         // Fetch data from API
         fetchspocData();
     }, []);
-    // console.log(access_token);
+    console.log('helllooo');
     const fetchspocData = async () => {
         try {
             if (access_token) {

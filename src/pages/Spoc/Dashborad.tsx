@@ -28,7 +28,6 @@ const Dashboard : React.FC = () => {
     const [Card5, setCard5] = useState([]);
     const [Card6, setCard6] = useState([]);
     const [loading, setLoading] = useState(true);
-
     const [chartData, setChartData] = useState<{
         options: {
             chart: {
@@ -133,6 +132,7 @@ const Dashboard : React.FC = () => {
         series: [],
     });
     const access_token = sessionStorage.getItem('spoc_access_token');
+    console.log(access_token);
     useEffect(() => {
         fetchData();
     }, []);
