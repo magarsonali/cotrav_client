@@ -573,11 +573,7 @@ const dashboard : React.FC = () => {
 
     return (
         <div>
-           {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : (
+           
             <div className="panel">
               <div className="grid grid lg:grid-cols-6 justify-center ">
                         <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
@@ -653,7 +649,13 @@ const dashboard : React.FC = () => {
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Total Booking Done</h5>
+                                {loading ? ( // Display loader if loading state is true
+        <div className="loader custom-loader item-center justify-center">
+            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+        </div>
+    ) : (
                                 <div className="mb-5">
+                                    
                                     {pieData && pieData.series.length > 0 ? (
                                         <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                     ) : (
@@ -662,7 +664,7 @@ const dashboard : React.FC = () => {
                                         </p>
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
-                                </div>
+                                </div>  )}
                             </div>
                         </div>
                         <div className=" flex items-center justify-center width-adjustment p-6">
@@ -742,7 +744,7 @@ const dashboard : React.FC = () => {
                 </div>
                 
                 
-            )}
+           
         </div>
     );
 };
