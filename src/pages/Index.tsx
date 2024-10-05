@@ -386,18 +386,22 @@ const LoginWithOTP = () => {
                 break;
             case 'Approver1':
                 sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('userName', roleData.user_name);
+                sessionStorage.setItem('approver1_access_token', roleData.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
+                sessionStorage.setItem('userName', roleData.name);
                 sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.user_contact);
+                sessionStorage.setItem('contact', roleData.contact_no);
                 sessionStorage.setItem('spoc_access_token', roleData.access_token);
                 sessionStorage.setItem('userRole', 'approver1');
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
                 sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('userName', roleData.user_name);
+                sessionStorage.setItem('approver2_access_token', roleData.access_token);
+                sessionStorage.setItem('token_timestamp', Date.now().toString());
+                sessionStorage.setItem('userName', roleData.name);
                 sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.user_contact);
+                sessionStorage.setItem('contact', roleData.contact_no);
                 sessionStorage.setItem('spoc_access_token', roleData.access_token);
                 sessionStorage.setItem('userRole', 'approver2');
                 navigate('/Approver2/Dashboard', { replace: true });
@@ -405,7 +409,7 @@ const LoginWithOTP = () => {
             case 'Admin':
                 sessionStorage.setItem('access_token', roleData.access_token);
                 sessionStorage.setItem('admin_access_token', roleData.access_token);
-                sessionStorage.setItem('userName', roleData.user_name);
+                sessionStorage.setItem('userName', roleData.contact_name);
                 sessionStorage.setItem('userEmail', roleData.email);
                 sessionStorage.setItem('contact', roleData.user_contact);
                 sessionStorage.setItem('token_timestamp', Date.now().toString());

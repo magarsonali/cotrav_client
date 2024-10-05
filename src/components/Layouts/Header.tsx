@@ -16,14 +16,15 @@ import IconLogout from '../Icon/IconLogout';
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
 
 import { faBottleWater, faBowlFood, faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faHotel, faMoneyBill, faPeopleGroup, faPlane, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup, faUtensils } from '@fortawesome/free-solid-svg-icons';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import { ButtonGroup } from '@mantine/core/lib/Button/ButtonGroup/ButtonGroup';
+import IconX from '../Icon/IconX';
 
 const Header: React.FC = () => {
     // const location = useLocation();
 
     const userRole = sessionStorage.getItem('userRole');
-    // console.log(userRole);
+    const [modal1, setModal1] = useState(false);
     const userName = sessionStorage.getItem('userName');
     const userEmail = sessionStorage.getItem('userEmail');
     const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
@@ -202,8 +203,9 @@ const navigate = useNavigate();
                        
 
                         <div className="  dropdown shrink-0 flex gap-2">
-                            <div className='flex h-full truncate '>
-                            <h2 className="text-xs userRole">Role : {userRole}</h2>
+                            <div className='grid grid-rows-2'>
+                            <div className='flex h-full truncate'>
+                            <h2 className="text-xs userRole">Current Role : {userRole}</h2>
                             {/* <button className="flex w-full h-full">
                                   <h2 className='text-xs justify-between'>Role:</h2>
                                     <select id="roleSelect" className="form-select truncate w-full h-full" value={selectedRole} onChange={(e) => handleRoleChange(e)}>
@@ -215,6 +217,10 @@ const navigate = useNavigate();
                                     </select>
                                 </button> */}
                                 </div>
+                                <div className=''>
+                                    <button className='btn btn-success button_color test2'>Change role</button>
+                                    </div>
+                                    </div>
                             <Dropdown
                                 offset={[0, 8]}
                                 placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
@@ -732,6 +738,46 @@ const navigate = useNavigate();
                 )}
                 </div>
                 
+            </div>
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Edit Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}}onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                       
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
             </div>
         </header>
     );
