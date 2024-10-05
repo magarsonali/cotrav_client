@@ -248,11 +248,11 @@ const Bills: React.FC = () => {
 
     return (
         <div>
-            {loading ? ( 
+            {/* {loading ? ( 
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
+            ) : ( */}
             <div className="panel ">
           
                 <Tab.Group>
@@ -290,6 +290,11 @@ const Bills: React.FC = () => {
                                         <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                     </div>
                                 </div>
+                                {loading ? ( 
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                 <div className="datatables">
                                 <DataTable
                                                 highlightOnHover
@@ -466,7 +471,7 @@ const Bills: React.FC = () => {
                                                 minHeight={200}
                                                 paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                             />
-                                </div>
+                                </div>  )}
                          
                         </Tab.Panel>
                         <Tab.Panel>
@@ -477,6 +482,11 @@ const Bills: React.FC = () => {
                                         <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                     </div>
                                 </div>
+                                {loading ? ( 
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                 <div className="datatables">
                                 <DataTable
                                                 highlightOnHover
@@ -651,13 +661,13 @@ const Bills: React.FC = () => {
                                                 minHeight={200}
                                                 paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                             />
-                                </div>
+                                </div>  )}
                             {/* </div> */}
                         </Tab.Panel>
                     </Tab.Panels>
                 </Tab.Group>
             </div>
-            )}
+            {/* )} */}
         </div>
     );
 };

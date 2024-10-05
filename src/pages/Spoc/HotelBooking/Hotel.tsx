@@ -1485,11 +1485,11 @@ const Hotel : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-            {loading ? ( // Display loader if loading state is true
+            {/* {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
+            ) : ( */}
                 <div className="panel">
                      {message && (
                         <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
@@ -1593,6 +1593,11 @@ const Hotel : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1831,7 +1836,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -1845,6 +1850,11 @@ const Hotel : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2010,7 +2020,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -2024,6 +2034,11 @@ const Hotel : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2225,7 +2240,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -2239,6 +2254,11 @@ const Hotel : React.FC = () => {
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2440,7 +2460,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                     </Tab.Panels>
                                 </Tab.Group>
@@ -2540,6 +2560,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2794,7 +2819,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -2812,6 +2837,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2992,7 +3022,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -3010,6 +3040,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -3204,7 +3239,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -3222,6 +3257,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -3415,7 +3455,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -3433,6 +3473,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -3619,7 +3664,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -3637,6 +3682,11 @@ const Hotel : React.FC = () => {
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -3825,7 +3875,7 @@ const Hotel : React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </Tab.Panel>
                                     </Tab.Panels>
                                 </Tab.Group>
@@ -3833,7 +3883,7 @@ const Hotel : React.FC = () => {
                         </Tab.Panels>
                     </Tab.Group>
                 </div>
-            )}
+            {/* )} */}
         </div>
     );
 };
