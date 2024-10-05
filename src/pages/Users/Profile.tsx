@@ -44,9 +44,9 @@ const Profile: React.FC = () => {
     const access_token = sessionStorage.getItem('access_token');
     const userName = sessionStorage.getItem('userName');
     const userEmail = sessionStorage.getItem('userEmail');
-    const company = sessionStorage.getItem('corporate_name');
+
     const contact = sessionStorage.getItem('contact');
-    const employee_id = sessionStorage.getItem('user_cid');
+
     // const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
     // const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
     // const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
@@ -88,7 +88,7 @@ const Profile: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     const userRole = sessionStorage.getItem('userRole');
-    
+
     const UserRole2 = sessionStorage.getItem('spoc_access_token');
     const UserRole3 = sessionStorage.getItem('approver1_access_token');
     const UserRole4 = sessionStorage.getItem('approver2_access_token');
@@ -156,11 +156,20 @@ const Profile: React.FC = () => {
             alert('An error occurred. Please try again later.');
         }
     };
-    const [selectedRole, setSelectedRole] = useState('');
+    const [selectedRole, setSelectedRole] = useState<string>('');
+    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
 
     useEffect(() => {
-        const currentRole = sessionStorage.getItem('currentRole') || 'employee';
+        // Get the current role from session storage
+        const currentRole = sessionStorage.getItem('userRole') || '';
         setSelectedRole(currentRole);
+
+        // Get available roles from session storage
+        const storedRoles = sessionStorage.getItem('availableRoles');
+        console.log(storedRoles);
+        if (storedRoles) {
+            setAvailableRoles(JSON.parse(storedRoles));
+        }
     }, []);
 
     const roleTokenMap: Record<string, string | null> = {
@@ -170,33 +179,71 @@ const Profile: React.FC = () => {
         approver1: 'approver1_access_token',
         approver2: 'approver2_access_token',
     };
-
-    // Function to handle role change
     const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const newRole = event.target.value;
-
-        if (roleTokenMap[newRole] && sessionStorage.getItem(roleTokenMap[newRole]!)) {
+    
+        // Retrieve the available roles from session storage
+        const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+    
+        // Find the selected role's data
+        const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole);
+    
+        // Check if the role has a valid access token
+        if (roleData && roleData.data && roleData.data.access_token) {
+            // Set current role in sessionStorage and update state
             sessionStorage.setItem('currentRole', newRole);
             sessionStorage.setItem('userRole', newRole);
+            sessionStorage.setItem(`${newRole}_access_token`, roleData.data.access_token);
             setSelectedRole(newRole);
+    
+            // Navigate to the respective role dashboard
             navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
+    
+            // Refresh to apply the new role settings
             window.location.reload();
         } else {
             alert(`You Do Not Have Access For ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} Portal.`);
         }
     };
+    
+
+    // Function to get all role options available in sessionStorage
     const getRoleOptions = () => {
-        return Object.keys(roleTokenMap).map((role) => {
-            if (sessionStorage.getItem(roleTokenMap[role]!)) {
-                return (
-                    <option key={role} value={role}>
-                        {role.charAt(0).toUpperCase() + role.slice(1)}
-                    </option>
-                );
-            }
-            return null;
-        });
+        const roles = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        return roles.map((role: { name: string }) => (
+            <option key={role.name} value={role.name.toLowerCase()}>
+                {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
+            </option>
+        ));
     };
+
+    // Function to handle role change
+    // const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    //     const newRole = event.target.value;
+
+    //     if (roleTokenMap[newRole] && sessionStorage.getItem(roleTokenMap[newRole]!)) {
+    //         sessionStorage.setItem('currentRole', newRole);
+    //         sessionStorage.setItem('userRole', newRole);
+    //         setSelectedRole(newRole);
+    //         navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
+    //         window.location.reload();
+    //     } else {
+    //         alert(`You Do Not Have Access For ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} Portal.`);
+    //     }
+    // };
+    // const getRoleOptions = () => {
+    //     return Object.keys(roleTokenMap).map((role) => {
+    //         if (sessionStorage.getItem(roleTokenMap[role]!)) {
+    //             return (
+    //                 <option key={role} value={role}>
+    //                     {role.charAt(0).toUpperCase() + role.slice(1)}
+    //                 </option>
+    //             );
+    //         }
+    //         return null;
+    //     });
+
+    // };
     useEffect(() => {
         if (DefaultUser === 'user' && selectedRole) {
             fetchData();
@@ -442,14 +489,24 @@ const Profile: React.FC = () => {
                             </div>
 
                             <ul className="mt-5 flex flex-col max-w-[160px] m-auto space-y-4 font-semibold text-white-dark">
-                                {DefaultUser && (
+                                {/* {DefaultUser && (
                                     <button className="flex items-center gap-2">
                                         <IconUser className="w-5 h-5 shrink-0" />
                                         <select id="UserRole" className="form-select truncate w-full" value={selectedRole} onChange={handleRoleChange}>
                                             {getRoleOptions()}
                                         </select>
                                     </button>
-                                )}
+                                )} */}
+                                <button className="flex items-center gap-2">
+                                    <IconUser className="w-5 h-5 shrink-0" />
+                                    <select id="roleSelect" className="form-select truncate w-full" value={selectedRole} onChange={(e) => handleRoleChange(e)}>
+                                        {availableRoles.map((role) => (
+                                            <option key={role.name} value={role.name.toLowerCase()}>
+                                                {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </button>
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconMail className="w-5 h-5 shrink-0" />
@@ -476,11 +533,11 @@ const Profile: React.FC = () => {
                                     <thead>
                                         <tr>
                                             <th>Bookings</th>
-                                            <th>Progress</th>
-                                            <th>Upcoming</th>
+                                            <th>Upcoming Bookings</th>
+                                            <th>Number Of Bookings</th>
                                         </tr>
                                     </thead>
-                                    <tbody >
+                                    <tbody>
                                         <tr>
                                             <td>Taxi</td>
                                             <td>
@@ -488,7 +545,7 @@ const Profile: React.FC = () => {
                                                     <div className="bg-danger rounded-full" style={{ width: `${Taxi}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">{Taxi}%</td>
+                                            <td className="text-danger">{Taxi}</td>
                                         </tr>
                                         <tr>
                                             <td>Bus</td>
@@ -497,7 +554,7 @@ const Profile: React.FC = () => {
                                                     <div className="bg-info rounded-full" style={{ width: `${Bus}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">{Bus}%</td>
+                                            <td className="text-danger">{Bus}</td>
                                         </tr>
                                         <tr>
                                             <td>Train</td>
@@ -506,7 +563,7 @@ const Profile: React.FC = () => {
                                                     <div className="bg-warning rounded-full" style={{ width: `${Train}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">{Train}%</td>
+                                            <td className="text-danger">{Train}</td>
                                         </tr>
                                         <tr>
                                             <td>Hotel</td>
@@ -515,7 +572,7 @@ const Profile: React.FC = () => {
                                                     <div className="bg-success rounded-full" style={{ width: `${Hotel}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">{Hotel}%</td>
+                                            <td className="text-danger">{Hotel}</td>
                                         </tr>
                                         <tr>
                                             <td>Flight</td>
@@ -524,7 +581,7 @@ const Profile: React.FC = () => {
                                                     <div className="bg-secondary rounded-full" style={{ width: `${Flight}%` }}></div>
                                                 </div>
                                             </td>
-                                            <td className="text-danger">{Flight}%</td>
+                                            <td className="text-danger">{Flight}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -602,91 +659,91 @@ const Profile: React.FC = () => {
                         </div>
                     </div>
                     {!DefaultUser && (
-                    <div className="panel">
-                        <div className="flex items-center justify-between  mb-10 ml-3">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
+                        <div className="panel">
+                            <div className="flex items-center justify-between  mb-10 ml-3">
+                                <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
+                            </div>
+
+                            <form className="space-y-5 ml-3" onSubmit={handleSubmit}>
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="currentPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Current Password
+                                    </label>
+                                    <div className="relative textin">
+                                        <input
+                                            id="currentPassword"
+                                            type={currentPasswordVisible ? 'text' : 'password'}
+                                            placeholder="Current Password"
+                                            value={InputValues.Current}
+                                            onChange={(e) => handleInputChange('Current', e.target.value)}
+                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                        />
+                                        <button
+                                            type="button"
+                                            className="absolute end-4 top-1/2 -translate-y-1/2"
+                                            onMouseDown={() => togglePasswordVisibility('Current', true)}
+                                            onMouseUp={() => togglePasswordVisibility('Current', false)}
+                                        >
+                                            {currentPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="newPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        New Password
+                                    </label>
+                                    <div className="relative textin">
+                                        <input
+                                            id="newPassword"
+                                            type={newPasswordVisible ? 'text' : 'password'}
+                                            placeholder="New Password"
+                                            value={InputValues.New}
+                                            onChange={(e) => handleInputChange('New', e.target.value)}
+                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                        />
+                                        <button
+                                            type="button"
+                                            className="absolute end-4 top-1/2 -translate-y-1/2"
+                                            onMouseDown={() => togglePasswordVisibility('New', true)}
+                                            onMouseUp={() => togglePasswordVisibility('New', false)}
+                                        >
+                                            {newPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="confirmPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Confirm Password
+                                    </label>
+                                    <div className="relative textin">
+                                        <input
+                                            id="confirmPassword"
+                                            type={confirmPasswordVisible ? 'text' : 'password'}
+                                            placeholder="Confirm Password"
+                                            value={InputValues.Confirm}
+                                            onChange={(e) => handleInputChange('Confirm', e.target.value)}
+                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                        />
+                                        <button
+                                            type="button"
+                                            className="absolute end-4 top-1/2 -translate-y-1/2"
+                                            onMouseDown={() => togglePasswordVisibility('Confirm', true)}
+                                            onMouseUp={() => togglePasswordVisibility('Confirm', false)}
+                                        >
+                                            {confirmPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="flex justify-center">
+                                    <button type="submit" className="btn btn-success btn-lg center">
+                                        Update
+                                    </button>
+                                </div>
+                            </form>
                         </div>
-
-                        <form className="space-y-5 ml-3" onSubmit={handleSubmit}>
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="currentPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Current Password
-                                </label>
-                                <div className="relative textin" >
-                                    <input
-                                        id="currentPassword"
-                                        type={currentPasswordVisible ? 'text' : 'password'}
-                                        placeholder="Current Password"
-                                        value={InputValues.Current}
-                                        onChange={(e) => handleInputChange('Current', e.target.value)}
-                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="absolute end-4 top-1/2 -translate-y-1/2"
-                                        onMouseDown={() => togglePasswordVisibility('Current', true)}
-                                        onMouseUp={() => togglePasswordVisibility('Current', false)}
-                                    >
-                                        {currentPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="newPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    New Password
-                                </label>
-                                <div className="relative textin">
-                                    <input
-                                        id="newPassword"
-                                        type={newPasswordVisible ? 'text' : 'password'}
-                                        placeholder="New Password"
-                                        value={InputValues.New}
-                                        onChange={(e) => handleInputChange('New', e.target.value)}
-                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="absolute end-4 top-1/2 -translate-y-1/2"
-                                        onMouseDown={() => togglePasswordVisibility('New', true)}
-                                        onMouseUp={() => togglePasswordVisibility('New', false)}
-                                    >
-                                        {newPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="confirmPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Confirm Password
-                                </label>
-                                <div className="relative textin">
-                                    <input
-                                        id="confirmPassword"
-                                        type={confirmPasswordVisible ? 'text' : 'password'}
-                                        placeholder="Confirm Password"
-                                        value={InputValues.Confirm}
-                                        onChange={(e) => handleInputChange('Confirm', e.target.value)}
-                                        className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="absolute end-4 top-1/2 -translate-y-1/2"
-                                        onMouseDown={() => togglePasswordVisibility('Confirm', true)}
-                                        onMouseUp={() => togglePasswordVisibility('Confirm', false)}
-                                    >
-                                        {confirmPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="flex justify-center">
-                                <button type="submit" className="btn btn-success btn-lg center">
-                                    Update
-                                </button>
-                            </div>
-                        </form>
-                    </div>
                     )}
                     {/* <div className="panel">
                         <div className="flex items-center justify-between mb-5">
