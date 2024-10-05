@@ -84,7 +84,7 @@ const AddBusBookings: React.FC = () => {
     useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('employee_access_token');
     const admin_id = sessionStorage.getItem('admin_id');
     const Employee_admin_id = sessionStorage.getItem('admin_id') == '1';
     const subgroup_id = sessionStorage.getItem('subgroup_id');

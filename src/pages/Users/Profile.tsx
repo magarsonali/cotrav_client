@@ -497,6 +497,7 @@ const Profile: React.FC = () => {
                                         </select>
                                     </button>
                                 )} */}
+                                 {DefaultUser && (
                                 <button className="flex items-center gap-2">
                                     <IconUser className="w-5 h-5 shrink-0" />
                                     <select id="roleSelect" className="form-select truncate w-full" value={selectedRole} onChange={(e) => handleRoleChange(e)}>
@@ -507,6 +508,7 @@ const Profile: React.FC = () => {
                                         ))}
                                     </select>
                                 </button>
+                                 )}
                                 <li>
                                     <button className="flex items-center gap-2">
                                         <IconMail className="w-5 h-5 shrink-0" />
