@@ -1689,7 +1689,7 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                     { accessor: 'date_of_journey', title: 'Journey Date | Time', sortable: true,render: (row) => {
@@ -1702,7 +1702,7 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                     {
@@ -1911,20 +1911,20 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'date_of_journey', title: 'Journy Date', sortable: true,render: (row) => {
+                                                    { accessor: 'date_of_journey', title: 'Journey Date', sortable: true,render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Journy Date</span>
+                                                              <span className="label">Journey Date</span>
                                                               <span className="data">{row.date_of_journey}</span>
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                       {
@@ -2049,20 +2049,20 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'date_of_journey', title: 'Journy Date | Time', sortable: true,render: (row) => {
+                                                    { accessor: 'date_of_journey', title: 'Journey Date | Time', sortable: true,render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Journy Date | Time</span>
+                                                              <span className="label">Journey Date | Time</span>
                                                               <span className="data">{formatDate(row.date_of_journey)}</span>
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                     {
@@ -2228,20 +2228,20 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'date_of_journey', title: 'Journy Date | Time', sortable: true,render: (row) => {
+                                                    { accessor: 'date_of_journey', title: 'Journey Date | Time', sortable: true,render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Journy Date | Time</span>
+                                                              <span className="label">Journey Date | Time</span>
                                                               <span className="data">{formatDate(row.date_of_journey)}</span>
                                                             </div>
                                                           );
                                                         } else {
-                                                          return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                          return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                     {
@@ -2506,7 +2506,7 @@ const handleComment = async (rowData: RowData) => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return formatDate(row.reference_no); // or return an empty string, or a different JSX element
+                                                          return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true  ,render: (row) => {

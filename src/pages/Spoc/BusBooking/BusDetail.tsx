@@ -419,7 +419,7 @@ window.location.reload();
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                        <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                     </tr>
                                     {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -661,7 +661,7 @@ window.location.reload();
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
                                          {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -833,7 +833,7 @@ window.location.reload();
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1002,7 +1002,7 @@ window.location.reload();
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                         </tr>
                                         {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1170,7 +1170,7 @@ window.location.reload();
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
                                          {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1390,7 +1390,7 @@ window.location.reload();
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
                                          {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1558,7 +1558,7 @@ window.location.reload();
                                          </tr>
                                          <tr>
                                              <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
-                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                             <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                          </tr>
                                          {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1592,10 +1592,10 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
-                                         <tr>
+                                         {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
-                                         </tr>
+                                         </tr> */}
                                          {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
