@@ -20,6 +20,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    pickup_datetime_taxivaxi: string;
     date_of_journey: string;
     booking_datetime: string;
     requested_from_time: string;
@@ -994,12 +995,13 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Boarding Time</td>
+                                                <td className="mb-5 mr-5 table-cell">Boarding Point</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Boarding Date Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                         </tbody>
                                     </table>
