@@ -196,11 +196,11 @@ const Rate : React.FC = () => {
       };
     return (
         <div>
-            {loading ? ( // Display loader if loading state is true
+            {/* {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
+            ) : ( */}
                 <div className="panel mt-6">
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                         <h5 className="font-semibold text-sm dark:text-white-light test flex"><IconDollarSignCircle className='w-10 h-5 px-1'/>Rates</h5>
@@ -223,6 +223,11 @@ const Rate : React.FC = () => {
                             </div>
                         </div>
                     </div>
+                    {loading ? ( 
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                     <div className="datatables">
                         <DataTable
                             highlightOnHover
@@ -369,9 +374,9 @@ const Rate : React.FC = () => {
                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                         />
                         
-                    </div>
+                    </div>  )}
                 </div>
-            )}
+            {/* )} */}
         </div>
     );
 };

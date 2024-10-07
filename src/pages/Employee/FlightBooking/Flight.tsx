@@ -48,7 +48,7 @@ const Flight: React.FC = () => {
     const [cancelledData, setCancelledData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
-    const access_token=sessionStorage.getItem("access_token");
+    const access_token=sessionStorage.getItem("employee_access_token");
     useEffect(() => {
         if (location.state && location.state.message) {
             setMessage(location.state.message);
@@ -466,11 +466,11 @@ const Flight: React.FC = () => {
     };
     return (
         <div>
-        {loading ? ( // Display loader if loading state is true
+        {/* {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
-        ) : (
+        ) : ( */}
        
         <div className="panel" id="simple">
              <div>
@@ -546,6 +546,11 @@ const Flight: React.FC = () => {
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
+                                    {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -691,7 +696,7 @@ const Flight: React.FC = () => {
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
-                                    </div>
+                                    </div>  )}
                                 </div>
                             </div>
                         </Tab.Panel>
@@ -703,6 +708,11 @@ const Flight: React.FC = () => {
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
+                                    {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -852,7 +862,7 @@ const Flight: React.FC = () => {
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
-                                    </div>
+                                    </div>  )}
                                 </div>
                             </div>
                         </Tab.Panel>
@@ -864,6 +874,11 @@ const Flight: React.FC = () => {
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
+                                    {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1013,7 +1028,7 @@ const Flight: React.FC = () => {
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
-                                    </div>
+                                    </div>  )}
                                 </div>
                             </div>
                         </Tab.Panel>
@@ -1025,6 +1040,11 @@ const Flight: React.FC = () => {
                                             <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
+                                    {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                     <div className="datatables">
                                         <DataTable
                                             highlightOnHover
@@ -1177,7 +1197,7 @@ const Flight: React.FC = () => {
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
-                                    </div>
+                                    </div>  )}
                                 </div>
                             </div>
                         </Tab.Panel>
@@ -1185,7 +1205,7 @@ const Flight: React.FC = () => {
                 </Tab.Group>
             </div>
         </div>
-        )}
+        {/* )} */}
         </div>
     );
 };

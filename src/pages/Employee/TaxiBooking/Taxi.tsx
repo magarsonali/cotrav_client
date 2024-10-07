@@ -65,7 +65,7 @@ const Taxi: React.FC = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = sessionStorage.getItem('access_token');
+    const access_token = sessionStorage.getItem('employee_access_token');
     const [loading, setloading] = useState(true);
     // const API_URL='http://demo.taxivaxi.com/mapi/v2_1';
     useEffect(() => {
@@ -539,11 +539,11 @@ const Taxi: React.FC = () => {
     // console.log(archivedrecordsData); 
     return (
         <div>
-            {loading ? ( // Display loader if loading state is true
+            {/* {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
+            ) : ( */}
                 <div className="panel" id="simple">
                     <div>
                     {message && (
@@ -615,6 +615,11 @@ const Taxi: React.FC = () => {
                                                     <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -759,7 +764,7 @@ const Taxi: React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </div>
                                     </div>
                                 </Tab.Panel>
@@ -771,6 +776,11 @@ const Taxi: React.FC = () => {
                                                     <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -918,7 +928,7 @@ const Taxi: React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </div>{' '}
                                     </div>
                                 </Tab.Panel>
@@ -930,6 +940,11 @@ const Taxi: React.FC = () => {
                                                     <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1079,7 +1094,7 @@ const Taxi: React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </div>
                                     </div>
                                 </Tab.Panel>
@@ -1091,6 +1106,11 @@ const Taxi: React.FC = () => {
                                                     <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
+                                            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -1237,7 +1257,7 @@ const Taxi: React.FC = () => {
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
-                                            </div>
+                                            </div>  )}
                                         </div>
                                     </div>
                                 </Tab.Panel>
@@ -1245,7 +1265,7 @@ const Taxi: React.FC = () => {
                         </Tab.Group>
                     </div>
                 </div>
-            )}
+            {/* )} */}
         </div>
     );
 };

@@ -1,6 +1,6 @@
 import { Fragment, SetStateAction, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { IRootState } from '../../store';
 import { toggleRTL, toggleTheme, toggleSidebar } from '../../store/themeConfigSlice';
 import { useTranslation } from 'react-i18next';
@@ -15,19 +15,41 @@ import IconLogout from '../Icon/IconLogout';
 
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
 
-import { faBottleWater, faBowlFood, faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faHotel, faMoneyBill, faPeopleGroup, faPlane, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup, faUtensils } from '@fortawesome/free-solid-svg-icons';
-import { Tab } from '@headlessui/react';
+import {
+    faBottleWater,
+    faBowlFood,
+    faBus,
+    faBusSimple,
+    faCab,
+    faCircleDollarToSlot,
+    faCode,
+    faHome,
+    faHotel,
+    faMoneyBill,
+    faPeopleGroup,
+    faPlane,
+    faPlaneDeparture,
+    faSubway,
+    faTaxi,
+    faTrain,
+    faTrainSubway,
+    faUser,
+    faUserGroup,
+    faUtensils,
+} from '@fortawesome/free-solid-svg-icons';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import { ButtonGroup } from '@mantine/core/lib/Button/ButtonGroup/ButtonGroup';
+import IconX from '../Icon/IconX';
 
 const Header: React.FC = () => {
     // const location = useLocation();
 
     const userRole = sessionStorage.getItem('userRole');
-    // console.log(userRole);
+    const [modal1, setModal1] = useState(false);
     const userName = sessionStorage.getItem('userName');
     const userEmail = sessionStorage.getItem('userEmail');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
-
+    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
@@ -37,13 +59,12 @@ const Header: React.FC = () => {
     const handleLogout = () => {
         // Clear all items from session storage
         sessionStorage.clear();
-    
+
         // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
         // window.location.href = '/';  // Redirect to login page after logout
     };
-    
 
-    const access_token = sessionStorage.getItem('access_token');
+    // const access_token = sessionStorage.getItem('access_token');
     const Train = sessionStorage.getItem('is_train') == '1';
     const Bus = sessionStorage.getItem('is_bus') == '1';
     const Hotel = sessionStorage.getItem('is_hotel') == '1';
@@ -55,306 +76,426 @@ const Header: React.FC = () => {
     const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
     const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
- 
-    const defaultRoute = location.pathname ;
-  
-    const selected =location.pathname;
-    const handleSelect = (route:string) => {
-        
+
+    const defaultRoute = location.pathname;
+
+    const selected = location.pathname;
+    const handleSelect = (route: string) => {
         // console.log(selected);
-        
     };
-    
-    
+    const [selectedRole, setSelectedRole] = useState<string>('');
+    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
+
+    useEffect(() => {
+        const storedCurrentRole = sessionStorage.getItem('userRole') || '';
+        console.log('Stored Current Role:', storedCurrentRole); // Debugging line
+        if (storedCurrentRole) {
+            setSelectedRole(storedCurrentRole);
+        }
+
+        const storedRoles = sessionStorage.getItem('availableRoles');
+        console.log('Stored Roles:', storedRoles); // Debugging line
+        if (storedRoles) {
+            try {
+                const rolesArray = JSON.parse(storedRoles);
+                console.log('Parsed Roles Array:', rolesArray); // Debugging line
+                setAvailableRoles(rolesArray);
+            } catch (error) {
+                console.error('Error parsing stored roles:', error);
+            }
+        }
+    }, [modal1]);
+
+    const handleRoleChange = (newRole: string) => {
+        console.log('Selected Role:', newRole);
+        const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+
+        if (!Array.isArray(rolesData) || rolesData.length === 0) {
+            alert('No available roles found.');
+            return;
+        }
+
+        const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole.toLowerCase());
+        // console.log('Role Data:', roleData);
+
+        if (roleData && roleData.data?.access_token) {
+            sessionStorage.setItem('currentRole', newRole.toLowerCase());
+            sessionStorage.setItem('userRole', newRole.toLowerCase());
+            sessionStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
+            setSelectedRole(newRole);
+            const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
+            console.log('Navigating to:', path);
+            navigate(path);
+            setModal1(false);
+        } else {
+            alert(`You do not have access for the ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} portal.`);
+        }
+    };
+
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
                     <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
-                    {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
-                    <Link to="/">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                    onClick={() => handleSelect('/')}style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>):(
-                                <>
-                    {UserRole1  && (
-                                <Link to="/Admin/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                                onClick={() => handleSelect('/Admin/Dashboard')}style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
-                    )}
-                        {UserRole2 &&(
-                                <Link to="/Spoc/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                                onClick={() => handleSelect('/Spoc/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
-                    )}
-                        {UserRole3 &&(
-                                <Link to="/Approver1/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline"  onClick={() => handleSelect('/Approver1/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
-                    )}
-                        {UserRole4 &&(
-                                <Link to="/Approver2/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Approver2/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
-                    )}
-                        {UserRole5 &&(
-                                <Link to="/Employee/Dashboard">  <img className="w-8 ltr:-ml-1 rtl:-mr-1 inline" onClick={() => handleSelect('/Employee/Dashboard')} style={{ width: '200px', height: '50px' }} src="/assets/images/taxivaxi_logo.svg" alt="logo" /></Link>
-                    )}
-                     <button
-                            type="button"
-                            className="hideside  dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60  right-5 lg:hidden"
-                            onClick={() => {
-                                dispatch(toggleSidebar());
-                            }}
-                        >
-                            <IconMenu className="w-5 h-5" />
-                        </button>
-                        </>
-                        
-                )}    
-                  {(defaultRoute === '/' || defaultRoute === '/sign_up') &&(
-                        <button
-                            type="button"
-                            className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
-                            onClick={() => {
-                                dispatch(toggleSidebar());
-                            }}
-                        >
-                            <IconMenu className="w-5 h-5" />
-                        </button>
-                  )}
+                        {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
+                            <Link to="/">
+                                {' '}
+                                <img
+                                    className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                    onClick={() => handleSelect('/')}
+                                    style={{ width: '200px', height: '50px' }}
+                                    src="/assets/images/taxivaxi_logo.svg"
+                                    alt="logo"
+                                />
+                            </Link>
+                        ) : (
+                            <>
+                                {UserRole1 && (
+                                    <Link to="/Admin/Dashboard">
+                                        {' '}
+                                        <img
+                                            className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                            onClick={() => handleSelect('/Admin/Dashboard')}
+                                            style={{ width: '200px', height: '50px' }}
+                                            src="/assets/images/taxivaxi_logo.svg"
+                                            alt="logo"
+                                        />
+                                    </Link>
+                                )}
+                                {UserRole2 && (
+                                    <Link to="/Spoc/Dashboard">
+                                        {' '}
+                                        <img
+                                            className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                            onClick={() => handleSelect('/Spoc/Dashboard')}
+                                            style={{ width: '200px', height: '50px' }}
+                                            src="/assets/images/taxivaxi_logo.svg"
+                                            alt="logo"
+                                        />
+                                    </Link>
+                                )}
+                                {UserRole3 && (
+                                    <Link to="/Approver1/Dashboard">
+                                        {' '}
+                                        <img
+                                            className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                            onClick={() => handleSelect('/Approver1/Dashboard')}
+                                            style={{ width: '200px', height: '50px' }}
+                                            src="/assets/images/taxivaxi_logo.svg"
+                                            alt="logo"
+                                        />
+                                    </Link>
+                                )}
+                                {UserRole4 && (
+                                    <Link to="/Approver2/Dashboard">
+                                        {' '}
+                                        <img
+                                            className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                            onClick={() => handleSelect('/Approver2/Dashboard')}
+                                            style={{ width: '200px', height: '50px' }}
+                                            src="/assets/images/taxivaxi_logo.svg"
+                                            alt="logo"
+                                        />
+                                    </Link>
+                                )}
+                                {UserRole5 && (
+                                    <Link to="/Employee/Dashboard">
+                                        {' '}
+                                        <img
+                                            className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                            onClick={() => handleSelect('/Employee/Dashboard')}
+                                            style={{ width: '200px', height: '50px' }}
+                                            src="/assets/images/taxivaxi_logo.svg"
+                                            alt="logo"
+                                        />
+                                    </Link>
+                                )}
+                                <button
+                                    type="button"
+                                    className="hideside  dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60  right-5 lg:hidden"
+                                    onClick={() => {
+                                        dispatch(toggleSidebar());
+                                    }}
+                                >
+                                    <IconMenu className="w-5 h-5" />
+                                </button>
+                            </>
+                        )}
+                        {(defaultRoute === '/' || defaultRoute === '/sign_up') && (
+                            <button
+                                type="button"
+                                className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
+                                onClick={() => {
+                                    dispatch(toggleSidebar());
+                                }}
+                            >
+                                <IconMenu className="w-5 h-5" />
+                            </button>
+                        )}
                     </div>
 
-                   
-                    <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]" >
+                    <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-                        
-                        {defaultRoute == '/' || defaultRoute =='/sign_up' ? (
-                            <div className='hideheader'><NavLink to="https://cotrav.co/" className="">
+
+                        {defaultRoute == '/' || defaultRoute == '/sign_up' ? (
+                            <div className="hideheader">
+                                <NavLink to="https://cotrav.co/" className="">
                                     <div className="flex items-center">
-
-                                        <span className='px-3  text-sm sm:text-base font-semibold'>{t('Home')}</span>
+                                        <span className="px-3  text-sm sm:text-base font-semibold">{t('Home')}</span>
                                     </div>
-                                </NavLink><NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
-                                        <div className="flex items-center">
-
-                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                </NavLink>
+                                <NavLink to="https://cotrav.co/about-cotrav/" target="_blank">
+                                    <div className="flex items-center">
+                                        <span className="px-3 text-sm sm:text-base font-semibold">{t('About us')}</span>
+                                    </div>
+                                </NavLink>
+                                <NavLink to="/" className="">
+                                    <div className="flex items-center">
+                                        <span className="px-3 text-sm sm:text-base font-semibold">{t('Login')}</span>
+                                    </div>
+                                </NavLink>
+                                <NavLink to="/sign_up" className="">
+                                    <div className="flex items-center">
+                                        <span className="px-3 text-sm sm:text-base font-semibold">{t('Sign up')}</span>
+                                    </div>
+                                </NavLink>
+                                <NavLink to="https://cotrav.co/contact-us/" target="_blank" className="">
+                                    <div className="flex items-center">
+                                        <span className="px-3 text-sm sm:text-base font-semibold">{t('Contact Us')}</span>
+                                    </div>
+                                </NavLink>
+                                <NavLink to="https://cotrav.co/support/" className="">
+                                    <div className="flex items-center">
+                                        <span className="px-3 text-sm sm:text-base font-semibold">{t('Support')}</span>
+                                    </div>
+                                </NavLink>
+                            </div>
+                        ) : (
+                            <div className="  dropdown shrink-0 flex gap-2">
+                                <div className="grid grid-rows-1">
+                                    <div className="flex h-full truncate">
+                                        {/* <h2 className="text-xs userRole rtl:mr-3 mt-3">Current Role : {userRole}</h2> */}
+                                        <h2 className="text-xs userRole rtl:mr-3 mt-3">
+                                            Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
+                                        </h2>
+                                        <div className="ltr:ml-2 rtl:mr-3 mt-2 ">
+                                            <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
+                                                Change Role
+                                            </button>
                                         </div>
-                                    </NavLink><NavLink to="/" className="">
-                                        <div className="flex items-center">
+                                    </div>
+                                </div>
 
-                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Login')}</span>
-                                        </div>
-                                    </NavLink>
-                                    <NavLink to="/sign_up" className="">
-                                        <div className="flex items-center">
+                                <Dropdown
+                                    offset={[0, 8]}
+                                    placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                                    btnClassName="relative group block"
+                                    button={
+                                        <img
+                                            className={`w-9 h-9 rounded-full object-cover saturate-50 group-hover:saturate-100 ${selected === ' ' ? 'active-nav-item' : ''}`}
+                                            onClick={() => handleSelect('')}
+                                            src="/assets/images/user-profile.jpeg"
+                                            alt="userProfile"
+                                        />
+                                    }
+                                >
+                                    <ul className="text-dark dark:text-white-dark !py-0 w-[230px] font-semibold dark:text-white-light/90">
+                                        <li>
+                                            <div className="flex items-center px-4 py-4">
+                                                <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
 
-                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Sign up')}</span>
-                                        </div>
-                                    </NavLink>
-                                    <NavLink to="https://cotrav.co/contact-us/" target='_blank' className="">
-                                        <div className="flex items-center">
+                                                <div className="ltr:pl-4 rtl:pr-4 truncate">
+                                                    <h4 className="text-base">{userName}</h4>
+                                                    <h2 className="text-xs userRole">Role : {userRole}</h2>
+                                                    <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white mail_text">
+                                                        {userEmail}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </li>
 
-                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
-                                        </div>
-                                    </NavLink><NavLink to="https://cotrav.co/support/" className="">
-                                        <div className="flex items-center">
+                                        <li>
+                                            <Link to="/users/profile">
+                                                <IconUser className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 shrink-0" />
+                                                Profile
+                                            </Link>
+                                        </li>
 
-                                            <span className='px-3 text-sm sm:text-base font-semibold'>{t('Support')}</span>
-                                        </div>
-                                    </NavLink></div>
-                        
-                        ):(
-                       
-
-                        <div className="  dropdown shrink-0 flex">
-                            <Dropdown
-                                offset={[0, 8]}
-                                placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                                btnClassName="relative group block"
-                                button={<img   className={`w-9 h-9 rounded-full object-cover saturate-50 group-hover:saturate-100 ${selected === ' ' ? 'active-nav-item' : ''}`}
-                                onClick={() => handleSelect('')} src="/assets/images/user-profile.jpeg" alt="userProfile" />}
-                            >
-                                <ul className="text-dark dark:text-white-dark !py-0 w-[230px] font-semibold dark:text-white-light/90">
-                                    <li>
-                                        <div className="flex items-center px-4 py-4">
-                                            <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
-                                          
-                                            <div className="ltr:pl-4 rtl:pr-4 truncate">
-                                                <h4 className="text-base">{userName}</h4>
-                                                <h2 className="text-xs userRole">Role : {userRole}</h2>
-                                                <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white mail_text">
-                                                    {userEmail}
-                                                </button>
-                                                
-                                                  
-                                               
-                                            </div> 
-                                        </div>
-                                    </li>
-                                  
-                                   
-                                    <li>
-                                        <Link to="/users/profile" >
-                                            <IconUser className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 shrink-0" />
-                                            Profile
-                                        </Link>
-                                    </li>
-                                    
-
-                                    <li className="border-t border-white-light dark:border-white-light/10">
-                                        <Link to="/" className="text-danger !py-3" onClick={handleLogout}>
-                                            <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
-                                            Sign Out
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </Dropdown>
-                        </div>
+                                        <li className="border-t border-white-light dark:border-white-light/10">
+                                            <Link to="/" className="text-danger !py-3" onClick={handleLogout}>
+                                                <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
+                                                Sign Out
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                </Dropdown>
+                            </div>
                         )}
-                    
                     </div>
                 </div>
-                
+
                 <div>
-                {UserRole1 && defaultRoute !== '/' && (
-                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
-                        <ul className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
-                
-                <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Dashboard')}>
-                    <NavLink to="/Admin/Dashboard" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Dashboard' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Dashboard' ? 'active-text-color' : ''}`}>{t('Dashboard')}</span>
-                        
-                        </div>
-                    </NavLink>
-                </li>
-                <li className={`menu nav-item relative ${selected === '/Admin/Rates' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Rates')}>
-                    <NavLink to="/Admin/Rates" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faCircleDollarToSlot} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Rates' ? 'active-icon-color' : ''}`}  />
-                        <span className={`px-1 test nav-color ${selected === '/Admin/Rates' ? 'active-text-color' : ''}`}>{t('Rates')}</span>
-                            
-                        </div>
-                    </NavLink>
-                </li>
-{has_assessment_codes && (
+                    {UserRole1 && defaultRoute !== '/' && (
+                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                            <ul
+                                className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                style={{ backgroundColor: '#785eff' }}
+                            >
+                                <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Dashboard')}>
+                                    <NavLink to="/Admin/Dashboard" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHome}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Dashboard' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Dashboard' ? 'active-text-color' : ''}`}>{t('Dashboard')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Rates' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Rates')}>
+                                    <NavLink to="/Admin/Rates" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faCircleDollarToSlot}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Rates' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Rates' ? 'active-text-color' : ''}`}>{t('Rates')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                {has_assessment_codes && (
+                                    <li className={`menu nav-item relative ${selected === '/Admin/AssessmentCode' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/AssessmentCode')}>
+                                        <NavLink to="/Admin/AssessmentCode" className="nav-link">
+                                            <div className="flex items-center">
+                                                <FontAwesomeIcon
+                                                    icon={faCode}
+                                                    style={{ width: '13px' }}
+                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/AssessmentCode' ? 'active-icon-color' : ''}`}
+                                                />
+                                                <span className={`px-1 test nav-color ${selected === '/Admin/AssessmentCode' ? 'active-text-color' : ''}`}>{t('Assessment')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                )}
+                                <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
+                                    <NavLink to="/Admin/Group" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faUserGroup}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/SubGroup')}>
+                                    <NavLink to="/Admin/SubGroup" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faPeopleGroup}
+                                                style={{ width: '15px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Spoc')}>
+                                    <NavLink to="/Admin/Spoc" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faUser} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Spoc' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Spoc' ? 'active-text-color' : ''}`}>{t('User')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
+                                <li className={`menu nav-item relative ${selected === '/Admin/Employee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Employee')}>
+                                    <NavLink to="/Admin/Employee" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faUser}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Employee' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Employee' ? 'active-text-color' : ''}`}>{t('Employee')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
-                <li className={`menu nav-item relative ${selected === '/Admin/AssessmentCode' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/AssessmentCode')}>
-                    <NavLink to="/Admin/AssessmentCode" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faCode} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/AssessmentCode' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/AssessmentCode' ? 'active-text-color' : ''}`}>{t('Assessment')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-)}
-                <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Group')}>
-                    <NavLink to="/Admin/Group" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faUserGroup} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                <li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/SubGroup')}>
-                    <NavLink to="/Admin/SubGroup" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faPeopleGroup} style={{width:'15px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Spoc')}>
-                    <NavLink to="/Admin/Spoc" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Spoc' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Spoc' ? 'active-text-color' : ''}`}>{t('User')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-            
-                <li className={`menu nav-item relative ${selected === '/Admin/Employee' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Employee')}>
-                    <NavLink to="/Admin/Employee" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Employee' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Employee' ? 'active-text-color' : ''}`}>{t('Employee')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                
-            
-                
-                {Admin_id &&(
-                    <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/TaxiEmployee')}>
-                    <NavLink to="/Admin/TaxiEmployee" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faUser} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/TaxiEmployee' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/TaxiEmployee' ? 'active-text-color' : ''}`}>{t('Taxi Employee')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-            )}
-                <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Taxi')}>
-                    <NavLink to="/Admin/Taxi" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} >{t('Taxi')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                    
-                
-                   
-                    <li className={`menu nav-item relative ${selected === '/Admin/Bus' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Bus')}>
-                    <NavLink to="/Admin/Bus" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faBusSimple} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Bus' ? 'active-icon-color' : ''}`}  />
-                        <span className={`px-1 test nav-color ${selected === '/Admin/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-             
+                                {Admin_id && (
+                                    <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/TaxiEmployee')}>
+                                        <NavLink to="/Admin/TaxiEmployee" className="nav-link">
+                                            <div className="flex items-center">
+                                                <FontAwesomeIcon
+                                                    icon={faUser}
+                                                    style={{ width: '13px' }}
+                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/TaxiEmployee' ? 'active-icon-color' : ''}`}
+                                                />
+                                                <span className={`px-1 test nav-color ${selected === '/Admin/TaxiEmployee' ? 'active-text-color' : ''}`}>{t('Taxi Employee')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                )}
+                                <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Taxi')}>
+                                    <NavLink to="/Admin/Taxi" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`}>{t('Taxi')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
-                    
-                    
-                    <li className={`menu nav-item relative ${selected === '/Admin/Train' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Train')}>
-                    <NavLink to="/Admin/Train" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faSubway} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Train' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-              
-                  
-                    <li className={`menu nav-item relative ${selected === '/Admin/Hotel' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Hotel')}>
-                    <NavLink to="/Admin/Hotel" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faHotel} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} >{t('Hotel')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                    
-                    
-                   
-                    <li className={`menu nav-item relative ${selected === '/Admin/Flight' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Flight')}>
-                    <NavLink to="/Admin/Flight" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Flight' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('FLight')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                                        {/* {Admin_id &&(
+                                <li className={`menu nav-item relative ${selected === '/Admin/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bus')}>
+                                    <NavLink to="/Admin/Bus" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faBusSimple}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Bus' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Admin/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Train')}>
+                                    <NavLink to="/Admin/Train" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faSubway}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Train' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Admin/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Hotel')}>
+                                    <NavLink to="/Admin/Hotel" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`}>{t('Hotel')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Admin/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Flight')}>
+                                    <NavLink to="/Admin/Flight" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faPlaneDeparture}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Flight' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('FLight')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                {/* {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Meals" className="nav-link">
                         <div className="flex items-center">
@@ -374,35 +515,42 @@ const Header: React.FC = () => {
                     </NavLink>
                 </li>
             )} */}
-            
-                    <li className={`menu nav-item relative ${selected === '/Admin/Bills' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Admin/Bills')}>
-                    <NavLink to="/Admin/Bills" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faMoneyBill} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Admin/Bills' ? 'active-icon-color' : ''}`}  />
-                            <span className={`px-1 test nav-color ${selected === '/Admin/Bills' ? 'active-text-color' : ''}`}>{t('Bills')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                </ul>
-                    </div>
-                )}
-                {UserRole2 && defaultRoute !== '/' && (
-                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
-                        
-                        <ul
-                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}} >
-                            <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Dashboard')} >
-                                <NavLink to="/Spoc/Dashboard" className="nav-link  ">
-                                    <div className="flex items-center nav-item">
-                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Dashboard' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Spoc/Dashboard' ? 'active-text-color' : ''}`} >{t('Dashboard')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
 
-                            {/* {Admin_id && (
+                                <li className={`menu nav-item relative ${selected === '/Admin/Bills' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bills')}>
+                                    <NavLink to="/Admin/Bills" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faMoneyBill}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Bills' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Bills' ? 'active-text-color' : ''}`}>{t('Bills')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            </ul>
+                        </div>
+                    )}
+                    {UserRole2 && defaultRoute !== '/' && (
+                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                            <ul
+                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                style={{ backgroundColor: '#785eff' }}
+                            >
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
+                                    <NavLink to="/Spoc/Dashboard" className="nav-link  ">
+                                        <div className="flex items-center nav-item">
+                                            <FontAwesomeIcon
+                                                icon={faHome}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Spoc/Dashboard' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Dashboard' ? 'active-text-color' : ''}`}>{t('Dashboard')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                {/* {Admin_id && (
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Employee" className="nav-link">
                                         <div className="flex items-center">
@@ -412,271 +560,380 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
                             )} */}
-                            {Admin_id && (
-                                <li className="menu nav-item relative">
-                                    <NavLink to="/Spoc/TaxiEmployee"  className="nav-link ">
+                                {Admin_id && (
+                                    <li className="menu nav-item relative">
+                                        <NavLink to="/Spoc/TaxiEmployee" className="nav-link ">
+                                            <div className="flex items-center">
+                                                <IconMenuDocumentation className="nav-icon-color shrink-0" />
+                                                <span className="px-1 test nav-color">{t('Taxi Employee')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                )}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Taxi')}>
+                                    <NavLink to="/Spoc/Taxi" className="nav-link ">
                                         <div className="flex items-center">
-                                            <IconMenuDocumentation className="nav-icon-color shrink-0" />
-                                            <span className="px-1 test nav-color">{t('Taxi Employee')}</span>
+                                            <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Taxi' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
-                            )}
-                            <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Taxi')}>
-                                <NavLink to="/Spoc/Taxi"  className="nav-link ">
 
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span  className={`px-1 test nav-color ${selected === '/Spoc/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-
-                            {/* {Bus && ( */}
-                                <li  className={`menu nav-item relative ${selected === '/Spoc/Bus' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Bus')}>
-                                    <NavLink to="/Spoc/Bus"  className="nav-link ">
+                                {/* {Bus && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Bus')}>
+                                    <NavLink to="/Spoc/Bus" className="nav-link ">
                                         <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faBus} style={{ width: '15px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Bus' ? 'active-icon-color' : ''}`} />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                            <FontAwesomeIcon icon={faBus} style={{ width: '15px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Bus' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* )} */}
+                                {/* )} */}
 
-                            {/* {Train && ( */}
-                                <li className={`menu nav-item relative ${selected === '/Spoc/Train' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Train')}>
-                                    <NavLink to="/Spoc/Train"  className="nav-link ">
+                                {/* {Train && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Train')}>
+                                    <NavLink to="/Spoc/Train" className="nav-link ">
                                         <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faTrain} style={{ width: '12px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Train' ? 'active-icon-color' : ''}`}    />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                            <FontAwesomeIcon icon={faTrain} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Train' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* )} */}
-                            {/* {Hotel && ( */}
-                                <li className={`menu nav-item relative ${selected === '/Spoc/Hotel' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Hotel')}>
-                                    <NavLink to="/Spoc/Hotel"  className="nav-link">
+                                {/* )} */}
+                                {/* {Hotel && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Hotel')}>
+                                    <NavLink to="/Spoc/Hotel" className="nav-link">
                                         <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faHotel} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Hotel' ? 'active-icon-color' : ''}`}  />
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                            <FontAwesomeIcon icon={faHotel} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Hotel' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* )} */}
+                                {/* )} */}
 
-                            {/* {Flight && ( */}
-                                <li  className={`menu nav-item relative ${selected === '/Spoc/Flight' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Spoc/Flight')}>
+                                {/* {Flight && ( */}
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Flight')}>
                                     <NavLink to="/Spoc/Flight" className="nav-link ">
                                         <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }}  className={`nav-icon-color shrink-0 ${selected === '/Spoc/Flight' ? 'active-icon-color' : ''}`}    />
+                                            <FontAwesomeIcon
+                                                icon={faPlaneDeparture}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Spoc/Flight' ? 'active-icon-color' : ''}`}
+                                            />
 
-                                            <span  className={`px-1 test nav-color ${selected === '/Spoc/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
-                            {/* )} */}
-                        
-                        
-                        </ul>
-                    </div>
-                )}
-                {UserRole3 && defaultRoute !== '/' && (
-                    <div className="hideheader testMenu"style={{backgroundColor:"#785eff"}}>
-                        <ul
-                            className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
-                            <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver1/Dashboard')}>
-                                <NavLink to="/Approver1/Dashboard" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver1/Dashboard' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver1/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
+                                {/* )} */}
+                            </ul>
+                        </div>
+                    )}
+                    {UserRole3 && defaultRoute !== '/' && (
+                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                            <ul
+                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                style={{ backgroundColor: '#785eff' }}
+                            >
+                                <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver1/Dashboard')}>
+                                    <NavLink to="/Approver1/Dashboard" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHome}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver1/Dashboard' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver1/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
-                            <li className={`menu nav-item relative ${selected === '/Approver_1/Taxi' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_1/Taxi')}>
-                                <NavLink to="/Approver_1/Taxi" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_1/Bus' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_1/Bus')}>
-                                <NavLink to="/Approver_1/Bus" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faBus} style={{ width: '15px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Bus' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_1/Train' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_1/Train')}>
-                                <NavLink to="/Approver_1/Train" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faTrainSubway} style={{ width: '11px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Train' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Taxi')}>
+                                    <NavLink to="/Approver_1/Taxi" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faCab}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Taxi' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Bus')}>
+                                    <NavLink to="/Approver_1/Bus" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faBus}
+                                                style={{ width: '15px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Bus' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Train')}>
+                                    <NavLink to="/Approver_1/Train" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faTrainSubway}
+                                                style={{ width: '11px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Train' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
-                            <li className={`menu nav-item relative ${selected === '/Approver_1/Hotel' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_1/Hotel')}>
-                                <NavLink to="/Approver_1/Hotel" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Hotel' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_1/Flight' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_1/Flight')}>
-                                <NavLink to="/Approver_1/Flight" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Flight' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                        </ul>
-                    </div>
-                )}
-                {UserRole4 && defaultRoute !== '/' &&(
-                    <div className="hideheader testMenu" style={{backgroundColor:"#785eff"}}>
-                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
-                            <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver2/Dashboard')}>
-                                <NavLink to="/Approver2/Dashboard" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faHome} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver2/Dashboard' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver2/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_2/Taxi' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_2/Taxi')}>
-                                <NavLink to="/Approver_2/Taxi" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Taxi' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_2/Bus' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_2/Bus')}>
-                                <NavLink to="/Approver_2/Bus" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faBus} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Bus' ? 'active-icon-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_2/Train' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_2/Train')}>
-                                <NavLink to="/Approver_2/Train" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faTrainSubway} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Train' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_2/Hotel' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_2/Hotel')}>
-                                <NavLink to="/Approver_2/Hotel" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Hotel' ? 'active-icon-color' : ''}`}  />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                            <li className={`menu nav-item relative ${selected === '/Approver_2/Flight' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Approver_2/Flight')}>
-                                <NavLink to="/Approver_2/Flight" className="nav-link">
-                                    <div className="flex items-center">
-                                        <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '13px' }} className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`} />
-                                        <span className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
-                                    </div>
-                                </NavLink>
-                            </li>
-                        </ul>
-                    </div>
-                )}
-                {UserRole5 && defaultRoute !== '/' &&(
-                    <div className='hideheader testMenu'style={{backgroundColor:"#785eff"}}>
-                        <ul className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"style={{backgroundColor:"#785eff"}}>
-                <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Dashboard')}>
-                    <NavLink to="/Employee/Dashboard" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faHome} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Dashboard' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Hotel')}>
+                                    <NavLink to="/Approver_1/Hotel" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHotel}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Hotel' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Flight')}>
+                                    <NavLink to="/Approver_1/Flight" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faPlaneDeparture}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/Flight' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            </ul>
                         </div>
-                    </NavLink>
-                </li>
+                    )}
+                    {UserRole4 && defaultRoute !== '/' && (
+                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                            <ul
+                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                style={{ backgroundColor: '#785eff' }}
+                            >
+                                <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver2/Dashboard')}>
+                                    <NavLink to="/Approver2/Dashboard" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHome}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver2/Dashboard' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver2/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Taxi')}>
+                                    <NavLink to="/Approver_2/Taxi" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faCab}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Taxi' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Bus')}>
+                                    <NavLink to="/Approver_2/Bus" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faBus}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Bus' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Train')}>
+                                    <NavLink to="/Approver_2/Train" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faTrainSubway}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Train' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Hotel')}>
+                                    <NavLink to="/Approver_2/Hotel" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHotel}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/Hotel' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Flight')}>
+                                    <NavLink to="/Approver_2/Flight" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faPlaneDeparture}
+                                                style={{ width: '13px' }}
+                                                className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            </ul>
+                        </div>
+                    )}
+                    {UserRole5 && defaultRoute !== '/' && (
+                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                            <ul
+                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                style={{ backgroundColor: '#785eff' }}
+                            >
+                                <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Dashboard')}>
+                                    <NavLink to="/Employee/Dashboard" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHome}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/Dashboard' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Dashboard' ? 'active-text-color' : ''}`}>{t('dashboard')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
 
-                
-                    <li  className={`menu nav-item relative ${selected === '/Employee/Taxi' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Taxi')}>
-                    <NavLink to="/Employee/Taxi" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faCab} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Taxi' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Taxi')}>
+                                    <NavLink to="/Employee/Taxi" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Employee/Taxi' ? 'active-icon-color' : ''}`} />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Taxi' ? 'active-text-color' : ''}`}>{t('Taxi')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Employee/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Bus')}>
+                                    <NavLink to="/Employee/Bus" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faBusSimple}
+                                                style={{ width: '11px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/Bus' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Employee/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Train')}>
+                                    <NavLink to="/Employee/Train" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faTrainSubway}
+                                                style={{ width: '11px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/Train' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+
+                                <li className={`menu nav-item relative ${selected === '/Employee/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Hotel')}>
+                                    <NavLink to="/Employee/Hotel" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faHotel}
+                                                style={{ width: '11px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/Hotel' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Flight')}>
+                                    <NavLink to="/Employee/Flight" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faPlaneDeparture}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/Flight' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                            </ul>
                         </div>
-                    </NavLink>
-                </li>
-                
-                <li  className={`menu nav-item relative ${selected === '/Employee/Bus' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Bus')}>
-                    <NavLink to="/Employee/Bus" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faBusSimple} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Bus' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Bus' ? 'active-text-color' : ''}`}>{t('Bus')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                
-                    <li  className={`menu nav-item relative ${selected === '/Employee/Train' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Train')}>
-                    <NavLink to="/Employee/Train" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faTrainSubway} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Train' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Train' ? 'active-text-color' : ''}`}>{t('Train')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                
-    
-                    <li  className={`menu nav-item relative ${selected === '/Employee/Hotel' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Hotel')}>
-                    <NavLink to="/Employee/Hotel" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faHotel} style={{width:'11px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Hotel' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Hotel' ? 'active-text-color' : ''}`}>{t('Hotel')}</span>
-                        </div>
-                    </NavLink>
-                </li>
-                <li  className={`menu nav-item relative ${selected === '/Employee/Flight' ? 'active-nav-item' : ''}`}
-                    onClick={() => handleSelect('/Employee/Flight')}>
-                    <NavLink to="/Employee/Flight" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'13px'}} className={`nav-icon-color shrink-0 ${selected === '/Employee/Flight' ? 'active-icon-color' : ''}`} />
-                            <span className={`px-1 test nav-color ${selected === '/Employee/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
-                        </div>
-                    </NavLink>
-                </li>   
-                
-                    </ul>
-                        </div>
-                )}
+                    )}
                 </div>
-                
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Change the Role</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <div className="button-container flex flex-row gap-3 justify-center mb-2 px-3 py-2 flex-wrap">
+                                                {availableRoles.length > 0 ? (
+                                                    availableRoles
+                                                        .filter((role) => role.name.toLowerCase() !== selectedRole.toLowerCase())
+                                                        .map((role, index) => (
+                                                            <button
+                                                                key={index}
+                                                                onClick={() => handleRoleChange(role.name)}
+                                                                className="flex items-center justify-center px-2 py-2 btn-success button_color text-white transition-all"
+                                                                style={{ flexGrow: 0, minWidth: '30%' }}
+                                                            >
+                                                                {role.name}
+                                                            </button>
+                                                        ))
+                                                ) : (
+                                                    <p>No available roles found.</p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
             </div>
         </header>
     );
