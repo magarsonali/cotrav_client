@@ -271,7 +271,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                             <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                             {has_assessment_codes && (
@@ -336,8 +336,8 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
                                                 </tr>
                                                 {/* <tr>
-                                          <td className="mb-5 mr-5">Management Fees</td>
-                                          <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
+                                          <td className="mb-5 mr-5 table-cell">Management Fees</td>
+                                          <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                       </tr> */}
 
                                                 <tr>

@@ -1139,6 +1139,9 @@ const Flight : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
+    const replaceBrTag = (text : any) => {
+      return text.replace(/<br>/g, "<br/>");
+    };
     return (
         <div>
               <div className="mb-5">
@@ -1384,15 +1387,16 @@ const Flight : React.FC = () => {
                                                           }, },
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names </span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'from_city', title: 'From City', sortable: true , render: (row) => {
@@ -1577,15 +1581,16 @@ const Flight : React.FC = () => {
                                                           }, },
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names </span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'from_city', title: 'From City', sortable: true , render: (row) => {
@@ -1732,15 +1737,16 @@ const Flight : React.FC = () => {
                                                           }, },
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names </span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;// or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'from_city', title: 'From City', sortable: true , render: (row) => {
@@ -1927,15 +1933,16 @@ const Flight : React.FC = () => {
                                                           },},
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Passenger Names</span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="label">Passenger Names </span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'from_city', title: 'From City', sortable: true , render: (row) => {
@@ -2208,15 +2215,16 @@ const Flight : React.FC = () => {
                                                           },},
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names </span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'from_city', title: 'From City', sortable: true , render: (row) => {
@@ -2404,15 +2412,16 @@ const Flight : React.FC = () => {
                                                           },},
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const passengerDetails = replaceBrTag(row.passenger_details); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names </span>
-                                                                  <span className="data">{row.passenger_details}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.passenger_details; // or return an empty string, or a different JSX element
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true , render: (row) => {
@@ -2655,15 +2664,16 @@ const Flight : React.FC = () => {
                                                         }, },
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true, render: (row) => {
                                                           const isMobileView = window.innerWidth <= 768;
-                                                          if (isMobileView) {
-                                                            return (
-                                                              <div className="table-row">
-                                                                <span className="label">Passenger Names </span>
-                                                                <span className="data">{row.passenger_details}</span>
-                                                              </div>
-                                                            );
-                                                          } else {
-                                                            return row.passenger_details; // or return an empty string, or a different JSX element
+                                                          const passengerDetails = replaceBrTag(row.passenger_details); 
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Passenger Names </span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                           }
                                                         }, },
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true , render: (row) => {
@@ -2825,10 +2835,10 @@ const Flight : React.FC = () => {
                                             </div>
                                             </div>
                                             {loading ? ( 
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : (
+                                                  <div className="loader custom-loader item-center justify-center">
+                                                      <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                  </div>
+                                              ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -2865,15 +2875,16 @@ const Flight : React.FC = () => {
                                                         },},
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                           const isMobileView = window.innerWidth <= 768;
-                                                          if (isMobileView) {
-                                                            return (
-                                                              <div className="table-row">
-                                                                <span className="label">Passenger Names </span>
-                                                                <span className="data">{row.passenger_details}</span>
-                                                              </div>
-                                                            );
-                                                          } else {
-                                                            return row.passenger_details; // or return an empty string, or a different JSX element
+                                                          const passengerDetails = replaceBrTag(row.passenger_details); 
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Passenger Names </span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                           }
                                                         },},
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true, render: (row) => {
@@ -3035,10 +3046,10 @@ const Flight : React.FC = () => {
                                             </div>
                                             </div>
                                             {loading ? ( 
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : (
+                                                <div className="loader custom-loader item-center justify-center">
+                                                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                </div>
+                                            ) : (
                                             <div className="datatables">
                                                 <DataTable
                                                     highlightOnHover
@@ -3086,15 +3097,16 @@ const Flight : React.FC = () => {
                                                         }, },
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                           const isMobileView = window.innerWidth <= 768;
+                                                          const passengerDetails = replaceBrTag(row.passenger_details); 
                                                           if (isMobileView) {
                                                             return (
                                                               <div className="table-row">
                                                                 <span className="label">Passenger Names </span>
-                                                                <span className="data">{row.passenger_details}</span>
+                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                               </div>
                                                             );
                                                           } else {
-                                                            return row.passenger_details; // or return an empty string, or a different JSX element
+                                                            return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                           }
                                                         },},
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true , render: (row) => {
@@ -3267,15 +3279,16 @@ const Flight : React.FC = () => {
                                                         },},
                                                         { accessor: 'passenger_details', title: 'Passenger Names', sortable: true , render: (row) => {
                                                           const isMobileView = window.innerWidth <= 768;
-                                                          if (isMobileView) {
-                                                            return (
-                                                              <div className="table-row">
-                                                                <span className="label">Passenger Names </span>
-                                                                <span className="data">{row.passenger_details}</span>
-                                                              </div>
-                                                            );
-                                                          } else {
-                                                            return row.passenger_details; // or return an empty string, or a different JSX element
+                                                          const passengerDetails = replaceBrTag(row.passenger_details); 
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Passenger Names </span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                           }
                                                         },},
                                                         { accessor: 'from_city', title: 'Pickup Location', sortable: true , render: (row) => {

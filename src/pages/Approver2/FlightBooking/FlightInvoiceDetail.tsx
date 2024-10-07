@@ -229,7 +229,7 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                     </tr>
                                     <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                     {has_assessment_codes && (
@@ -357,8 +357,8 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                             </tr>
                                             {/* <tr>
-                                                <td className="mb-5 mr-5">Management Fees</td>
-                                                <td className="mb-5 mr-5">{Data.taxivaxi_charge}</td>
+                                                <td className="mb-5 mr-5 table-cell">Management Fees</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                             </tr> */}
                                            
                                             <tr>

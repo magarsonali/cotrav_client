@@ -227,8 +227,8 @@ const SpocAppro : React.FC = () => {
                                         </tr>
                                         {Package==='Local' &&  (
                                         <tr>
-                                    <td className="mb-5 mr-5">Package</td>
-                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                    <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                 </tr>
                                  )}
                                         <tr>
@@ -252,12 +252,12 @@ const SpocAppro : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                         </tr>
                                         <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                         {has_assessment_codes && (
                                             <tr>
-                                                <td className="mb-5 mr-5">Assessment Code</td>
+                                                <td className="mb-5 mr-5 table-cell">Assessment Code</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                             </tr>
                                             )}
@@ -311,51 +311,51 @@ const SpocAppro : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Date</td>
-                                                    <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Start Km</td>
-                                                    <td className="mb-5 mr-5">{Data.start_km}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">End Km</td>
-                                                    <td className="mb-5 mr-5">{Data.end_km}</td>
+                                                    <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Total Km</td>
-                                                    <td className="mb-5 mr-5">{Data.kms_done}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Km</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_kms}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Pickup Time</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         {formatDate(Data.pickup_date)}
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Drop Time</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         {formatDate(Data.drop_date)}
                                                     </td>
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Hours Done</td>
-                                                    <td className   ="mb-5 mr-5">{Data.hours_done}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Hours Done</td>
+                                                    <td className   ="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Hours</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_hours}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Hours</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                 </tr>
                                                
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Duty Slip</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                             {' '}
                                                             Click To Open
@@ -363,8 +363,8 @@ const SpocAppro : React.FC = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Status</td>
-                                                    <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -382,28 +382,28 @@ const SpocAppro : React.FC = () => {
                                 <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Package Name</td>
-                                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Kms Included</td>
-                                                    <td className="mb-5 mr-5">{Data.kms}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Hours Included</td>
-                                                    <td className="mb-5 mr-5">{Data.hours}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Km Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.km_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Hour Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.hour_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Base Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.base_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -424,43 +424,43 @@ const SpocAppro : React.FC = () => {
                                 <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Date</td>
-                                                    <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Start Km</td>
-                                                    <td className="mb-5 mr-5">{Data.start_km}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">End Km</td>
-                                                    <td className="mb-5 mr-5">{Data.end_km}</td>
+                                                    <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Total Km</td>
-                                                    <td className="mb-5 mr-5">{Data.kms_done}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Km</td>
-                                                    <td className="mb-5 mr-5">{Data.extra_kms}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                 </tr>
 
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Pickup Time</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         {formatDate(Data.pickup_date)}
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Drop Time</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         {formatDate(Data.drop_date)}
                                                     </td>
                                                 </tr>
 
                                                
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Duty Slip</td>
-                                                    <td className="mb-5 mr-5">
+                                                    <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                    <td className="mb-5 mr-5 table-cell">
                                                         <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                             {' '}
                                                             Click To Open
@@ -468,8 +468,8 @@ const SpocAppro : React.FC = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Invoice Status</td>
-                                                    <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -487,28 +487,28 @@ const SpocAppro : React.FC = () => {
                                 <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Package Name</td>
-                                                    <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Kms Included</td>
-                                                    <td className="mb-5 mr-5">{Data.kms}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Hours Included</td>
-                                                    <td className="mb-5 mr-5">{Data.hours}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Km Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.km_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Extra Hour Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.hour_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Base Rate(Rs)</td>
-                                                    <td className="mb-5 mr-5">{Data.base_rate}</td>
+                                                    <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -529,53 +529,53 @@ const SpocAppro : React.FC = () => {
                                                 <table className="w-full table-auto table-striped">
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Date</td>
-                                                            <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Start Km</td>
-                                                            <td className="mb-5 mr-5">{Data.start_km}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">End Km</td>
-                                                            <td className="mb-5 mr-5">{Data.end_km}</td>
+                                                            <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Total Km</td>
-                                                            <td className="mb-5 mr-5">{Data.kms_done}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Extra Km</td>
-                                                            <td className="mb-5 mr-5">{Data.extra_kms}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Pickup Time</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                            <td className="mb-5 mr-5 table-cell">
                                                                 {formatDate(Data.pickup_date)}
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Drop Time</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                            <td className="mb-5 mr-5 table-cell">
                                                                 {formatDate(Data.drop_date)}
                                                             </td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Hours Done</td>
-                                                            <td className="mb-5 mr-5">{Data.hours_done}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Hours Done</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                         </tr>
                                                    
                                                        
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Amount</td>
-                                                            <td className="mb-5 mr-5">{Data.sub_total}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                         </tr>
                                                         
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Duty Slip</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                            <td className="mb-5 mr-5 table-cell">
                                                                 <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                     {' '}
                                                                     Click To Open
@@ -583,8 +583,8 @@ const SpocAppro : React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Status</td>
-                                                            <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -600,28 +600,28 @@ const SpocAppro : React.FC = () => {
                                                     <table className="w-full table-auto table-striped">
                                                         <tbody>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Package Name</td>
-                                                                <td className="mb-5 mr-5">{Data.rate_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Kms Included</td>
-                                                                <td className="mb-5 mr-5">{Data.kms}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Hours Included</td>
-                                                                <td className="mb-5 mr-5">{Data.hours}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Extra Km Rate(Rs)</td>
-                                                                <td className="mb-5 mr-5">{Data.km_rate}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Extra Hour Rate(Rs)</td>
-                                                                <td className="mb-5 mr-5">{Data.hour_rate}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Base Rate(Rs)</td>
-                                                                <td className="mb-5 mr-5">{Data.base_rate}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -640,32 +640,32 @@ const SpocAppro : React.FC = () => {
                                           <table className="w-full table-auto table-striped">
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Date</td>
-                                                            <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                            <td className="mb-5 mr-5">{Data.total}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Management Fee</td>
-                                                            <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">GST</td>
-                                                            <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
+                                                            <td className="mb-5 mr-5 table-cell">GST</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Amount</td>
-                                                            <td className="mb-5 mr-5">{Data.sub_total}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                            <td className="mb-5 mr-5">No Email Attatchment</td>
+                                                            <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Duty Slip</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                            <td className="mb-5 mr-5 table-cell">
                                                                 <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                     {' '}
                                                                     Click To Open
@@ -673,8 +673,8 @@ const SpocAppro : React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Invoice Status</td>
-                                                            <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -693,32 +693,32 @@ const SpocAppro : React.FC = () => {
                                            <table className="w-full table-auto table-striped">
                                                        <tbody>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Date</td>
-                                                               <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                               <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                               <td className="mb-5 mr-5">{Data.total}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Management Fee</td>
-                                                               <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">GST</td>
-                                                               <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
+                                                               <td className="mb-5 mr-5 table-cell">GST</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Amount</td>
-                                                               <td className="mb-5 mr-5">{Data.sub_total}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                               <td className="mb-5 mr-5">No Email Attatchment</td>
+                                                               <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                               <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Duty Slip</td>
-                                                               <td className="mb-5 mr-5">
+                                                               <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                               <td className="mb-5 mr-5 table-cell">
                                                                    <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                        {' '}
                                                                        Click To Open
@@ -726,16 +726,16 @@ const SpocAppro : React.FC = () => {
                                                                </td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Status</td>
-                                                               <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Bill Number</td>
-                                                               <td className="mb-5 mr-5">{rowData.bill_reference_no}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Bill Number</td>
+                                                               <td className="mb-5 mr-5 table-cell">{rowData.bill_reference_no}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Bill Date</td>
-                                                               <td className="mb-5 mr-5">{formatDate(Data.bill_created)}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Bill Date</td>
+                                                               <td className="mb-5 mr-5 table-cell">{formatDate(Data.bill_created)}</td>
                                                            </tr>
                                                        </tbody>
                                                    </table>
@@ -753,32 +753,32 @@ const SpocAppro : React.FC = () => {
                                           <table className="w-full table-auto table-striped">
                                           <tbody>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Date</td>
-                                                               <td className="mb-5 mr-5">{formatDate(rowData.invoice_created)}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                               <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Reimbursement Of Expense</td>
-                                                               <td className="mb-5 mr-5">{Data.total}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Management Fee</td>
-                                                               <td className="mb-5 mr-5">{Data.taxi_mgmt_fee}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">GST</td>
-                                                               <td className="mb-5 mr-5">{Data.taxivaxi_tax_charge}</td>
+                                                               <td className="mb-5 mr-5 table-cell">GST</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Amount</td>
-                                                               <td className="mb-5 mr-5">{Data.sub_total}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Approval / Booking Email</td>
-                                                               <td className="mb-5 mr-5">No Email Attatchment</td>
+                                                               <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                               <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Duty Slip</td>
-                                                               <td className="mb-5 mr-5">
+                                                               <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                               <td className="mb-5 mr-5 table-cell">
                                                                    <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                        {' '}
                                                                        Click To Open
@@ -786,16 +786,16 @@ const SpocAppro : React.FC = () => {
                                                                </td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Invoice Status</td>
-                                                               <td className="mb-5 mr-5">{Data.invoice_status_str}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                               <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Bill Number</td>
-                                                               <td className="mb-5 mr-5">{rowData.bill_reference_no}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Bill Number</td>
+                                                               <td className="mb-5 mr-5 table-cell">{rowData.bill_reference_no}</td>
                                                            </tr>
                                                            <tr>
-                                                               <td className="mb-5 mr-5">Bill Date</td>
-                                                               <td className="mb-5 mr-5">{formatDate(Data.bill_created)}</td>
+                                                               <td className="mb-5 mr-5 table-cell">Bill Date</td>
+                                                               <td className="mb-5 mr-5 table-cell">{formatDate(Data.bill_created)}</td>
                                                            </tr>
                                                        </tbody>
                                                   </table>
