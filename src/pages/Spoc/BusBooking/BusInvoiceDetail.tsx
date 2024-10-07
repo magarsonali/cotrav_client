@@ -507,7 +507,7 @@ const Detail: React.FC = () => {
                                                         <React.Fragment key={index}>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Invoice Date</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.invoice_created)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Ticket Price</td>

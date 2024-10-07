@@ -10,6 +10,7 @@ import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 interface Passenger {
+    seat_no: string;
     people_cid: string;
     people_name: string;
     people_email: string;
@@ -331,6 +332,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
                                                 </td>
                                             </tr>
+                                            
                                             </tbody>
                                         </React.Fragment>
                                     ))}
@@ -487,10 +489,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Operator Name</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.operator_name}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Seat Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.seat_number}</td>
-                                                </tr>
+                                                
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.ticket_number}</td>
@@ -618,6 +617,10 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
                                                 </td>
                                             </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
+                                            </tr>
                                             </tbody>
                                         </React.Fragment>
                                     ))}
@@ -715,10 +718,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Operator Name</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.operator_name}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Seat Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.seat_number}</td>
-                                                </tr>
+                                                
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.ticket_number}</td>
@@ -805,6 +805,10 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">
                                                     {passenger.id_proof_type} |{passenger.id_proof_no}
                                                 </td>
+                                            </tr>
+                                            <tr>
+                                                <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
                                             </tr>
                                             </tbody>
                                         </React.Fragment>

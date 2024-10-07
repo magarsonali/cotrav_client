@@ -588,12 +588,12 @@ const Bus : React.FC = () => {
                                                       return spocName; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                { accessor: 'pickup_datetime', title: 'Journey Date-Time', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Date </span>
+                                                          <span className="label">Journey Date-Time </span>
                                                           <span className="data">{row.pickup_datetime}</span>
                                                         </div>
                                                       );
@@ -601,12 +601,12 @@ const Bus : React.FC = () => {
                                                       return row.pickup_datetime; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_location', title: 'Pickup Location', sortable: true , render: (row) => {
+                                                { accessor: 'pickup_location', title: 'From City', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Location </span>
+                                                          <span className="label">From City</span>
                                                           <span className="data">{row.pickup_location}</span>
                                                         </div>
                                                       );
@@ -614,7 +614,7 @@ const Bus : React.FC = () => {
                                                       return row.pickup_location; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'status_company', title: 'Company Status', sortable: true,render: (rowData) => {
+                                                { accessor: 'status_company', title: 'Client Approval Status ', sortable: true,render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
@@ -628,7 +628,7 @@ const Bus : React.FC = () => {
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Company Status </span>
+                                                          <span className="label">Client Approval Status </span>
                                                           <span className="data">{companystatus()}</span>
                                                         </div>
                                                       );
@@ -749,12 +749,12 @@ const Bus : React.FC = () => {
                                                       return spocName; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                { accessor: 'pickup_datetime', title: 'Journey Date-Time', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Date </span>
+                                                          <span className="label">Journey Date-Time </span>
                                                           <span className="data">{row.pickup_datetime}</span>
                                                         </div>
                                                       );
@@ -762,12 +762,12 @@ const Bus : React.FC = () => {
                                                       return row.pickup_datetime; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_location', title: 'Pickup Location', sortable: true , render: (row) => {
+                                                { accessor: 'pickup_location', title: 'From City', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Location </span>
+                                                          <span className="label">From City </span>
                                                           <span className="data">{row.pickup_location}</span>
                                                         </div>
                                                       );
@@ -775,7 +775,7 @@ const Bus : React.FC = () => {
                                                       return row.pickup_location; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'status_company', title: 'Company Status', sortable: true,render: (rowData) => {
+                                                { accessor: 'status_company', title: 'Client Approval Status ', sortable: true,render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
@@ -789,7 +789,7 @@ const Bus : React.FC = () => {
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Company Status </span>
+                                                          <span className="label">Client Approval Status  </span>
                                                           <span className="data">{companystatus()}</span>
                                                         </div>
                                                       );
@@ -912,12 +912,12 @@ const Bus : React.FC = () => {
                                                       return spocName; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true, render: (row) => {
+                                                { accessor: 'pickup_datetime', title: 'Journey Date-Time', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Date </span>
+                                                          <span className="label">Journey Date-Time </span>
                                                           <span className="data">{row.pickup_datetime}</span>
                                                         </div>
                                                       );
@@ -925,12 +925,12 @@ const Bus : React.FC = () => {
                                                       return row.pickup_datetime; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'pickup_location', title: 'Pickup Location', sortable: true , render: (row) => {
+                                                { accessor: 'pickup_location', title: 'From City', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Location </span>
+                                                          <span className="label">From City </span>
                                                           <span className="data">{row.pickup_location}</span>
                                                         </div>
                                                       );
@@ -938,7 +938,7 @@ const Bus : React.FC = () => {
                                                       return row.pickup_location; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'status_company', title: 'Company Status', sortable: true,render: (rowData) => {
+                                                { accessor: 'status_company', title: 'Client Approval Status ', sortable: true,render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
@@ -957,7 +957,7 @@ const Bus : React.FC = () => {
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Company Status </span>
+                                                          <span className="label">Client Approval Status  </span>
                                                           <span className="data">{companystatus()}</span>
                                                         </div>
                                                       );
@@ -1080,12 +1080,12 @@ const Bus : React.FC = () => {
                                                       return spocName; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true, render: (row) => {
+                                                { accessor: 'pickup_datetime', title: 'Journey Date-Time', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Date </span>
+                                                          <span className="label">Journey Date-Time </span>
                                                           <span className="data">{row.pickup_datetime}</span>
                                                         </div>
                                                       );
@@ -1093,12 +1093,12 @@ const Bus : React.FC = () => {
                                                       return row.pickup_datetime; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'pickup_location', title: 'Pickup Location', sortable: true, render: (row) => {
+                                                { accessor: 'pickup_location', title: 'From City', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Pickup Location </span>
+                                                          <span className="label">From City </span>
                                                           <span className="data">{row.pickup_location}</span>
                                                         </div>
                                                       );
@@ -1106,7 +1106,7 @@ const Bus : React.FC = () => {
                                                       return row.pickup_location; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'status_company', title: 'Company Status', sortable: true,render: (rowData) => {
+                                                { accessor: 'status_company', title: 'Client Approval Status ', sortable: true,render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
@@ -1123,7 +1123,7 @@ const Bus : React.FC = () => {
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Company Status </span>
+                                                          <span className="label">Client Approval Status </span>
                                                           <span className="data">{companystatus()}</span>
                                                         </div>
                                                       );
