@@ -947,7 +947,7 @@ const handleTabClick = (status:any) => {
                     if (response.ok) {
                         // Display success message
                         Swal.fire({
-                            title: 'Booking Cancelled',
+                            title: 'Reject Booking',
                             text: 'The booking has been successfully cancelled.',
                             icon: 'success',
                             customClass:'sweet-alerts',

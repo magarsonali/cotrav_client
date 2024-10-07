@@ -1723,23 +1723,23 @@ const OrderSorting: React.FC = () => {
                                                             // render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
-                                                            accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
-                                                            sortable: true,render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                            // render: (rowData: RowData) => <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>,
-                                                        },
+                                                          accessor: 'status_taxivaxi',
+                                                          title: 'Cotrav Status',
+                                                          sortable: true,
+                                                           render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cotrav Status </span>
+                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return  <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            }
+                                                      },
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Cancel Booking',
@@ -2302,7 +2302,7 @@ const OrderSorting: React.FC = () => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Booking date|Time</span>
-                                                                  <span className="data">{row.booking_date}</span>
+                                                                  <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
@@ -2315,7 +2315,7 @@ const OrderSorting: React.FC = () => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Pickup Date | Time</span>
-                                                                  <span className="data">{row.pickup_datetime}</span>
+                                                                  <span className="data">{formatDate(row.pickup_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
