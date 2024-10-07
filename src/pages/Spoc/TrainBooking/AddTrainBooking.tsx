@@ -553,19 +553,25 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
-                    const pickupTimeFrom = new Date(inputValues.pickup_time_from);
-                    const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                  
                     formData.append('send_sms',send_sms);
                     formData.append('send_email',send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   
 
-                        const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
-                        const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
+                    const pickupTimeFrom = new Date(inputValues.pickup_time_from);
+                    const pickupTimeTo = new Date(inputValues.pickup_time_to);
 
-                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                        formData.append('time_range', time_range);
+                    // console.log("pickupTimeFrom",pickupTimeFrom);
+                    // console.log("pickupTimeTo",pickupTimeTo);
+
+                    const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
+                    const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
+                    // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('time_range', time_range);
+
 
 
                     employeeDetails.forEach((emp, index) => {
@@ -646,18 +652,24 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
-                    const pickupTimeFrom = new Date(inputValues.pickup_time_from);
-                    const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                   
                     formData.append('send_sms',send_sms);
                     formData.append('send_email',send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
                   
 
-                        const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
-                        const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
+                    const pickupTimeFrom = new Date(inputValues.pickup_time_from);
+                    const pickupTimeTo = new Date(inputValues.pickup_time_to);
 
-                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    // console.log("pickupTimeFrom",pickupTimeFrom);
+                    // console.log("pickupTimeTo",pickupTimeTo);
+
+                    const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
+                    const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
+                    // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('time_range', time_range);
                         formData.append('time_range', time_range);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');

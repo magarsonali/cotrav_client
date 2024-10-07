@@ -240,7 +240,7 @@ const Header: React.FC = () => {
 
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' ? (
                             <div className="hideheader">
-                                <NavLink to="https://cotrav.co/" className="">
+                                <NavLink to="https://cotrav.co/"  target="_blank">
                                     <div className="flex items-center">
                                         <span className="px-3  text-sm sm:text-base font-semibold">{t('Home')}</span>
                                     </div>
@@ -260,12 +260,12 @@ const Header: React.FC = () => {
                                         <span className="px-3 text-sm sm:text-base font-semibold">{t('Sign up')}</span>
                                     </div>
                                 </NavLink>
-                                <NavLink to="https://cotrav.co/contact-us/" target="_blank" className="">
+                                <NavLink to="https://cotrav.co/contact-us/" target="_blank" >
                                     <div className="flex items-center">
                                         <span className="px-3 text-sm sm:text-base font-semibold">{t('Contact Us')}</span>
                                     </div>
                                 </NavLink>
-                                <NavLink to="https://cotrav.co/support/" className="">
+                                <NavLink to="https://cotrav.co/support/"  target="_blank">
                                     <div className="flex items-center">
                                         <span className="px-3 text-sm sm:text-base font-semibold">{t('Support')}</span>
                                     </div>
