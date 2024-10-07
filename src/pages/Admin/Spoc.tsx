@@ -359,7 +359,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_hotel', checkboxValues.is_hotel.toString());
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
-                // console.log('Request Body:', formData.toString());
+                console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -453,7 +453,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_train', checkboxValues.is_train ? '1' : '0');
                 formData.append('is_meal', checkboxValues.is_meal ? '1' : '0');
                 formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
-                // console.log('Request Body:', formData.toString());
+                console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to edit Spoc Details ?',
