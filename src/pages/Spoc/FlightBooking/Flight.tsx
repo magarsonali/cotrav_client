@@ -1179,7 +1179,9 @@ const OrderSorting : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Flight/AddBooking`);
     };
-
+    const replaceBrTag = (text : any) => {
+      return text.replace(/<br>/g, "<br/>");
+    };
     return (
         <div>
             <div className="mb-5">
@@ -1445,15 +1447,16 @@ const OrderSorting : React.FC = () => {
                                                           }, },
                                                         { accessor: 'employee_name', title: 'Passenger Names', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            const passengerDetails = replaceBrTag(row.employee_name); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names</span>
-                                                                  <span className="data">{row.employee_name}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.employee_name; // or return an empty string, or a different JSX element
+                                                              return  <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           }, }, // Update accessor here
                                                         { accessor: 'no_of_seats', title: 'No. of seats', sortable: true, render: (row) => {
@@ -1651,15 +1654,16 @@ const OrderSorting : React.FC = () => {
                                                           }, },
                                                         { accessor: 'employee_name', title: 'Passenger Names', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            const passengerDetails = replaceBrTag(row.employee_name); 
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Passenger Names</span>
-                                                                  <span className="data">{row.employee_name}</span>
+                                                                  <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.employee_name; // or return an empty string, or a different JSX element
+                                                              return  <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           }, }, // Update accessor here
                                                         { accessor: 'no_of_seats', title: 'No. of seats', sortable: true, render: (row) => {
