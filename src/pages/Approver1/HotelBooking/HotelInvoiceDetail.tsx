@@ -231,7 +231,7 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                     </tr>
                                     <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                     {has_assessment_codes && (

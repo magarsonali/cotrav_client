@@ -76,6 +76,7 @@ const Header: React.FC = () => {
     const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
     const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
+    const DefaultUser = sessionStorage.getItem('user');
 
     const defaultRoute = location.pathname;
 
@@ -142,7 +143,7 @@ const Header: React.FC = () => {
                                 {' '}
                                 <img
                                     className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
-                                    onClick={() => handleSelect('/')}
+                                    onClick={() => handleSelect('/login')}
                                     style={{ width: '200px', height: '50px' }}
                                     src="/assets/images/taxivaxi_logo.svg"
                                     alt="logo"
@@ -221,7 +222,7 @@ const Header: React.FC = () => {
                                 </button>
                             </>
                         )}
-                        {(defaultRoute === '/' || defaultRoute === '/sign_up') && (
+                        {(defaultRoute === '/login' || defaultRoute === '/sign_up') && (
                             <button
                                 type="button"
                                 className="hideside collapse-icon flex-none dark:text-[#d0d2d6] hover:text-primary dark:hover:text-primary flex p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:bg-white-light/90 dark:hover:bg-dark/60 absolute right-5 lg:hidden"
@@ -237,7 +238,7 @@ const Header: React.FC = () => {
                     <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
 
-                        {defaultRoute == '/' || defaultRoute == '/sign_up' ? (
+                        {defaultRoute == '/login' || defaultRoute == '/sign_up' ? (
                             <div className="hideheader">
                                 <NavLink to="https://cotrav.co/" className="">
                                     <div className="flex items-center">
@@ -249,7 +250,7 @@ const Header: React.FC = () => {
                                         <span className="px-3 text-sm sm:text-base font-semibold">{t('About us')}</span>
                                     </div>
                                 </NavLink>
-                                <NavLink to="/" className="">
+                                <NavLink to="/login" className="">
                                     <div className="flex items-center">
                                         <span className="px-3 text-sm sm:text-base font-semibold">{t('Login')}</span>
                                     </div>
@@ -278,11 +279,13 @@ const Header: React.FC = () => {
                                         <h2 className="text-xs userRole rtl:mr-3 mt-3">
                                             Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
                                         </h2>
+                                        {DefaultUser && (
                                         <div className="ltr:ml-2 rtl:mr-3 mt-2 ">
                                             <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
                                                 Change Role
                                             </button>
                                         </div>
+                                        )}
                                     </div>
                                 </div>
 
@@ -322,7 +325,7 @@ const Header: React.FC = () => {
                                         </li>
 
                                         <li className="border-t border-white-light dark:border-white-light/10">
-                                            <Link to="/" className="text-danger !py-3" onClick={handleLogout}>
+                                            <Link to="/login" className="text-danger !py-3" onClick={handleLogout}>
                                                 <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
                                                 Sign Out
                                             </Link>
@@ -335,7 +338,7 @@ const Header: React.FC = () => {
                 </div>
 
                 <div>
-                    {UserRole1 && defaultRoute !== '/' && (
+                    {UserRole1 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -531,7 +534,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole2 && defaultRoute !== '/' && (
+                    {UserRole2 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -629,7 +632,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole3 && defaultRoute !== '/' && (
+                    {UserRole3 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -712,7 +715,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole4 && defaultRoute !== '/' && (
+                    {UserRole4 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -793,7 +796,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole5 && defaultRoute !== '/' && (
+                    {UserRole5 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
