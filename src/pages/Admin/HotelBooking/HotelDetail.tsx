@@ -1619,11 +1619,11 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                     {Data && (
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Company Comment</td>
+                                                            <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                            <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi}</td>
                                                         </tr>
                                                     </tbody>
@@ -1688,31 +1688,31 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                     {Data && (
                                                         <tbody>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                             </tr>
                                                             {/* <tr>
-                                                    <td className="mb-5 mr-5">Room Price</td>
+                                                    <td className="mb-5 mr-5 table-cell">Room Price</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Tax (On Room Price)</td>
+                                                    <td className="mb-5 mr-5 table-cell">Tax (On Room Price)</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Management Fees</td>
+                                                    <td className="mb-5 mr-5 table-cell">Management Fees</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">GST</td>
+                                                    <td className="mb-5 mr-5 table-cell">GST</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Sub Total</td>
+                                                    <td className="mb-5 mr-5 table-cell">Sub Total</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                 </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Vouchar</td>
+                                                                <td className="mb-5 mr-5 table-cell">Vouchar</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                         {' '}
@@ -1721,7 +1721,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Invoice Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                             </tr>
                                                         </tbody>
@@ -1988,7 +1988,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking ID</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2012,15 +2012,15 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Approval Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Type Requested</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {rowData.room_type_name}
                                                                             <br />
@@ -2028,25 +2028,25 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Location</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Preferred Hotel</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Preferred Hotel</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Check-IN Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Check-IN Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Check-OUT Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Check-OUT Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                                                     </tr>
                                                                     {has_assessment_codes && (
@@ -2056,11 +2056,11 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                     )}
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Reason for Booking</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Reason for Booking</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Checkout Email Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">Email Not Send</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2079,35 +2079,35 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Type</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_room_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Name</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_hotel}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Address</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Address</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_hotel_address}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Contact</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.hotel_contact}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Voucher Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Voucher Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.voucher_number}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Occupancy</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Occupancy</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.room_occupancy}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Payment Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Payment Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.request_payment_status}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2124,17 +2124,17 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Spoc Name </td>
+                                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                     </tr>
                                                                     {Data && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                         </tr>
                                                                     )}
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Spoc Contact Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2152,11 +2152,11 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2176,31 +2176,31 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Price</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Price</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Tax (On Room Price)</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Tax (On Room Price)</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Management Fees</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Management Fees</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">GST</td>
+                                                                        <td className="mb-5 mr-5 table-cell">GST</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Sub Total</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Sub Total</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Vouchar</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Vouchar</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                                 {' '}
@@ -2209,7 +2209,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2233,23 +2233,23 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Employee Id</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Contact Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {passenger.id_proof_type} | {passenger.id_proof_no}
                                                                                 </td>
@@ -2282,7 +2282,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking ID</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2306,15 +2306,15 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Approval Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Type Requested</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {rowData.room_type_name}
                                                                             <br />
@@ -2322,25 +2322,25 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Location</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Preferred Hotel</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Preferred Hotel</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Check-IN Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Check-IN Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Check-OUT Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Check-OUT Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                                                     </tr>
                                                                     {has_assessment_codes && (
@@ -2350,11 +2350,11 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                     )}
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Reason for Booking</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Reason for Booking</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Checkout Email Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">Email Not Send</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2373,35 +2373,35 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Assign Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Type</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_room_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Name</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_hotel}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Address</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Address</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.assigned_hotel_address}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Hotel Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Hotel Contact</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.hotel_contact}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Voucher Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Voucher Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.voucher_number}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Occupancy</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Occupancy</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.room_occupancy}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Payment Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Payment Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.request_payment_status}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2418,17 +2418,17 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Spoc Name </td>
+                                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                     </tr>
                                                                     {Data && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5">Spoc Email:</td>
+                                                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                         </tr>
                                                                     )}
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Spoc Contact Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2446,11 +2446,11 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2470,31 +2470,31 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Invoice Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Room Price</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Room Price</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Tax (On Room Price)</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Tax (On Room Price)</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Management Fees</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Management Fees</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">GST</td>
+                                                                        <td className="mb-5 mr-5 table-cell">GST</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Sub Total</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Sub Total</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Vouchar</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Vouchar</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                                 {' '}
@@ -2503,7 +2503,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2527,23 +2527,23 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Employee Id</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Contact Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5">Govt. ID Type | Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {passenger.id_proof_type} | {passenger.id_proof_no}
                                                                                 </td>

@@ -426,7 +426,7 @@ window.location.reload();
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                     </tr> */}
                                     <tr>
-                                            <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                            <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                         </tr>
                                     <tr>
@@ -455,7 +455,7 @@ window.location.reload();
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                     </tr>
                                     <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                      <tr>
@@ -492,47 +492,47 @@ window.location.reload();
                                            <React.Fragment key={index}>
                                                
                                                <tr>
-                                                   <td className="mb-5 mr-5">Passenger Name</td>
+                                                   <td className="mb-5 mr-5 table-cell">Passenger Name</td>
                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                </tr>
                                            </React.Fragment>
                                        ))} */}
                                        {Data &&(
                                        <tr>
-                                           <td className="mb-5 mr-5">Assign Date | Time</td>
+                                           <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
                                            <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
                                        </tr>
                                        )}
                                        <tr>
-                                           <td className="mb-5 mr-5">Bus Type</td>
+                                           <td className="mb-5 mr-5 table-cell">Bus Type</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
                                        </tr>
                                        <tr>
-                                           <td className="mb-5 mr-5">Operator Name</td>
+                                           <td className="mb-5 mr-5 table-cell">Operator Name</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
                                        </tr>
                                        {/* <tr>
-                                           <td className="mb-5 mr-5">Seat Number</td>
+                                           <td className="mb-5 mr-5 table-cell">Seat Number</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.seat_no}</td>
                                        </tr> */}
                                        <tr>
-                                           <td className="mb-5 mr-5">Ticket Number</td>
+                                           <td className="mb-5 mr-5 table-cell">Ticket Number</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                        </tr>
                                        <tr>
-                                           <td className="mb-5 mr-5">PRN Number</td>
+                                           <td className="mb-5 mr-5 table-cell">PRN Number</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                        </tr>
                                        <tr>
-                                           <td className="mb-5 mr-5">Operator Contact</td>
+                                           <td className="mb-5 mr-5 table-cell">Operator Contact</td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
                                        </tr>
                                        <tr>
-                                           <td className="mb-5 mr-5">Boarding Point </td>
+                                           <td className="mb-5 mr-5 table-cell">Boarding Point </td>
                                            <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
                                        </tr>
                                        <tr>
-                                           <td className="mb-5 mr-5">Boarding Date |Time </td>
+                                           <td className="mb-5 mr-5 table-cell">Boarding Date |Time </td>
                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                        </tr>
                                    </tbody>
@@ -668,7 +668,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                          </tr> */}
                                          <tr>
-                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                              </tr>
                                          <tr>
@@ -696,7 +696,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                          {has_assessment_codes && (
@@ -840,7 +840,7 @@ window.location.reload();
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                         </tr> */}
                                         <tr>
-                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                             </tr>
                                         <tr>
@@ -868,7 +868,7 @@ window.location.reload();
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                         {has_assessment_codes && (
@@ -1009,7 +1009,7 @@ window.location.reload();
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                         </tr> */}
                                         <tr>
-                                                <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                             </tr>
                                         <tr>
@@ -1047,7 +1047,7 @@ window.location.reload();
                                     </tr>
                                     )}
                                        <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                     </tbody>
@@ -1177,7 +1177,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                          </tr> */}
                                          <tr>
-                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                              </tr>
                                          <tr>
@@ -1205,7 +1205,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                          {has_assessment_codes && (
@@ -1263,29 +1263,29 @@ window.location.reload();
                                                 {Company.map((CompanyData, index) => (
                                                         <React.Fragment key={index}>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Invoice Date</td>
+                                                        <td className="mb-5 mr-5 table-cell">Invoice Date</td>
                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Ticket Price</td>
+                                                        <td className="mb-5 mr-5 table-cell">Ticket Price</td>
                                                         <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
                                                     </tr>
                                                     
                                                     {/* <tr>
-                                                        <td className="mb-5 mr-5">Management Fee</td>
+                                                        <td className="mb-5 mr-5 table-cell">Management Fee</td>
                                                         <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">GST</td>
+                                                        <td className="mb-5 mr-5 table-cell">GST</td>
                                                         <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Sub Total</td>
+                                                        <td className="mb-5 mr-5 table-cell">Sub Total</td>
                                                         <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
                                                     </tr> */}
                                                     
                                                     {/* <tr>
-                                                        <td className="mb-5 mr-5">Ticket</td>
+                                                        <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                         <td className="mb-5 mr-5 table-cell">
                                                             <a href={CompanyData.ticket} target="blank">
                                                                 {' '}
@@ -1294,7 +1294,7 @@ window.location.reload();
                                                         </td>
                                                     </tr> */}
                                                     <tr>
-                                                        <td className="mb-5 mr-5">Invoice Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                         <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
                                                     </tr>
                                                     </React.Fragment>
@@ -1397,7 +1397,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                          </tr> */}
                                          <tr>
-                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                              </tr>
                                          <tr>
@@ -1425,7 +1425,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                          </tr>
                                          <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                          {has_assessment_codes && (
@@ -1565,7 +1565,7 @@ window.location.reload();
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                          </tr> */}
                                          <tr>
-                                                 <td className="mb-5 mr-5">Bus Priority Requested</td>
+                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                              </tr>
                                          <tr>
@@ -1603,7 +1603,7 @@ window.location.reload();
                                     </tr>
                                     )}
                                           <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                     </tr>
                                      </tbody>

@@ -187,7 +187,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
@@ -219,11 +219,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Booking Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                             </tr>
                                                             {has_assessment_codes && (
@@ -335,7 +335,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
@@ -367,11 +367,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                             </tr>
                                             <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                             {has_assessment_codes && (
@@ -487,7 +487,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                                             </tr>
                                                             <tr>
@@ -519,11 +519,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Booking Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                             </tr>
                                                             {has_assessment_codes && (
@@ -676,7 +676,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
@@ -708,11 +708,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                             </tr>
                                             <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                             {has_assessment_codes && (
@@ -826,7 +826,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
@@ -858,11 +858,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                             </tr>
                                             <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                             {has_assessment_codes && (
@@ -975,7 +975,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Approval Date | Time </td>
+                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
@@ -1007,11 +1007,11 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Departure Date</td>
+                                                <td className="mb-5 mr-5 table-cell">Departure Date</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                             </tr>
                                             <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                             {has_assessment_codes && (

@@ -293,8 +293,8 @@ const LoginWithOTP = () => {
                 setMessage('Please enter the OTP sent to your email.');
                 setError('');
             } else {
-                setError('Email not found. Please select role.');
-                setSelectUser(true);
+                setError('Email not found');
+                // setSelectUser(true);
             }
         } else {
             const currentTime = Date.now();
