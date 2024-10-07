@@ -1929,7 +1929,7 @@ const AddTaxiBookings: React.FC = () => {
                         <Tab.Panel>
                             <form className="md:space-y-0.5 md:p-5 ">
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
-                                   <div className='lg:grid-rows-6 '>
+                                   <div className='lg:grid-rows-5 '>
                                     <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup City<span>*</span>
@@ -2076,39 +2076,12 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                     </div>
                                      )} 
-                                     {hasSingleEmployee === 0 && (
-                                        <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Number Of Employee<span>*</span>
-                                            </label>
-
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="ctnSelect1"
-                                                    className="form-select "
-                                                    // onBlur={() => handleInputBlur('suggestedPackage')}
-                                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
-                                                >
-                                                    {/* <option value="">--select--</option> */}
-                                                    {optionsArray.map((option) => (
-                                                        <option key={option} value={option}>
-                                                            {option}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                {/* {errors.numberOfEmployees && (
-                                                <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">
-                                                    {errors.numberOfEmployees}
-                                                </div>
-                                            )} */}
-                                            </div>
-                                        </div>
-                                    )}
+                                   
                                     </div>
 
                                     <div className='lg:grid-rows-6 '>
                                     
-                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                    {/* <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Expected Hours Usage<span>*</span>
                                         </label>
@@ -2117,11 +2090,11 @@ const AddTaxiBookings: React.FC = () => {
                                             <input
                                                 id="expectedHoursUsage"
                                                 type="number"
-                                                // placeholder="Pickup Location"
+                                              
                                                 className="form-input"
                                                 value={inputValues.expectedHoursUsage}
                                                 onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                              
                                             />
                                         </div>
                                     </div>
@@ -2133,11 +2106,11 @@ const AddTaxiBookings: React.FC = () => {
                                             <input
                                                 id="expectedKmsUsage"
                                                 type="number"
-                                                // placeholder="Pickup Location"
+                                               
                                                 className="form-input"
                                                 value={inputValues.expectedKmsUsage}
                                                 onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
+                                             
                                             />
                                         </div>
                                     </div>
@@ -2150,16 +2123,16 @@ const AddTaxiBookings: React.FC = () => {
                                             <input
                                                 id="suggestedPackage"
                                                 type="text"
-                                                // placeholder="Pickup Location"
+                                                
                                                 className="form-input"
                                                 value={packages.length > 0 ? packages[0].package_name : ''}
                                                 onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                
                                             />
 
-                                            {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
+                                            
                                         </div>
-                                    </div>
+                                    </div> */}
                                     {has_assessment_codes && (
                                     <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -2227,6 +2200,34 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                         </div>
                                     </div>  
+                                    {hasSingleEmployee === 0 && (
+                                        <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                Number Of Employee<span>*</span>
+                                            </label>
+
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <select
+                                                    id="ctnSelect1"
+                                                    className="form-select "
+                                                    // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                    onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
+                                                >
+                                                    {/* <option value="">--select--</option> */}
+                                                    {optionsArray.map((option) => (
+                                                        <option key={option} value={option}>
+                                                            {option}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                {/* {errors.numberOfEmployees && (
+                                                <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">
+                                                    {errors.numberOfEmployees}
+                                                </div>
+                                            )} */}
+                                            </div>
+                                        </div>
+                                    )}
                                     </div>
                                 </div>
                                

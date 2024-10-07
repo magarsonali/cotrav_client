@@ -361,11 +361,11 @@ const Dashboard : React.FC = () => {
 
     return (
         <div>
-            {loading ? ( // Display loader if loading state is true
+            {/* {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
+            ) : ( */}
             <div className="panel">
                 <div className="grid  lg:grid-cols-6 justify-center">
                     <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
@@ -429,10 +429,16 @@ const Dashboard : React.FC = () => {
                             </div>
                         </div>
                     </div>
+                    
                     <div className="grid grid lg:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-sm text-center">Upcoming Bookings</h6>
+                                {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                                 <div className="mb-5">
                                     {chartData1 && chartData1.series.length > 0 ? (
                                         <ReactApexChart options={{ ...chartData1.options, chart: { ...chartData1.options.chart, type: 'pie' } }} series={chartData1.series} type="pie" height="250" />
@@ -441,7 +447,7 @@ const Dashboard : React.FC = () => {
                                             No data found
                                         </p>
                                     )}
-                                </div>
+                                </div>  )}
                             </div>
                         </div>
                         <div className="mb-5 flex items-center justify-center width-adjustment">
@@ -520,7 +526,7 @@ const Dashboard : React.FC = () => {
                         </div>
                     </div> */}
                 </div>
-            )}
+            {/* )} */}
         </div>
     );
 };

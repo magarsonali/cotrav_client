@@ -371,11 +371,7 @@ const fetchData1 = async () => {
     
     return (
         <div>
-        {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+        
         <div className="p-6 panel">
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">PENDING FOR APPROVAL</h5>
         <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
@@ -447,6 +443,7 @@ const fetchData1 = async () => {
                         </div>
             </div>
             <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TOMMOROW</h5>
+            
             <div className="grid  lg:grid-cols-6 ">
             <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
@@ -515,10 +512,14 @@ const fetchData1 = async () => {
                             </div>
                         </div>
             </div>
+            
             <div className="grid  lg:grid-cols-2 ">
+                
             <div className="mb-5 flex items-center justify-center width-adjustment">
+           
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">TOTAL BOOKINGS</h6>
+                                
                                 {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
                                 {chartData && (
                                     <ReactApexChart
@@ -547,9 +548,13 @@ const fetchData1 = async () => {
                                         height="250"
                                     />
                                 )}
-                            </div>
+                            </div>  
             </div>
-            
+            {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
             <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">PENDING INVOICE </h6>
@@ -562,10 +567,10 @@ const fetchData1 = async () => {
                                     </p>
                                 )} 
                             </div>
+            </div>      )}
+            </div>      
             </div>
-            </div>
-            </div>
-  )}
+  
         </div>
     )
 };

@@ -112,7 +112,7 @@ const dashborad: React.FC = () => {
         // Fetch data from API
         fetchspocData();
     }, []);
-    console.log('helllooo');
+    // console.log('helllooo');
     const fetchspocData = async () => {
         try {
             if (access_token) {
@@ -1074,11 +1074,7 @@ const dashborad: React.FC = () => {
 
     return (
         <div>
-            {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : (
+            
                 <div className="panel">
                     <div className="grid grid lg:grid-cols-4 sm:grid-cols-4 md:grid-cols- ">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
@@ -1140,7 +1136,11 @@ const dashborad: React.FC = () => {
                         </div>
                         {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
                     </div>
-
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-2 md:grid-cols-2 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1183,7 +1183,12 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </div> )}
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1238,7 +1243,12 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </div>  )}
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1279,7 +1289,12 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </div>  )}
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-2 md:grid-cols-2  sm:grid-cols-2 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1328,7 +1343,12 @@ const dashborad: React.FC = () => {
                         </div>
                         </div>
 
-                    </div>
+                    </div>  )}
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1383,7 +1403,12 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </div>  )}
+                    {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                     <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1635,7 +1660,7 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>  )}
                     <div className="grid grid lg:grid-cols-3">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1803,9 +1828,9 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>  
                 </div>
-            )}
+            
         </div>
     );
 };
