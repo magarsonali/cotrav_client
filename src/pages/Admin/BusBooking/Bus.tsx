@@ -2356,7 +2356,7 @@ const Bus: React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
+                                                              return row.date_of_journey; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         { accessor: 'invoice_created', title: 'Invoice Date | Time', sortable: true, render: (row) => {
@@ -2559,7 +2559,7 @@ const Bus: React.FC = () => {
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return formatDate(row.people_email); // or return an empty string, or a different JSX element
+                                                                  return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                         },
@@ -2573,7 +2573,7 @@ const Bus: React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                              return row.sub_total; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         {
