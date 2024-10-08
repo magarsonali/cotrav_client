@@ -660,7 +660,7 @@ const Profile: React.FC = () => {
                             </div> */}
                         </div>
                     </div>
-                    {!DefaultUser && (
+{/*                   
                         <div className="panel">
                             <div className="flex items-center justify-between  mb-10 ml-3">
                                 <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
@@ -745,8 +745,8 @@ const Profile: React.FC = () => {
                                     </button>
                                 </div>
                             </form>
-                        </div>
-                    )}
+                        </div> */}
+                
                     {/* <div className="panel">
                         <div className="flex items-center justify-between mb-5">
                             <h5 className="font-semibold text-lg dark:text-white-light">Payment History</h5>
