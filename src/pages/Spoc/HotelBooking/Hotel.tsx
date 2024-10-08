@@ -779,7 +779,7 @@ const Hotel : React.FC = () => {
                     text: 'Are you sure you want to cancel this booking?',
                     // icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
+                    confirmButtonColor: '#d33',
                     cancelButtonColor: '#d33',
                     // cancelButtonText:'No',
                     confirmButtonText: 'Yes, cancel it!',
