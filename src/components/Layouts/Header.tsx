@@ -82,7 +82,7 @@ const Header: React.FC = () => {
 
     const selected = location.pathname;
     const handleSelect = (route: string) => {
-        // console.log(selected);
+        
     };
     const [selectedRole, setSelectedRole] = useState<string>('');
     const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
@@ -248,55 +248,55 @@ const Header: React.FC = () => {
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
 
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
-                            <div className="hideheader">
-                            <NavLink to="https://cotrav.co/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Home')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Home' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Home')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/about-cotrav/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('About us')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'About us' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('About us')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="/login">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Login')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Login' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Login')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="/sign_up">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Sign up')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Sign up')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/contact-us/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Contact Us')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Contact Us' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Contact Us')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/support/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Support')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Support' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Support')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                        </div>
+                             <div className="hideheader">
+                             <NavLink to="https://cotrav.co/" target="_blank">
+                                 <div className="flex items-center" onClick={() => handleSelect('Home')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === 'https://cotrav.co/' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('Home')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                 
+                             <NavLink to="https://cotrav.co/about-cotrav/" target="_blank">
+                                 <div className="flex items-center" onClick={() => handleSelect('About us')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === 'https://cotrav.co/about-cotrav/' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('About us')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                 
+                             <NavLink to="/login">
+                                 <div className="flex items-center" onClick={() => handleSelect('Login')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === '/login' || selected === '/' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('Login')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                 
+                             <NavLink to="/sign_up">
+                                 <div className="flex items-center" onClick={() => handleSelect('Sign up')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === '/sign_up' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('Sign up')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                 
+                             <NavLink to="https://cotrav.co/contact-us/" target="_blank">
+                                 <div className="flex items-center" onClick={() => handleSelect('Contact Us')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === 'https://cotrav.co/contact-us/' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('Contact Us')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                 
+                             <NavLink to="https://cotrav.co/support/" target="_blank">
+                                 <div className="flex items-center" onClick={() => handleSelect('Support')}>
+                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === 'https://cotrav.co/support/' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                         {t('Support')}
+                                     </span>
+                                 </div>
+                             </NavLink>
+                         </div>
                         ) : (
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
