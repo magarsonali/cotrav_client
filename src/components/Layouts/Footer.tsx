@@ -202,7 +202,7 @@ const Footer = () => {
                             User Manual
                         </a>
                     )}
-                    <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a>
+                    {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
                 </div>
             )}
                 <a href="https://cotrav.co/disclaimer" target="_blank" className="p-2 link custom-hover-test">

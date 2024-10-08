@@ -134,130 +134,7 @@ const LoginWithOTP = () => {
         }
     }, [otpExpiration]);
 
-    // const handleLogin = async (event: any) => {
-    //     event.preventDefault();
-
-    //     if (!isChecked) {
-    //         setError('You must accept the terms and conditions.');
-    //         return;
-    //     }
-
-    //     if (!emailValidated) {
-    //         // Email Verification (Sending OTP)
-    //         const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/x-www-form-urlencoded',
-    //             },
-    //             body: new URLSearchParams({
-    //                 email: email,
-    //             }).toString(),
-    //         });
-
-    //         const responseData = await response.json();
-
-    //         if (responseData.success === '1') {
-    //             // OTP sent successfully, store the validation code
-    //             // sessionStorage.setItem('selectedRoute', '/Employee/Dashboard');
-    //             setValidationCode(responseData.response.validation_code);
-
-    //             // console.log(responseData.response.Employee.validation_code);
-    //             setEmailValidated(true);
-    //             setStoredResponseData(responseData);
-    //             const expirationTime = Date.now() + 3 * 60 * 1000; // OTP valid for 5 minutes
-    //             setOtpExpiration(expirationTime);
-    //             setResendOtpMessage(null);
-    //             setShowOtp(true);
-    //             setShowResendOtp(false);
-    //             setMessage('Please enter the OTP sent to your email.');
-    //             setError('');
-    //         } else {
-    //             setError('Email not found Please select role');
-    //             setSelectUser(true);
-    //         }
-    //         // console.log(validationCode);
-    //     } else {
-    //         const currentTime = Date.now();
-
-    //         if (otpExpiration && currentTime > otpExpiration) {
-    //             // OTP has expired
-    //             setShowResendOtp(true);
-    //             // setError('OTP has expired. Please request a new one.');
-    //             return;
-    //         }
-
-    //         if (validationCode?.toString().trim() === otp.trim() && storedResponseData) {
-    //             // OTP matches, proceed with login actions (e.g., setting sessionStorage)
-    //             const spoc = storedResponseData.response.SPOC;
-    //             const approver1 = storedResponseData.response.Approver1;
-    //             const approver2 = storedResponseData.response.Approver2;
-    //             const admin = storedResponseData.response.Admin;
-    //             const employee = storedResponseData.response.Employee;
-    //             if (employee && employee.access_token) {
-    //             sessionStorage.setItem('selectedRoute', '/Employee/Dashboard');
-    //             sessionStorage.setItem('access_token', storedResponseData.response.access_token);
-    //             sessionStorage.setItem('token_timestamp', Date.now().toString());
-    //             sessionStorage.setItem('userName', storedResponseData.response.Employee.employee_name);
-    //             sessionStorage.setItem('userEmail', storedResponseData.response.Employee.employee_email);
-    //             sessionStorage.setItem('admin_id', storedResponseData.response.Employee.admin_id);
-    //             sessionStorage.setItem('group_id', storedResponseData.response.Employee.group_id);
-    //             sessionStorage.setItem('subgroup_id', storedResponseData.response.Employee.subgroup_id);
-    //             sessionStorage.setItem('contact', storedResponseData.response.Employee.employee_contact);
-    //             const userRole = 'employee';
-    //             sessionStorage.setItem('userRole', userRole);
-    //             const defaultuser = 'user';
-    //             sessionStorage.setItem('user', defaultuser);
-
-    //             navigate('/Employee/Dashboard', { replace: true });
-    //             }
-
-    //             if (spoc && spoc.access_token) {
-    //                 sessionStorage.setItem('spoc_access_token', spoc.access_token);
-    //                 sessionStorage.setItem('access_token', spoc.access_token);
-    //                 sessionStorage.setItem('has_assessment_codes', spoc.has_assessment_codes);
-    //                 sessionStorage.setItem('has_auth_level', spoc.has_auth_level);
-    //                 sessionStorage.setItem('spoc_group_id', spoc.group_id);
-    //                 sessionStorage.setItem('spoc_subgroup_id', spoc.subgroup_id);
-    //                 sessionStorage.setItem('has_single_employee', spoc.has_single_employee);
-    //                 sessionStorage.setItem('spoc_admin_id', spoc.admin_id);
-    //                 sessionStorage.setItem('spoc_is_radio', spoc.is_radio);
-    //                 sessionStorage.setItem('spoc_is_local', spoc.is_local);
-    //                 sessionStorage.setItem('spoc_is_outstation', spoc.is_outstation);
-    //                 sessionStorage.setItem('spoc_is_bus', spoc.is_bus);
-    //                 sessionStorage.setItem('spoc_is_train', spoc.is_train);
-    //                 sessionStorage.setItem('spoc_is_hotel', spoc.is_hotel);
-    //                 sessionStorage.setItem('spoc_is_meal', spoc.is_meal);
-    //                 sessionStorage.setItem('spoc_is_flight', spoc.is_flight);
-    //                 sessionStorage.setItem('spoc_is_frro', spoc.is_frro);
-    //                 sessionStorage.setItem('spoc_budget', spoc.budget);
-    //                 navigate('/Spoc/Dashboard', { replace: true });
-    //                 // console.log(spoc.has_single_employee);
-    //             }
-    //             if (approver1 && approver1.access_token) {
-    //                 sessionStorage.setItem('approver1_access_token', approver1.access_token);
-    //                 sessionStorage.setItem('access_token', approver1.access_token);
-    //                 sessionStorage.setItem('has_assessment_codes', approver1.has_assessment_codes);
-    //                 navigate('/Approver1/Dashboard', { replace: true });
-    //             }
-    //             if (approver2 && approver2.access_token) {
-    //                 sessionStorage.setItem('approver2_access_token', approver2.access_token);
-    //                 sessionStorage.setItem('approver2_admin_id', approver2.admin_id);
-    //                 sessionStorage.setItem('has_assessment_codes', approver2.has_assessment_codes);
-    //             }
-    //             if (admin && admin.access_token) {
-    //                 sessionStorage.setItem('admin_access_token', admin.access_token);
-    //                 // console.log(admin.access_token);
-    //                 sessionStorage.setItem('access_token', admin.access_token);
-    //                 sessionStorage.setItem('admin_admin_id', admin.admin_id);
-    //                 sessionStorage.setItem('has_assessment_codes', admin.has_assessment_codes);
-    //                 navigate('/Admin/Dashboard', { replace: true });
-    //             }
-
-    //         } else {
-    //             setError('OTP incorrect');
-    //         }
-    //     }
-    // };
+    
     const handleLogin = async (event: any) => {
         event.preventDefault();
 
@@ -483,6 +360,20 @@ const LoginWithOTP = () => {
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds}`;
     };
+    const handlealert = (event:any) =>{
+        event.preventDefault();
+        if (window.confirm("Are you sure you want to exit")) {
+            // User clicked "Yes"
+            window.location.reload();
+            // console.log("Item deleted");
+        } else {
+            // User clicked "No"
+            // console.log("Item not deleted");
+        }
+        
+        
+
+    }
     return (
         <div>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
@@ -604,7 +495,7 @@ const LoginWithOTP = () => {
 
                                 <div className="mb-5" >
                                     <Transition appear show={modal1} as={Fragment}>
-                                        <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                                        <Dialog as="div" open={modal1} onClose={() => {}} >
                                             <Transition.Child
                                                 as={Fragment}
                                                 enter="ease-out duration-300"
@@ -630,7 +521,7 @@ const LoginWithOTP = () => {
                                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                                                 <div className="text-sm font-bold">Select Role</div>
-                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
+                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={()=>handlealert(event)}>
                                                                     <IconX />
                                                                 </button>
                                                             </div>

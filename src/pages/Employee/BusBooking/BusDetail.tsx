@@ -168,7 +168,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
-    const formatDateTime = (dateTimeStr:string) => {
+    const formatDateTime = (dateTimeStr: string) => {
         // Split the date and time parts
         const parts = dateTimeStr.split('::');
     
@@ -182,22 +182,34 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             const [datePart, timePart] = part.trim().split(' ');
     
             // Parse the date
-            const date = new Date(datePart);
+            const date = new Date(datePart + ' ' + timePart);
     
-            // Format the date
+            if (isNaN(date.getTime())) {
+                return ''; // Handle invalid date case
+            }
+    
+            // Format the date in 'DD-MMM-YYYY' format
             const formattedDate = date.toLocaleDateString('en-GB', {
                 day: '2-digit',
                 month: 'short',
                 year: 'numeric'
             });
     
+            // Format the time in 12-hour format with AM/PM
+            const formattedTime = date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+    
             // Return formatted date and time
-            return `${formattedDate} ${timePart}` ;
+            return `${formattedDate} ${formattedTime}`;
         });
     
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
+    
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
