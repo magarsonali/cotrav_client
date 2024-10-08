@@ -1,3 +1,4 @@
+import { elementClosest } from '@fullcalendar/core/internal';
 import { lazy } from 'react';
 
 const Index = lazy(() => import('../pages/Index'));
@@ -418,6 +419,10 @@ const routes = [
         path: '/login',
         element: <Index />,
         // layout: 'blank',
+    },
+    {
+        path: '/',
+        element: <Index />,
     },
     {
         path: '/sign_up',
