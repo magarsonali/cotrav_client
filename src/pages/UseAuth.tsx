@@ -9,7 +9,7 @@ const useAuth = (timeout: number = 30* 60 * 1000) => { // Default timeout is 3 m
     const timestamp = sessionStorage.getItem('token_timestamp');
 
     if (!token || !timestamp) {
-      navigate('/');
+      navigate('/login');
       return;
     }
 
@@ -23,7 +23,7 @@ const useAuth = (timeout: number = 30* 60 * 1000) => { // Default timeout is 3 m
         sessionStorage.removeItem('token_timestamp');
         sessionStorage.removeItem('userRole');
         sessionStorage.removeItem('Role');
-        navigate('/');
+        navigate('/login');
       }
     };
 

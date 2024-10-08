@@ -653,12 +653,12 @@ const Taxi: React.FC = () => {
                                                               return spocName; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                        { accessor: 'pickup_datetime', title: 'Pickup Date-Time', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Pickup Date </span>
+                                                                  <span className="label">Pickup Date-Time </span>
                                                                   <span className="data">{row.pickup_datetime}</span>
                                                                 </div>
                                                               );
@@ -814,12 +814,12 @@ const Taxi: React.FC = () => {
                                                               return spocName; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                        { accessor: 'pickup_datetime', title: 'Pickup Date-Time', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Pickup Date </span>
+                                                                  <span className="label">Pickup Date-Time </span>
                                                                   <span className="data">{row.pickup_datetime}</span>
                                                                 </div>
                                                               );
@@ -978,12 +978,12 @@ const Taxi: React.FC = () => {
                                                               return spocName; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                        { accessor: 'pickup_datetime', title: 'Pickup Date-Time', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Pickup Date </span>
+                                                                  <span className="label">Pickup Date-Time </span>
                                                                   <span className="data">{row.pickup_datetime}</span>
                                                                 </div>
                                                               );
@@ -1144,12 +1144,12 @@ const Taxi: React.FC = () => {
                                                               return spocName; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'pickup_datetime', title: 'Pickup Date', sortable: true , render: (row) => {
+                                                        { accessor: 'pickup_datetime', title: 'Pickup Date-Time', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Pickup Date </span>
+                                                                  <span className="label">Pickup Date-Time </span>
                                                                   <span className="data">{row.pickup_datetime}</span>
                                                                 </div>
                                                               );

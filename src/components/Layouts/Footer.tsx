@@ -19,7 +19,7 @@ const Footer = () => {
     const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
     return (
         <div className=" p-1  custom-footer">
-            {(defaultRoute === '/login' || defaultRoute === '/') && (
+            {((defaultRoute === '/login' || defaultRoute == '/sign_up') || defaultRoute === '/') && (
             <div>
             <div className=" p-2 table-background footer test w-full" >
                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -75,12 +75,12 @@ const Footer = () => {
                                 </a>
                            </li>
                             <li>
-                                <a href="/login" target="_blank" className="p-2 footer_font">
+                                <a href="/login"  className="p-2 footer_font">
                                     Login
                                 </a>
                             </li>
                             <li>
-                                <a href="/sign_up" target="_blank" className="p-2 footer_font">
+                                <a href="/sign_up" className="p-2 footer_font">
                                     Sign up
                                 </a>
                             </li>
