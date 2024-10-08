@@ -410,19 +410,19 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
+               
                     const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                     const pickupTimeTo = new Date(inputValues.pickup_time_to);
-                    formData.append('send_sms',send_sms);
-                    formData.append('send_email',send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
                     // console.log("pickupTimeTo",pickupTimeTo);
-                  
-
-                        const formattedPickupTimeFrom = pickupTimeFrom.toISOString().slice(0, 16).replace('T', ' ');
-                        const formattedPickupTimeTo = pickupTimeTo.toISOString().slice(0, 16).replace('T', ' ');
-
-                        const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
-                        formData.append('time_range', time_range);
+    
+                    const formattedPickupTimeFrom = moment(pickupTimeFrom).format('YYYY-MM-DD HH:mm');
+                    const formattedPickupTimeTo = moment(pickupTimeTo).format('YYYY-MM-DD HH:mm');
+                    // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('send_sms', send_sms);
+                    formData.append('send_email', send_email);
+                    const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
+                    formData.append('time_range', time_range);
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
                     formData.append('contact_1"', '');
@@ -642,8 +642,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             data-enable-time
                                             options={{
                                                 enableTime: true,
-                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                time_24hr: true, // Use 24-hour format
+                                                dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                time_24hr: false, // Use 12-hour format with AM/PM
                                                 position: isRtl ? 'auto right' : 'auto left',
                                                 minDate: getCurrentDateTime(),
                                                 onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
@@ -677,9 +677,9 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                         data-enable-time
                                         options={{
                                             enableTime: true,
-                                            dateFormat: 'd-m-Y H:i', // Update date format to DD-MM-YYYY
-                                            time_24hr: true, // Use 24-hour format
-                                            position: isRtl ? 'auto right' : 'auto left',
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
+                                                    position: isRtl ? 'auto right' : 'auto left',
                                             minDate: minDateTo,
                                         }}
                                         value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}

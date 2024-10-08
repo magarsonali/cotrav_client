@@ -1275,10 +1275,10 @@ const loderData = async () => {
 
     return (
       isAccepted ? (
-        <p style={{ color: 'green' }}>Accepted</p>
+        <p style={{ color: 'green' }}>Approved</p>
       ) : (
         <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
-          Accept 
+          Approve
         </button>
       )
     );

@@ -95,7 +95,7 @@ const Header: React.FC = () => {
         }
 
         const storedRoles = sessionStorage.getItem('availableRoles');
-        console.log('Stored Roles:', storedRoles); // Debugging line
+        // console.log('Stored Roles:', storedRoles); // Debugging line
         if (storedRoles) {
             try {
                 const rolesArray = JSON.parse(storedRoles);

@@ -162,24 +162,44 @@ const Detail: React.FC = () => {
     const formatDateTime = (dateTimeStr: string) => {
         // Split the date and time parts
         const parts = dateTimeStr.split('::');
-      
+    
         if (parts.length < 2) {
-            return 'Invalid date range'; // Handle case where format is incorrect
+            return ''; // Handle case where format is incorrect
         }
-      
+    
         // Process each part
         const formattedParts = parts.map(part => {
-            // Parse the date-time string using moment
-            const dateTime = moment(part.trim(), 'YYYY-MM-DD HH:mm');
-          
-            // Format the date-time
-            return dateTime.format('DD MMM YYYY | HH:mm');
+            // Split the part into date and time
+            const [datePart, timePart] = part.trim().split(' ');
+    
+            // Parse the date
+            const date = new Date(datePart + ' ' + timePart);
+    
+            if (isNaN(date.getTime())) {
+                return ''; // Handle invalid date case
+            }
+    
+            // Format the date in 'DD-MMM-YYYY' format
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+    
+            // Format the time in 12-hour format with AM/PM
+            const formattedTime = date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+    
+            // Return formatted date and time
+            return `${formattedDate} ${formattedTime}`;
         });
     
-        // Ensure the parts are in the correct order (start date first)
-        return formattedParts.reverse().join(' To ');
+        // Join the formatted parts with the original delimiter
+        return formattedParts.join(' To ');
     };
-    
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':

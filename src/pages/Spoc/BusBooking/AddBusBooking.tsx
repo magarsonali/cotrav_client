@@ -818,8 +818,8 @@ const AddBusBookings: React.FC = () => {
                                             data-enable-time
                                             options={{
                                                 enableTime: true,
-                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                time_24hr: true, // Use 24-hour format
+                                                dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                time_24hr: false, // Use 12-hour format with AM/PM
                                                 position: isRtl ? 'auto right' : 'auto left',
                                                 minDate: getCurrentDateTime(),
                                                 onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
@@ -853,8 +853,8 @@ const AddBusBookings: React.FC = () => {
                                         data-enable-time
                                         options={{
                                             enableTime: true,
-                                            dateFormat: 'd-m-Y H:i', // Update date format to DD-MM-YYYY
-                                            time_24hr: true, // Use 24-hour format
+                                            dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                            time_24hr: false, // Use 12-hour format with AM/PM
                                             position: isRtl ? 'auto right' : 'auto left',
                                             minDate: minDateTo,
                                         }}
