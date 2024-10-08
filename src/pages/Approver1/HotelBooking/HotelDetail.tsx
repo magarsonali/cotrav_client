@@ -101,59 +101,47 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             fetchData();
         }
     }, [rowData]);
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
     
-        if (isNaN(date.getTime())) {
-            return "Invalid date"; // Handle invalid date strings
+    const formatDate = (dateTimeStr: string) => {
+        // Split the date and time parts
+        const parts = dateTimeStr.split('::');
+    
+        if (parts.length < 2) {
+            return ''; // Handle case where format is incorrect
         }
     
-        const dateOptions: Intl.DateTimeFormatOptions = {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-        };
+        // Process each part
+        const formattedParts = parts.map(part => {
+            // Split the part into date and time
+            const [datePart, timePart] = part.trim().split(' ');
     
-        const timeOptions: Intl.DateTimeFormatOptions = {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true, // 12-hour format with AM/PM
-        };
+            // Parse the date
+            const date = new Date(datePart + ' ' + timePart);
     
-        // Format the date and time
-        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
-    
-        // Regex to check if the input string has the correct date and time format
-        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
-        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
-        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
-    
-        // Convert the input date string to the expected format
-        const inputDate = new Date(dateString);
-        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
-    
-        // If the entire string is properly formatted, return it
-        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
-            return `${inputFormattedDate} | ${inputFormattedTime}`;
-        } 
-    
-        // If only the date part is formatted correctly
-        const [datePart, timePart] = dateString.split(' ');
-    
-        if (dateRegex.test(formattedDate)) {
-            // If time is properly formatted, return the date with the given time
-            if (timePart && timeRegex.test(formattedTime)) {
-                return `${formattedDate} | ${formattedTime}`;
-            } else {
-                // Otherwise, return the date with the corrected time
-                return `${formattedDate}| ${formattedTime}`;
+            if (isNaN(date.getTime())) {
+                return ''; // Handle invalid date case
             }
-        } 
     
-        // If neither date nor time are in the correct format, return the fully formatted date and time
-        return `${formattedDate} | ${formattedTime}`;
+            // Format the date in 'DD-MMM-YYYY' format
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+    
+            // Format the time in 12-hour format with AM/PM
+            const formattedTime = date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+    
+            // Return formatted date and time
+            return `${formattedDate} ${formattedTime}`;
+        });
+    
+        // Join the formatted parts with the original delimiter
+        return formattedParts.join(' To ');
     };
     const getStatusClass = (status:any) => {
         switch (status) {

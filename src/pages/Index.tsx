@@ -16,6 +16,7 @@ import { useDispatch } from 'react-redux';
 import { setPageTitle } from '../store/themeConfigSlice';
 import IconX from '../components/Icon/IconX';
 import { Dialog, Transition } from '@headlessui/react';
+import Swal from 'sweetalert2';
 interface Role {
     name: string;
     data: any; // Replace 'any' with the actual type if possible
@@ -360,20 +361,29 @@ const LoginWithOTP = () => {
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds < 10 ? `0${remainingSeconds}` : remainingSeconds}`;
     };
-    const handlealert = (event:any) =>{
+    const handleAlert = (event: any) => {
         event.preventDefault();
-        if (window.confirm("Are you sure you want to exit")) {
-            // User clicked "Yes"
-            window.location.reload();
-            // console.log("Item deleted");
-        } else {
-            // User clicked "No"
-            // console.log("Item not deleted");
-        }
         
-        
-
-    }
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you really want to exit?",
+            // icon: 'warning',
+            showCancelButton: true,  // Shows the "No" button
+            confirmButtonColor: '#785eff',  // Color for "Yes" button
+            cancelButtonColor: '#d33',  // Color for "No" button
+            confirmButtonText: 'Yes, exit!',
+            cancelButtonText: 'No, stay',
+            customClass:'sweet-alerts',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // User clicked "Yes"
+                window.location.reload();  // Reloads the page
+            } else {
+                // User clicked "No" or dismissed the alert
+                
+            }
+        });
+    };
     return (
         <div>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
@@ -521,7 +531,7 @@ const LoginWithOTP = () => {
                                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                                                 <div className="text-sm font-bold">Select Role</div>
-                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={()=>handlealert(event)}>
+                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={()=>handleAlert(event)}>
                                                                     <IconX />
                                                                 </button>
                                                             </div>
