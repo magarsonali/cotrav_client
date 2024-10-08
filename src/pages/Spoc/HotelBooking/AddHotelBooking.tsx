@@ -746,7 +746,8 @@ const formatForApi = (dateString: string) => {
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the hotel booking?',
+                        // text: 'Are you sure you want to add the hotel booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the hotel booking?</span>',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',

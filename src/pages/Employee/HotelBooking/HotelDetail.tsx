@@ -20,6 +20,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    taxivaxi_comment: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -1287,10 +1288,12 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                 </tr>
+                                                )}
                                             </tbody>
                                         </table>
                                     </div>
