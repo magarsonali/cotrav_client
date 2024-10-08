@@ -33,7 +33,7 @@ interface PackageData {
     hour_rate: string;
     base_rate: string;
     user_email: string;
-    
+    time_range:string;
 }
 
 const ActiveUnassignedTrainDetail: React.FC = () => {
@@ -105,6 +105,48 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     //     const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
     //     return formattedDate;
     // };
+     const formatDateTime = (dateTimeStr: string) => {
+        // Split the date and time parts
+        const parts = dateTimeStr.split('::');
+    
+        if (parts.length < 2) {
+            return ''; // Handle case where format is incorrect
+        }
+    
+        // Process each part
+        const formattedParts = parts.map(part => {
+            // Split the part into date and time
+            const [datePart, timePart] = part.trim().split(' ');
+    
+            // Parse the date
+            const date = new Date(datePart + ' ' + timePart);
+    
+            if (isNaN(date.getTime())) {
+                return ''; // Handle invalid date case
+            }
+    
+            // Format the date in 'DD-MMM-YYYY' format
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+    
+            // Format the time in 12-hour format with AM/PM
+            const formattedTime = date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+    
+            // Return formatted date and time
+            return `${formattedDate} ${formattedTime}`;
+        });
+    
+        // Join the formatted parts with the original delimiter
+        return formattedParts.join(' To ');
+    };
+    
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     
@@ -238,7 +280,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>

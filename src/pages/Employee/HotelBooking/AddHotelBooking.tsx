@@ -780,9 +780,9 @@ const formatForApi = (dateString: string) => {
                             data-enable-time
                             options={{
                                 enableTime: true,
-                                dateFormat: 'd-m-Y H:i', // Flatpickr format for DD-MM-YYYY HH:mm
-                                time_24hr: true, // Use 24-hour time format
-                                position: isRtl ? 'auto right' : 'auto left',
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
+                                                    position: isRtl ? 'auto right' : 'auto left',
                                 minDate: getCurrentDateTime(),
                             }}
                             placeholder="DD-MM-YYYY"
@@ -830,8 +830,8 @@ const formatForApi = (dateString: string) => {
                             data-enable-time
                             options={{
                                 enableTime: true,
-                                dateFormat: 'd-m-Y H:i', // Flatpickr format for DD-MM-YYYY HH:mm
-                                time_24hr: true, // Use 24-hour time format
+                                dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                time_24hr: false, // Use 12-hour format with AM/PM
                                 position: isRtl ? 'auto right' : 'auto left',
                                 minDate: inputValues.check_in || undefined,
                             }}

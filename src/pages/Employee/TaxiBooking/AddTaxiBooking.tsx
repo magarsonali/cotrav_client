@@ -241,7 +241,7 @@ const AddTaxiBookings: React.FC = () => {
     // const [city, setCity] = useState<string>('');
 
     const handleSelect2 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
-        console.log('handleSelect called with place:', place); // Check what place contains
+        // console.log('handleSelect called with place:', place); // Check what place contains
 
         let city = '';
         const addressComponents = place.address_components;
@@ -1023,9 +1023,9 @@ const AddTaxiBookings: React.FC = () => {
                         formData.append('user_type', user_type);
                         formData.append('access_token', access_token);
 
-                        // console.log('Form Data:', formData.toString());
+                        console.log('Form Data:', formData.toString());
 
-                        const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
+                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -1034,7 +1034,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        // console.log(data);
+                        console.log(data);
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;
@@ -1086,7 +1086,7 @@ const AddTaxiBookings: React.FC = () => {
 
                         console.log(formData.toString());
 
-                        const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
+                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -1095,7 +1095,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        console.log(data);
+                        // console.log(data);
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;
@@ -1603,8 +1603,9 @@ const AddTaxiBookings: React.FC = () => {
                                                         data-enable-time
                                                         options={{
                                                             enableTime: true,
-                                                            dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                            time_24hr: true,
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
+                                                    position: isRtl ? 'auto right' : 'auto left',
                                                             minDate: getCurrentDateTime(),
                                                             onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
                                                         }}
@@ -1837,9 +1838,10 @@ const AddTaxiBookings: React.FC = () => {
                                             data-enable-time
                                             options={{
                                                 enableTime: true,
-                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                time_24hr: true, // Use 24-hour format
-                                                position: isRtl ? 'auto right' : 'auto left',
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
+                                                    position: isRtl ? 'auto right' : 'auto left',
+                                              
                                                 minDate: getCurrentDateTime(),
                                                 onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
                                             }}
@@ -2076,9 +2078,10 @@ const AddTaxiBookings: React.FC = () => {
                                             data-enable-time
                                             options={{
                                                 enableTime: true,
-                                                dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                time_24hr: true, // Use 24-hour format
-                                                position: isRtl ? 'auto right' : 'auto left',
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
+                                                    position: isRtl ? 'auto right' : 'auto left',
+                                              
                                                 minDate: getCurrentDateTime(),
                                                 onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
                                             }}

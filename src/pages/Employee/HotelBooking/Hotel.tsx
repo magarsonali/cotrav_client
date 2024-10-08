@@ -463,7 +463,48 @@ const Hotel : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Employee/Hotel/AddHotelBooking`);
     };
-
+    const formatDateTime = (dateTimeStr: string) => {
+      // Split the date and time parts
+      const parts = dateTimeStr.split('::');
+  
+      if (parts.length < 2) {
+          return ''; // Handle case where format is incorrect
+      }
+  
+      // Process each part
+      const formattedParts = parts.map(part => {
+          // Split the part into date and time
+          const [datePart, timePart] = part.trim().split(' ');
+  
+          // Parse the date
+          const date = new Date(datePart + ' ' + timePart);
+  
+          if (isNaN(date.getTime())) {
+              return ''; // Handle invalid date case
+          }
+  
+          // Format the date in 'DD-MMM-YYYY' format
+          const formattedDate = date.toLocaleDateString('en-GB', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+          });
+  
+          // Format the time in 12-hour format with AM/PM
+          const formattedTime = date.toLocaleTimeString('en-US', {
+              hour: 'numeric',
+              minute: 'numeric',
+              hour12: true
+          });
+  
+          // Return formatted date and time
+          return `${formattedDate} ${formattedTime}`;
+      });
+  
+      // Join the formatted parts with the original delimiter
+      return formattedParts.join(' To ');
+  };
+  
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true
@@ -601,7 +642,7 @@ const Hotel : React.FC = () => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Check In </span>
-                                                                  <span className="data">{row.arrival_datetime}</span>
+                                                                  <span className="data">{formatDateTime(row.arrival_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
@@ -614,7 +655,7 @@ const Hotel : React.FC = () => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Check Out </span>
-                                                                  <span className="data">{row.dep_datetime}</span>
+                                                                  <span className="data">{formatDateTime(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
@@ -774,13 +815,13 @@ const Hotel : React.FC = () => {
                                                               return row.city; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true , render: (row) => {
+                                                        {accessor: 'arrival_datetime', title: 'Check In', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Check In </span>
-                                                                  <span className="data">{row.arrival_datetime}</span>
+                                                                  <span className="data">{formatDateTime(row.arrival_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
@@ -793,7 +834,7 @@ const Hotel : React.FC = () => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Check Out </span>
-                                                                  <span className="data">{row.dep_datetime}</span>
+                                                                  <span className="data">{formatDateTime(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
