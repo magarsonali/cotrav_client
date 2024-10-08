@@ -1443,6 +1443,148 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                         </div>
                                     </div>
+                                    
+                                    {has_assessment_codes && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment Code<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_code"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment Code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_code"
+                                                            className="Select input text-white-dark"
+                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCodeChange(selectedOption, 'assessment_code');
+                                                                field.onChange(selectedOption);
+                                                                clearErrors('assessment_code');
+                                                            }}
+                                                            options={codeoptions}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
+                                            </div>
+                                    </div>
+                                     )} 
+                                 
+                                    </div>
+
+                                    <div className='lg:grid-rows-6 '>
+                                    
+                                    {/* <div className="flex flex-row items-center w-full gap-4 mt-2">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Expected Hours Usage<span>*</span>
+                                        </label>
+
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="expectedHoursUsage"
+                                                type="number"
+                                                placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={inputValues.expectedHoursUsage}
+                                                onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
+                                                onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2"  >
+                                            Expected kms Usage<span>*</span>
+                                             
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="expectedKmsUsage"
+                                                type="number"
+                                                placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={inputValues.expectedKmsUsage}
+                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
+                                                onBlur={() => handleInputBlur('expectedKmsUsage')}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2" >
+                                            Suggested Package<span>*</span>
+                                        </label>
+
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="suggestedPackage"
+                                                type="text"
+                                                placeholder="Pickup Location"
+                                                className="form-input"
+                                                value={packages.length > 0 ? packages[0].package_name : ''}
+                                                onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
+                                                onBlur={() => handleInputBlur('suggestedPackage')}
+                                            />
+
+                                          
+                                        </div>
+                                    </div> */}
+                                    {has_assessment_codes && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment City<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_city"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_city"
+                                                            className="Select input text-white-dark"
+                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
+                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCityChange(selectedOption, 'assessment_city');
+                                                                clearErrors('assessment_city');
+                                                                field.onChange(selectedOption);
+                                                            }}
+                                                            options={options}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            // message={formErrors.assessment_city}
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
+                                            </div>
+                                    </div>
+                                     )} 
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Select Package<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
+                                                <option value="">--Select--</option>
+                                                {packages.map((pkg) => (
+                                                    <option key={pkg.id} value={pkg.id}>
+                                                        {pkg.package_name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
+                                        </div>
+                                    </div>
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Pickup DateTime<span>*</span>
@@ -1500,147 +1642,6 @@ const AddTaxiBookings: React.FC = () => {
                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                         </div>
                                     </div>  
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment Code<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_code"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment Code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_code"
-                                                            className="Select input text-white-dark"
-                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCodeChange(selectedOption, 'assessment_code');
-                                                                field.onChange(selectedOption);
-                                                                clearErrors('assessment_code');
-                                                            }}
-                                                            options={codeoptions}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            styles={selectStyles}
-                                                        />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
-                                            </div>
-                                    </div>
-                                     )} 
-                                 
-                                    </div>
-
-                                    <div className='lg:grid-rows-6 '>
-                                    
-                                    <div className="flex flex-row items-center w-full gap-4 mt-2">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Expected Hours Usage<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedHoursUsage"
-                                                type="number"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedHoursUsage}
-                                                onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2" >
-                                            Expected kms Usage<span>*</span>
-                                             
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedKmsUsage"
-                                                type="number"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedKmsUsage}
-                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2" >
-                                            Suggested Package<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="suggestedPackage"
-                                                type="text"
-                                                // placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={packages.length > 0 ? packages[0].package_name : ''}
-                                                onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('suggestedPackage')}
-                                            />
-
-                                            {/* <div className="error test2 text-danger">{errors.suggestedPackage}</div> */}
-                                        </div>
-                                    </div>
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment City<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_city"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_city"
-                                                            className="Select input text-white-dark"
-                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCityChange(selectedOption, 'assessment_city');
-                                                                clearErrors('assessment_city');
-                                                                field.onChange(selectedOption);
-                                                            }}
-                                                            options={options}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            // message={formErrors.assessment_city}
-                                                            styles={selectStyles}
-                                                        />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
-                                            </div>
-                                    </div>
-                                     )} 
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Select Package<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
-                                                <option value="">--Select--</option>
-                                                {packages.map((pkg) => (
-                                                    <option key={pkg.id} value={pkg.id}>
-                                                        {pkg.package_name}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
-                                        </div>
-                                    </div>
                                     
                                     </div>
                                 </div>
