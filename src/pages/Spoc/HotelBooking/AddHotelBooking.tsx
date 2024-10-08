@@ -1183,6 +1183,10 @@ const formatForApi = (dateString: string) => {
                                         onChange={() => {
                                             clearErrors('nearby_location');
                                         }}
+                                        options={{
+                                            types: ['geocode'],
+                                            componentRestrictions: { country: 'in' },
+                                        }}
                                     />
                                 )}
                             />

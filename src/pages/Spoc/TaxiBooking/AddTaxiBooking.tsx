@@ -1992,11 +1992,12 @@ const AddTaxiBookings: React.FC = () => {
                                         <div className="sm:flex-row flex-col center w-full">
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                // apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                                                 language="en"
                                                 className="form-input"
                                                 onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
                                                 options={{
-                                                    types: ['(cities)'],
+                                                    types: ['geocode'],
                                                     componentRestrictions: { country: 'in' },
                                                 }}
                                                 // isSearchable={true}
@@ -2491,6 +2492,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
                                                 // country="country:in|country:ca"
                                                 onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
+                                                options={{
+                                                    types: ['geocode'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
                                             />
                                             {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
 
@@ -2541,6 +2546,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 className="form-input ml-0.5 sm:ml-0"
                                                 // isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
+                                                options={{
+                                                    types: ['geocode'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
                                             />
                                             {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
                                         </div>
@@ -2894,7 +2903,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 className="form-input"
                                                 onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
                                                 options={{
-                                                    types: ['(cities)'],
+                                                    types: ['geocode'],
                                                     componentRestrictions: { country: 'in' },
                                                 }}
                                                 // isSearchable={true}
@@ -2946,6 +2955,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 className="form-input ml-1 sm:ml-0"
                                                 // isSearchable={true}
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
+                                                options={{
+                                                    types: ['geocode'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
                                             />
                                             {reqerrors.dropLocation3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation3}</div>}
                                         </div>
