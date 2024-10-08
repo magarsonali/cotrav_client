@@ -16,14 +16,23 @@ import IconBook from '../components/Icon/IconBook';
 import { API_BASE_URL } from './API';
 import IconX from '../components/Icon/IconX';
 import Swal from 'sweetalert2';
+import { Controller, useForm } from 'react-hook-form';
+import { cl } from '@fullcalendar/core/internal-common';
 interface InputState {
     Location: string;
+    Location2: string;
     Company_name: string;
+    Company_name2:string;
     contact: string;
+    contact2:string;
     contact_person: string;
+    contact_person2:string;
     email: string;
+    email2:string;
     client_type: string;
+    client_type2:string;
     remark: string;
+    remark2:string;
 }
 const RecoverIdBox = () => {
     const dispatch = useDispatch();
@@ -41,9 +50,17 @@ const RecoverIdBox = () => {
             dispatch(toggleRTL('ltr'));
         }
     };
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+        control,
+        clearErrors,
+    } = useForm();
     const [modal1, setModal1] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
-    const [clientType, setClientType] = useState<string>(''); 
+    const [clientType, setClientType] = useState<string>('client'); 
+    const [clientType2, setClientType2] = useState<string>(''); 
     const [error, setError] = useState('');
     const [flag, setFlag] = useState(themeConfig.locale);
 
@@ -61,10 +78,19 @@ const RecoverIdBox = () => {
         client_type: '',
         remark: '',
         email: '',
+        Location2: '',
+        Company_name2: '',
+        contact2: '',
+        contact_person2: '',
+        client_type2: '',
+        remark2: '',
+        email2: '',
     });
+    
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
+    
     const handleSignup = async (event: any) => {
         event.preventDefault();
 
@@ -85,7 +111,7 @@ const RecoverIdBox = () => {
             formData.append('client_type', clientType); 
             formData.append('base_url', base_url); 
             formData.append('lead_source', '');
-            // console.log(formData.toString());
+            console.log(formData.toString());
 
             const response = await fetch(`${API_BASE_URL}/companySignupRequest`, {
                 method: 'POST',
@@ -103,15 +129,78 @@ const RecoverIdBox = () => {
 
             if (response.ok && data.success === '1') {
                 // Show SweetAlert for success
-                setInputValues({
-                  Location: '',
-                  Company_name: '',
-                  contact: '',
-                  contact_person: '',
-                  client_type: '',
-                  remark: '',
-                  email: '',
-                })
+                // setInputValues({
+                //   Location: '',
+                //   Company_name: '',
+                //   contact: '',
+                //   contact_person: '',
+                //   client_type: '',
+                //   remark: '',
+                //   email: '',
+                // })
+                await Swal.fire({
+                    title: 'Success!',
+                    text: 'Sign up request sent successfully',
+                    icon: 'success', // Use 'success' for green checkmark
+
+                    customClass: 'sweet-alerts',
+                });
+            } else {
+                // Show the error message if available, otherwise show a default message
+                alert(dataError);
+            }
+        } catch (error) {
+            console.log(error);
+            alert('An error occurred. Please try again.');
+        }
+    };
+    const handleSignup2 = async (event: any) => {
+        event.preventDefault();
+
+        try {
+            if (!isChecked) {
+                setError('You must accept the terms and conditions.');
+                return;
+            }
+
+            const formData = new URLSearchParams();
+            const base_url2 = API_BASE_URL;
+            formData.append('company_name', InputValues.Company_name2);
+            formData.append('location', InputValues.Location2);
+            formData.append('name', InputValues.contact_person2);
+            formData.append('contact', InputValues.contact2);
+            formData.append('email', InputValues.email2);
+            formData.append('remark', InputValues.remark2);
+            formData.append('client_type', clientType2); 
+            formData.append('base_url', base_url2); 
+            formData.append('lead_source', '');
+            console.log(formData.toString());
+
+            const response = await fetch(`${API_BASE_URL}/companySignupRequest`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const data = await response.json();
+            console.log(data);
+
+            // Safely check if data.response exists and is not null
+            const dataError = data?.response?.error || 'Unknown error';
+
+            if (response.ok && data.success === '1') {
+                // Show SweetAlert for success
+                // setInputValues({
+                //   Location2: '',
+                //   Company_name2: '',
+                //   contact2: '',
+                //   contact_person2: '',
+                //   client_type: '',
+                //   remark2: '',
+                //   email2: '',
+                // })
                 await Swal.fire({
                     title: 'Success!',
                     text: 'Sign up request sent successfully',
@@ -129,6 +218,24 @@ const RecoverIdBox = () => {
         }
     };
 
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault();
+            return;
+        }
+
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+            e.preventDefault();
+            return;
+        }
+    };
     return (
         <div>
          
@@ -166,7 +273,7 @@ const RecoverIdBox = () => {
                                                 className={`${selected ? 'btn btn-gradient text-white !outline-none' : ''}
                                                     before:inline-block' -mb-[1px] block rounded p-3.5 py-2 hover:btn-gradient hover:text-white`}
                                                 style={{ width: '100%' }}
-                                                onClick={() => setClientType('vendor')} // Set client type for this tab
+                                                onClick={() => setClientType2('vendor')} // Set client type for this tab
                                             >
                                                 Sign up for vendor / operator
                                             </button>
@@ -176,95 +283,149 @@ const RecoverIdBox = () => {
                             </Tab.List>
                             <Tab.Panels>
                                 <Tab.Panel>
-                                    <form className="space-y-5 dark:text-white mt-5">
+                                    <form className="space-y-5 dark:text-white mt-5" onSubmit={handleSubmit(handleSignup)}>
                                         <div>
-                                            <div className="relative text-white-dark">
-                                                <input
-                                                    id="company"
-                                                    type="text"
-                                                    placeholder="Name Of Your Company"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.Company_name}
-                                                    onChange={(e) => handleInputChange('Company_name', e.target.value)}
-                                                />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                                            <div className="relative text-white-dark ">
+                                                <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
                                                     <IconBook />
                                                 </span>
+                                            </div>
+                                          
+                                                <input
+                                                    id="Company_name"
+                                                    type="text"
+                                                    placeholder="Name Of Your Company"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.Company_name}
+                                                    {...register('Company_name', { required: 'Enter the Company Name' })}
+                                                    onChange={(e) => {handleInputChange('Company_name', e.target.value);clearErrors('Company_name')}}
+                                                />
+                                               
+                                                </div>
+                                                
+                                                {errors.Company_name && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Company_name.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                                    <IconMapPin />
+                                                </span>
+                                            </div>
+                                          
                                                 <input
                                                     id="Location"
                                                     type="text"
                                                     placeholder="Location"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.Location}
-                                                    onChange={(e) => handleInputChange('Location', e.target.value)}
+                                                    {...register('Location', { required: 'Enter the Location' })}
+                                                    onChange={(e) => {handleInputChange('Location', e.target.value);clearErrors('Location');}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconMapPin />
-                                                </span>
+                                                 
+                                                </div>
+                                                {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconUser />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="Person"
                                                     type="text"
                                                     placeholder="Contact Person"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.contact_person}
-                                                    onChange={(e) => handleInputChange('contact_person', e.target.value)}
+                                                    {...register('Contact_person', { required: 'Enter the Name'})}
+                                                    onChange={(e) => {handleInputChange('contact_person', e.target.value);clearErrors('Contact_person')}}
+                                                    onKeyPress={(e) => {
+                                                        if (!/[A-Za-z\s]/.test(e.key)) {
+                                                          e.preventDefault(); // Prevents numbers and other characters
+                                                        }}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconUser />
-                                                </span>
+                                                
+                                                </div>
+                                                {errors.Contact_person && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Contact_person.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconPhone />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="number"
                                                     type="text"
                                                     placeholder="contact number"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.contact}
-                                                    onChange={(e) => handleInputChange('contact', e.target.value)}
+                                                    {...register('contact', { required: 'Enter the Contact Number', minLength: {
+                                                        value: 10,
+                                                        message: 'Contact number must be exactly 10 digits',
+                                                      }, })}
+                                                    onChange={(e) => {handleInputChange('contact', e.target.value);clearErrors('contact')}}
+                                                    onKeyPress={handleKeypress}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconPhone />
-                                                </span>
+                                                </div>
+                                                {errors.contact && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.contact.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconMail />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="Email"
                                                     type="email"
                                                     placeholder="Contact Email"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.email}
-                                                    onChange={(e) => handleInputChange('email', e.target.value)}
+                                                    {...register('email', { required: 'Enter the Email', pattern: {
+                                                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                                                        message: 'Enter a valid email address',
+                                                      }, })}
+                                                    onChange={(e) => {handleInputChange('email', e.target.value);clearErrors('email')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconMail />
-                                                </span>
+                                                
+                                                </div>
+                                                {errors.email && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.email.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                                    <IconChatNotification />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="remark"
                                                     type="text"
                                                     placeholder="Remark"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.remark}
-                                                    onChange={(e) => handleInputChange('remark', e.target.value)}
+                                                    {...register('remark', { required: 'Enter the Remark' })}
+                                                    onChange={(e) => {handleInputChange('remark', e.target.value);clearErrors('remark')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconChatNotification />
-                                                </span>
+                                               </div>
+                                               {errors.remark && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.remark.message)}</p>}
                                             </div>
                                             <p className="text-center mt-2">
                                                 <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
@@ -272,9 +433,11 @@ const RecoverIdBox = () => {
                                                     Terms & Conditions
                                                 </a>
                                             </p>
+                                            {clientType == 'client' && (
                                             <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleSignup}>
                                                 Sign up
                                             </button>
+                                            )}
                                         </div>
                                         <div className="text-center dark:text-white">
                                             Already a member?&nbsp;
@@ -285,95 +448,148 @@ const RecoverIdBox = () => {
                                     </form>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                <form className="space-y-5 dark:text-white mt-5">
+                                <form className="space-y-5 dark:text-white mt-5" onSubmit={handleSubmit(handleSignup2)}>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                                    <IconBook />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="company"
                                                     type="text"
                                                     placeholder="Name Of Your Company"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.Company_name}
-                                                    onChange={(e) => handleInputChange('Company_name', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.Company_name2}
+                                                    {...register('Company_name2', { required: 'Enter the Company Name' })}
+                                                    onChange={(e) => {handleInputChange('Company_name2', e.target.value);clearErrors('Company_name2')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconBook />
-                                                </span>
+                                                
+                                                </div>
+                                                {errors.Company_name2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Company_name2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconMapPin />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="Location"
                                                     type="text"
                                                     placeholder="Location"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.Location}
-                                                    onChange={(e) => handleInputChange('Location', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.Location2}
+                                                    {...register('Location2', { required: 'Enter the Location' })}
+                                                    onChange={(e) => {handleInputChange('Location2', e.target.value);clearErrors('Location2')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconMapPin />
-                                                </span>
+                                                
+                                                </div>
+                                                {errors.Location2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconUser />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="Person"
                                                     type="text"
                                                     placeholder="Contact Person"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.contact_person}
-                                                    onChange={(e) => handleInputChange('contact_person', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.contact_person2}
+                                                    {...register('Contact_person2', { required: 'Enter the Name' })}
+                                                    onChange={(e) => {handleInputChange('contact_person2', e.target.value),clearErrors('contact_person2')}}
+                                                    onKeyPress={(e) => {
+                                                        if (!/[A-Za-z\s]/.test(e.key)) {
+                                                          e.preventDefault(); // Prevents numbers and other characters
+                                                        }}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconUser />
-                                                </span>
+                                               
+                                                </div>
+                                                {errors.Contact_person2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Contact_person2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconPhone />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="number"
                                                     type="text"
                                                     placeholder="contact number"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.contact}
-                                                    onChange={(e) => handleInputChange('contact', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.contact2}
+                                                    {...register('contact2', { required: 'Enter the Contact Number', minLength: {
+                                                        value: 10,
+                                                        message: 'Contact number must be exactly 10 digits',
+                                                      },  })}
+                                                    onChange={(e) => {handleInputChange('contact2', e.target.value);clearErrors('contact2')}}
+                                                    onKeyPress={handleKeypress}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconPhone />
-                                                </span>
+                                               
+                                                </div>
+                                                {errors.contact2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.contact2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconMail />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="Email"
                                                     type="email"
                                                     placeholder="Contact Email"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.email}
-                                                    onChange={(e) => handleInputChange('email', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.email2}
+                                                    {...register('email2', { required: 'Enter the Email', pattern: {
+                                                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                                                        message: 'Enter a valid email address',
+                                                      },  })}
+                                                    onChange={(e) =>{ handleInputChange('email2', e.target.value);clearErrors('email2')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconMail />
-                                                </span>
+                                                
+                                                </div>
+                                                {errors.email2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.email2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="relative text-white-dark">
+                                            <div className='flex'>
+                                            <div className="bg-[#eee] flex justify-center items-center ltr:rounded-l-md rtl:rounded-r-md px-3 font-semibold border ltr:border-r-0 rtl:border-l-0 border-white-light dark:border-[#17263c] dark:bg-[#1b2e4b]">
+                                            <span >
+                                            <IconChatNotification />
+                                                </span>
+                                            </div>
                                                 <input
                                                     id="remark"
                                                     type="text"
                                                     placeholder="Remark"
-                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                    value={InputValues.remark}
-                                                    onChange={(e) => handleInputChange('remark', e.target.value)}
+                                                    className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
+                                                    value={InputValues.remark2}
+                                                    {...register('remark2', { required: 'Enter the Remark' })}
+                                                    onChange={(e) => {handleInputChange('remark2', e.target.value);clearErrors('Remark2')}}
                                                 />
-                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconChatNotification />
-                                                </span>
+                                               
+                                                </div>
+                                                {errors.remark2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.remark2.message)}</p>}
                                             </div>
                                             <p className="text-center mt-2">
                                                 <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
@@ -381,9 +597,11 @@ const RecoverIdBox = () => {
                                                     Terms & Conditions
                                                 </a>
                                             </p>
-                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleSignup}>
+                                            {clientType2 == 'vendor' && (
+                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" >
                                                 Sign up
                                             </button>
+                                            )}
                                         </div>
                                         <div className="text-center dark:text-white">
                                             Already a member?&nbsp;
