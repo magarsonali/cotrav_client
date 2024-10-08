@@ -283,8 +283,25 @@ const Profile: React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response.TotalBookings;
+                const data2 = responseData.response.UpcomingBookings;
+                const data3 = responseData.response.TomorrowBookings;
+                const data4 = responseData.response.PendingInvoice;
 
-                // Update state with fetched data
+                // console.log(data2);
+               if(userRole==='employee'){
+                setBus(data2.bus_bookings_count || 0);
+                setTaxi(data2.taxi_bookings_count || 0);
+                setTrain(data2.train_bookings_count || 0);
+                setFlight(data2.flight_bookings_count || 0);
+                setHotel(data2.hotel_bookings_count || 0);
+                setTotal_uc(data2.total_bookings_count || 0);
+                setTotal_booking(data.total_bookings_count || 0);
+                setTotal_user(data3.total_bookings_count || 0);
+                setTotal_pa(data4.total_bookings_count || 0);
+                setTotal_tom(data3.total_bookings_count || 0);
+                // (data.total_active_users || 0);
+               }
+               else{
                 setBus(data.uc_bus_bookings_count || 0);
                 setTaxi(data.uc_taxi_bookings_count || 0);
                 setTrain(data.uc_train_bookings_count || 0);
@@ -296,6 +313,7 @@ const Profile: React.FC = () => {
                 setTotal_tom(data.tom_total_bookings_count || 0);
                 setTotal_user(data.total_active_users || 0);
             }
+        }
         } catch (error) {
             console.error('Error fetching data:', error);
         }
@@ -617,7 +635,12 @@ const Profile: React.FC = () => {
                                         <IconBook />
                                     </div>
                                     <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
+                                        {userRole==='employee'&& (
+                                            <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Tomorrow Bookings</h6>
+                                        )}
+                                         {!(userRole ==='employee')&& (
                                         <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Active Users</h6>
+                                         )}
                                         <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_user}</p>
                                     </div>
                                 </div>

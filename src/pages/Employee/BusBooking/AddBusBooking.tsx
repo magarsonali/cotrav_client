@@ -544,7 +544,7 @@ const AddBusBookings: React.FC = () => {
                                     rules={{ required: 'Enter the Pickup Location' }}
                                     render={({ field }) => (
                                         <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                            apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                                             language="en"
                                             className="form-input"
                                             id="pickupLocation"
@@ -594,6 +594,9 @@ const AddBusBookings: React.FC = () => {
                                                 field.onChange(place);
                                                 createHandleSelect('dropLocation', place);
                                             }}
+                                            options={{
+                                                componentRestrictions: { country: 'IN' }, // Restrict to India
+                                            }}
                                         />
                                     )}
                                 />
@@ -619,8 +622,8 @@ const AddBusBookings: React.FC = () => {
                                                 data-enable-time
                                                 options={{
                                                     enableTime: true,
-                                                    dateFormat: 'd-m-Y H:i', // Use DD-MM-YYYY format
-                                                    time_24hr: true, // Use 24-hour format
+                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                    time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
                                                     minDate: getCurrentDateTime(),
                                                     onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
@@ -640,41 +643,42 @@ const AddBusBookings: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-3">
-                            <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Time To<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="pickup_time_to"
-                                    control={control}
-                                    defaultValue=""
-                                    rules={{ required: 'Choose the Pickup Date' }}
-                                    render={({ field }) => (
-                                        <Flatpickr
-                                            data-enable-time
-                                            options={{
-                                                enableTime: true,
-                                                dateFormat: 'd-m-Y H:i', // Update date format to DD-MM-YYYY
-                                                time_24hr: true, // Use 24-hour format
-                                                position: isRtl ? 'auto right' : 'auto left',
-                                                minDate: minDateTo,
-                                            }}
-                                            value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
-                                            placeholder="DD-MM-YYYY"
-                                            className="form-input"
-                                            onChange={(dates2) => {
-                                                if (dates2.length) {
-                                                    const selectedDate2 = formatDate(dates2[0]);
-                                                    handleInputChange('pickup_time_to', selectedDate2);
-                                                    field.onChange(selectedDate2);
-                                                }
-                                            }}
-                                        />
-                                    )}
-                                />
-                                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
-                            </div>
-                        </div>
+    <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+        Pickup Time To<span>*</span>
+    </label>
+    <div className="sm:flex-row flex-col center w-full">
+        <Controller
+            name="pickup_time_to"
+            control={control}
+            defaultValue=""
+            rules={{ required: 'Choose the Pickup Date' }}
+            render={({ field }) => (
+                <Flatpickr
+                    data-enable-time
+                    options={{
+                        enableTime: true,
+                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                        time_24hr: false, // Use 12-hour format with AM/PM
+                        position: isRtl ? 'auto right' : 'auto left',
+                        minDate: minDateTo,
+                    }}
+                    value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
+                    placeholder="DD-MM-YYYY"
+                    className="form-input"
+                    onChange={(dates2) => {
+                        if (dates2.length) {
+                            const selectedDate2 = formatDate(dates2[0]);
+                            handleInputChange('pickup_time_to', selectedDate2);
+                            field.onChange(selectedDate2);
+                        }
+                    }}
+                />
+            )}
+        />
+        {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
+    </div>
+</div>
+
                         {has_assessment_codes && (
                             <div className="flex flex-row items-center w-full gap-4 mt-3">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
