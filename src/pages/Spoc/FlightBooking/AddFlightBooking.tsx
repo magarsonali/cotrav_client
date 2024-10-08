@@ -778,7 +778,7 @@ return (
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            From City<span>*</span>
+                            From Cityyy<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller
@@ -788,11 +788,12 @@ return (
                         render={({ field }) => (
                             <ReactGoogleAutocomplete
                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                // apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                                 language="en"
                                 className="form-input"
                                 onPlaceSelected={(place) =>{field.onChange(place); handleSelect('from_city', place)}}
                                 // options={{
-                                //     types: ['(cities)'],
+                                //     types: ['geocode'],
                                 //     componentRestrictions: { country: 'in' },
                                 // }}
                                 onChange={()=> {clearErrors('from_city')}}
@@ -819,10 +820,10 @@ return (
                                 className="form-input"
                                 onPlaceSelected={(place) =>{field.onChange(place); handleSelect2('to_city', place)}}
                                 onChange={()=> {clearErrors('to_city')}}
-                                options={{
-                                    types: ['(cities)'],
-                                    componentRestrictions: { country: 'in' },
-                                }}
+                                // options={{
+                                //     types: ['geocode'],
+                                //     componentRestrictions: { country: 'in' },
+                                // }}
                                 
 
                             />
