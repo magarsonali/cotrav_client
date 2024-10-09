@@ -266,7 +266,7 @@ const Header: React.FC = () => {
                             </NavLink>
                 
                             <NavLink to="/login">
-                                <div className={`flex hover:active-link items-center ${selected === '/login' ? 'active-link' : ''}`}  onClick={() => handleButtonClick('Login')}>
+                                <div className={`flex hover:active-link items-center ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}  onClick={() => handleButtonClick('Login')}>
                                     <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold transition duration-300 ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}>
                                         {t('Login')}
                                     </span>
@@ -275,7 +275,7 @@ const Header: React.FC = () => {
                 
                             <NavLink to="/sign_up">
                                 <div className="flex items-center" onClick={() => handleButtonClick('Sign up')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : ''}`}>
+                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
                                         {t('Sign up')}
                                     </span>
                                 </div>
