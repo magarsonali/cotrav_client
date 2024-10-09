@@ -416,11 +416,11 @@ label{
     color:#785eff !important;
 }
 .active-link{
-    background-color: #a594ff !important;
+    /* background-color: #a594ff !important; */
     color: #785eff !important;
 }
 .active-link:hover{
-    border:1px solid    #a594ff !important;
+    border: #a594ff !important;
 }
 .custom-footer-home{
     background-color:#503faa!important;
