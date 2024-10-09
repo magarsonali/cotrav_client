@@ -559,6 +559,10 @@ const AddBusBookings: React.FC = () => {
                                                 field.onChange(place);
                                                 createHandleSelect('pickupLocation', place);
                                             }}
+                                            options={{
+                                                types: ['geocode'],
+                                                componentRestrictions: { country: 'in' },
+                                            }}
                                             // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
                                             // isSearchable={true}
                                             // onChange={()=>{ clearErrors('pickupLocation');}}
@@ -595,7 +599,8 @@ const AddBusBookings: React.FC = () => {
                                                 createHandleSelect('dropLocation', place);
                                             }}
                                             options={{
-                                                componentRestrictions: { country: 'IN' }, // Restrict to India
+                                                types: ['geocode'],
+                                                componentRestrictions: { country: 'in' },
                                             }}
                                         />
                                     )}
@@ -738,6 +743,10 @@ const AddBusBookings: React.FC = () => {
                                             onPlaceSelected={(place) => {
                                                 field.onChange(place);
                                                 createHandleSelect('boarding', place);
+                                            }}
+                                            options={{
+                                                types: ['geocode'],
+                                                componentRestrictions: { country: 'in' },
                                             }}
                                             // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
                                             // isSearchable={true}

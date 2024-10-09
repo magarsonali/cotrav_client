@@ -512,7 +512,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the flight booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
@@ -579,7 +580,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the flight booking?',
+                        // text: 'Are you sure you want to add the flight booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
