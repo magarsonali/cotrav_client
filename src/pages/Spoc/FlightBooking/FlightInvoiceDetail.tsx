@@ -288,6 +288,7 @@ console.log(formData.toString());
                     }
 
                     const data = await response.json();
+                    console.log(data);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
                         // navigate('/Spoc/Taxi');
@@ -312,7 +313,7 @@ console.log(formData.toString());
                 formData.append('rejected_by', rejected_by);
                 formData.append('comment', InputValues.Comment);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
                     text: 'Are You Sure You Want To Reject This Flight Booking',
@@ -336,12 +337,14 @@ console.log(formData.toString());
                             body: formData.toString(),
                         }
                     );
+                    
 
                     if (!response.ok) {
                         throw new Error('Network response was not ok');
                     }
 
                     const data = await response.json();
+                    console.log(data);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
                         // navigate('/Spoc/Taxi');
