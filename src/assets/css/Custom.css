@@ -415,6 +415,13 @@ label{
     background-color:#503faa!important;
     color:#785eff !important;
 }
+.active-link{
+    /* background-color: #a594ff !important; */
+    color: #785eff !important;
+}
+.active-link:hover{
+    border: #a594ff !important;
+}
 .custom-footer-home{
     background-color:#503faa!important;
     /* color:#785eff !important; */

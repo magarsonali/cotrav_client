@@ -255,7 +255,7 @@ const Group : React.FC = () => {
                 formData.append('auth_contact', inputValues.group_auth_contact);
                 formData.append('auth_email', inputValues.group_auth_email);
               
-// console.log(formData.toString());
+console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to add New Group ?',
@@ -276,9 +276,10 @@ const Group : React.FC = () => {
                         body: formData,
                     });
                     const data = await response.json();
+                    console.log(data);
                     if (response.ok && data.success === '1') {
                         const message = data.response.message;
-                        // console.log('Success Message:', message);
+                        
                         setModal2(false);
                         window.location.reload();
                         setInputValues({
