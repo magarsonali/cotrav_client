@@ -250,8 +250,8 @@ const Header: React.FC = () => {
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
                             <div className="hideheader">
                             <NavLink to="https://cotrav.co/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Home')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Home' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                <div className="flex items-center" >
+                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected=== 'https://cotrav.co/' ? 'active-link' : ''}`} onClick={() =>handleSelect('https://cotrav.co/')}>
                                         {t('Home')}
                                     </span>
                                 </div>
@@ -266,8 +266,8 @@ const Header: React.FC = () => {
                             </NavLink>
                 
                             <NavLink to="/login">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Login')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Login' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                <div className={`flex hover:active-link items-center ${selected === '/login' ? 'active-link' : ''}`}  onClick={() => handleButtonClick('Login')}>
+                                    <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold transition duration-300 ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}>
                                         {t('Login')}
                                     </span>
                                 </div>
@@ -275,7 +275,7 @@ const Header: React.FC = () => {
                 
                             <NavLink to="/sign_up">
                                 <div className="flex items-center" onClick={() => handleButtonClick('Sign up')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
+                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : ''}`}>
                                         {t('Sign up')}
                                     </span>
                                 </div>

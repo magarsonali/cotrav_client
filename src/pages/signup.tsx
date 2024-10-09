@@ -40,6 +40,7 @@ const RecoverIdBox = () => {
         dispatch(setPageTitle('Sign up'));
     });
     const navigate = useNavigate();
+    const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
     const setLocale = (flag: string) => {
@@ -57,17 +58,30 @@ const RecoverIdBox = () => {
         control,
         clearErrors,
     } = useForm();
+    const {
+        register:register2,
+        handleSubmit:handleSubmit2,
+        formState: { errors :errors2},
+        // control,
+        clearErrors : clearErrors2,
+    } = useForm();
     const [modal1, setModal1] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
     const [clientType, setClientType] = useState<string>('client'); 
     const [clientType2, setClientType2] = useState<string>(''); 
     const [error, setError] = useState('');
+    const [error2, setError2] = useState('');
     const [flag, setFlag] = useState(themeConfig.locale);
-
     const handleCheckboxChange = (e: any) => {
         setIsChecked(e.target.checked);
         if (e.target.checked) {
             setError('');
+        }
+    };
+    const handleCheckboxChange2 = (e: any) => {
+        setIsChecked(e.target.checked);
+        if (e.target.checked) {
+            setError2('');
         }
     };
     const [InputValues, setInputValues] = useState<InputState>({
@@ -91,8 +105,8 @@ const RecoverIdBox = () => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     
-    const handleSignup = async (event: any) => {
-        event.preventDefault();
+    const handleSignup = async () => {
+        // event.preventDefault();
 
         try {
             if (!isChecked) {
@@ -113,7 +127,7 @@ const RecoverIdBox = () => {
             formData.append('lead_source', '');
             console.log(formData.toString());
 
-            const response = await fetch(`${API_BASE_URL}/companySignupRequest`, {
+            const response = await fetch(`${API_BASE_URL}/public_forms/clientSignupRequest`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -154,12 +168,12 @@ const RecoverIdBox = () => {
             alert('An error occurred. Please try again.');
         }
     };
-    const handleSignup2 = async (event: any) => {
-        event.preventDefault();
+    const handleSignup2 = async () => {
+        // event.preventDefault();
 
         try {
             if (!isChecked) {
-                setError('You must accept the terms and conditions.');
+                setError2('You must accept the terms and conditions.');
                 return;
             }
 
@@ -176,7 +190,7 @@ const RecoverIdBox = () => {
             formData.append('lead_source', '');
             console.log(formData.toString());
 
-            const response = await fetch(`${API_BASE_URL}/companySignupRequest`, {
+            const response = await fetch(`${API_BASE_URL}/public_forms/vendorSignupRequest`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -193,13 +207,13 @@ const RecoverIdBox = () => {
             if (response.ok && data.success === '1') {
                 // Show SweetAlert for success
                 // setInputValues({
-                //   Location2: '',
-                //   Company_name2: '',
-                //   contact2: '',
-                //   contact_person2: '',
+                //   Location: '',
+                //   Company_name: '',
+                //   contact: '',
+                //   contact_person: '',
                 //   client_type: '',
-                //   remark2: '',
-                //   email2: '',
+                //   remark: '',
+                //   email: '',
                 // })
                 await Swal.fire({
                     title: 'Success!',
@@ -261,7 +275,7 @@ const RecoverIdBox = () => {
                                                     onClick={() => setClientType('client')} // Set client type for this tab
                                                 style={{ width: '100%' }}
                                             >
-                                                Sign up for client
+                                                Sign up for Client
                                             </button>
                                         </div>
                                     )}
@@ -275,7 +289,7 @@ const RecoverIdBox = () => {
                                                 style={{ width: '100%' }}
                                                 onClick={() => setClientType2('vendor')} // Set client type for this tab
                                             >
-                                                Sign up for vendor / operator
+                                                Sign up for Vendor / Operator
                                             </button>
                                         </div>
                                     )}
@@ -368,7 +382,7 @@ const RecoverIdBox = () => {
                                                 <input
                                                     id="number"
                                                     type="text"
-                                                    placeholder="contact number"
+                                                    placeholder="Contact Number"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.contact}
                                                     {...register('contact', { required: 'Enter the Contact Number', minLength: {
@@ -434,10 +448,11 @@ const RecoverIdBox = () => {
                                                 </a>
                                             </p>
                                             {clientType == 'client' && (
-                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleSignup}>
+                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" >
                                                 Sign up
                                             </button>
                                             )}
+                                               { error && <div className="text-red-500 text-xs">{error}</div>}
                                         </div>
                                         <div className="text-center dark:text-white">
                                             Already a member?&nbsp;
@@ -448,7 +463,7 @@ const RecoverIdBox = () => {
                                     </form>
                                 </Tab.Panel>
                                 <Tab.Panel>
-                                <form className="space-y-5 dark:text-white mt-5" onSubmit={handleSubmit(handleSignup2)}>
+                                <form className="space-y-5 dark:text-white mt-5" onSubmit={handleSubmit2(handleSignup2)}>
                                         <div>
                                             <div className="relative text-white-dark">
                                             <div className='flex'>
@@ -458,17 +473,17 @@ const RecoverIdBox = () => {
                                                 </span>
                                             </div>
                                                 <input
-                                                    id="company"
+                                                    id="company_name2"
                                                     type="text"
                                                     placeholder="Name Of Your Company"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.Company_name2}
-                                                    {...register('Company_name2', { required: 'Enter the Company Name' })}
-                                                    onChange={(e) => {handleInputChange('Company_name2', e.target.value);clearErrors('Company_name2')}}
+                                                    {...register2('Company_name2', { required: 'Enter the Company Name' })}
+                                                    onChange={(e) => {handleInputChange('Company_name2', e.target.value);clearErrors2('Company_name2')}}
                                                 />
                                                 
                                                 </div>
-                                                {errors.Company_name2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Company_name2.message)}</p>}
+                                                {errors2.Company_name2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.Company_name2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
@@ -480,17 +495,17 @@ const RecoverIdBox = () => {
                                                 </span>
                                             </div>
                                                 <input
-                                                    id="Location"
+                                                    id="Location2"
                                                     type="text"
                                                     placeholder="Location"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.Location2}
-                                                    {...register('Location2', { required: 'Enter the Location' })}
-                                                    onChange={(e) => {handleInputChange('Location2', e.target.value);clearErrors('Location2')}}
+                                                    {...register2('Location2', { required: 'Enter the Location' })}
+                                                    onChange={(e) => {handleInputChange('Location2', e.target.value);clearErrors2('Location2')}}
                                                 />
                                                 
                                                 </div>
-                                                {errors.Location2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location2.message)}</p>}
+                                                {errors2.Location2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.Location2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
@@ -502,13 +517,13 @@ const RecoverIdBox = () => {
                                                 </span>
                                             </div>
                                                 <input
-                                                    id="Person"
+                                                    id="contact_person2"
                                                     type="text"
                                                     placeholder="Contact Person"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.contact_person2}
-                                                    {...register('Contact_person2', { required: 'Enter the Name' })}
-                                                    onChange={(e) => {handleInputChange('contact_person2', e.target.value),clearErrors('contact_person2')}}
+                                                    {...register2('Contact_person2', { required: 'Enter the Name' })}
+                                                    onChange={(e) => {handleInputChange('contact_person2', e.target.value),clearErrors2('Contact_person2')}}
                                                     onKeyPress={(e) => {
                                                         if (!/[A-Za-z\s]/.test(e.key)) {
                                                           e.preventDefault(); // Prevents numbers and other characters
@@ -516,7 +531,7 @@ const RecoverIdBox = () => {
                                                 />
                                                
                                                 </div>
-                                                {errors.Contact_person2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Contact_person2.message)}</p>}
+                                                {errors2.Contact_person2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.Contact_person2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
@@ -528,21 +543,21 @@ const RecoverIdBox = () => {
                                                 </span>
                                             </div>
                                                 <input
-                                                    id="number"
+                                                    id="contact2"
                                                     type="text"
-                                                    placeholder="contact number"
+                                                    placeholder="Contact Number"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.contact2}
-                                                    {...register('contact2', { required: 'Enter the Contact Number', minLength: {
+                                                    {...register2('contact2', { required: 'Enter the Contact Number', minLength: {
                                                         value: 10,
                                                         message: 'Contact number must be exactly 10 digits',
                                                       },  })}
-                                                    onChange={(e) => {handleInputChange('contact2', e.target.value);clearErrors('contact2')}}
+                                                    onChange={(e) => {handleInputChange('contact2', e.target.value);clearErrors2('contact2')}}
                                                     onKeyPress={handleKeypress}
                                                 />
                                                
                                                 </div>
-                                                {errors.contact2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.contact2.message)}</p>}
+                                                {errors2.contact2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.contact2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
@@ -554,20 +569,20 @@ const RecoverIdBox = () => {
                                                 </span>
                                             </div>
                                                 <input
-                                                    id="Email"
+                                                    id="Email2"
                                                     type="email"
                                                     placeholder="Contact Email"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.email2}
-                                                    {...register('email2', { required: 'Enter the Email', pattern: {
+                                                    {...register2('email2', { required: 'Enter the Email', pattern: {
                                                         value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                                                         message: 'Enter a valid email address',
                                                       },  })}
-                                                    onChange={(e) =>{ handleInputChange('email2', e.target.value);clearErrors('email2')}}
+                                                    onChange={(e) =>{ handleInputChange('email2', e.target.value);clearErrors2('email2')}}
                                                 />
                                                 
                                                 </div>
-                                                {errors.email2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.email2.message)}</p>}
+                                                {errors2.email2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.email2.message)}</p>}
                                             </div>
                                         </div>
                                         <div>
@@ -584,24 +599,25 @@ const RecoverIdBox = () => {
                                                     placeholder="Remark"
                                                     className="form-input-sm w-full h-full rounded-l-none placeholder:text-white-dark"
                                                     value={InputValues.remark2}
-                                                    {...register('remark2', { required: 'Enter the Remark' })}
-                                                    onChange={(e) => {handleInputChange('remark2', e.target.value);clearErrors('Remark2')}}
+                                                    {...register2('remark2', { required: 'Enter the Remark' })}
+                                                    onChange={(e) => {handleInputChange('remark2', e.target.value);clearErrors2('remark2')}}
                                                 />
                                                
                                                 </div>
-                                                {errors.remark2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.remark2.message)}</p>}
+                                                {errors2.remark2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors2.remark2.message)}</p>}
                                             </div>
                                             <p className="text-center mt-2">
-                                                <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
+                                                <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange2} />I accept the all{' '}
                                                 <a href="#" style={{ color: 'blue' }}>
                                                     Terms & Conditions
                                                 </a>
                                             </p>
                                             {clientType2 == 'vendor' && (
-                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" >
+                                            <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"  >
                                                 Sign up
                                             </button>
                                             )}
+                                               { error2 && <div className="text-red-500 text-xs">{error2}</div>}
                                         </div>
                                         <div className="text-center dark:text-white">
                                             Already a member?&nbsp;
