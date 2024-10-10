@@ -263,8 +263,8 @@ const Header: React.FC = () => {
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
 
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
-                            <div className="hideheader">
-                            <NavLink to="https://cotrav.co/" target="_blank">
+                            <div className="hideheader testMenu justify-end flex">
+                            {/* <NavLink to="https://cotrav.co/" target="_blank">
                                 <div className="flex items-center" >
                                     <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected=== 'https://cotrav.co/' ? 'active-link' : ''}`} onClick={() =>handleSelect('https://cotrav.co/')}>
                                         {t('Home')}
@@ -281,8 +281,8 @@ const Header: React.FC = () => {
                             </NavLink>
                 
                             <NavLink to="/login">
-                                <div className={`flex hover:active-link items-center ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}  onClick={() => handleButtonClick('Login')}>
-                                    <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold transition duration-300 ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}>
+                                <div className={`flex items-center ${selected === '/login' ? 'active-link' : ''}`}  onClick={() => handleButtonClick('Login')}>
+                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}>
                                         {t('Login')}
                                     </span>
                                 </div>
@@ -310,7 +310,60 @@ const Header: React.FC = () => {
                                         {t('Support')}
                                     </span>
                                 </div>
+                            </NavLink> */}
+                            <ul
+                                className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                            
+                            >
+                                <li>
+                            <NavLink to="https://cotrav.co/" target="_blank">
+                                <div className="flex items-center" onClick={() => handleSelect('/')}>
+
+                                    <span className={`px-3 text-sm sm:text-base font-semibold  ${selected === '/' ? 'active-link font-bold' : 'hover:text-[#785eff]'}`}>{t('Home')}</span>
+                                </div>
                             </NavLink>
+                            </li>
+                            <li>
+                            <NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
+                                    <div className="flex items-center" onClick={() => handleSelect('/')}>
+
+                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('About us')}</span>
+                                    </div>
+                                </NavLink>
+                                </li>
+                                <li>
+                                <NavLink to="/login" className="">
+                                    <div className="flex items-center"onClick={() => handleSelect('/login')}>
+
+                                        <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '}`}>{t('Login')}</span>
+                                    </div>
+                                </NavLink>
+                                </li>
+                                <li>
+                                <NavLink to="/sign_up" className="">
+                                    <div className="flex items-center" onClick={() => handleSelect('/sign_up')}>
+
+                                        <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '}`}>{t('Sign up')}</span>
+                                    </div>
+                                </NavLink>
+                                </li>
+                                <li>
+                                <NavLink to="https://cotrav.co/contact-us/" target='_blank' >
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('Contact Us')}</span>
+                                    </div>
+                                </NavLink>
+                                </li>
+                                <li>
+                                <NavLink to="https://cotrav.co/support/" target="_blank">
+                                    <div className="flex items-center">
+
+                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('Support')}</span>
+                                    </div>
+                                </NavLink>
+                                </li>
+                                </ul>
                         </div>
                         ) : (
                             <div className="  dropdown shrink-0 flex gap-2">

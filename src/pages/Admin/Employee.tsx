@@ -713,7 +713,9 @@ const Employee: React.FC = () => {
                                                                 </option>
                                                             ))}
                                                     </select>
+                                                    
                                                 </div>
+                                                {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth
