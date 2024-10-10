@@ -84,12 +84,34 @@ const AddTaxiBookings: React.FC = () => {
     type EmployeeDetailsField = `employeeDetails.${number}.${keyof Employee}`;
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_flight= sessionStorage.getItem('spoc_is_flight') == '1';
-    const is_flight_0= sessionStorage.getItem('spoc_is_flight') == '0';
+    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    // const is_flight= sessionStorage.getItem('spoc_is_flight') == '1';
+    // const is_flight_0= sessionStorage.getItem('spoc_is_flight') == '0';
     // const [city, setCity] = useState<string>('');
+    const currentRole = sessionStorage.getItem('currentRole');
+    const [is_flight,setIsFlight]=useState<boolean | null >(null);
+    const [is_flight_0,setIsFlight_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_flight_0 = sessionStorage.getItem(`${currentRole}_is_flight`) == '0';
+            const is_flight = sessionStorage.getItem(`${currentRole}_is_flight`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsFlight(is_flight);
+            setIsFlight_0(is_flight_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const {
@@ -136,7 +158,7 @@ const AddTaxiBookings: React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = sessionStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 

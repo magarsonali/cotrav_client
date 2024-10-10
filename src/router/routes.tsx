@@ -2026,7 +2026,7 @@ const routes = [
     {
         path: '*',
         element: <Error />,
-        layout: 'blank',
+        // layout: 'blank',
     },
 ];
 

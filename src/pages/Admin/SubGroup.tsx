@@ -62,7 +62,7 @@ const OrderSorting: React.FC = () => {
     const [subgroupName, setSubgroupName] = useState('');
     const budget = sessionStorage.getItem('spoc_budget');
     const access_token = sessionStorage.getItem('admin_access_token');
-    const Admin_id = sessionStorage.getItem('spoc_admin_id');
+    const Admin_id = sessionStorage.getItem('admin_admin_id');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const isMobileView = window.innerWidth <= 768;
@@ -252,7 +252,7 @@ const OrderSorting: React.FC = () => {
     const handleSubmit = async () => {
         if (!validateForm()) return;
         try {
-            if (access_token && budget && Admin_id) {
+            if (access_token  && Admin_id) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('admin_id', Admin_id);
@@ -573,11 +573,8 @@ const OrderSorting: React.FC = () => {
                                                         onChange={(e) => handleInputChange('subgroup_auth_contact', e.target.value)}
                                                         // onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         // className="form-input"
-                                                        onKeyUp={(e) => {
-                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
-                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
-                                                            }
-                                                        }}
+                                                        
+                                                      
                                                     />
                                                     {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_auth_contact}</div>}
                                                 </div>

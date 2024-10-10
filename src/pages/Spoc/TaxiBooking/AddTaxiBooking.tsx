@@ -115,6 +115,7 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const [numberOfEmployees2, setNumberOfEmployees2] = useState(1);
     const [numberOfEmployees3, setNumberOfEmployees3] = useState(1);
+    
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
     const access_token = sessionStorage.getItem('spoc_access_token');
     const admin_id = sessionStorage.getItem('spoc_admin_id');
@@ -123,16 +124,55 @@ const AddTaxiBookings: React.FC = () => {
     const group_id = sessionStorage.getItem('spoc_group_id');
     const user_type = sessionStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
+    const currentRole = sessionStorage.getItem('currentRole');
+    const[is_local, setIsLocal]=useState<boolean | null >(null);
+    // const[access_token, setAccess_Token]=useState<string | null>(null);
+    const[is_local_0, setIsLocal_0]=useState<boolean | null >(null);
+    const[is_outstation, setOutstation]=useState<boolean | null >(null);
+    const[is_outstation_0, setOutstation_0]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[is_radio, setIsRadio]=useState<boolean | null >(null);
+    const[is_radio_0, setIsRadio_0]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
 
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_local = sessionStorage.getItem('spoc_is_local') == '1';
-    const is_local_0 = sessionStorage.getItem('spoc_is_local') == '0';
-    const is_outstation = sessionStorage.getItem('spoc_is_outstation') == '1';
-    const is_outstation_0 = sessionStorage.getItem('spoc_s_outstation') == '0';
-    const is_radio = sessionStorage.getItem('spoc_is_radio') == '1';
-    const is_radio_0 = sessionStorage.getItem('spoc_is_radio') == '0';
+    useEffect(() => {
+        if (currentRole) {
+            const is_local = sessionStorage.getItem(`${currentRole}_is_local`) === '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const is_local_0 = sessionStorage.getItem(`${currentRole}_is_local`) === '0';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_outstation = sessionStorage.getItem(`${currentRole}_is_outstation`) === '1';
+            const is_outstation_0 = sessionStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
+            const is_radio = sessionStorage.getItem(`${currentRole}_is_radio`) === '1';
+            const is_radio_0 = sessionStorage.getItem(`${currentRole}_is_radio_0`) === '0';
+            // const access_token = sessionStorage.getItem(`${currentRole}_access_token`);
+            // setAccess_Token(access_token);
+            setIsLocal(is_local);
+            setIsRadio(is_radio);
+            setIsRadio_0(is_radio_0);
+            setOutstation_0(is_outstation_0);
+            setOutstation(is_outstation);
+            setHasAuthLevel(has_auth_level);
+            setIsLocal_0(is_local_0);
+            setHasAuthLevel_2(has_auth_level_2);
+            setHasAsessementCodes(has_assessment_codes);
+           
+        }
+    }, [currentRole]); // The effect runs only when `currentRole` changes
+    // console.log(access_token);
+    // const has_auth_level = sessionStorage.getItem('has_auth_level') === '1';
+    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') === '0';
+  
+    // const is_local = sessionStorage.getItem('spoc_is_local') ==='1';
+    // const is_local_0 = sessionStorage.getItem('spoc_is_local') === '0';
+    // const is_outstation = sessionStorage.getItem('spoc_is_outstation') === '1';
+    // const is_outstation_0 = sessionStorage.getItem('spoc_is_outstation') == '0';
+    // const is_radio = sessionStorage.getItem('spoc_is_radio') == '1';
+    // const is_radio_0 = sessionStorage.getItem('spoc_is_radio') == '0';
+
+    
 
     const {
         register,
@@ -144,7 +184,7 @@ const AddTaxiBookings: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = sessionStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
     const [pickupLocation, setPickupLocation] = useState<string>('');
@@ -216,7 +256,7 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         const formattedAddress = place.formatted_address || '';
-        console.log('Formatted Address:', formattedAddress); // Check the address value
+        // console.log('Formatted Address:', formattedAddress); // Check the address value
         setDropLocation(formattedAddress);
 
         if (fieldName === 'dropLocation') {
@@ -1479,6 +1519,7 @@ const AddTaxiBookings: React.FC = () => {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                console.log(formData.toString());
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllTaxiTypes`, {
                     method: 'POST',
@@ -1580,7 +1621,7 @@ const AddTaxiBookings: React.FC = () => {
                         formData.append('user_type', user_type);
                         formData.append('access_token', access_token);
 
-                        // console.log('Form Data:', formData.toString());
+                        console.log('Form Data:', formData.toString());
 
                         const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
                             method: 'POST',
@@ -1591,7 +1632,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        // console.log(data);
+                        console.log(data);
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;

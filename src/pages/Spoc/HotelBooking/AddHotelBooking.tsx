@@ -88,14 +88,36 @@ const AddHotelBookings : React.FC = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_hotel = sessionStorage.getItem('spoc_is_hotel') == '1';
-    const is_hotel_0 = sessionStorage.getItem('spoc_is_hotel') == '0';
+    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    // const is_hotel = sessionStorage.getItem('spoc_is_hotel') == '1';
+    // const is_hotel_0 = sessionStorage.getItem('spoc_is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const currentRole = sessionStorage.getItem('currentRole');
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+    const [is_hotel,setIsHotel]=useState<boolean | null >(null);
+    const [is_hotel_0,setIsHotel_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_hotel_0= sessionStorage.getItem(`${currentRole}_is_hotel`) == '0';
+            const is_hotel = sessionStorage.getItem(`${currentRole}_is_hotel`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsHotel(is_hotel);
+            setIsHotel_0(is_hotel_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     const {
         register,
         handleSubmit,
@@ -106,7 +128,7 @@ const AddHotelBookings : React.FC = () => {
         watch,
     } = useForm();
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = sessionStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 
@@ -288,7 +310,7 @@ const AddHotelBookings : React.FC = () => {
             }
         }
 
-        console.log('Extracted city:', city);
+        // console.log('Extracted city:', city);
 
         setInputValues((prevValues) => ({
             ...prevValues,

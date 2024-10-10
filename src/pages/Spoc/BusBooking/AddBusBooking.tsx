@@ -93,16 +93,38 @@ const AddBusBookings: React.FC = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_bus = sessionStorage.getItem('spoc_is_bus') == '1';
-    const is_bus_0 = sessionStorage.getItem('spoc_is_bus') == '0';
+    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    // const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    // const is_bus_0 = sessionStorage.getItem('spoc_is_bus') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const currentRole = sessionStorage.getItem('currentRole');
+    const [is_bus,setIsBus]=useState<boolean | null >(null);
+    const [is_bus_0,setIsBus_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_bus_0 = sessionStorage.getItem(`${currentRole}_is_bus`) == '0';
+            const is_bus = sessionStorage.getItem(`${currentRole}_is_bus`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsBus(is_bus);
+            setIsBus_0(is_bus_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     // console.log(group_id);
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = sessionStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
     const {

@@ -199,6 +199,7 @@ const LoginWithOTP = () => {
                     sessionStorage.setItem('user', defaultuser); // Set default user role
                     setAvailableRoles(roles);
                     sessionStorage.setItem('availableRoles', JSON.stringify(roles));
+                    // console.log(availableRoles);
                     setShowRoleDropdown(true);
                     setModal1(true);
                 } else if (roles.length === 1) {
@@ -242,11 +243,11 @@ const LoginWithOTP = () => {
 
                 sessionStorage.setItem('token_timestamp', Date.now().toString());
 
-                sessionStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
-                sessionStorage.setItem('has_auth_level', roleData.has_auth_level);
+                sessionStorage.setItem('spoc_has_assessment_codes', roleData.has_assessment_codes);
+                sessionStorage.setItem('spoc_has_auth_level', roleData.has_auth_level);
                 sessionStorage.setItem('spoc_group_id', roleData.group_id);
                 sessionStorage.setItem('spoc_subgroup_id', roleData.subgroup_id);
-                sessionStorage.setItem('has_single_employee', roleData.has_single_employee);
+                sessionStorage.setItem('spoc_has_single_employee', roleData.has_single_employee);
                 sessionStorage.setItem('spoc_admin_id', roleData.admin_id);
                 sessionStorage.setItem('spoc_is_radio', roleData.is_radio);
                 sessionStorage.setItem('spoc_is_local', roleData.is_local);
@@ -259,9 +260,11 @@ const LoginWithOTP = () => {
                 sessionStorage.setItem('spoc_is_frro', roleData.is_frro);
                 sessionStorage.setItem('spoc_budget', roleData.budget);
                 sessionStorage.setItem('userRole', 'spoc');
+                sessionStorage.setItem('currentRole', 'spoc');
                 sessionStorage.setItem('userName', roleData.user_name);
                 sessionStorage.setItem('userEmail', roleData.email);
                 sessionStorage.setItem('contact', roleData.user_contact);
+                // console.log(roleData.access_token);
 
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;

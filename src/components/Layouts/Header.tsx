@@ -89,7 +89,7 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const storedCurrentRole = sessionStorage.getItem('userRole') || '';
-        console.log('Stored Current Role:', storedCurrentRole); // Debugging line
+        // console.log('Stored Current Role:', storedCurrentRole); // Debugging line
         if (storedCurrentRole) {
             setSelectedRole(storedCurrentRole);
         }
@@ -99,7 +99,7 @@ const Header: React.FC = () => {
         if (storedRoles) {
             try {
                 const rolesArray = JSON.parse(storedRoles);
-                console.log('Parsed Roles Array:', rolesArray); // Debugging line
+                // console.log('Parsed Roles Array:', rolesArray); // Debugging line
                 setAvailableRoles(rolesArray);
             } catch (error) {
                 console.error('Error parsing stored roles:', error);
@@ -108,8 +108,9 @@ const Header: React.FC = () => {
     }, [modal1]);
 
     const handleRoleChange = (newRole: string) => {
-        console.log('Selected Role:', newRole);
+        // console.log('Selected Role:', newRole);
         const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        // console.log(rolesData);
 
         if (!Array.isArray(rolesData) || rolesData.length === 0) {
             alert('No available roles found.');
@@ -122,10 +123,24 @@ const Header: React.FC = () => {
         if (roleData && roleData.data?.access_token) {
             sessionStorage.setItem('currentRole', newRole.toLowerCase());
             sessionStorage.setItem('userRole', newRole.toLowerCase());
+            // console.log(currentRole);
             sessionStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_single_employee`, roleData.data.has_single_employee);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_outstation`, roleData.data.is_outstation);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_radio`, roleData.data.is_radio);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_bus`, roleData.data.is_bus);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_train`, roleData.data.is_train);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_flight`, roleData.data.is_flight);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_hotel`, roleData.data.is_hotel);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
-            console.log('Navigating to:', path);
+            // console.log('Navigating to:', path);
             navigate(path);
             setModal1(false);
         } else {

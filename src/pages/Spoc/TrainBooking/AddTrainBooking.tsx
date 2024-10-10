@@ -84,14 +84,37 @@ const AddTrainBookings : React.FC = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [station, setStations] = useState<Stations[]>([]);
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const is_train = sessionStorage.getItem('spoc_is_train')=='1';
-    const is_train_0 = sessionStorage.getItem('spoc_is_train')=='0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
+    // const is_train = sessionStorage.getItem('spoc_is_train')=='1';
+    // const is_train_0 = sessionStorage.getItem('spoc_is_train')=='0';
+    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const currentRole = sessionStorage.getItem('currentRole');
+    // const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+    const [is_train,setIsTrain]=useState<boolean | null >(null);
+    const [is_train_0,setIsTrain_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_train_0= sessionStorage.getItem(`${currentRole}_is_hotel`) == '0';
+            const is_train = sessionStorage.getItem(`${currentRole}_is_hotel`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsTrain(is_train);
+            setIsTrain_0(is_train_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     const {
         register,
         handleSubmit,
@@ -105,7 +128,7 @@ const AddTrainBookings : React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = sessionStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 

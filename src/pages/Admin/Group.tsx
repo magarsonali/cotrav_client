@@ -77,7 +77,7 @@ const Group : React.FC = () => {
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const access_token = sessionStorage.getItem('admin_access_token');
     const budget = sessionStorage.getItem('spoc_budget');
-    const Admin_id = sessionStorage.getItem('spoc_admin_id');
+    const Admin_id = sessionStorage.getItem('admin_admin_id');
     const navigate = useNavigate();
 
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -131,7 +131,24 @@ const Group : React.FC = () => {
             [name]: value,
         }));
     };
-   
+    const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        const charCode = e.charCode;
+
+        // Allow only digits (0-9)
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault();
+            return;
+        }
+
+        const inputTarget = e.target as HTMLInputElement;
+        const value = inputTarget.value;
+
+        // Limit input to 10 digits
+        if (value.length >= 10) {
+            e.preventDefault();
+            return;
+        }
+    };
   
     useEffect(() => {
         // Fetch data from API
@@ -242,11 +259,14 @@ const Group : React.FC = () => {
     };
     const handleSubmit = async () => {
         if (!validateForm()) return;
+       
         try {
-            if (access_token && budget) {
+            // console.log('hello');
+            if (access_token) {
+                console.log('7');
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('budget', budget);
+                // formData.append('budget', budget);
     
                 formData.append('group_name', inputValues.group_name);
                 formData.append('auth_name', inputValues.auth_name);
@@ -255,7 +275,7 @@ const Group : React.FC = () => {
                 formData.append('auth_contact', inputValues.group_auth_contact);
                 formData.append('auth_email', inputValues.group_auth_email);
               
-console.log(formData.toString());
+// console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to add New Group ?',
@@ -707,6 +727,7 @@ console.log(formData.toString());
                                                         type="text"
                                                         placeholder="Group Approver Contact Number"
                                                         value={inputValues.group_auth_contact}
+                                                        
                                                         onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         className="form-input"
                                                     />
