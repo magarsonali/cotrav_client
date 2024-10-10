@@ -603,4 +603,42 @@ margin-left: auto;
     }
 }
 
+.responsive-image {
+    width: 100%; /* Full width for responsiveness */
+    height: 100%; /* Maintain aspect ratio */
+     /* Optional: limit the maximum width */
+}
+
+.responsive-button {
+    padding: 5px 10px;
+    font-size: 12px;
+    background-color: #785eff;
+    color: white;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+
+
+
+/* Media query for screens 480px and below */
+@media (max-width: 480px) {
+    .responsive-image {
+        width: 100%; /* Adjust width for smaller screens */
+        margin-top: 30%;
+    }
+    
+
+    .responsive-button {
+        font-size: 10px; /* Increase font size on smaller screens */
+    }
+
+    
+}
+@media (max-width: 480px) {
+    
+}
 

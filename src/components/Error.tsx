@@ -11,6 +11,7 @@
 
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom'; // React Router's hook for navigation
 
 const Error = () => {
@@ -20,41 +21,49 @@ const Error = () => {
    
     const handleRedirect = () => {
         if (userRole) {
-            
             navigate(`/${userRole.charAt(0).toUpperCase() + userRole.slice(1)}/Dashboard`);
         } else {
             
             navigate('/');
         }
     };
+    
 
     return (
-        <div style={{ textAlign: 'center', padding: '5px' }}>
-            <img 
-                src="/assets/images/404.webp"
-                alt="Error"
-                style={{ width: '100%', height: '100%', margin: 'auto' }} // Adjust size as needed
-            />
-            {/* <p>Please try refreshing the page or click below to continue.</p> */}
-            <button 
-                onClick={handleRedirect} 
-                style={{
-                    padding: '5px 10px',
-                    fontSize: '12px',
-                    backgroundColor: '#785eff',
-                    color: 'white',
-                    marginTop: '10px',
-                    border: 'none',
-                    borderRadius: '5px',
-                    cursor: 'pointer',
-                    transition: 'background-color 0.3s',
-                }}
-                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#644ed4'}
-                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#785eff'}
-            >
-                GO TO HOMEPAGE
-            </button>
-            
+        <div>
+            <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 20px', backgroundColor: '#fff', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)' }}>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                {/* <Link to="/">
+                                {' '} */}
+                                <img
+                                    className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
+                                    onClick= {handleRedirect}
+                                    style={{ width: '200px', height: '50px' }}
+                                    src="/assets/images/taxivaxi_logo.svg"
+                                    alt="logo"
+                                />
+                            {/* </Link> */}
+                </div>
+                {/* <div style={{ fontSize: '16px', color: '#333' }}>
+                    Current Role: <span style={{ fontWeight: 'bold' }}>User Role Here</span>
+                </div> */}
+            </header>
+            <div style={{ textAlign: 'center', padding: '5px' }}>
+                <img 
+                    src="/assets/images/Artboard4.png"
+                    alt="Error"
+                    className="responsive-image" // Added class for media query
+                />
+                {/* <h1 style={{ fontSize: '24px', color: '#333' }}>Please try refreshing the page or click below to continue.</h1> */}
+                <button 
+                    onClick={handleRedirect} 
+                    className="responsive-button" // Added class for button styling
+                    style={{ marginTop: '10px'}}
+                >
+                    GO TO HOMEPAGE
+                </button>
+                
+            </div>
         </div>
     );
 };
