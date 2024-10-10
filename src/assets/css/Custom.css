@@ -627,18 +627,16 @@ margin-left: auto;
 /* Media query for screens 480px and below */
 @media (max-width: 480px) {
     .responsive-image {
-        width: 100%; /* Adjust width for smaller screens */
+        width: 100%; 
         margin-top: 30%;
     }
     
 
     .responsive-button {
-        font-size: 10px; /* Increase font size on smaller screens */
+        font-size: 10px; 
     }
 
     
 }
-@media (max-width: 480px) {
-    
-}
+
 
