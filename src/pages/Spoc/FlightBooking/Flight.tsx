@@ -13,6 +13,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX'
 import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 
 interface RowData {
     [key: string]: string;
@@ -26,6 +27,13 @@ interface RowData {
     status_tv: string;
     booking_type: string;
 }
+interface Comments {
+  [key: string]: string;
+}
+interface VisibleButtons {
+  [key: string]: boolean;
+}
+
 
 interface Assessment_code {
     id: number;
@@ -1182,6 +1190,117 @@ const OrderSorting : React.FC = () => {
     const replaceBrTag = (text : any) => {
       return text.replace(/<br>/g, "<br/>");
     };
+    const [comments, setComments] = useState<Comments>({});
+const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
+const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>, referenceNo: string) => {
+    setComments({ ...comments, [referenceNo]: e.target.value });
+};
+
+const handleRejectClick = (referenceNo: string) => {
+    setVisibleButtons({ ...visibleButtons, [referenceNo]: false });
+};
+const handleAccept = async (rowData: RowData) => {
+  const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+  try {
+      if (access_token) {
+          const formData = new URLSearchParams();
+          formData.append('access_token', access_token);
+          formData.append('invoice_id', invoiceId);
+          
+          const confirmation = await Swal.fire({
+              title: 'Approve Booking',
+              text: 'Are you sure you want to approve this Bus booking?',
+              html: '<span style="color: green;">Are you sure you want to approve this booking?</span>',
+              showCancelButton: true,
+              confirmButtonColor: '#008000',
+              cancelButtonColor: '#3085d6',
+              confirmButtonText: 'Yes!',
+              customClass: 'sweet-alerts',
+          });
+
+          if (confirmation.isConfirmed) {
+              const response = await fetch(`${API_BASE_URL}/flights/spocClearFlightInvoice`, {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/x-www-form-urlencoded',
+                  },
+                  body: formData.toString(),
+              });
+              const data = await response.json();
+              if (response.ok && data.success === '1') {
+                  // Update state or handle successful approval
+                  // Swal.fire('Approved!', 'The booking has been approved.', 'success');
+
+                  // Update state to show comments
+                  // Assuming you have a state update function like setVisibleButtons
+                  setVisibleButtons(prevState => ({
+                      ...prevState,
+                      [referenceNo]: true,
+                  }));
+                  // window.location.reload();
+                  // Optionally, update comments or other UI elements
+              } else {
+                  Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+              }
+          }
+      }
+  } catch (error) {
+      // console.error('Error fetching additional data:', error);
+  }
+};
+const handleComment = async (rowData: RowData) => {
+    const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+    const comment = comments[referenceNo];
+
+    if (!comment) return; // Ensure a comment is entered
+
+    try {
+        if (access_token) {
+            const rejected_by = 'Spoc';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoiceId);
+            formData.append('comment', comment);
+            formData.append('rejected_by',rejected_by);
+
+            const confirmation = await Swal.fire({
+              title: 'Comment',
+              text: 'Are you sure you want to submit this comment?',
+              // icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#d33',
+              cancelButtonColor: '#3085d6',
+              customClass: 'sweet-alerts',
+              confirmButtonText: 'Yes, submit it!',
+          });
+            if (confirmation.isConfirmed) {
+                const response = await fetch(`${API_BASE_URL}/flights/spocCommentFlightInvoice`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                // console.log(data);
+                
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+                        navigate('/Spoc/Flight');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        
+    } catch (error) {
+        // console.error('Error:', error);
+    }
+};
+
     return (
         <div>
             <div className="mb-5">
@@ -1549,23 +1668,26 @@ const OrderSorting : React.FC = () => {
                                                               },
                                                         },
                                                         {
-                                                            accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                        },
+                                                          accessor: 'status_taxivaxi',
+                                                          title: 'Cotrav Status',
+                                                          sortable: true,
+                                                          render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cotrav Status </span>
+                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                {rowData.status_taxivaxi}
+                                                            </span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          
+                                                      },
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
@@ -1901,23 +2023,26 @@ const OrderSorting : React.FC = () => {
                                                               },
                                                         },
                                                         {
-                                                            accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                        },
+                                                          accessor: 'status_taxivaxi',
+                                                          title: 'Cotrav Status',
+                                                          sortable: true,
+                                                          render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cotrav Status </span>
+                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                {rowData.status_taxivaxi}
+                                                            </span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          
+                                                      },
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
@@ -2081,23 +2206,26 @@ const OrderSorting : React.FC = () => {
                                                               },
                                                         },
                                                         {
-                                                            accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Cotrav Status</span>
-                                                                      <span className="data">{row.status_taxivaxi}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return row.status_taxivaxi; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                        },
+                                                          accessor: 'status_taxivaxi',
+                                                          title: 'Cotrav Status',
+                                                          sortable: true,
+                                                          render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Cotrav Status </span>
+                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
+                                                                {rowData.status_taxivaxi}
+                                                            </span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          
+                                                      },
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',
@@ -2343,7 +2471,100 @@ const OrderSorting : React.FC = () => {
                                                             }
                                                           }, },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
-
+                                                        {
+                                                          accessor: 'Approve_booking',
+                                                          title: 'Approve',
+                                                          sortable: false,
+                                                          render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Approve  </span>
+                                                                    <span className="data"> {!visibleButtons[rowData.reference_no] ? (
+                                                                      <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                          Approve
+                                                                      </button>
+                                                                  ) : (
+                                                                      <span style={{ color: 'green' }}>Approved</span>
+                                                                  )}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <div>
+                                                                {!visibleButtons[rowData.reference_no] ? (
+                                                                    <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                        Approve
+                                                                    </button>
+                                                                ) : (
+                                                                    <span style={{ color: 'green' }}>Approved</span>
+                                                                )}
+                                                            </div>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          
+                                                      },
+                                                        {
+                                                                accessor: 'comments',
+                                                                title: 'Comments',
+                                                                sortable: false,
+                                                                render: (rowData) => {
+                                                                  const isMobileView = window.innerWidth <= 768;
+                                                                  const Reject = () => {
+                                                                      return (
+                                                                          <div>
+                                                                              {!visibleButtons[rowData.reference_no] ? (
+                                                                                  <div>
+                                                                                      <textarea
+                                                                                          className="form-textarea-sm mb-2"
+                                                                                          value={comments[rowData.reference_no] || ''}
+                                                                                          onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                                          placeholder="Enter comment"
+                                                                                      ></textarea>
+                                                                                      <button
+                                                                                          className="btn btn-danger mr-2 datatable-icon"
+                                                                                          onClick={() => handleComment(rowData)}
+                                                                                      >
+                                                                                          Reject
+                                                                                      </button>
+                                                                                  </div>
+                                                                              ) : (
+                                                                                  <div>{rowData.comment_client}</div>
+                                                                              )}
+                                                                          </div>
+                                                                      );
+                                                                  };// Render based on screen size
+                                                                  if (isMobileView) {
+                                                                      return (
+                                                                          <div className="table-row">
+                                                                              <span className="label">Reject Booking</span>
+                                                                              <span className="data">{Reject()}</span>
+                                                                          </div>
+                                                                      );
+                                                                  } else {
+                                                                      return Reject();
+                                                                  }
+                                                              }
+                                                                // render: (rowData: RowData) => (
+                                                                //     <div>
+                                                                //         {!visibleButtons[rowData.reference_no] ? (
+                                                                //             <div>
+                                                                //                 <textarea
+                                                                //                     className="form-textarea-sm mb-2"
+                                                                //                     value={comments[rowData.reference_no] || ''}
+                                                                //                     onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                                //                     placeholder="Enter comment"
+                                                                //                 ></textarea>
+                                                                //                 <button className="btn btn-danger mr-2" onClick={() => handleComment(rowData)}>
+                                                                //                     Reject
+                                                                //                 </button>
+                                                                //             </div>
+                                                                //         ) : (
+                                                                //             <div>{rowData.comment_client}</div>
+                                                                //         )}
+                                                                //     </div>
+                                                                // ),
+                                                            },
                                                         {
                                                           accessor: 'actions',
                                                           title: 'Details',
@@ -2534,31 +2755,31 @@ const OrderSorting : React.FC = () => {
                                                               return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'status_company', title: 'Approve', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                            if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Approve</span>
-                                                                  <span className="data">{row.status_company}</span>
-                                                                </div>
-                                                              );
-                                                            } else {
-                                                              return row.status_company; // or return an empty string, or a different JSX element
-                                                            }
-                                                          },  },
-                                                        {
-                                                            accessor: 'Comments',
-                                                            title: 'Comments',
-                                                            sortable: true,
+                                                        // { accessor: 'status_company', title: 'Approve', sortable: true, render: (row) => {
+                                                        //     const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        //     if (isMobileView) {
+                                                        //       return (
+                                                        //         <div className="table-row">
+                                                        //           <span className="label">Approve</span>
+                                                        //           <span className="data">{row.status_company}</span>
+                                                        //         </div>
+                                                        //       );
+                                                        //     } else {
+                                                        //       return row.status_company; // or return an empty string, or a different JSX element
+                                                        //     }
+                                                        //   },  },
+                                                        // {
+                                                        //     accessor: 'Comments',
+                                                        //     title: 'Comments',
+                                                        //     sortable: true,
                                                             
-                                                            render: (rowData: RowData) => (
-                                                                <div>
-                                                                    <textarea className="form-textarea-sm mb-2"></textarea>
-                                                                    <button className="btn btn-danger mr-2">Reject</button>
-                                                                </div>
-                                                            ),
-                                                        },
+                                                        //     render: (rowData: RowData) => (
+                                                        //         <div>
+                                                        //             <textarea className="form-textarea-sm mb-2"></textarea>
+                                                        //             <button className="btn btn-danger mr-2">Reject</button>
+                                                        //         </div>
+                                                        //     ),
+                                                        // },
                                                         // { accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true },
 
                                                         {
