@@ -368,15 +368,14 @@ const Header: React.FC = () => {
                         ) : (
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
-                                    <div className="flex h-full truncate">
-                                        {/* <h2 className="text-xs userRole rtl:mr-3 mt-3">Current Role : {userRole}</h2> */}
-                                        <h2 className="text-xs userRole rtl:mr-3 mt-3">
-                                            Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
+                                    <div className="flex h-full truncate flex-col sm:flex-row sm:items-center">
+                                        <h2 className="text-xs ltr:ml-2 userRole rtl:mr-3  sm:mt-0">
+                                        Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
                                         </h2>
                                         {DefaultUser && (
-                                        <div className="ltr:ml-2 rtl:mr-3 mt-2 ">
+                                        <div className="ltr:ml-2 rtl:mr-3 mb-1 mt-1 sm:mt-0">
                                             <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
-                                                Change Role
+                                            Change Role
                                             </button>
                                         </div>
                                         )}
