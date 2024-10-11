@@ -67,7 +67,7 @@ const Detail: React.FC = () => {
     const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('admin_access_token');
+    const access_token = localStorage.getItem('admin_access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
@@ -79,7 +79,7 @@ const Detail: React.FC = () => {
     const [Package, setPackage] = useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
 
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',

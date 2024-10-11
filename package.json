@@ -38,6 +38,7 @@
         "@types/select2": "^4.0.63",
         "@x1mrdonut1x/nouislider-react": "^3.4.3",
         "apexcharts": "^3.37.1",
+        "broadcast-channel": "^7.0.0",
         "date-fns": "^3.6.0",
         "easymde": "^2.18.0",
         "file-saver": "^2.0.5",

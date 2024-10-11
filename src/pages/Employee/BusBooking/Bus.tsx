@@ -58,7 +58,7 @@ const Bus : React.FC = () => {
     const [cancelledData, setCancelledRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
-    const access_token = sessionStorage.getItem('employee_access_token');
+    const access_token = localStorage.getItem('employee_access_token');
     useEffect(() => {
         if (location.state && location.state.message) {
             setMessage(location.state.message);

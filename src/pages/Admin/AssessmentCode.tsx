@@ -68,12 +68,12 @@ const Assessment : React.FC = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const admin_id = sessionStorage.getItem('admin_admin_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const admin_id = localStorage.getItem('admin_admin_id');
+    const user_type = localStorage.getItem('userRole');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     // console.log(admin_id);
 
-    const access_token = sessionStorage.getItem('admin_access_token');
+    const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
 

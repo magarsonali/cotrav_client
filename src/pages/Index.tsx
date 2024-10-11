@@ -103,7 +103,7 @@ const LoginWithOTP = () => {
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
         // /console.log(e);
-        sessionStorage.setItem('Role', e);
+        localStorage.setItem('Role', e);
     };
 
     const [validationCode, setValidationCode] = useState<number | null>(null);
@@ -196,9 +196,9 @@ const LoginWithOTP = () => {
 
                 if (roles.length > 1) {
                     const defaultuser = 'user';
-                    sessionStorage.setItem('user', defaultuser); // Set default user role
+                    localStorage.setItem('user', defaultuser); // Set default user role
                     setAvailableRoles(roles);
-                    sessionStorage.setItem('availableRoles', JSON.stringify(roles));
+                    localStorage.setItem('availableRoles', JSON.stringify(roles));
                     // console.log(availableRoles);
                     setShowRoleDropdown(true);
                     setModal1(true);
@@ -221,92 +221,91 @@ const LoginWithOTP = () => {
     const navigateToDashboard = (roleName: string, roleData: any) => {
         switch (roleName) {
             case 'Employee':
-                sessionStorage.setItem('selectedRoute', '/Employee/Dashboard');
-                sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('employee_access_token', roleData.access_token);
-                sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('userName', roleData.employee_name);
-                sessionStorage.setItem('userEmail', roleData.employee_email);
-                sessionStorage.setItem('admin_id', roleData.admin_id);
-                sessionStorage.setItem('group_id', roleData.group_id);
-                sessionStorage.setItem('subgroup_id', roleData.subgroup_id);
-                sessionStorage.setItem('contact', roleData.employee_contact);
-                sessionStorage.setItem('userRole', 'employee');
-
+                localStorage.setItem('selectedRoute', '/Employee/Dashboard');
+                localStorage.setItem('access_token', roleData.access_token);
+                localStorage.setItem('employee_access_token', roleData.access_token);
+                localStorage.setItem('token_timestamp', Date.now().toString());
+                localStorage.setItem('userName', roleData.employee_name);
+                localStorage.setItem('userEmail', roleData.employee_email);
+                localStorage.setItem('admin_id', roleData.admin_id);
+                localStorage.setItem('group_id', roleData.group_id);
+                localStorage.setItem('subgroup_id', roleData.subgroup_id);
+                localStorage.setItem('contact', roleData.employee_contact);
+                localStorage.setItem('userRole', 'employee');
+    
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
-                sessionStorage.setItem('access_token', roleData.access_token);
-
-                sessionStorage.setItem('selectedRoute', '/Spoc/Dashboard');
-                sessionStorage.setItem('spoc_access_token', roleData.access_token);
-
-                sessionStorage.setItem('token_timestamp', Date.now().toString());
-
-                sessionStorage.setItem('spoc_has_assessment_codes', roleData.has_assessment_codes);
-                sessionStorage.setItem('spoc_has_auth_level', roleData.has_auth_level);
-                sessionStorage.setItem('spoc_group_id', roleData.group_id);
-                sessionStorage.setItem('spoc_subgroup_id', roleData.subgroup_id);
-                sessionStorage.setItem('spoc_has_single_employee', roleData.has_single_employee);
-                sessionStorage.setItem('spoc_admin_id', roleData.admin_id);
-                sessionStorage.setItem('spoc_is_radio', roleData.is_radio);
-                sessionStorage.setItem('spoc_is_local', roleData.is_local);
-                sessionStorage.setItem('spoc_is_outstation', roleData.is_outstation);
-                sessionStorage.setItem('spoc_is_bus', roleData.is_bus);
-                sessionStorage.setItem('spoc_is_train', roleData.is_train);
-                sessionStorage.setItem('spoc_is_hotel', roleData.is_hotel);
-                sessionStorage.setItem('spoc_is_meal', roleData.is_meal);
-                sessionStorage.setItem('spoc_is_flight', roleData.is_flight);
-                sessionStorage.setItem('spoc_is_frro', roleData.is_frro);
-                sessionStorage.setItem('spoc_budget', roleData.budget);
-                sessionStorage.setItem('userRole', 'spoc');
-                sessionStorage.setItem('currentRole', 'spoc');
-                sessionStorage.setItem('userName', roleData.user_name);
-                sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.user_contact);
-                // console.log(roleData.access_token);
-
+                localStorage.setItem('access_token', roleData.access_token);
+                localStorage.setItem('selectedRoute', '/Spoc/Dashboard');
+                localStorage.setItem('spoc_access_token', roleData.access_token);
+                localStorage.setItem('token_timestamp', Date.now().toString());
+                localStorage.setItem('spoc_has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('spoc_has_auth_level', roleData.has_auth_level);
+                localStorage.setItem('spoc_group_id', roleData.group_id);
+                localStorage.setItem('spoc_subgroup_id', roleData.subgroup_id);
+                localStorage.setItem('spoc_has_single_employee', roleData.has_single_employee);
+                localStorage.setItem('spoc_admin_id', roleData.admin_id);
+                localStorage.setItem('spoc_is_radio', roleData.is_radio);
+                localStorage.setItem('spoc_is_local', roleData.is_local);
+                localStorage.setItem('spoc_is_outstation', roleData.is_outstation);
+                localStorage.setItem('spoc_is_bus', roleData.is_bus);
+                localStorage.setItem('spoc_is_train', roleData.is_train);
+                localStorage.setItem('spoc_is_hotel', roleData.is_hotel);
+                localStorage.setItem('spoc_is_meal', roleData.is_meal);
+                localStorage.setItem('spoc_is_flight', roleData.is_flight);
+                localStorage.setItem('spoc_is_frro', roleData.is_frro);
+                localStorage.setItem('spoc_budget', roleData.budget);
+                localStorage.setItem('userRole', 'spoc');
+                localStorage.setItem('currentRole', 'spoc');
+                localStorage.setItem('userName', roleData.user_name);
+                localStorage.setItem('userEmail', roleData.email);
+                localStorage.setItem('contact', roleData.user_contact);
+    
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
             case 'Approver1':
-                sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('approver1_access_token', roleData.access_token);
-                sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('userName', roleData.name);
-                sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.contact_no);
-                sessionStorage.setItem('spoc_access_token', roleData.access_token);
-                sessionStorage.setItem('userRole', 'approver1');
+                localStorage.setItem('access_token', roleData.access_token);
+                localStorage.setItem('approver1_access_token', roleData.access_token);
+                localStorage.setItem('token_timestamp', Date.now().toString());
+                localStorage.setItem('userName', roleData.name);
+                localStorage.setItem('userEmail', roleData.email);
+                localStorage.setItem('contact', roleData.contact_no);
+                localStorage.setItem('spoc_access_token', roleData.access_token);
+                localStorage.setItem('userRole', 'approver1');
+    
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
-                sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('approver2_access_token', roleData.access_token);
-                sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('userName', roleData.name);
-                sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.contact_no);
-                sessionStorage.setItem('spoc_access_token', roleData.access_token);
-                sessionStorage.setItem('userRole', 'approver2');
+                localStorage.setItem('access_token', roleData.access_token);
+                localStorage.setItem('approver2_access_token', roleData.access_token);
+                localStorage.setItem('token_timestamp', Date.now().toString());
+                localStorage.setItem('userName', roleData.name);
+                localStorage.setItem('userEmail', roleData.email);
+                localStorage.setItem('contact', roleData.contact_no);
+                localStorage.setItem('spoc_access_token', roleData.access_token);
+                localStorage.setItem('userRole', 'approver2');
+    
                 navigate('/Approver2/Dashboard', { replace: true });
                 break;
             case 'Admin':
-                sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('admin_access_token', roleData.access_token);
-                sessionStorage.setItem('userName', roleData.contact_name);
-                sessionStorage.setItem('userEmail', roleData.email);
-                sessionStorage.setItem('contact', roleData.user_contact);
-                sessionStorage.setItem('token_timestamp', Date.now().toString());
-                sessionStorage.setItem('access_token', roleData.access_token);
-                sessionStorage.setItem('admin_admin_id', roleData.admin_id);
-                sessionStorage.setItem('userRole', 'admin');
-                sessionStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('access_token', roleData.access_token);
+                localStorage.setItem('admin_access_token', roleData.access_token);
+                localStorage.setItem('userName', roleData.contact_name);
+                localStorage.setItem('userEmail', roleData.email);
+                localStorage.setItem('contact', roleData.user_contact);
+                localStorage.setItem('token_timestamp', Date.now().toString());
+                localStorage.setItem('admin_admin_id', roleData.admin_id);
+                localStorage.setItem('userRole', 'admin');
+                localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
+    
                 navigate('/Admin/Dashboard', { replace: true });
                 break;
             default:
                 setError('Invalid role selected');
         }
     };
+    
 
     const hideOtp = async (event: any) => {
         setSelectUser(true);

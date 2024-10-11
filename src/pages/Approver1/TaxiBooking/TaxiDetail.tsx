@@ -45,8 +45,8 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [Package, setPackage]=useState('');
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = sessionStorage.getItem('approver1_access_token');
-    const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const access_token = localStorage.getItem('approver1_access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
 
     useEffect(() => {
         const fetchData = async () => {

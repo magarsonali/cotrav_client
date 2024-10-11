@@ -75,8 +75,8 @@ const Detail: React.FC = () => {
     const [invoice, setInvoice] = useState('');
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = sessionStorage.getItem('spoc_access_token');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const access_token = localStorage.getItem('spoc_access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });

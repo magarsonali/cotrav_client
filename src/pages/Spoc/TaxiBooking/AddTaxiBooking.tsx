@@ -117,14 +117,14 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees3, setNumberOfEmployees3] = useState(1);
     
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
-    const access_token = sessionStorage.getItem('spoc_access_token');
-    const admin_id = sessionStorage.getItem('spoc_admin_id');
-    const spoc_admin_id = sessionStorage.getItem('spoc_admin_id')=='1';
-    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
-    const group_id = sessionStorage.getItem('spoc_group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('spoc_access_token');
+    const admin_id = localStorage.getItem('spoc_admin_id');
+    const spoc_admin_id = localStorage.getItem('spoc_admin_id')=='1';
+    const subgroup_id = localStorage.getItem('spoc_subgroup_id');
+    const group_id = localStorage.getItem('spoc_group_id');
+    const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
-    const currentRole = sessionStorage.getItem('currentRole');
+    const currentRole = localStorage.getItem('currentRole');
     const[is_local, setIsLocal]=useState<boolean | null >(null);
     // const[access_token, setAccess_Token]=useState<string | null>(null);
     const[is_local_0, setIsLocal_0]=useState<boolean | null >(null);
@@ -138,16 +138,16 @@ const AddTaxiBookings: React.FC = () => {
 
     useEffect(() => {
         if (currentRole) {
-            const is_local = sessionStorage.getItem(`${currentRole}_is_local`) === '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const is_local_0 = sessionStorage.getItem(`${currentRole}_is_local`) === '0';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-            const is_outstation = sessionStorage.getItem(`${currentRole}_is_outstation`) === '1';
-            const is_outstation_0 = sessionStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
-            const is_radio = sessionStorage.getItem(`${currentRole}_is_radio`) === '1';
-            const is_radio_0 = sessionStorage.getItem(`${currentRole}_is_radio_0`) === '0';
-            // const access_token = sessionStorage.getItem(`${currentRole}_access_token`);
+            const is_local = localStorage.getItem(`${currentRole}_is_local`) === '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const is_local_0 = localStorage.getItem(`${currentRole}_is_local`) === '0';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_outstation = localStorage.getItem(`${currentRole}_is_outstation`) === '1';
+            const is_outstation_0 = localStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
+            const is_radio = localStorage.getItem(`${currentRole}_is_radio`) === '1';
+            const is_radio_0 = localStorage.getItem(`${currentRole}_is_radio_0`) === '0';
+            // const access_token = localStorage.getItem(`${currentRole}_access_token`);
             // setAccess_Token(access_token);
             setIsLocal(is_local);
             setIsRadio(is_radio);
@@ -162,15 +162,15 @@ const AddTaxiBookings: React.FC = () => {
         }
     }, [currentRole]); // The effect runs only when `currentRole` changes
     // console.log(access_token);
-    // const has_auth_level = sessionStorage.getItem('has_auth_level') === '1';
-    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') === '0';
+    // const has_auth_level = localStorage.getItem('has_auth_level') === '1';
+    // const has_auth_level2 = localStorage.getItem('has_auth_level') === '0';
   
-    // const is_local = sessionStorage.getItem('spoc_is_local') ==='1';
-    // const is_local_0 = sessionStorage.getItem('spoc_is_local') === '0';
-    // const is_outstation = sessionStorage.getItem('spoc_is_outstation') === '1';
-    // const is_outstation_0 = sessionStorage.getItem('spoc_is_outstation') == '0';
-    // const is_radio = sessionStorage.getItem('spoc_is_radio') == '1';
-    // const is_radio_0 = sessionStorage.getItem('spoc_is_radio') == '0';
+    // const is_local = localStorage.getItem('spoc_is_local') ==='1';
+    // const is_local_0 = localStorage.getItem('spoc_is_local') === '0';
+    // const is_outstation = localStorage.getItem('spoc_is_outstation') === '1';
+    // const is_outstation_0 = localStorage.getItem('spoc_is_outstation') == '0';
+    // const is_radio = localStorage.getItem('spoc_is_radio') == '1';
+    // const is_radio_0 = localStorage.getItem('spoc_is_radio') == '0';
 
     
 
@@ -184,7 +184,7 @@ const AddTaxiBookings: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee')=='0';
+        const value = localStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
     const [pickupLocation, setPickupLocation] = useState<string>('');

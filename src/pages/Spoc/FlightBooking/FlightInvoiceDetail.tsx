@@ -84,7 +84,7 @@ const Detail : React.FC = () => {
     const navigate = useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('spoc_access_token');
+    const access_token = localStorage.getItem('spoc_access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
@@ -95,7 +95,7 @@ const Detail : React.FC = () => {
 
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here

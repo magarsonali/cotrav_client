@@ -74,22 +74,22 @@ interface StationOption{
 const AddTrainBookings : React.FC = () => {
     useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('employee_access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const Employee_admin_id = sessionStorage.getItem('admin_id')=='1';
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('employee_access_token');
+    const admin_id = localStorage.getItem('admin_id');
+    const Employee_admin_id = localStorage.getItem('admin_id')=='1';
+    const subgroup_id = localStorage.getItem('subgroup_id');
+    const group_id = localStorage.getItem('group_id');
+    const user_type = localStorage.getItem('userRole');
     const navigate = useNavigate();
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [station, setStations] = useState<Stations[]>([]);
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const is_train = sessionStorage.getItem('spoc_is_train')=='1';
-    const is_train_0 = sessionStorage.getItem('spoc_is_train')=='0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const is_train = localStorage.getItem('spoc_is_train')=='1';
+    const is_train_0 = localStorage.getItem('spoc_is_train')=='0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -106,7 +106,7 @@ const AddTrainBookings : React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = localStorage.getItem('has_single_employee');
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 

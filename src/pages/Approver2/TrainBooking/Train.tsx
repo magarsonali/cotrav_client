@@ -84,7 +84,7 @@ const Train: React.FC = () => {
   const [search, setSearch] = useState('');
   const [loading, setloading] = useState(true);
   const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({columnAccessor: 'reference_no',direction: 'asc',});
-  const access_token=sessionStorage.getItem("approver2_access_token");
+  const access_token=localStorage.getItem("approver2_access_token");
   const [one , setOne] = useState([]);
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);

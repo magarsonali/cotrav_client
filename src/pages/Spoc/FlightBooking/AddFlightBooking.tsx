@@ -72,11 +72,11 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const navigate = useNavigate();
     // const formState = useFormState();
-    const access_token = sessionStorage.getItem('spoc_access_token');
-    const admin_id = sessionStorage.getItem('spoc_admin_id');
-    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
-    const group_id = sessionStorage.getItem('spoc_group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('spoc_access_token');
+    const admin_id = localStorage.getItem('spoc_admin_id');
+    const subgroup_id = localStorage.getItem('spoc_subgroup_id');
+    const group_id = localStorage.getItem('spoc_group_id');
+    const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
@@ -84,13 +84,13 @@ const AddTaxiBookings: React.FC = () => {
     type EmployeeDetailsField = `employeeDetails.${number}.${keyof Employee}`;
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
-    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    // const is_flight= sessionStorage.getItem('spoc_is_flight') == '1';
-    // const is_flight_0= sessionStorage.getItem('spoc_is_flight') == '0';
+    // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    // const is_flight= localStorage.getItem('spoc_is_flight') == '1';
+    // const is_flight_0= localStorage.getItem('spoc_is_flight') == '0';
     // const [city, setCity] = useState<string>('');
-    const currentRole = sessionStorage.getItem('currentRole');
+    const currentRole = localStorage.getItem('currentRole');
     const [is_flight,setIsFlight]=useState<boolean | null >(null);
     const [is_flight_0,setIsFlight_0]=useState<boolean | null >(null);
     const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
@@ -99,11 +99,11 @@ const AddTaxiBookings: React.FC = () => {
     
     useEffect(() => {
         if (currentRole) {
-            const is_flight_0 = sessionStorage.getItem(`${currentRole}_is_flight`) == '0';
-            const is_flight = sessionStorage.getItem(`${currentRole}_is_flight`) == '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_flight_0 = localStorage.getItem(`${currentRole}_is_flight`) == '0';
+            const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
            
             setHasAuthLevel(has_auth_level);
             setHasAuthLevel_2(has_auth_level_2);
@@ -158,7 +158,7 @@ const AddTaxiBookings: React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee')=='0';
+        const value = localStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 

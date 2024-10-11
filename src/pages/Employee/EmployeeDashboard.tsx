@@ -25,7 +25,7 @@ const dashboard : React.FC = () => {
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = sessionStorage.getItem("employee_access_token");
+    const access_token = localStorage.getItem("employee_access_token");
     const[card, setCard]= useState(['']);
     const[card1, setCard1]= useState(['']);
     const[card3, setCard3]= useState(['']);

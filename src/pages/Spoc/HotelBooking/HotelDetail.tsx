@@ -28,9 +28,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    const access_token = sessionStorage.getItem('spoc_access_token');
+    const access_token = localStorage.getItem('spoc_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
 
     useEffect(() => {

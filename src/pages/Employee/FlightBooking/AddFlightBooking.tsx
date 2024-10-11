@@ -72,12 +72,12 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const navigate = useNavigate();
     // const formState = useFormState();
-    const access_token = sessionStorage.getItem('employee_access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const Employee_admin_id = sessionStorage.getItem('admin_id')=='1';
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('employee_access_token');
+    const admin_id = localStorage.getItem('admin_id');
+    const Employee_admin_id = localStorage.getItem('admin_id')=='1';
+    const subgroup_id = localStorage.getItem('subgroup_id');
+    const group_id = localStorage.getItem('group_id');
+    const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
@@ -85,11 +85,11 @@ const AddTaxiBookings: React.FC = () => {
     type EmployeeDetailsField = `employeeDetails.${number}.${keyof Employee}`;
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    const is_flight = sessionStorage.getItem('spoc_is_flight') == '1';
-    const is_flight_0 = sessionStorage.getItem('spoc_is_flight') == '0';
+    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const is_flight = localStorage.getItem('spoc_is_flight') == '1';
+    const is_flight_0 = localStorage.getItem('spoc_is_flight') == '0';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -137,7 +137,7 @@ const AddTaxiBookings: React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = localStorage.getItem('has_single_employee');
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 

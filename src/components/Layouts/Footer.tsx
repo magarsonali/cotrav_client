@@ -12,11 +12,11 @@ import { faEnvelope, faLocation, faLocationDot, faMailBulk, faMailForward, faMai
 
 const Footer = () => {
     const defaultRoute = location.pathname ;
-    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
-    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
+    const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = localStorage.getItem('userRole') == 'employee';
     return (
         <div className=" p-1  custom-footer">
             {((defaultRoute === '/login' || defaultRoute == '/sign_up') || defaultRoute === '/') && (

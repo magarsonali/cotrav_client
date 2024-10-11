@@ -90,7 +90,7 @@ const OrderSorting : React.FC = () => {
     const [unpaidRecordsData, setUnpaidRecordsData] = useState<RowData[]>([]);
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
-    const access_token = sessionStorage.getItem('spoc_access_token');
+    const access_token = localStorage.getItem('spoc_access_token');
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -99,7 +99,7 @@ const OrderSorting : React.FC = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
-    const admin_id = sessionStorage.getItem("spoc_admin_id");
+    const admin_id = localStorage.getItem("spoc_admin_id");
     const [modal1, setModal1] = useState(false);
     const [error, setError] = useState<string>('');
 

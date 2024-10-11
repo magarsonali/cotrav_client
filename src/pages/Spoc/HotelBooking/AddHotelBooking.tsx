@@ -78,24 +78,24 @@ const AddHotelBookings : React.FC = () => {
     useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('spoc_access_token');
-    const admin_id = sessionStorage.getItem('spoc_admin_id');
-    const admin_id_1 = sessionStorage.getItem('spoc_admin_id') == '1';
-    const subgroup_id = sessionStorage.getItem('spoc_subgroup_id');
-    const group_id = sessionStorage.getItem('spoc_group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('spoc_access_token');
+    const admin_id = localStorage.getItem('spoc_admin_id');
+    const admin_id_1 = localStorage.getItem('spoc_admin_id') == '1';
+    const subgroup_id = localStorage.getItem('spoc_subgroup_id');
+    const group_id = localStorage.getItem('spoc_group_id');
+    const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
-    // const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    // const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    // const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
-    // const is_hotel = sessionStorage.getItem('spoc_is_hotel') == '1';
-    // const is_hotel_0 = sessionStorage.getItem('spoc_is_hotel') == '0';
+    // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    // const is_hotel = localStorage.getItem('spoc_is_hotel') == '1';
+    // const is_hotel_0 = localStorage.getItem('spoc_is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-    const currentRole = sessionStorage.getItem('currentRole');
+    const currentRole = localStorage.getItem('currentRole');
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const [is_hotel,setIsHotel]=useState<boolean | null >(null);
     const [is_hotel_0,setIsHotel_0]=useState<boolean | null >(null);
@@ -105,11 +105,11 @@ const AddHotelBookings : React.FC = () => {
     
     useEffect(() => {
         if (currentRole) {
-            const is_hotel_0= sessionStorage.getItem(`${currentRole}_is_hotel`) == '0';
-            const is_hotel = sessionStorage.getItem(`${currentRole}_is_hotel`) == '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_hotel_0= localStorage.getItem(`${currentRole}_is_hotel`) == '0';
+            const is_hotel = localStorage.getItem(`${currentRole}_is_hotel`) == '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
            
             setHasAuthLevel(has_auth_level);
             setHasAuthLevel_2(has_auth_level_2);
@@ -128,7 +128,7 @@ const AddHotelBookings : React.FC = () => {
         watch,
     } = useForm();
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee')=='0';
+        const value = localStorage.getItem('has_single_employee')=='0';
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 
