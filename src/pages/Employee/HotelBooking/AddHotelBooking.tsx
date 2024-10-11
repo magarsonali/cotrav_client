@@ -88,15 +88,15 @@ const AddHotelBookings : React.FC = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
-    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
-    const is_hotel = localStorage.getItem('spoc_is_hotel') == '1';
-    const is_hotel_0 = localStorage.getItem('spoc_is_hotel') == '0';
+    // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
+    // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
+    // const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    // const is_hotel = localStorage.getItem('spoc_is_hotel') == '1';
+    // const is_hotel_0 = localStorage.getItem('spoc_is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
    
-    const currentRole = sessionStorage.getItem('currentRole');
+    const currentRole = localStorage.getItem('currentRole');
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const [is_hotel,setIsHotel]=useState<boolean | null >(null);
     const [is_hotel_0,setIsHotel_0]=useState<boolean | null >(null);
@@ -106,11 +106,11 @@ const AddHotelBookings : React.FC = () => {
     
     useEffect(() => {
         if (currentRole) {
-            const is_hotel_0= sessionStorage.getItem(`${currentRole}_is_hotel`) == '0';
-            const is_hotel = sessionStorage.getItem(`${currentRole}_is_hotel`) == '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_hotel_0= localStorage.getItem(`${currentRole}_is_hotel`) == '0';
+            const is_hotel = localStorage.getItem(`${currentRole}_is_hotel`) == '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
            
             setHasAuthLevel(has_auth_level);
             setHasAuthLevel_2(has_auth_level_2);

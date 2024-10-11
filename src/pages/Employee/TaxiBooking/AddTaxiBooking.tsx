@@ -124,7 +124,7 @@ const AddTaxiBookings: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
-    const currentRole = sessionStorage.getItem('currentRole');
+    const currentRole = localStorage.getItem('currentRole');
     const[is_local, setIsLocal]=useState<boolean | null >(null);
     // const[access_token, setAccess_Token]=useState<string | null>(null);
     const[is_local_0, setIsLocal_0]=useState<boolean | null >(null);
@@ -138,16 +138,16 @@ const AddTaxiBookings: React.FC = () => {
 
     useEffect(() => {
         if (currentRole) {
-            const is_local = sessionStorage.getItem(`${currentRole}_is_local`) === '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const is_local_0 = sessionStorage.getItem(`${currentRole}_is_local`) === '0';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-            const is_outstation = sessionStorage.getItem(`${currentRole}_is_outstation`) === '1';
-            const is_outstation_0 = sessionStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
-            const is_radio = sessionStorage.getItem(`${currentRole}_is_radio`) === '1';
-            const is_radio_0 = sessionStorage.getItem(`${currentRole}_is_radio_0`) === '0';
-            // const access_token = sessionStorage.getItem(`${currentRole}_access_token`);
+            const is_local = localStorage.getItem(`${currentRole}_is_local`) === '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const is_local_0 = localStorage.getItem(`${currentRole}_is_local`) === '0';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_outstation = localStorage.getItem(`${currentRole}_is_outstation`) === '1';
+            const is_outstation_0 = localStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
+            const is_radio = localStorage.getItem(`${currentRole}_is_radio`) === '1';
+            const is_radio_0 = localStorage.getItem(`${currentRole}_is_radio_0`) === '0';
+            // const access_token = localStorage.getItem(`${currentRole}_access_token`);
             // setAccess_Token(access_token);
             setIsLocal(is_local);
             setIsRadio(is_radio);

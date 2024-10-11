@@ -98,11 +98,11 @@ const AddTaxiBookings: React.FC = () => {
     
     useEffect(() => {
         if (currentRole) {
-            const is_flight_0 = sessionStorage.getItem(`${currentRole}_is_flight`) == '0';
-            const is_flight = sessionStorage.getItem(`${currentRole}_is_flight`) == '1';
-            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+            const is_flight_0 = localStorage.getItem(`${currentRole}_is_flight`) == '0';
+            const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
            
             setHasAuthLevel(has_auth_level);
             setHasAuthLevel_2(has_auth_level_2);

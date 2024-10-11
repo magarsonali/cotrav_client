@@ -21,16 +21,16 @@
 
 //       if (currentTime - tokenTime > timeout) {
 //         localStorage.removeItem('access_token');
-//         sessionStorage.clear();
-//         sessionStorage.removeItem('token_timestamp');
-//         sessionStorage.removeItem('userRole');
-//         sessionStorage.removeItem('Role');
+//         localStorage.clear();
+//         localStorage.removeItem('token_timestamp');
+//         localStorage.removeItem('userRole');
+//         localStorage.removeItem('Role');
 //         navigate('/');
 //       }
 //     };
 
 //     const resetTimer = () => {
-//       sessionStorage.setItem('token_timestamp', Date.now().toString());
+//       localStorage.setItem('token_timestamp', Date.now().toString());
 //     };
 
 //     const events = ['click', 'mousemove', 'keypress', 'scroll', 'keydown'];
