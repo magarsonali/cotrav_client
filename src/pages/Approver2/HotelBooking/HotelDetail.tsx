@@ -51,10 +51,10 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('approver2_access_token');
+    const access_token = localStorage.getItem('approver2_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
-    const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {

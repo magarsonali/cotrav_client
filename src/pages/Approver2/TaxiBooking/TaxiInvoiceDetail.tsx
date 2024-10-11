@@ -61,9 +61,9 @@ const SpocAppro : React.FC = () => {
   const [passengerData, setPassengerData] = useState<Passenger[]>([]);
   const [Data, setData] = useState<PackageData>();
   const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
-  const access_token = sessionStorage.getItem('approver2_access_token');
+  const access_token = localStorage.getItem('approver2_access_token');
   const [loading, setLoading] = useState(true); // State to track loading
-  const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+  const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
   const [Package, setPackage]=useState('');
   useEffect(() => {
       const fetchData = async () => {

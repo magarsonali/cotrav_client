@@ -44,11 +44,11 @@ import IconX from '../Icon/IconX';
 const Header: React.FC = () => {
     // const location = useLocation();
 
-    const userRole = sessionStorage.getItem('userRole');
+    const userRole = localStorage.getItem('userRole');
     const [modal1, setModal1] = useState(false);
-    const userName = sessionStorage.getItem('userName');
-    const userEmail = sessionStorage.getItem('userEmail');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const userName = localStorage.getItem('userName');
+    const userEmail = localStorage.getItem('userEmail');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -58,25 +58,25 @@ const Header: React.FC = () => {
     const { t } = useTranslation();
     const handleLogout = () => {
         // Clear all items from session storage
-        sessionStorage.clear();
+        localStorage.clear();
 
         // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
         // window.location.href = '/';  // Redirect to login page after logout
     };
 
-    // const access_token = sessionStorage.getItem('access_token');
-    const Train = sessionStorage.getItem('is_train') == '1';
-    const Bus = sessionStorage.getItem('is_bus') == '1';
-    const Hotel = sessionStorage.getItem('is_hotel') == '1';
-    const Flight = sessionStorage.getItem('is_flight') == '1';
-    const Admin_id = sessionStorage.getItem('admin_id') == '1';
-    // const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
-    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
-    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
-    const DefaultUser = sessionStorage.getItem('user');
+    // const access_token = localStorage.getItem('access_token');
+    const Train = localStorage.getItem('is_train') == '1';
+    const Bus = localStorage.getItem('is_bus') == '1';
+    const Hotel = localStorage.getItem('is_hotel') == '1';
+    const Flight = localStorage.getItem('is_flight') == '1';
+    const Admin_id = localStorage.getItem('admin_id') == '1';
+    // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
+    const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const DefaultUser = localStorage.getItem('user');
 
     const defaultRoute = location.pathname;
 
@@ -89,12 +89,12 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const storedCurrentRole = sessionStorage.getItem('userRole') || '';
-        console.log('Stored Current Role:', storedCurrentRole); // Debugging line
+        // console.log('Stored Current Role:', storedCurrentRole); // Debugging line
         if (storedCurrentRole) {
             setSelectedRole(storedCurrentRole);
         }
 
-        const storedRoles = sessionStorage.getItem('availableRoles');
+        const storedRoles = localStorage.getItem('availableRoles');
         // console.log('Stored Roles:', storedRoles); // Debugging line
         if (storedRoles) {
             try {
@@ -108,8 +108,9 @@ const Header: React.FC = () => {
     }, [modal1]);
 
     const handleRoleChange = (newRole: string) => {
-        console.log('Selected Role:', newRole);
+        // console.log('Selected Role:', newRole);
         const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        // console.log(rolesData);
 
         if (!Array.isArray(rolesData) || rolesData.length === 0) {
             alert('No available roles found.');
@@ -122,7 +123,21 @@ const Header: React.FC = () => {
         if (roleData && roleData.data?.access_token) {
             sessionStorage.setItem('currentRole', newRole.toLowerCase());
             sessionStorage.setItem('userRole', newRole.toLowerCase());
+            // console.log(currentRole);
             sessionStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_has_single_employee`, roleData.data.has_single_employee);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_outstation`, roleData.data.is_outstation);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_radio`, roleData.data.is_radio);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_bus`, roleData.data.is_bus);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_train`, roleData.data.is_train);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_flight`, roleData.data.is_flight);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_is_hotel`, roleData.data.is_hotel);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
+            sessionStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
             console.log('Navigating to:', path);
@@ -353,15 +368,14 @@ const Header: React.FC = () => {
                         ) : (
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
-                                    <div className="flex h-full truncate">
-                                        {/* <h2 className="text-xs userRole rtl:mr-3 mt-3">Current Role : {userRole}</h2> */}
-                                        <h2 className="text-xs userRole rtl:mr-3 mt-3">
-                                            Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
+                                    <div className="flex h-full truncate flex-col sm:flex-row sm:items-center">
+                                        <h2 className="text-xs ltr:ml-2 userRole rtl:mr-3  sm:mt-0">
+                                        Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
                                         </h2>
                                         {DefaultUser && (
-                                        <div className="ltr:ml-2 rtl:mr-3 mt-2 ">
+                                        <div className="ltr:ml-2 rtl:mr-3 mb-1 mt-1 sm:mt-0">
                                             <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
-                                                Change Role
+                                            Change Role
                                             </button>
                                         </div>
                                         )}

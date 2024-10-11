@@ -41,18 +41,18 @@ const Profile: React.FC = () => {
         dispatch(setPageTitle('Profile'));
     });
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-    const access_token = sessionStorage.getItem('access_token');
-    const userName = sessionStorage.getItem('userName');
-    const userEmail = sessionStorage.getItem('userEmail');
+    const access_token = localStorage.getItem('access_token');
+    const userName = localStorage.getItem('userName');
+    const userEmail = localStorage.getItem('userEmail');
 
-    const contact = sessionStorage.getItem('contact');
+    const contact = localStorage.getItem('contact');
 
-    // const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
-    // const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
-    // const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
-    // const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
-    // const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
-    const DefaultUser = sessionStorage.getItem('user');
+    // const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    // const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    // const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    // const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    // const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const DefaultUser = localStorage.getItem('user');
     // console.log(user);
     const navigate = useNavigate();
     const [Taxi, setTaxi] = useState(0);
@@ -87,13 +87,13 @@ const Profile: React.FC = () => {
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
-    const userRole = sessionStorage.getItem('userRole');
+    const userRole = localStorage.getItem('userRole');
 
-    const UserRole2 = sessionStorage.getItem('spoc_access_token');
-    const UserRole3 = sessionStorage.getItem('approver1_access_token');
-    const UserRole4 = sessionStorage.getItem('approver2_access_token');
-    const UserRole1 = sessionStorage.getItem('admin_access_token');
-    const UserRole5 = sessionStorage.getItem('access_token'); // employee token
+    const UserRole2 = localStorage.getItem('spoc_access_token');
+    const UserRole3 = localStorage.getItem('approver1_access_token');
+    const UserRole4 = localStorage.getItem('approver2_access_token');
+    const UserRole1 = localStorage.getItem('admin_access_token');
+    const UserRole5 = localStorage.getItem('access_token'); // employee token
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!access_token) {
@@ -161,11 +161,11 @@ const Profile: React.FC = () => {
 
     useEffect(() => {
         // Get the current role from session storage
-        const currentRole = sessionStorage.getItem('userRole') || '';
+        const currentRole = localStorage.getItem('userRole') || '';
         setSelectedRole(currentRole);
 
         // Get available roles from session storage
-        const storedRoles = sessionStorage.getItem('availableRoles');
+        const storedRoles = localStorage.getItem('availableRoles');
         console.log(storedRoles);
         if (storedRoles) {
             setAvailableRoles(JSON.parse(storedRoles));
@@ -183,17 +183,17 @@ const Profile: React.FC = () => {
         const newRole = event.target.value;
     
         // Retrieve the available roles from session storage
-        const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        const rolesData = JSON.parse(localStorage.getItem('availableRoles') || '[]');
     
         // Find the selected role's data
         const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole);
     
         // Check if the role has a valid access token
         if (roleData && roleData.data && roleData.data.access_token) {
-            // Set current role in sessionStorage and update state
-            sessionStorage.setItem('currentRole', newRole);
-            sessionStorage.setItem('userRole', newRole);
-            sessionStorage.setItem(`${newRole}_access_token`, roleData.data.access_token);
+            // Set current role in localStorage and update state
+            localStorage.setItem('currentRole', newRole);
+            localStorage.setItem('userRole', newRole);
+            localStorage.setItem(`${newRole}_access_token`, roleData.data.access_token);
             setSelectedRole(newRole);
     
             // Navigate to the respective role dashboard
@@ -207,9 +207,9 @@ const Profile: React.FC = () => {
     };
     
 
-    // Function to get all role options available in sessionStorage
+    // Function to get all role options available in localStorage
     const getRoleOptions = () => {
-        const roles = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        const roles = JSON.parse(localStorage.getItem('availableRoles') || '[]');
         return roles.map((role: { name: string }) => (
             <option key={role.name} value={role.name.toLowerCase()}>
                 {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
@@ -221,9 +221,9 @@ const Profile: React.FC = () => {
     // const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     //     const newRole = event.target.value;
 
-    //     if (roleTokenMap[newRole] && sessionStorage.getItem(roleTokenMap[newRole]!)) {
-    //         sessionStorage.setItem('currentRole', newRole);
-    //         sessionStorage.setItem('userRole', newRole);
+    //     if (roleTokenMap[newRole] && localStorage.getItem(roleTokenMap[newRole]!)) {
+    //         localStorage.setItem('currentRole', newRole);
+    //         localStorage.setItem('userRole', newRole);
     //         setSelectedRole(newRole);
     //         navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
     //         window.location.reload();
@@ -233,7 +233,7 @@ const Profile: React.FC = () => {
     // };
     // const getRoleOptions = () => {
     //     return Object.keys(roleTokenMap).map((role) => {
-    //         if (sessionStorage.getItem(roleTokenMap[role]!)) {
+    //         if (localStorage.getItem(roleTokenMap[role]!)) {
     //             return (
     //                 <option key={role} value={role}>
     //                     {role.charAt(0).toUpperCase() + role.slice(1)}
@@ -252,7 +252,7 @@ const Profile: React.FC = () => {
 
     const fetchData = async () => {
         try {
-            const accessToken = sessionStorage.getItem(`${selectedRole}_access_token`);
+            const accessToken = localStorage.getItem(`${selectedRole}_access_token`);
             const apiUrlMap: Record<string, string> = {
                 admin: `${API_BASE_URL}/adminDashboard`,
                 employee: `${API_BASE_URL}/employee/employeehome`,

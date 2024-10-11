@@ -87,7 +87,7 @@ const Detail: React.FC = () => {
     const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('spoc_access_token');
+    const access_token = localStorage.getItem('spoc_access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
@@ -98,7 +98,7 @@ const Detail: React.FC = () => {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
 
     var paramsId = useParams(); // Destructure 'id' from the params
 

@@ -83,8 +83,8 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('admin_access_token');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const access_token = localStorage.getItem('admin_access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
 
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',

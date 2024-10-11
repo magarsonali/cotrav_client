@@ -57,8 +57,8 @@ const ActiveUnassignBusDetail : React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [Company , setCompany]= useState<Company[]>([]);
-    const access_token = sessionStorage.getItem('admin_access_token');
-    const has_assessmebt_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const access_token = localStorage.getItem('admin_access_token');
+    const has_assessmebt_codes=localStorage.getItem('has_assessment_codes')=='1';
     const [modal1, setModal1] = useState(false);
     const [status, setStatus] = useState('');
     const [invoice, setInvoice] = useState('');

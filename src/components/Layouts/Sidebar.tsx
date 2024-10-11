@@ -38,9 +38,9 @@ import IconLogout from '../Icon/IconLogout';
 import IconUser from '../Icon/IconUser';
 
 const Sidebar = () => {
-    const userName = sessionStorage.getItem('userName');
-    const userEmail = sessionStorage.getItem('userEmail');
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes')=='1';
+    const userName = localStorage.getItem('userName');
+    const userEmail = localStorage.getItem('userEmail');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -50,25 +50,25 @@ const Sidebar = () => {
     const { t } = useTranslation();
     const handleLogout = () => {
         // Clear all items from session storage
-        sessionStorage.clear();
+        localStorage.clear();
     
         // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
         // window.location.href = '/';  // Redirect to login page after logout
     };
     
     const location = useLocation();
-    const access_token = sessionStorage.getItem('access_token');
-    const Train = sessionStorage.getItem('is_train') == '1';
-    const Bus = sessionStorage.getItem('is_bus') == '1';
-    const Hotel = sessionStorage.getItem('is_hotel') == '1';
-    const Flight = sessionStorage.getItem('is_flight') == '1';
-    const Admin_id = sessionStorage.getItem('admin_id') == '1';
-    // const Employee = sessionStorage.getItem('is_employee_self_spoc') == '0';
-    const UserRole1 = sessionStorage.getItem('userRole') == 'admin';
-    const UserRole2 = sessionStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = sessionStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = sessionStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = sessionStorage.getItem('userRole') == 'employee';
+    const access_token = localStorage.getItem('access_token');
+    const Train = localStorage.getItem('is_train') == '1';
+    const Bus = localStorage.getItem('is_bus') == '1';
+    const Hotel = localStorage.getItem('is_hotel') == '1';
+    const Flight = localStorage.getItem('is_flight') == '1';
+    const Admin_id = localStorage.getItem('admin_id') == '1';
+    // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
+    const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = localStorage.getItem('userRole') == 'employee';
     // console.log(location.pathname);
     // const defaultRoute = location.pathname ;
     const selected =location.pathname;

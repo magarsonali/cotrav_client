@@ -97,8 +97,8 @@ const Taxi: React.FC = () => {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const [booking, setBooking] = useState([]);
-    const access_token = sessionStorage.getItem('admin_access_token');
-    const admin_id = sessionStorage.getItem('admin_admin_id');
+    const access_token = localStorage.getItem('admin_access_token');
+    const admin_id = localStorage.getItem('admin_admin_id');
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading

@@ -86,7 +86,7 @@ const Taxi: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [employee, setEmployee] = useState<Employee[]>([]);
 
-    const access_token = sessionStorage.getItem('approver1_access_token');
+    const access_token = localStorage.getItem('approver1_access_token');
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     

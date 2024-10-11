@@ -51,8 +51,8 @@ const PendingSpocApproverTaxiDetail : React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = sessionStorage.getItem('access_token');
-    const has_assessment_codes=sessionStorage.getItem('has_assessmebt_codes')=='1';
+    const access_token = localStorage.getItem('access_token');
+    const has_assessment_codes=localStorage.getItem('has_assessmebt_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {

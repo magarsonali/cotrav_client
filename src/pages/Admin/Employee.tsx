@@ -88,7 +88,7 @@ const Employee: React.FC = () => {
     const [search, setSearch] = useState('');
     const [cities, setCities] = useState<City[]>([]);
 
-    const access_token = sessionStorage.getItem('admin_access_token');
+    const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
 

@@ -16,7 +16,7 @@ import { useNavigate } from 'react-router-dom'; // React Router's hook for navig
 
 const Error = () => {
     const navigate = useNavigate();
-    const userRole = sessionStorage.getItem('userRole');
+    const userRole = localStorage.getItem('userRole');
     // Dummy check for logged-in status (replace with actual login check logic)
    
     const handleRedirect = () => {

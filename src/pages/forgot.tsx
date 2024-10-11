@@ -63,7 +63,7 @@ const Forgot = () => {
     const handleEvent = async (e: any) => {
         setSelectedRole(e);
         // /console.log(e);
-        sessionStorage.setItem('userRole', e);
+        localStorage.setItem('userRole', e);
     };
     
     

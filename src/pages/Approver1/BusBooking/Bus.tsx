@@ -75,7 +75,7 @@ const Bus: React.FC = () => {
     const [search, setSearch] = useState('');
     
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
-    const access_token = sessionStorage.getItem('approver1_access_token');
+    const access_token = localStorage.getItem('approver1_access_token');
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);

@@ -65,9 +65,9 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
-    const access_token = sessionStorage.getItem('employee_access_token');
+    const access_token = localStorage.getItem('employee_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
-    const has_assessment_codes=sessionStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     useEffect(() => {
         const fetchData = async () => {
             try {

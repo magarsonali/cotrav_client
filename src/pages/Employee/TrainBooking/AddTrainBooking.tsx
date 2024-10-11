@@ -74,22 +74,40 @@ interface StationOption{
 const AddTrainBookings : React.FC = () => {
     useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
-    const access_token = sessionStorage.getItem('employee_access_token');
-    const admin_id = sessionStorage.getItem('admin_id');
-    const Employee_admin_id = sessionStorage.getItem('admin_id')=='1';
-    const subgroup_id = sessionStorage.getItem('subgroup_id');
-    const group_id = sessionStorage.getItem('group_id');
-    const user_type = sessionStorage.getItem('userRole');
+    const access_token = localStorage.getItem('employee_access_token');
+    const admin_id = localStorage.getItem('employee_admin_id');
+    const Employee_admin_id = localStorage.getItem('employee_admin_id')=='1';
+    const subgroup_id = localStorage.getItem('employee_subgroup_id');
+    const group_id = localStorage.getItem('employee_group_id');
+    const user_type = localStorage.getItem('userRole');
     const navigate = useNavigate();
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [station, setStations] = useState<Stations[]>([]);
-    const has_auth_level = sessionStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = sessionStorage.getItem('has_auth_level') == '0';
-    const is_train = sessionStorage.getItem('spoc_is_train')=='1';
-    const is_train_0 = sessionStorage.getItem('spoc_is_train')=='0';
-    const has_assessment_codes = sessionStorage.getItem('has_assessment_codes') == '1';
+    const currentRole = localStorage.getItem('currentRole');
+    // const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
+    const [is_train,setIsTrain]=useState<boolean | null >(null);
+    const [is_train_0,setIsTrain_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_train_0= localStorage.getItem(`${currentRole}_is_train`) == '0';
+            const is_train = localStorage.getItem(`${currentRole}_is_train`) == '1';
+            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsTrain(is_train);
+            setIsTrain_0(is_train_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -106,7 +124,7 @@ const AddTrainBookings : React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
-        const value = sessionStorage.getItem('has_single_employee');
+        const value = localStorage.getItem('has_single_employee');
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
 
@@ -432,10 +450,11 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('id_proof_no_1', '');
                     
                    
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the train booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the train booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
