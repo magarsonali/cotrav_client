@@ -205,9 +205,9 @@
     font-weight: bold; /* Makes the text bold */
 }
 
-/* .nav-item:hover .nav-item:hover {
-    color: rgb(194, 194, 194) !important;
-} */
+.color-text{
+    color:#503faa  !important;
+}
 .white-icon{
     fill:white !important;
 }
