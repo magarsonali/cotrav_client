@@ -39,12 +39,7 @@ const dashboard : React.FC = () => {
     const[hotel, sethotel]= useState(['']);
     const[total, settotal]= useState(['']);
     
-    const[total_taxi, settotal_taxi]= useState(['']);
-    const[total_bus, settotal_bus]= useState(['']);
-    const[total_train, settotal_train]= useState(['']);
-    const[total_flight, settotal_flight]= useState(['']);
-    const[total_hotel, settotal_hotel]= useState(['']);
-    const[total_total, settotal_total]= useState(['']);
+    
     const [taxiupcoming , settaxiupcoming]= useState(['']);
     const [busupcoming , setbusupcoming]= useState(['']);
     const [trainupcoming , settrainupcoming]= useState(['']);
@@ -187,32 +182,7 @@ const dashboard : React.FC = () => {
             settotalupcoming(TotalUpcoming);
 
 
-            const TotalBookings= data.response.TotalBookings;
-            const total_t =TotalBookings.taxi_bookings_count;
-            // console.log(total_t);
-            settotal_taxi(total_t);
-            //tomorrowbus
-            const total_b =TotalBookings.bus_bookings_count;
-            // console.log(pending_b);
-            settotal_bus(total_b);
-            //tomorrowtrain
-            const total_tr =TotalBookings.train_bookings_count;
-            // console.log(pending_tr);
-            settotal_train(total_tr);
-            //tomorrowflight
-            const totalf =TotalBookings.flight_bookings_count;
-            // console.log(pending_f);
-            settotal_flight(totalf);
-            
-            //tomorrowhotel
-            const total_h =TotalBookings.hotel_bookings_count;
-            // console.log(pending_h);
-            settotal_hotel(total_h);
-            //tomorrowtotal
-            const total_tt =TotalBookings.total_bookings_count;
-            // console.log(pending_booking);
-            settotal_total(total_tt);
-
+           
         }
      } catch (error) {
             console.error('Error fetching data:', error);
@@ -381,7 +351,7 @@ const fetchData1 = async () => {
 
             const data = await response.json();
             // console.log(data.response);
-            const Booking = data.response.PendingInvoice;
+            const Booking = data.response.UpcomingBookings;
             //console.log(Booking);
 
             // Filter out the desired keys
@@ -435,14 +405,15 @@ const fetchData1 = async () => {
         <div>
         
         <div className="p-6 panel">
-        <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TOTAL BOOKINGS</h5>
+        
+            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>
         <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
                         <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_taxi}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
                                     </div>
                                 </div>
@@ -453,7 +424,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_bus}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card1}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
                                     </div>
                                 </div>
@@ -464,7 +435,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_train}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card3}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
                                     </div>
                                 </div>
@@ -475,7 +446,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_flight}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card4}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
                                     </div>
                                 </div>
@@ -486,7 +457,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_hotel}</span>
+                                        <span className="text-lg font-bold justify-center flex line-height color-text">{card5}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
                                     </div>
                                 </div>
@@ -497,76 +468,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total_total}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-            </div>
-            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">PENDING FOR APPROVAL</h5>
-        <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card1}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card3}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card4}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card5}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card6}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
                                     </div>
                                 </div>
@@ -581,7 +483,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{taxi}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{taxi}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
                                     </div>
                                 </div>
@@ -592,7 +494,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{bus}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{bus}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
                                     </div>
                                 </div>
@@ -603,7 +505,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{train}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{train}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
                                     </div>
                                 </div>
@@ -614,7 +516,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{flight}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{flight}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
                                     </div>
                                 </div>
@@ -625,7 +527,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{hotel}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{hotel}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
                                     </div>
                                 </div>
@@ -636,7 +538,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{total}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{total}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
                                     </div>
                                 </div>
@@ -652,7 +554,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{taxiupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{taxiupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
                                     </div>
                                 </div>
@@ -663,7 +565,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{busupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{busupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Bus </h6>
                                     </div>
                                 </div>
@@ -674,7 +576,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{trainupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{trainupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Train </h6>
                                     </div>
                                 </div>
@@ -685,7 +587,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{flightupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{flightupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Flight </h6>
                                     </div>
                                 </div>
@@ -696,7 +598,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{hotelupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{hotelupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Hotel </h6>
                                     </div>
                                 </div>
@@ -707,7 +609,7 @@ const fetchData1 = async () => {
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{totalupcoming}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{totalupcoming}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total</h6>
                                     </div>
                                 </div>
@@ -715,7 +617,7 @@ const fetchData1 = async () => {
                         </div>
             </div>
             
-            {/* <div className="grid  lg:grid-cols-2 ">
+            <div className="grid  lg:grid-cols-2 ">
                 
             <div className="mb-5 flex items-center justify-center width-adjustment">
            
@@ -759,7 +661,7 @@ const fetchData1 = async () => {
         ) : (
             <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs text-center">PENDING INVOICE </h6>
+                                <h6 className="font-bold mt-2 text-xs text-center">UPCOMING TRIPS </h6>
                               
                                  {pieData && pieData.series.length > 0 ? (
                                     <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
@@ -770,7 +672,7 @@ const fetchData1 = async () => {
                                 )} 
                             </div>
             </div>      )}
-            </div>       */}
+            </div>      
             </div>
   
         </div>
