@@ -39,6 +39,10 @@ interface InputState {
     id_proof_no: string;
     // employeeDetails: Employee[];
 }
+interface StationOption{
+    value: string;
+    label:string;
+}
 interface Assessment {
     id: number;
     assessment_code: string;
@@ -73,10 +77,10 @@ const AddTaxiBookings: React.FC = () => {
     const navigate = useNavigate();
     // const formState = useFormState();
     const access_token = localStorage.getItem('employee_access_token');
-    const admin_id = localStorage.getItem('admin_id');
-    const Employee_admin_id = localStorage.getItem('admin_id')=='1';
-    const subgroup_id = localStorage.getItem('subgroup_id');
-    const group_id = localStorage.getItem('group_id');
+    const admin_id = localStorage.getItem('employee_admin_id');
+    const Employee_admin_id = localStorage.getItem('employee_admin_id')=='1';
+    const subgroup_id = localStorage.getItem('employee_subgroup_id');
+    const group_id = localStorage.getItem('employee_group_id');
     const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
@@ -85,11 +89,28 @@ const AddTaxiBookings: React.FC = () => {
     type EmployeeDetailsField = `employeeDetails.${number}.${keyof Employee}`;
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
-    const has_auth_level = localStorage.getItem('has_auth_level') == '1';
-    const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
-    const is_flight = localStorage.getItem('spoc_is_flight') == '1';
-    const is_flight_0 = localStorage.getItem('spoc_is_flight') == '0';
+    const currentRole = localStorage.getItem('currentRole');
+    const [is_flight,setIsFlight]=useState<boolean | null >(null);
+    const [is_flight_0,setIsFlight_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_flight_0 = sessionStorage.getItem(`${currentRole}_is_flight`) == '0';
+            const is_flight = sessionStorage.getItem(`${currentRole}_is_flight`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsFlight(is_flight);
+            setIsFlight_0(is_flight_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -317,10 +338,10 @@ const AddTaxiBookings: React.FC = () => {
         // if(!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
-            
+            console.log(admin_id);
            
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    // console.log(access_token);
+                   
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
@@ -334,8 +355,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', FromCity);
-                    formData.append('to_city', ToCity);
+                    formData.append('from_city', inputValues.from_city);
+                    formData.append('to_city', inputValues.to_city);
                     formData.append('departure_date', inputValues.departure_date);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
@@ -347,15 +368,16 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the flight booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonText:'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
@@ -389,7 +411,60 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
+    useEffect(() => {
+        fetchStation();
+    }, []);
 
+    const [Stationoption, setStationOptions]= useState<StationOption[]>([]);
+    const fetchStation = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+    
+                const response = await fetch(`${API_BASE_URL}/flights/getAllAirports`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                
+                // Assuming the actual airport data is inside a key like "response" or similar
+                const airportData = data.airports || data.response || data; // Adjust according to the structure
+    
+                const formatted: StationOption[] = airportData.map((station: any) => ({
+                    key: station.id,
+                    value: `${station.airport_name} (${station.airport_iata_code})`,
+                    label: `${station.airport_name} (${station.airport_iata_code})`,
+                }));
+    
+                setStationOptions(formatted);
+            }
+        } catch (error) {
+            console.error('Error fetching airports:', error);
+        }
+    };
+    
+
+    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName:string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, from_city: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, from_city: '' });
+          }
+    };
+    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, to_city: selectedOption.value });
+          } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, to_city: '' });
+          }
+    };
+ 
    
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -545,29 +620,27 @@ const AddTaxiBookings: React.FC = () => {
                                 From City<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="from_city"
-                                    control={control}
-                                    rules={{ required: 'Select the City' }}
-                                    render={({ field }) => (
-                                        <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                            language="en"
-                                            className="form-input"
-                                            onPlaceSelected={(place) => {
-                                                field.onChange(place);
-                                                handleSelect('from_city', place);
-                                            }}
-                                            // options={{
-                                            //     types: ['(cities)'],
-                                            //     componentRestrictions: { country: 'in' },
-                                            // }}
-                                            onChange={() => {
-                                                clearErrors('from_city');
-                                            }}
-                                        />
-                                    )}
-                                />
+                            <Controller
+                        name="from_city"
+                        control={control}
+                        rules={{ required: 'Select the Station' }}
+                        render={({ field }) => (
+                        <Select
+                            id="from_city"
+                            className="Select text-white-dark"
+                         
+                            value={Stationoption.find(option => option.value === inputValues.from_city) }
+                            onChange={(selectedOption)=>{handleFromStationChange(selectedOption,'from_city'),field.onChange(selectedOption);clearErrors('from_city')}}
+                            options={Stationoption}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            
+                            
+                            styles={selectStyles}
+                            />
+                        )}
+                        />
                                 {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
                             </div>
@@ -577,29 +650,27 @@ const AddTaxiBookings: React.FC = () => {
                                 To City<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="to_city"
-                                    control={control}
-                                    rules={{ required: 'Select the City' }}
-                                    render={({ field }) => (
-                                        <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                            language="en"
-                                            className="form-input"
-                                            onPlaceSelected={(place) => {
-                                                field.onChange(place);
-                                                handleSelect2('to_city', place);
-                                            }}
-                                            onChange={() => {
-                                                clearErrors('to_city');
-                                            }}
-                                            options={{
-                                                types: ['(cities)'],
-                                                componentRestrictions: { country: 'in' },
-                                            }}
-                                        />
-                                    )}
-                                />
+                            <Controller
+                        name="to_city"
+                        control={control}
+                        rules={{ required: 'Select the Station' }}
+                        render={({ field }) => (
+                        <Select
+                            id="to_city"
+                            className="Select text-white-dark"
+                         
+                            value={Stationoption.find(option => option.value === inputValues.to_city) }
+                            onChange={(selectedOption)=>{handleToStationChange(selectedOption,'to_city'),field.onChange(selectedOption);clearErrors('to_city')}}
+                            options={Stationoption}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            
+                            
+                            styles={selectStyles}
+                            />
+                        )}
+                        />
                                 {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
                             </div>

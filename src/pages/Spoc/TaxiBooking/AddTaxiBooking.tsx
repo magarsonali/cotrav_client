@@ -603,12 +603,13 @@ const AddTaxiBookings: React.FC = () => {
                     // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add local taxi booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonText:'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
@@ -670,12 +671,13 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_email', send_email);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add local taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonText:'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -750,15 +752,16 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add outstation taxi booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonText:'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
@@ -823,12 +826,13 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add outstation taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonText:'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -907,15 +911,16 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add Radio taxi booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonText:'No, cancel!',
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
@@ -981,12 +986,13 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add Radio taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonText:'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });

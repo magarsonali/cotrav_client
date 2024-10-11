@@ -85,11 +85,17 @@ const AddBusBookings: React.FC = () => {
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('employee_access_token');
-    const admin_id = localStorage.getItem('admin_id');
-    const Employee_admin_id = localStorage.getItem('admin_id') == '1';
-    const subgroup_id = localStorage.getItem('subgroup_id');
-    const group_id = localStorage.getItem('group_id');
+    const admin_id = localStorage.getItem('employee_admin_id');
+    const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
+    const subgroup_id = localStorage.getItem('employee_subgroup_id');
+    const group_id = localStorage.getItem('employee_group_id');
     const user_type = localStorage.getItem('userRole');
+    const access_token = sessionStorage.getItem('employee_access_token');
+    const admin_id = sessionStorage.getItem('employee_admin_id');
+    const Employee_admin_id = sessionStorage.getItem('employee_admin_id') == '1';
+    const subgroup_id = sessionStorage.getItem('employee_subgroup_id');
+    const group_id = sessionStorage.getItem('employee_group_id');
+    const user_type = sessionStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
@@ -98,7 +104,31 @@ const AddBusBookings: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const is_bus = localStorage.getItem('spoc_is_bus') == '1';
     const is_bus_0 = localStorage.getItem('spoc_is_bus') == '0';
+    // const is_bus_0 = sessionStorage.getItem('spoc_is_bus') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
+    // const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const currentRole = sessionStorage.getItem('currentRole');
+    const [is_bus,setIsBus]=useState<boolean | null >(null);
+    const [is_bus_0,setIsBus_0]=useState<boolean | null >(null);
+    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    
+    useEffect(() => {
+        if (currentRole) {
+            const is_bus_0 = sessionStorage.getItem(`${currentRole}_is_bus`) == '0';
+            const is_bus = sessionStorage.getItem(`${currentRole}_is_bus`) == '1';
+            const has_auth_level = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '1';
+            const has_auth_level_2 = sessionStorage.getItem(`${currentRole}_has_auth_level`) === '0';
+            const has_assessment_codes = sessionStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
+           
+            setHasAuthLevel(has_auth_level);
+            setHasAuthLevel_2(has_auth_level_2);
+            setIsBus(is_bus);
+            setIsBus_0(is_bus_0);
+            setHasAsessementCodes(has_assessment_codes);
+        }
+    }, [currentRole]); 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
     useEffect(() => {
@@ -350,17 +380,18 @@ const AddBusBookings: React.FC = () => {
                 formData.append('id_proof_no_1', '');
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add the bus booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, confirm',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText:'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/employee/addBusBooking`, {
                         method: 'POST',

@@ -443,13 +443,14 @@ const AddBusBookings: React.FC = () => {
                     console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the bus booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes, confirm',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
 
@@ -523,13 +524,14 @@ const AddBusBookings: React.FC = () => {
                     formData.append('id_proof_no_1', '');
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the bus booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes, confirm',
-                        cancelButtonText: 'No, cancel!',
+                        cancelButtonColor: '#d33',
+                        cancelButtonText:'No, cancel!',
+                        confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
 
