@@ -11,7 +11,7 @@
 
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useRouteError } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom'; // React Router's hook for navigation
 
 const Error = () => {
@@ -27,7 +27,10 @@ const Error = () => {
             navigate('/');
         }
     };
-    
+    const error: any = useRouteError();
+  const errorMessage = error?.message?.includes('formatted_address')
+    ? 'The address could not be retrieved. Please check your input.'
+    : error?.statusText || error?.message;
 
     return (
         <div>

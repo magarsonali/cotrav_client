@@ -2291,11 +2291,11 @@ const AddTaxiBookings: React.FC = () => {
                                             
                                             {[...Array(numberOfEmployees)].map((_, index) => {
                                                 const employeeKey = `employee${index + 1}` as keyof InputState;
-                                                const contactKey = `contact_number${index + 1}` as keyof InputState;
-                                                const ageKey = `age${index + 1}` as keyof InputState;
-                                                const genderKey = `gender${index + 1}` as keyof InputState;
-                                                const idProofTypeKey = `idProofType${index + 1}` as keyof InputState;
-                                                const idCardNumberKey = `idCardNumber${index + 1}` as keyof InputState;
+                                                // const contactKey = `contact_number${index + 1}` as keyof InputState;
+                                                // const ageKey = `age${index + 1}` as keyof InputState;
+                                                // const genderKey = `gender${index + 1}` as keyof InputState;
+                                                // const idProofTypeKey = `idProofType${index + 1}` as keyof InputState;
+                                                // const idCardNumberKey = `idCardNumber${index + 1}` as keyof InputState;
 
                                                 const handleEmployeeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
                                                     handleEvent(index, e.target.value);
@@ -2364,8 +2364,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                                                     onChange={handleContactChange}
                                                                     onKeyPress={handleKeypress}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                                                {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                                             </div>
 
                                                             <div className="sm:flex-row flex-col mb-1 center w-full">
@@ -2390,39 +2392,43 @@ const AddTaxiBookings: React.FC = () => {
                                                                             e.preventDefault();
                                                                         }
                                                                     }}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                                                {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                                             </div>
 
                                                             <div className="sm:flex-row flex-col mb-1 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`gender${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    placeholder='Gender'
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                    className="form-input text-white-dark"
                                                                     value={(employeeDetails[index] as Employee)?.gender || ''}
-                                                                    onChange={handleGenderChange}
-                                                                >
-                                                                    <option value="">Gender</option>
+                                                                    
+                                                                    // onChange={handleGenderChange}
+                                                                />
+                                                                    {/* <option value="">Gender</option>
                                                                     <option value="Male">Male</option>
                                                                     <option value="Female">Female</option>
                                                                     <option value="Other">Other</option>
-                                                                </select>
-                                                                {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                                                </select> */}
+                                                                {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                                             </div>
 
                                                             <div className="sm:flex-row flex-col mb-1 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`idProofType${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    placeholder='Id Proof Type'
+                                                                    className="form-input text-white-dark"
                                                                     value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                                    onChange={handleIdProofTypeChange}
-                                                                >
-                                                                    <option value="">ID Proof Type</option>
-                                                                    <option value="Adhar Card">Adhar Card</option>
-                                                                    <option value="Pan Card">Pan Card</option>
-                                                                    <option value="Voter ID">Voter ID</option>
-                                                                    <option value="Driving License">Driving License</option>
-                                                                </select>
-                                                                {reqerrors[idProofTypeKey] && <div className="error">{reqerrors[idProofTypeKey]}</div>}
+                                                                    // onChange={handleIdProofTypeChange}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                />
+                                                                    
+                                                                {/* {reqerrors[idProofTypeKey] && <div className="error">{reqerrors[idProofTypeKey]}</div>} */}
                                                             </div>
 
                                                             <div className=" sm:flex-row flex-col mb-1 center w-full">
@@ -2434,8 +2440,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="form-input"
                                                                         value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
                                                                         onChange={handleIdCardNumberChange}
+                                                                        style={{color:'grey'}}
+                                                                        readOnly
                                                                     />
-                                                                    {reqerrors[idCardNumberKey] && <div className="error">{reqerrors[idCardNumberKey]}</div>}
+                                                                    {/* {reqerrors[idCardNumberKey] && <div className="error">{reqerrors[idCardNumberKey]}</div>} */}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -2761,7 +2769,7 @@ const AddTaxiBookings: React.FC = () => {
                                         <div className="grid lg:grid-cols-1 p-2 gap-5 Add_form">
                                             {[...Array(numberOfEmployees2)].map((_, index) => {
                                                 const employeeKey2 = `employee${index + 1}` as keyof InputState;
-                                                const contactKey2 = `contact_number${index + 1}` as keyof InputState;
+                                                // const contactKey2 = `contact_number${index + 1}` as keyof InputState;
 
                                                 return (
                                                     <div key={index} className="flex flex-row  w-full gap-12 sm:gap-4 mt-5 ">
@@ -2805,8 +2813,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     value={(employeeDetails2[index] as Employee)?.people_contact || ''}
                                                                     onChange={(e) => handleChange2(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>}
+                                                                {/* {reqerrors[contactKey2] && <div className="error">{reqerrors[contactKey2]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
                                                                 <input
@@ -2831,36 +2841,35 @@ const AddTaxiBookings: React.FC = () => {
                                                                             e.preventDefault();
                                                                         }
                                                                     }}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>}
+                                                                {/* {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`gender${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    placeholder='Gender'
+                                                                    className="form-input text-white-dark"
                                                                     value={(employeeDetails2[index] as Employee)?.gender || ''}
                                                                     onChange={(e) => handleChange2(index, 'gender', e.target.value)}
-                                                                >
-                                                                    <option value="">Gender</option>
-                                                                    <option value="Male">Male</option>
-                                                                    <option value="Female">Female</option>
-                                                                    <option value="Other">Other</option>
-                                                                </select>
-                                                                {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                />
+                                                                   
+                                                                {/* {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`idProofType${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    placeholder='Id Proof Type'
+                                                                    className="form-input text-white-dark"
                                                                     value={(employeeDetails2[index] as Employee)?.id_proof_type || ''}
                                                                     onChange={(e) => handleChange2(index, 'id_proof_type', e.target.value)}
-                                                                >
-                                                                    <option value="">ID Proof Type</option>
-                                                                    <option value="Adhar Card">Adhar Card</option>
-                                                                    <option value="Pan Card">Pan Card</option>
-                                                                    <option value="Voter ID">Voter ID</option>
-                                                                    <option value="Driving License">Driving License</option>
-                                                                </select>
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                />
+                                                                 
                                                             </div>
                                                             <div className=" sm:flex-row flex-col mb-3 center w-full">
                                                                 <div className="grid sm:grid-rows-2">
@@ -2871,6 +2880,8 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="form-input"
                                                                         value={(employeeDetails2[index] as Employee)?.id_proof_no || ''}
                                                                         onChange={(e) => handleChange2(index, 'id_proof_no', e.target.value)}
+                                                                        style={{color:'grey'}}
+                                                                        readOnly
                                                                     />
                                                                     <div></div>
                                                                 </div>
@@ -3137,7 +3148,7 @@ const AddTaxiBookings: React.FC = () => {
                                         <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
                                             {[...Array(numberOfEmployees3)].map((_, index) => {
                                                 const employeeKey3 = `employee${index + 1}` as keyof InputState;
-                                                const contactKey3 = `contact_number${index + 1}` as keyof InputState;
+                                                // const contactKey3 = `contact_number${index + 1}` as keyof InputState;
 
                                 
                                 
@@ -3183,8 +3194,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     value={(employeeDetails3[index] as Employee)?.people_contact || ''}
                                                                     onChange={(e) => handleChange3(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[contactKey3] && <div className="error">{reqerrors[contactKey3]}</div>}
+                                                                {/* {reqerrors[contactKey3] && <div className="error">{reqerrors[contactKey3]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
                                                                 <input
@@ -3209,36 +3222,34 @@ const AddTaxiBookings: React.FC = () => {
                                                                             e.preventDefault();
                                                                         }
                                                                     }}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
                                                                 />
-                                                                {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>}
+                                                                {/* {reqerrors[`age${index + 1}`] && <div className="error">{reqerrors[`age${index + 1}`]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`gender${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    className="form-input text-white-dark"
+                                                                    placeholder=''
                                                                     value={(employeeDetails3[index] as Employee)?.gender || ''}
                                                                     onChange={(e) => handleChange3(index, 'gender', e.target.value)}
-                                                                >
-                                                                    <option value="">Gender</option>
-                                                                    <option value="Male">Male</option>
-                                                                    <option value="Female">Female</option>
-                                                                    <option value="Other">Other</option>
-                                                                </select>
-                                                                {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>}
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                />
+                                                                    
+                                                                {/* {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>} */}
                                                             </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <select
+                                                                <input
                                                                     id={`idProofType${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    placeholder='Id Proof Type'
+                                                                    className="form-input text-white-dark"
                                                                     value={(employeeDetails3[index] as Employee)?.id_proof_type || ''}
                                                                     onChange={(e) => handleChange3(index, 'id_proof_type', e.target.value)}
-                                                                >
-                                                                    <option value="">ID Proof Type</option>
-                                                                    <option value="Adhar Card">Adhar Card</option>
-                                                                    <option value="Pan Card">Pan Card</option>
-                                                                    <option value="Voter ID">Voter ID</option>
-                                                                    <option value="Driving License">Driving License</option>
-                                                                </select>
+                                                                    style={{color:'grey'}}
+                                                                    readOnly
+                                                                />
                                                             </div>
                                                             <div className=" sm:flex-row flex-col mb-3 center w-full">
                                                                 <div className="grid sm:grid-rows-2">
@@ -3249,6 +3260,8 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="form-input"
                                                                         value={(employeeDetails3[index] as Employee)?.id_proof_no || ''}
                                                                         onChange={(e) => handleChange3(index, 'id_proof_no', e.target.value)}
+                                                                        style={{color:'grey'}}
+                                                                        readOnly
                                                                     />
                                                                     <div></div>
                                                                 </div>
