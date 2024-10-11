@@ -1218,9 +1218,9 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 " >
                         {[...Array(numberOfEmployees)].map((_, index) => {
                               const employeeKey = `employee${index + 1}` as keyof InputState;
-                              const contactKey = `contact_number${index + 1}` as keyof InputState;
-                              const ageKey = `age${index + 1}` as keyof InputState;
-                              const genderKey = `gender${index + 1}` as keyof InputState;
+                            //   const contactKey = `contact_number${index + 1}` as keyof InputState;
+                            //   const ageKey = `age${index + 1}` as keyof InputState;
+                            //   const genderKey = `gender${index + 1}` as keyof InputState;
                             return (
                                  <div key={index} className="flex flex-row  w-full gap-4  ">
                                 <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/2_employee sm:ltr:mr-2 rtl:ml-2">
@@ -1261,10 +1261,12 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
                                             onChange={(e) => { handleChange(index, 'people_contact', e.target.value);clearAllErrors(index)}}
                                             onKeyPress={handleKeypress}
+                                            style={{color:'grey'}}
+                                            readOnly
                                             
                                         />
                                     
-                                      {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>}
+                                      {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                         <input
@@ -1274,7 +1276,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             className="form-input"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                            onChange={(e) => {handleChange(index, 'age', e.target.value);clearempErrors(ageKey)}}
+                                            onChange={(e) => {handleChange(index, 'age', e.target.value);}}
                                             onKeyDown={(e) => {
                                                 const key = e.key;
                                                 const value = (e.target as HTMLInputElement).value;
@@ -1286,40 +1288,38 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                                   e.preventDefault();
                                                 }
                                               }}
+                                              style={{color:'grey'}}
+                                              readOnly
                                         />
-                                         {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>}
+                                         {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <select
+                                        <input
                                             id={`gender${index + 1}`}
-                                            className="form-select text-white-dark"
+                                            className="form-input text-white-dark"
+                                            placeholder='Age'
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
                                             // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);clearempErrors(genderKey)}}
-                                        
-                                        >
-                                            <option value="">Gender</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                        {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>}
+                                            onChange={(e) => {handleChange(index, 'gender', e.target.value);}}
+                                            style={{color:'grey'}}
+                                            readOnly
+                                        />
+                                          
+                                        {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                     </div>
                                     <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <select
+                                        <input
                                             id={`idProofType${index + 1}`}
-                                            className="form-select text-white-dark"
+                                            className="form-input text-white-dark"
+                                            placeholder='Id Proof Type'
                                             value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
                                             // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
                                             onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
-                                            
+                                            style={{color:'grey'}}
+                                            readOnly
                                         >
-                                            <option value="">ID Proof Type</option>
-                                            <option value="Adhar Card">Adhar Card</option>
-                                            <option value="Pan Card">Pan Card</option>
-                                            <option value="Voter ID">Voter ID</option>
-                                            <option value="Driving License">Driving License</option>
-                                        </select>
+                                           
+                                        </input>
                                        </div>
                                     <div className=" sm:flex-row flex-col mb-3 center w-full">
                                             <div className='grid sm:grid-rows-2'>
@@ -1331,7 +1331,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
                                             // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
                                             onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}
-                                           
+                                            style={{color:'grey'}}
+                                            readOnly
                                             
                                         />
                                         <div>
