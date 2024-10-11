@@ -317,7 +317,7 @@ const Header: React.FC = () => {
                             >
                                 <li>
                             <NavLink to="https://cotrav.co/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleSelect('/')}>
+                                <div className="flex items-center" onClick={() => handleSelect('/login')}>
 
                                     <span className={`px-3 text-sm sm:text-base font-semibold  ${selected === '/' ? 'active-link font-bold' : 'hover:text-[#785eff]'}`}>{t('Home')}</span>
                                 </div>
@@ -325,7 +325,7 @@ const Header: React.FC = () => {
                             </li>
                             <li>
                             <NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
-                                    <div className="flex items-center" onClick={() => handleSelect('/')}>
+                                    <div className="flex items-center" onClick={() => handleSelect('https://cotrav.co/about-cotrav/')}>
 
                                         <span className='px-3 text-sm sm:text-base font-semibold'>{t('About us')}</span>
                                     </div>

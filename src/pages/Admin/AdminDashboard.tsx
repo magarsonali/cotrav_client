@@ -1081,7 +1081,7 @@ const dashborad: React.FC = () => {
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
                                     <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
-                                    <span className="text-lg">{card}</span>
+                                    <span className="text-lg font-bold color-text">{card}</span>
                                 </div>
                             </div>
                         </div>
@@ -1089,7 +1089,7 @@ const dashborad: React.FC = () => {
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
                                     <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Bookings Done</h6>
-                                    <span className="text-lg">{card2}</span>
+                                    <span className="text-lg font-bold color-text">{card2}</span>
                                 </div>
                             </div>
                         </div>
@@ -1097,7 +1097,7 @@ const dashborad: React.FC = () => {
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
                                     <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
-                                    <span className="text-lg">{card3}</span>
+                                    <span className="text-lg font-bold color-text">{card3}</span>
                                 </div>
                             </div>
                         </div>
@@ -1105,7 +1105,7 @@ const dashborad: React.FC = () => {
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
                                 <div className="flex justify-between mb-5">
                                     <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings - Pending</h6>
-                                    <span className="text-lg">{card4}</span>
+                                    <span className="text-lg font-bold color-text">{card4}</span>
                                 </div>
                             </div>
                         </div>

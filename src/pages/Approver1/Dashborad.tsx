@@ -299,7 +299,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5 ">
                                     <div className="cards cards-1 line-height ">
                                         {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card1}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card1}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Active Users </h6>
                                     </div>
                                 </div>
@@ -310,7 +310,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5">
                                     <div className="cards cards-1 line-height">
                                         {/* <FontAwesomeIcon icon={faBusSimple} style={{width:'15px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card2}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card2}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex  justify-center">Total Booking Done</h6>
                                     </div>
                                 </div>
@@ -321,7 +321,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5">
                                     <div className="cards cards-1 line-height">
                                         {/* <FontAwesomeIcon icon={faTrainSubway} style={{width:'15px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card3}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card3}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
                                     </div>
                                 </div>
@@ -332,7 +332,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5">
                                     <div className="cards cards-1 line-height">
                                         {/* <FontAwesomeIcon icon={faPlaneDeparture} style={{width:'20px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card4}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card4}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings Pending</h6>
                                     </div>
                                 </div>
@@ -344,7 +344,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5">
                                     <div className="cards cards-1 line-height">
                                         {/* <FontAwesomeIcon icon={faHotel} style={{width:'15px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card5}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card5}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Invoice Pending</h6>
                                     </div>
                                 </div>
@@ -355,7 +355,7 @@ setPieData2(pieData2);
                                 <div className="flex justify-between mb-5">
                                     <div className="cards cards-1 line-height">
                                         {/* <FontAwesomeIcon icon={faUsers} style={{width:'20px'}}/> */}
-                                        <span className="text-lg justify-center flex line-height">{card6}</span>
+                                        <span className="text-lg justify-center flex line-height font-bold color-text">{card6}</span>
                                         <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Invoice Amount </h6>
                                     </div>
                                 </div>
