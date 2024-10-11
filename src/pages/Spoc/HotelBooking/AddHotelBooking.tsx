@@ -688,11 +688,12 @@ const formatForApi = (dateString: string) => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the hotel booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the hotel booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
@@ -764,7 +765,7 @@ const formatForApi = (dateString: string) => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -832,7 +833,8 @@ const formatForApi = (dateString: string) => {
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the hotel booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the hotel booking?</span>',
+                        // text: 'Are you sure you want to add the flight booking?',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
