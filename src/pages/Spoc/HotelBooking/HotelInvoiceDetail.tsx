@@ -661,7 +661,7 @@ const UnbilledHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Vouchar</td>
+                                                    <td className="mb-5 mr-5 table-cell">Voucher</td>
                                                     <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{color:'blue'}}>
                                                                 {' '}
                                                                 Click To Open

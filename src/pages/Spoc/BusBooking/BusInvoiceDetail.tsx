@@ -607,7 +607,7 @@ const Detail: React.FC = () => {
                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point_taxivaxi}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Boarding Date |Time </td>
+                                                        <td className="mb-5 mr-5 table-cell">Boarding Date | Time </td>
                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                                     </tr>
                                                 </tbody>
