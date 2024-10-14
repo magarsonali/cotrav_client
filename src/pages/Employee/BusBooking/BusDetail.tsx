@@ -33,6 +33,8 @@ interface PackageData {
     booking_datetime:string;
     auth_accept_time:string;
     bus_type_priority_1:string;
+    bus_type_priority_2:string;
+    bus_type_priority_3:string;
     pickup_city:string;
     drop_city:string;
     boarding_point:string;
@@ -271,7 +273,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -413,7 +415,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -671,7 +673,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -860,7 +862,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -999,7 +1001,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -1205,7 +1207,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -1342,9 +1344,10 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                             </tr>
+                                            
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>

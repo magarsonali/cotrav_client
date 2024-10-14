@@ -716,7 +716,7 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
-                        console.log(message);
+                        // console.log(message);
 
                         navigate('/Employee/Taxi', { state: { message } });
                     } else {

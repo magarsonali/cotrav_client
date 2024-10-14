@@ -64,11 +64,11 @@ const useAuth = (timeout: number = 30 * 60 * 1000) => {
     const token = localStorage.getItem('access_token');
     const timestamp = localStorage.getItem('token_timestamp');
 
-    console.log('Token:', token); // Debugging: log token
-    console.log('Timestamp:', timestamp); // Debugging: log timestamp
+    // console.log('Token:', token); // Debugging: log token
+    // console.log('Timestamp:', timestamp); // Debugging: log timestamp
 
     if (!token || !timestamp) {
-      console.log('No token or timestamp found, redirecting to login');
+      // console.log('No token or timestamp found, redirecting to login');
       navigate('/'); // Redirect to login if no token or timestamp
       return;
     }
@@ -77,7 +77,7 @@ const useAuth = (timeout: number = 30 * 60 * 1000) => {
       const currentTime = Date.now();
       const tokenTime = parseInt(timestamp, 10);
 
-      console.log('Checking inactivity. Current time:', currentTime, 'Token time:', tokenTime); // Debugging
+      // console.log('Checking inactivity. Current time:', currentTime, 'Token time:', tokenTime); // Debugging
 
       if (currentTime - tokenTime > timeout) {
         console.log('Session expired due to inactivity');
@@ -90,7 +90,7 @@ const useAuth = (timeout: number = 30 * 60 * 1000) => {
     const resetTimer = () => {
       const currentTime = Date.now().toString();
       localStorage.setItem('token_timestamp', currentTime);
-      console.log('Timer reset, new timestamp:', currentTime); // Debugging
+      // console.log('Timer reset, new timestamp:', currentTime); // Debugging
     };
 
     // Set inactivity check timer

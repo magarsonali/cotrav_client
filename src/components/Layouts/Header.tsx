@@ -140,7 +140,7 @@ const Header: React.FC = () => {
             localStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
-            console.log('Navigating to:', path);
+            // console.log('Navigating to:', path);
             navigate(path);
             setModal1(false);
         } else {
