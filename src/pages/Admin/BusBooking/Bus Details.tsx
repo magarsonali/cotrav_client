@@ -73,7 +73,9 @@ const ActiveUnassignBusDetail : React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-    
+    const [fileSize, setFileSize] = useState<string | null>(null);
+    const [error, setError] = useState('');
+    const [DutySlip, setDutyslip] = useState<{ ticket: string }>({ ticket: '' });
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -201,6 +203,9 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 const bookings = responseData.response.BookingDetail.People;
                 const Company = data.InvoiceDetail || [];
                 // const invoice_id = Company[0].id;
+                const ticket=Company.ticket;
+                // console.log(ticket)
+                setDutyslip(ticket);
                 const status = data.invoice_status;
                 if (Company.length > 0 && Company[0].id) {
                     const invoice_id = data.invoice_id;
@@ -408,6 +413,30 @@ const ActiveUnassignBusDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+      useEffect(() => {
+        const checkFileSize = async () => {
+            try {
+                const response = await fetch(DutySlip.ticket);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                // Get the size of the file from the response body
+                const blob = await response.blob();
+                const size = blob.size; // Size in bytes
+                console.log('File Size:', size);
+                setFileSize(size ? `${size} bytes` : 'Size not available');
+                console.log(fileSize);
+            } catch (err) {
+                setError('Failed to fetch file size: ');
+                console.error(err);
+            }
+        };
+
+        if (rowData.ticket) {
+            checkFileSize();
+        }
+    }, [rowData.ticket]);
     //   console.log(Company.length);
     return (
         <div className="panel">
