@@ -807,11 +807,11 @@ const AddBusBookings: React.FC = () => {
                                     }}
                                     // onBlur={() => handleInputBlur('busPriority_1')}
                                 >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                     <option value="">--Select--</option>
+                                <option value="AC Seater">AC Seater</option>
+                                <option value="AC Sleeper">AC Sleeper</option>
+                                <option value="NON AC Seater">NON AC Seater</option>
+                                <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_1.message)}</p>}
                             </div>
@@ -832,11 +832,11 @@ const AddBusBookings: React.FC = () => {
                                     }}
                                     // onBlur={() => handleInputBlur('busPriority_2')}
                                 >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                     <option value="">--Select--</option>
+                                <option value="AC Seater">AC Seater</option>
+                                <option value="AC Sleeper">AC Sleeper</option>
+                                <option value="NON AC Seater">NON AC Seater</option>
+                                <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_2.message)}</p>}
                             </div>
@@ -857,11 +857,11 @@ const AddBusBookings: React.FC = () => {
                                     }}
                                     // onBlur={() => handleInputBlur('busPriority_3')}
                                 >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                     <option value="">--Select--</option>
+                                <option value="AC Seater">AC Seater</option>
+                                <option value="AC Sleeper">AC Sleeper</option>
+                                <option value="NON AC Seater">NON AC Seater</option>
+                                <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_3.message)}</p>}
                             </div>

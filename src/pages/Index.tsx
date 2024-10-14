@@ -44,6 +44,7 @@ const LoginWithOTP = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [showMessage, setshowMessage] = useState(true);
+    localStorage.setItem('userRole', '');
 
     // useEffect(() => {
     //     if (location.state?.message) {

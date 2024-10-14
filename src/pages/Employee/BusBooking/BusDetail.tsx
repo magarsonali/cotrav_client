@@ -176,8 +176,8 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             return ''; // Handle case where format is incorrect
         }
     
-        // Process each part
-        const formattedParts = parts.map(part => {
+        // Process each part and force AM/PM based on order
+        const formattedParts = parts.map((part, index) => {
             // Split the part into date and time
             const [datePart, timePart] = part.trim().split(' ');
     
@@ -192,23 +192,26 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             const formattedDate = date.toLocaleDateString('en-GB', {
                 day: '2-digit',
                 month: 'short',
-                year: 'numeric'
+                year: 'numeric',
             });
     
-            // Format the time in 12-hour format with AM/PM
+            // Force the first part to AM and second to PM
+            const ampm = index === 0 ? 'AM' : 'PM';
+    
+            // Format the time in 12-hour format, forcing AM/PM
             const formattedTime = date.toLocaleTimeString('en-US', {
                 hour: 'numeric',
                 minute: 'numeric',
-                hour12: true
-            });
+                hour12: true,
+            }).replace(/AM|PM/, ampm); // Replace the actual AM/PM
     
             // Return formatted date and time
             return `${formattedDate} ${formattedTime}`;
         });
     
-        // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
+    
     
     const getStatusClass = (status:any) => {
         switch (status) {

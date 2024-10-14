@@ -524,15 +524,16 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_id_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add local taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonText:'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -608,16 +609,16 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    text: 'Are you sure you want to add outstation taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText: 'No, cancel!',
+                    cancelButtonText:'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
-
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
                         method: 'POST',
