@@ -1235,7 +1235,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                 </tr> */}
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Vouchar</td>
+                                                    <td className="mb-5 mr-5">Voucher</td>
                                                     <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                 {' '}
                                                                 Click To Open

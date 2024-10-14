@@ -219,9 +219,9 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
                                         </tr>
                                         <tr>
-                                                        <td className="mb-5 mr-5">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                    </tr>
+                                            <td className="mb-5 mr-5">Booking Status</td>
+                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                        </tr>
                                         {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.status}</td>

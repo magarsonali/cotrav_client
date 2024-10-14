@@ -1326,7 +1326,7 @@ const Detail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Registeration Number</td>
+                                                                <td className="mb-5 mr-5 table-cell">Registration Number</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.taxi_reg_no}</td>
                                                             </tr>
                                                             <tr>

@@ -88,7 +88,7 @@ const Header: React.FC = () => {
     const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
 
     useEffect(() => {
-        const storedCurrentRole = sessionStorage.getItem('userRole') || '';
+        const storedCurrentRole = localStorage.getItem('userRole') || '';
         // console.log('Stored Current Role:', storedCurrentRole); // Debugging line
         if (storedCurrentRole) {
             setSelectedRole(storedCurrentRole);
@@ -109,7 +109,7 @@ const Header: React.FC = () => {
 
     const handleRoleChange = (newRole: string) => {
         // console.log('Selected Role:', newRole);
-        const rolesData = JSON.parse(sessionStorage.getItem('availableRoles') || '[]');
+        const rolesData = JSON.parse(localStorage.getItem('availableRoles') || '[]');
         // console.log(rolesData);
 
         if (!Array.isArray(rolesData) || rolesData.length === 0) {
@@ -121,23 +121,23 @@ const Header: React.FC = () => {
         // console.log('Role Data:', roleData);
 
         if (roleData && roleData.data?.access_token) {
-            sessionStorage.setItem('currentRole', newRole.toLowerCase());
-            sessionStorage.setItem('userRole', newRole.toLowerCase());
+            localStorage.setItem('currentRole', newRole.toLowerCase());
+            localStorage.setItem('userRole', newRole.toLowerCase());
             // console.log(currentRole);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_has_single_employee`, roleData.data.has_single_employee);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_outstation`, roleData.data.is_outstation);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_radio`, roleData.data.is_radio);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_bus`, roleData.data.is_bus);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_train`, roleData.data.is_train);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_flight`, roleData.data.is_flight);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_is_hotel`, roleData.data.is_hotel);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
-            sessionStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
+            localStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
+            localStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
+            localStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
+            localStorage.setItem(`${newRole.toLowerCase()}_has_single_employee`, roleData.data.has_single_employee);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_outstation`, roleData.data.is_outstation);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_radio`, roleData.data.is_radio);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_bus`, roleData.data.is_bus);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_train`, roleData.data.is_train);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_flight`, roleData.data.is_flight);
+            localStorage.setItem(`${newRole.toLowerCase()}_is_hotel`, roleData.data.is_hotel);
+            localStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
+            localStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
+            localStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
             console.log('Navigating to:', path);
