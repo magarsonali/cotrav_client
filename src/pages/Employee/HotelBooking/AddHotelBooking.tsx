@@ -641,6 +641,7 @@ const formatForApi = (dateString: string) => {
                     const formData = new URLSearchParams();
                     const send_sms='1';
                     const send_email ='1';
+                    const room_occupancy ='single';
                     formData.append('access_token', access_token);
                     // formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -648,7 +649,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('room_occupancy', inputValues.room_occupancy);
+                    formData.append('room_occupancy',room_occupancy);
                     formData.append('arrival_datetime', formatForApi(inputValues.check_in));
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
@@ -968,31 +969,11 @@ const formatForApi = (dateString: string) => {
                             </div>
                         </div>
                     )}
-                      <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Booking Reason/ Comment<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <textarea
-                                id="bookingReason"
-                                // type="text"
-                                placeholder="Reason/Comment For Booking"
-                                className="textarea"
-                                value={inputValues.bookingReason}
-                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {
-                                    handleInputChange('bookingReason', e.target.value);
-                                    clearErrors('bookingReason');
-                                }}
-                                // onBlur={() => handleInputBlur('bookingReason')}
-                            />
-                            {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                        </div>
-                    </div>
+                    
                     </div>
 
                     <div className='lg:grid-rows-6'>
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                    {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Room Occupancy<span>*</span>
                         </label>
@@ -1014,7 +995,7 @@ const formatForApi = (dateString: string) => {
                             </select>
                             {errors.room_occupancy && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.room_occupancy.message)}</p>}
                         </div>
-                    </div>
+                    </div> */}
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Nearby Location<span>*</span>
@@ -1131,8 +1112,29 @@ const formatForApi = (dateString: string) => {
                             </div>
                     </div>
                     )}
-                   
+                     <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                            Booking Reason/ Comment<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                            <textarea
+                                id="bookingReason"
+                                // type="text"
+                                placeholder="Reason/Comment For Booking"
+                                className="textarea"
+                                value={inputValues.bookingReason}
+                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                onChange={(e) => {
+                                    handleInputChange('bookingReason', e.target.value);
+                                    clearErrors('bookingReason');
+                                }}
+                                // onBlur={() => handleInputBlur('bookingReason')}
+                            />
+                            {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                        </div>
                     </div>
+                    </div>
+                    
                 </div>
 
                 

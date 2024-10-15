@@ -1627,7 +1627,7 @@ const AddTaxiBookings: React.FC = () => {
                         formData.append('user_type', user_type);
                         formData.append('access_token', access_token);
 
-                        console.log('Form Data:', formData.toString());
+                        // console.log('Form Data:', formData.toString());
 
                         const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
                             method: 'POST',
@@ -1638,7 +1638,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        console.log(data);
+                        // console.log(data);
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;
@@ -1699,7 +1699,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        console.log(data);
+                        // console.log(data);
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;
@@ -2332,7 +2332,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <div className='mb-1'>
                                                                 <select
                                                                     id={`employee${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                  className="form-select text-white-dark border-black "
                                                                     value={(employeeDetails[index] as Employee)?.people_name || ''}
                                                                     onChange={handleEmployeeChange}
                                                                 >
@@ -2782,7 +2782,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <div  className='mb-3'>
                                                                 <select
                                                                     id={`employee2${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                    className="form-select text-white-dark border-black "
                                                                     value={(employeeDetails2[index] as Employee)?.people_name || ''}
                                                                     onChange={(e) => handleEvent2(index, e.target.value)}
                                                                 >
@@ -3163,7 +3163,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <div className='mb-3'>
                                                                 <select
                                                                     id={`employee3${index + 1}`}
-                                                                    className="form-select text-white-dark"
+                                                                   className="form-select text-white-dark border-black "
                                                                     value={(employeeDetails3[index] as Employee)?.people_name || ''}
                                                                     onChange={(e) => handleEvent3(index, e.target.value)}
                                                                 >

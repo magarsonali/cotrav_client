@@ -100,7 +100,7 @@ const UnbilledHotelDetail : React.FC = () => {
                 formData.append('access_token', access_token);
                 // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllSpocHotelBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -115,6 +115,7 @@ const UnbilledHotelDetail : React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+                // console.log(pendingBookings);
               
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
@@ -437,7 +438,7 @@ const UnbilledHotelDetail : React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -457,17 +458,17 @@ const UnbilledHotelDetail : React.FC = () => {
                                         <div className="p-5">
                                         <div className="flex sm:flex-row flex-col center">
                                         <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                       Enter Your Comment
+                                                      Comment
                                                     </label>
-                                        <input
-                                                        id="horizontalAssessmentCode"
-                                                        type="type"
-                                                        placeholder='Comment'
-                                                        value={InputValues.Comment}
-                                                        onChange={(e) => handleInputChange('Comment', e.target.value)}
-                                                        className="form-input"
-                                                        required
-                                                    />
+                                                    <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                            placeholder="Enter Your Comment"
+                                            value={InputValues.Comment}
+                                            onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
                                         
                                         </div>
                                         <div className="mt-8 flex items-center justify-end">

@@ -39,6 +39,7 @@ interface InputState {
     people_id: string;
     Assessment_code: string;
     Data: string;
+    Comment:string;
 }
 interface Booking {
     booking_datetime: string;
@@ -108,6 +109,7 @@ const Bus: React.FC = () => {
         people_id: '',
         Assessment_code: '',
         Data: '',
+        Comment:'',
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -1265,8 +1267,145 @@ const Bus: React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
+    const [modal5, setModal5] = useState(false);
+    const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
+    const handleReject = (rowData: RowData) => {
+      setSelectedRowData(rowData); // Store the rowData in state
+      setModal5(true); // Open the modal
+  };
+  
+  const Reject = async (rowData:any) => {
+      const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+      try {
+          if (access_token) {
+              const formData = new URLSearchParams();
+              const rejected_by = 'Admin';
+              formData.append('access_token', access_token);
+              formData.append('invoice_id', invoiceId);
+              formData.append('rejected_by', rejected_by);
+              formData.append('comment', InputValues.Comment);
+  // console.log(formData.toString());
+              const confirmation = await Swal.fire({
+                  title: 'Reject Booking',
+                  text: 'Are You Sure You Want To Reject This Bus Booking?',
+                  showCancelButton: true,
+                  confirmButtonColor: '#d33',
+                  cancelButtonColor: '#3085d6',
+                  confirmButtonText: 'Yes!',
+                  customClass: 'sweet-alerts',
+              });
+  
+              if (confirmation.isConfirmed) {
+                  const response = await fetch(`${API_BASE_URL}/bus/adminCommentBusInvoice`, {
+                      method: 'POST',
+                      headers: {
+                          'Content-Type': 'application/x-www-form-urlencoded',
+                      },
+                      body: formData.toString(),
+                  });
+  
+                  const data = await response.json();
+  
+                  if (response.ok && data.success === '1') {
+                      const message = data.response.Message;
+                      window.location.reload(); // Reload page upon successful rejection
+                  } else {
+                      const errorMessage = data.error;
+                      alert(errorMessage);
+                  }
+              }
+          }
+      } catch (error) {
+          console.error('Error during rejection process:', error);
+      }
+  };
     return (
         <div>
+           <div className="mb-5">
+        <Transition appear show={modal5} as={Fragment}>
+            <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+                <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0"
+                    enterTo="opacity-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100"
+                    leaveTo="opacity-0"
+                >
+                    <div className="fixed inset-0" />
+                </Transition.Child>
+
+                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                        >
+                            <Dialog.Panel
+                                as="div"
+                                className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                            >
+                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                    <div className="text-sm font-bold">Comment</div>
+                                    <button
+                                        type="button"
+                                        className="text-white-dark hover:text-dark"
+                                        style={{ color: 'red' }}
+                                        onClick={() => setModal5(false)}
+                                    >
+                                        <IconX />
+                                    </button>
+                                </div>
+
+                                <div className="p-5">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label
+                                            htmlFor="horizontalAssessmentCode"
+                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                        >
+                                            Comment
+                                        </label>
+                                        <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                            placeholder="Enter Your Comment"
+                                            value={InputValues.Comment}
+                                            onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="mt-8 flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            className="btn btn-danger test2"
+                                            onClick={() => setModal5(false)}
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                            onClick={() => Reject(selectedRowData)}
+                                        >
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </Dialog.Panel>
+                        </Transition.Child>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
@@ -2626,45 +2765,78 @@ const Bus: React.FC = () => {
                                                               },
                                                             
                                                         },
-                                                        {
-                                                            accessor: 'comments',
-                                                            title: 'Comments',
-                                                            sortable: false,
-                                                             render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                const comment=()=> (
-                                                                    <div>
-                                                                        {!visibleButtons[rowData.reference_no] ? (
-                                                                            <div>
-                                                                                <textarea
-                                                                                    className="form-textarea-sm mb-2"
-                                                                                    value={comments[rowData.reference_no] || ''}
-                                                                                    onChange={(e) => handleCommentChange(e, rowData.reference_no)}
-                                                                                    placeholder="Enter comment"
-                                                                                ></textarea>
-                                                                                <button className="btn btn-success mr-2 datatable-icon" onClick={() => handleComment(rowData)}>
-                                                                                    Submit
-                                                                                </button>
-                                                                            </div>
-                                                                        ) : (
-                                                                            <div>{rowData.comment_client}</div>
-                                                                        )}
-                                                                    </div>
-                                                                )
-                                                                if (isMobileView) {
-                                                                  return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Comments </span>
-                                                                      <span className="data">{comment()}</span>
-                                                                    </div>
-                                                                  );
-                                                                } else {
-                                                                  return comment(); // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
+                                                        // {
+                                                        //     accessor: 'comments',
+                                                        //     title: 'Comments',
+                                                        //     sortable: false,
+                                                        //      render: (rowData) => {
+                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                        //         const comment=()=> (
+                                                        //             <div>
+                                                        //                 {!visibleButtons[rowData.reference_no] ? (
+                                                        //                     <div>
+                                                        //                         <textarea
+                                                        //                             className="form-textarea-sm mb-2"
+                                                        //                             value={comments[rowData.reference_no] || ''}
+                                                        //                             onChange={(e) => handleCommentChange(e, rowData.reference_no)}
+                                                        //                             placeholder="Enter comment"
+                                                        //                         ></textarea>
+                                                        //                         <button className="btn btn-success mr-2 datatable-icon" onClick={() => handleComment(rowData)}>
+                                                        //                             Submit
+                                                        //                         </button>
+                                                        //                     </div>
+                                                        //                 ) : (
+                                                        //                     <div>{rowData.comment_client}</div>
+                                                        //                 )}
+                                                        //             </div>
+                                                        //         )
+                                                        //         if (isMobileView) {
+                                                        //           return (
+                                                        //             <div className="table-row">
+                                                        //               <span className="label">Comments </span>
+                                                        //               <span className="data">{comment()}</span>
+                                                        //             </div>
+                                                        //           );
+                                                        //         } else {
+                                                        //           return comment(); // or return an empty string, or a different JSX element
+                                                        //         }
+                                                        //       },
                                                           
+                                                        // },
+                                                        {
+                                                          accessor: 'Reject',
+                                                          title: 'Reject',
+                                                          sortable: false,
+                                                          render: (rowData) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Reject</span>
+                                                                  <span className="data">
+                                                                    <button
+                                                                      className="btn btn-danger datatable-icon"
+                                                                      onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                    >
+                                                                      Reject
+                                                                    </button>
+                                                                  </span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return (
+                                                                <div>
+                                                                  <button
+                                                                    className="btn btn-danger"
+                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                  >
+                                                                    Reject
+                                                                  </button>
+                                                                </div>
+                                                              );
+                                                            }
+                                                          },
                                                         },
-
                                                         {
                                                           accessor: 'actions',
                                                           title: 'Details',

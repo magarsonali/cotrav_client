@@ -673,8 +673,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
     
                 const formatted: StationOption[] = airportData.map((station: any) => ({
                     key: station.id,
-                    value: `${station.airport_name} (${station.airport_iata_code})`,
-                    label: `${station.airport_name} (${station.airport_iata_code})`,
+                    value: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
+                    label: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
                 }));
     
                 setStationOptions(formatted);
@@ -1156,7 +1156,7 @@ return (
                                     <div className='mb-3'>
                                     <select
                                         id={`employee${index + 1}`}
-                                        className="form-select text-white-dark"
+                                        className="form-select text-white-dark border-black "
                                         value={(employeeDetails[index] as Employee)?.people_name || ''}
                                         onChange={(e) => {handleEvent(index, e.target.value);clearAllErrors(index)}}
                                         
@@ -1188,7 +1188,7 @@ return (
                                             id={`contact_number${index + 1}`}
                                             type="text"
                                             placeholder="Contact Number"
-                                            className="form-input"
+                                              className="form-input text-white-dark"
                                             style={{color:'grey'}}
                                             value={(employeeDetails[index] as Employee)?.people_contact || ''}
                                             // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
@@ -1211,7 +1211,7 @@ return (
                                             id={`age${index + 1}`}
                                             type="text"
                                             placeholder="Age Of Passenger"
-                                            className="form-input"
+                                           className="form-input text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.age || ''}
                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                             onChange={(e) => {handleChange(index, 'age', e.target.value)}}
@@ -1241,7 +1241,7 @@ return (
                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                         <input
                                             id={`gender${index + 1}`}
-                                            className="form-select text-white-dark"
+                                             className="form-input text-white-dark"
                                             placeholder='Gender'
                                             value={(employeeDetails[index] as Employee)?.gender || ''}
                                             // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
@@ -1278,7 +1278,7 @@ return (
                                             id={`idCardNumber${index + 1}`}
                                             type="text"
                                             placeholder="ID Card Number"
-                                            className="form-textarea"
+                                             className="form-input text-white-dark"
                                             value={(employeeDetails[index] as Employee)?.id_proof_no|| ''}
                                             // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
                                             onChange={(e) =>{ handleChange(index, 'id_proof_no', e.target.value)}}

@@ -1179,7 +1179,7 @@ const AddBusBookings: React.FC = () => {
                                                 <div className='mb-3'>
                                                     <select
                                                         id={`employee${index + 1}`}
-                                                        className="form-select text-white-dark"
+                                                        className="form-select text-white-dark border-black "
                                                         value={(employeeDetails[index] as Employee)?.people_name || ''}
                                                         onChange={(e) => {
                                                             handleEvent(index, e.target.value);
