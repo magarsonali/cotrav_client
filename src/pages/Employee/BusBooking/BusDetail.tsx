@@ -171,48 +171,56 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         return `${formattedDate} | ${formattedTime}`;
     };
     const formatDateTime = (dateTimeStr: string) => {
-        // Split the date and time parts
+        // Split the dateTimeStr into two parts using "::"
         const parts = dateTimeStr.split('::');
     
         if (parts.length < 2) {
-            return ''; // Handle case where format is incorrect
+            return ''; // If the string format is incorrect, return an empty string
         }
     
-        // Process each part and force AM/PM based on order
-        const formattedParts = parts.map((part, index) => {
-            // Split the part into date and time
-            const [datePart, timePart] = part.trim().split(' ');
+        // Helper function to format date in 'DD MMM YYYY'
+        const formatDate = (dateStr: string) => {
+            const [year, month, day] = dateStr.split('-');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`; // Return formatted date as 'DD MMM YYYY'
+        };
     
-            // Parse the date
-            const date = new Date(datePart + ' ' + timePart);
+        // Helper function to format time
+        const formatTime = (timeStr: string) => {
+            const [hour, minute] = timeStr.split(':');
+            let formattedHour = parseInt(hour);
+            let period = 'AM';
     
-            if (isNaN(date.getTime())) {
-                return ''; // Handle invalid date case
+            // Convert to 12-hour format
+            if (formattedHour >= 12) {
+                period = 'PM';
+                if (formattedHour > 12) {
+                    formattedHour -= 12;
+                }
+            } else if (formattedHour === 0) {
+                formattedHour = 12;
             }
     
-            // Format the date in 'DD-MMM-YYYY' format
-            const formattedDate = date.toLocaleDateString('en-GB', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-            });
+            return `${formattedHour}:${minute} ${period}`;
+        };
     
-            // Force the first part to AM and second to PM
-            const ampm = index === 0 ? 'AM' : 'PM';
+        // Function to format each date-time part
+        const formatDateTimePart = (part: string) => {
+            const [datePart, timePart] = part.trim().split(' ');
+            const formattedDate = formatDate(datePart); // Format date
+            const formattedTime = formatTime(timePart); // Format time with AM/PM
+            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
+        };
     
-            // Format the time in 12-hour format, forcing AM/PM
-            const formattedTime = date.toLocaleTimeString('en-US', {
-                hour: 'numeric',
-                minute: 'numeric',
-                hour12: true,
-            }).replace(/AM|PM/, ampm); // Replace the actual AM/PM
+        // Format both date-time parts
+        const formattedStart = formatDateTimePart(parts[0]);
+        const formattedEnd = formatDateTimePart(parts[1]);
     
-            // Return formatted date and time
-            return `${formattedDate} ${formattedTime}`;
-        });
-    
-        return formattedParts.join(' To ');
+        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
+    
+    
+    
     
     
     const getStatusClass = (status:any) => {

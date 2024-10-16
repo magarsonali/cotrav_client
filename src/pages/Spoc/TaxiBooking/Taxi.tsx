@@ -148,6 +148,7 @@ const OrderSorting: React.FC = () => {
     }, []);
     const handleTabClick = (status: any) => {
         setInvoiceStatus(status);
+        // console.log(status);
     };
     const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const { value } = e.target;
@@ -161,6 +162,7 @@ const OrderSorting: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('is_invoice', is_invoice);
                 formData.append('invoice_status', invoiceStatus); // Use invoiceStatus here
+                // console.log(formData.toString());
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getSpocBookingReport`, {
                     method: 'POST',
@@ -184,24 +186,23 @@ const OrderSorting: React.FC = () => {
     };
    
     const handleDownloadClick2 = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setButtonDisabled(true); // Disable the button
+      e.preventDefault();
+      setButtonDisabled(true); // Disable the button
 
-        try {
-            const data = await Reporting(); // Fetch data
+      try {
+          const data = await Reporting2(); // Fetch data
 
-            if (data && Array.isArray(data)) {
-                downloadExcel(data);
-            } else {
-                console.error('No data to download');
-            }
-        } catch (error) {
-            // console.error('Error downloading data:', error);
-        } finally {
-            setButtonDisabled(false); // Re-enable the button once the action is complete
-        }
-    };
-
+          if (data && Array.isArray(data)) {
+              downloadExcel2(data);
+          } else {
+              console.error('No data to download');
+          }
+      } catch (error) {
+          // console.error('Error downloading data:', error);
+      } finally {
+          setButtonDisabled(false); // Re-enable the button once the action is complete
+      }
+  };
     const downloadExcel2 = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
@@ -2545,12 +2546,12 @@ const OrderSorting: React.FC = () => {
                             <Tab.Panel>
                                 <Tab.Group>
                                     <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
-                                        <Tab as={Fragment}>
+                                    <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
@@ -2562,7 +2563,7 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
@@ -2586,7 +2587,7 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
@@ -2612,7 +2613,7 @@ const OrderSorting: React.FC = () => {
                                                     className={`${
                                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
                                                     } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
@@ -2871,16 +2872,15 @@ const OrderSorting: React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
-                                                <form onSubmit={handleDownloadClick2}>
+                                            <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                        Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </form>
-
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                             </div>
@@ -3069,13 +3069,13 @@ const OrderSorting: React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
-                                                <form onSubmit={handleDownloadClick2}>
+                                            <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                          Download&nbsp;Booking&nbsp;Report
+                                                        Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3254,13 +3254,13 @@ const OrderSorting: React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
-                                                <form onSubmit={handleDownloadClick2}>
+                                            <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                        Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3457,13 +3457,13 @@ const OrderSorting: React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
-                                                <form onSubmit={handleDownloadClick2}>
+                                            <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                        Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3621,13 +3621,13 @@ const OrderSorting: React.FC = () => {
                                         <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className='ltr:ml-auto rtl:mr-auto flex gap-2'>
-                                                <form onSubmit={handleDownloadClick2}>
+                                            <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
-                                                        className="btn btn-success test2 ltr:ml-4 rtl:mr-4 "
+                                                        className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                        Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </form>
 

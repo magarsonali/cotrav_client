@@ -426,25 +426,56 @@ const Detail: React.FC = () => {
         }
     };
     const formatDateTime = (dateTimeStr: string) => {
-        // Split the date and time parts
+        // Split the dateTimeStr into two parts using "::"
         const parts = dateTimeStr.split('::');
-
+    
         if (parts.length < 2) {
-            return 'Invalid date range'; // Handle case where format is incorrect
+            return ''; // If the string format is incorrect, return an empty string
         }
-
-        // Process each part
-        const formattedParts = parts.map((part) => {
-            // Parse the date-time string using moment
-            const dateTime = moment(part.trim(), 'YYYY-MM-DD HH:mm');
-
-            // Format the date-time
-            return dateTime.format('DD MMM YYYY | HH:mm');
-        });
-
-        // Ensure the parts are in the correct order (start date first)
-        return formattedParts.reverse().join(' To ');
+    
+        // Helper function to format date in 'DD MMM YYYY'
+        const formatDate = (dateStr: string) => {
+            const [year, month, day] = dateStr.split('-');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`; // Return formatted date as 'DD MMM YYYY'
+        };
+    
+        // Helper function to format time
+        const formatTime = (timeStr: string) => {
+            const [hour, minute] = timeStr.split(':');
+            let formattedHour = parseInt(hour);
+            let period = 'AM';
+    
+            // Convert to 12-hour format
+            if (formattedHour >= 12) {
+                period = 'PM';
+                if (formattedHour > 12) {
+                    formattedHour -= 12;
+                }
+            } else if (formattedHour === 0) {
+                formattedHour = 12;
+            }
+    
+            return `${formattedHour}:${minute} ${period}`;
+        };
+    
+        // Function to format each date-time part
+        const formatDateTimePart = (part: string) => {
+            const [datePart, timePart] = part.trim().split(' ');
+            const formattedDate = formatDate(datePart); // Format date
+            const formattedTime = formatTime(timePart); // Format time with AM/PM
+            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
+        };
+    
+        // Format both date-time parts
+        const formattedStart = formatDateTimePart(parts[0]);
+        const formattedEnd = formatDateTimePart(parts[1]);
+    
+        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
+    
+    
+    
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}

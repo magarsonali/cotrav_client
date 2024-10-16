@@ -266,7 +266,7 @@ const Employee: React.FC = () => {
                 });
                 const data = await response.json();
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
+                    title: 'Edit Employee Details',
                     text: 'Are you sure you Want to edit Employee Details ?',
                     // icon: 'warning',
                     showCancelButton: true,

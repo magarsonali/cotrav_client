@@ -102,7 +102,7 @@ const Train : React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [error, setError] = useState<string>('');
 
-    
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes')=='1';
 
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
@@ -2434,7 +2434,7 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'assessment_code', title: 'Assessment Code', sortable: true , render: (row) => {
+                                                    { accessor: 'assessment_code', title: 'Assessment Code / Projet Code', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
                                                           return (

@@ -1060,7 +1060,7 @@ return (
                     {has_assessment_codes && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            Assessment Code<span>*</span>
+                            Assessment Code / Project Code <span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                         <Controller

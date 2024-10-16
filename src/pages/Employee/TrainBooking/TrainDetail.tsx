@@ -105,47 +105,57 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     //     const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
     //     return formattedDate;
     // };
-     const formatDateTime = (dateTimeStr: string) => {
-        // Split the date and time parts
+    const formatDateTime = (dateTimeStr: string) => {
+        // Split the dateTimeStr into two parts using "::"
         const parts = dateTimeStr.split('::');
     
         if (parts.length < 2) {
-            return ''; // Handle case where format is incorrect
+            return ''; // If the string format is incorrect, return an empty string
         }
     
-        // Process each part
-        const formattedParts = parts.map(part => {
-            // Split the part into date and time
-            const [datePart, timePart] = part.trim().split(' ');
+        // Helper function to format date in 'DD MMM YYYY'
+        const formatDate = (dateStr: string) => {
+            const [year, month, day] = dateStr.split('-');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`; // Return formatted date as 'DD MMM YYYY'
+        };
     
-            // Parse the date
-            const date = new Date(datePart + ' ' + timePart);
+        // Helper function to format time
+        const formatTime = (timeStr: string) => {
+            const [hour, minute] = timeStr.split(':');
+            let formattedHour = parseInt(hour);
+            let period = 'AM';
     
-            if (isNaN(date.getTime())) {
-                return ''; // Handle invalid date case
+            // Convert to 12-hour format
+            if (formattedHour >= 12) {
+                period = 'PM';
+                if (formattedHour > 12) {
+                    formattedHour -= 12;
+                }
+            } else if (formattedHour === 0) {
+                formattedHour = 12;
             }
     
-            // Format the date in 'DD-MMM-YYYY' format
-            const formattedDate = date.toLocaleDateString('en-GB', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-            });
+            return `${formattedHour}:${minute} ${period}`;
+        };
     
-            // Format the time in 12-hour format with AM/PM
-            const formattedTime = date.toLocaleTimeString('en-US', {
-                hour: 'numeric',
-                minute: 'numeric',
-                hour12: true
-            });
+        // Function to format each date-time part
+        const formatDateTimePart = (part: string) => {
+            const [datePart, timePart] = part.trim().split(' ');
+            const formattedDate = formatDate(datePart); // Format date
+            const formattedTime = formatTime(timePart); // Format time with AM/PM
+            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
+        };
     
-            // Return formatted date and time
-            return `${formattedDate} ${formattedTime}`;
-        });
+        // Format both date-time parts
+        const formattedStart = formatDateTimePart(parts[0]);
+        const formattedEnd = formatDateTimePart(parts[1]);
     
-        // Join the formatted parts with the original delimiter
-        return formattedParts.join(' To ');
+        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
+    
+   
+    
     
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -288,7 +298,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -426,7 +436,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -564,7 +574,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -702,7 +712,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -840,7 +850,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -989,7 +999,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -1196,7 +1206,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}

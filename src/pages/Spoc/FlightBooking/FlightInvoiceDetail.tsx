@@ -568,7 +568,7 @@ console.log(formData.toString());
                                                     </tr>
                                     {has_assessment_codes&& (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                     </tr>
                                     )}

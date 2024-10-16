@@ -228,9 +228,9 @@ const LoginWithOTP = () => {
                 localStorage.setItem('token_timestamp', Date.now().toString());
                 localStorage.setItem('userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.employee_email);
-                localStorage.setItem('admin_id', roleData.admin_id);
-                localStorage.setItem('group_id', roleData.group_id);
-                localStorage.setItem('subgroup_id', roleData.subgroup_id);
+                localStorage.setItem('employee_admin_id', roleData.admin_id);
+                localStorage.setItem('employee_group_id', roleData.group_id);
+                localStorage.setItem('employee_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('contact', roleData.employee_contact);
                 localStorage.setItem('userRole', 'employee');
     

@@ -20,6 +20,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    taxivaxi_comment: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -92,7 +93,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
@@ -101,47 +102,59 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             fetchData();
         }
     }, [rowData]);
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
     
-    const formatDate = (dateTimeStr: string) => {
-        // Split the date and time parts
-        const parts = dateTimeStr.split('::');
-    
-        if (parts.length < 2) {
-            return ''; // Handle case where format is incorrect
+        if (isNaN(date.getTime())) {
+            return "Invalid date"; // Handle invalid date strings
         }
     
-        // Process each part
-        const formattedParts = parts.map(part => {
-            // Split the part into date and time
-            const [datePart, timePart] = part.trim().split(' ');
+        const dateOptions: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+        };
     
-            // Parse the date
-            const date = new Date(datePart + ' ' + timePart);
+        const timeOptions: Intl.DateTimeFormatOptions = {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true, // 12-hour format with AM/PM
+        };
     
-            if (isNaN(date.getTime())) {
-                return ''; // Handle invalid date case
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+    
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+    
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+    
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} | ${inputFormattedTime}`;
+        } 
+    
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+    
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
             }
+        } 
     
-            // Format the date in 'DD-MMM-YYYY' format
-            const formattedDate = date.toLocaleDateString('en-GB', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-            });
-    
-            // Format the time in 12-hour format with AM/PM
-            const formattedTime = date.toLocaleTimeString('en-US', {
-                hour: 'numeric',
-                minute: 'numeric',
-                hour12: true
-            });
-    
-            // Return formatted date and time
-            return `${formattedDate} ${formattedTime}`;
-        });
-    
-        // Join the formatted parts with the original delimiter
-        return formattedParts.join(' To ');
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
     };
     const getStatusClass = (status:any) => {
         switch (status) {
@@ -177,8 +190,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             ) : (
         <div className="flex flex-wrap justify-center ">
             {rowData.status == 'Approved' &&(
-       <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -230,7 +243,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -248,7 +261,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -290,7 +303,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -321,8 +334,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
              {rowData.status == 'Pending for Approval' &&(
-       <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-          <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -374,7 +387,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -392,7 +405,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -434,7 +447,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -465,8 +478,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
               {rowData.status == 'Accepted By TaxiVaxi' &&(
-      <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -518,7 +531,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -536,7 +549,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -578,7 +591,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -609,8 +622,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
              {rowData.status == 'Cancelled By SPOC' &&(
-        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-          <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -662,7 +675,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -680,7 +693,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -722,7 +735,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -753,8 +766,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
              {rowData.status == 'Rejected By Approver' &&(
-        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -806,7 +819,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -824,7 +837,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -867,7 +880,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -898,8 +911,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
              {rowData.status == 'Assigned' &&(
-       <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -951,7 +964,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -968,7 +981,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                 </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED HOTEL DETAILS</h5>
@@ -1009,7 +1022,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -1038,7 +1051,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1083,9 +1096,9 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
              {rowData.status == 'Assigned and Invoice Created' &&(
-        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -1137,7 +1150,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -1155,7 +1168,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                 </div>
                 
             </div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -1184,7 +1197,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED HOTEL DETAILS</h5>
@@ -1225,7 +1238,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-5 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -1264,7 +1277,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
@@ -1275,10 +1288,12 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Company Comment</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                 </tr>
+                                                {Data && (
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                 </tr>
+                                                )}
                                             </tbody>
                                         </table>
                                     </div>
@@ -1288,7 +1303,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
            
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1333,8 +1348,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             )}
             {rowData.status == 'Rejected By TaxiVaxi' &&(
-        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
-         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+   <div className='grid md:grid-cols-3 lg:grid-cols-3'>
+        <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -1386,7 +1401,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
+                                        <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                     </tr>
                                     )}
@@ -1404,7 +1419,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1446,7 +1461,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             <div>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>

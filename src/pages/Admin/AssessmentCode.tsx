@@ -138,7 +138,7 @@ const Assessment : React.FC = () => {
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
         if (!inputValues.Code_Desc) newErrors.Code_Desc = 'Assessment Description is required';
-        if (!inputValues.Assessment_Code) newErrors.Assessment_Code = 'Assessment Code is required';
+        if (!inputValues.Assessment_Code) newErrors.Assessment_Code = 'Assessment Code / Project Code is required';
         if (!inputValues.From_Date) newErrors.From_Date = 'From Date is required';
         if (!inputValues.To_Date) newErrors.To_Date = 'To Date is required';
         if (!inputValues.Service_From) newErrors.Service_From = 'Service From Date is required';
@@ -175,8 +175,8 @@ const Assessment : React.FC = () => {
                     body: formData.toString(),
                 });
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to add Assessment Code ?',
+                    title: 'Add Assessmentm Code / project Code',
+                    text: 'Are you sure you want to add Assessment Code / Project Code ?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -237,8 +237,8 @@ const Assessment : React.FC = () => {
                 // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to edit  this Assessment Code?',
+                    title: 'Edit Assessment Code / Project Code',
+                    text: 'Are you sure you want to edit  this Assessment Code / Project Code?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -624,7 +624,7 @@ const Assessment : React.FC = () => {
                             >
                                 <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                        <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code</div>
+                                        <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code / Project Code </div>
                                         <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}} onClick={() => setModal2(false)}>
                                             <IconX />
                                         </button>
@@ -656,7 +656,7 @@ const Assessment : React.FC = () => {
                                             
                                             <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                 <label htmlFor="horizontalAssessment_Code" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment Code<span>*</span>
+                                                    Assessment Code / Project Code<span>*</span>
                                                 </label>
                                                 <div className="w-full sm:w-3/4">
                                                 <input
@@ -804,7 +804,7 @@ const Assessment : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Edit Assessment Code</div>
+                                            <div className="text-lg font-bold">Edit Assessment Code / Project Code</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -813,7 +813,7 @@ const Assessment : React.FC = () => {
                                             <form className="space-y-3">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment Code
+                                                        Assessment Code / Project Code
                                                     </label>
                                                     <input
                                                         id="horizontalAssessmentCode"
@@ -928,7 +928,7 @@ const Assessment : React.FC = () => {
                                             <form className="space-y-3">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment Code
+                                                        Assessment Code / Project Code
                                                     </label>
                                                     <input
                                                         id="horizontalAssessmentCode"
@@ -1009,7 +1009,7 @@ const Assessment : React.FC = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1'/> Assessment Code </h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1'/> Assessment Code / Project Code</h5>
                         <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto flex gap-2">
                             <div>
                                 <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick}  disabled={buttonDisabled}>

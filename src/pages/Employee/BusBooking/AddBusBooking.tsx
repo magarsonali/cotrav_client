@@ -335,9 +335,9 @@ const AddBusBookings: React.FC = () => {
     const OnSubmit = async () => {
         try {
             setButtonDisabled(true); // Disable the button
-
+            console.log('hello');
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                // console.log('hello');
+              
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();
@@ -521,7 +521,7 @@ const AddBusBookings: React.FC = () => {
             // Set the minDate to the same day as pickup_time_from
             // minDate.setHours(0, 0, 0, 0);
             setMinDateTo(minDate);
-            console.log(minDate);
+            // console.log(minDate);
         } else {
             setMinDateTo(null); // No min date if pickup_time_from is not set
         }
@@ -718,7 +718,7 @@ const AddBusBookings: React.FC = () => {
                         {has_assessment_codes && (
                             <div className="flex flex-row items-center w-full gap-4 mt-3">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code<span>*</span>
+                                    Assessment Code / Project Code<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller

@@ -1436,7 +1436,7 @@ const AddTaxiBookings: React.FC = () => {
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select
                                                 id="ctnSelect1"
-                                                className="form-select "
+                                                className="form-select text-white-dark "
                                                 value={inputValues.taxiType}
                                                 onChange={(e) => handleInputChange('taxiType', e.target.value)}
                                                 // onBlur={() => handleInputBlur('taxiType')}

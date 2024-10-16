@@ -1486,7 +1486,7 @@ const Bus: React.FC = () => {
 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Assessment
+                                                        Select Assessment / Project Code
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
@@ -1494,7 +1494,7 @@ const Bus: React.FC = () => {
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
                                                     >
-                                                        <option value="">--Select Assessment--</option>
+                                                        <option value="">--Select Assessment / Project--</option>
                                                         {assessment.length > 0 &&
                                                             assessment.map((Assessment_code) => (
                                                                 <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
