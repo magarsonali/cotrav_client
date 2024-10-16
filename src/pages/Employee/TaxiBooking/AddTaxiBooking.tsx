@@ -1684,7 +1684,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {/* {has_auth_level && is_local && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit}  disabled={buttonDisabled} >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -1974,7 +1974,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {/* {has_auth_level && is_outstation && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2"  disabled={buttonDisabled}>
+                                            <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
@@ -2205,7 +2205,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {/* {has_auth_level && is_radio && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
+                                            <button type="submit" className="btn btn-primary mr-2 button_color"   disabled={buttonDisabled}>
                                                 Apply For Approval And Book
                                             </button>
                                         </div>

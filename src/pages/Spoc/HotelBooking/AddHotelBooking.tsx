@@ -1539,7 +1539,7 @@ const AddHotelBookings: React.FC = () => {
                 {has_auth_level2 && is_hotel && (
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
                                 Book Now
                             </button>
                         </div>

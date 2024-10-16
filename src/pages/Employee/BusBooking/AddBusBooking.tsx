@@ -954,7 +954,7 @@ const AddBusBookings: React.FC = () => {
                 {/* {has_auth_level && is_bus && ( */}
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
                                 Apply For Approval And Book
                             </button>
                         </div>

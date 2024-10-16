@@ -1150,7 +1150,7 @@ const formatForApi = (dateString: string) => {
                 {/* {has_auth_level && is_hotel && ( */}
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
+                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm}   disabled={buttonDisabled} >
                                 Apply For Approval And Book
                             </button>
                         </div>

@@ -564,7 +564,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                console.log(pendingBookings);
+                // console.log(pendingBookings);
                 
                 if (Array.isArray(pendingBookings)) {
                     setPendingRecords(pendingBookings);
@@ -655,7 +655,7 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                // console.log(correctionBookings);
+                console.log(correctionBookings);
                 if (Array.isArray(correctionBookings)) {
                     setCorreactionRecords(correctionBookings);
                     setCorreactionRecordsData(correctionBookings.slice(0, pageSize));
@@ -3168,12 +3168,12 @@ useEffect(() => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'pickup_location', title: 'Pickup Location', sortable: true , render: (row) => {
+                                                          { accessor: 'pickup_location', title: 'Pickup Location', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Pickup Location </span>
+                                                                  <span className="label">Pickup Location  </span>
                                                                   <span className="data">{row.pickup_location}</span>
                                                                 </div>
                                                               );
@@ -3392,12 +3392,12 @@ useEffect(() => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Employee Email </span>
-                                                                  <span className="data">{row.people_email}</span>
+                                                                  <span className="label">Pickup Location  </span>
+                                                                  <span className="data">{row.pickup_location}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.people_email; // or return an empty string, or a different JSX element
+                                                              return row.pickup_location; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'booking_date', title: 'Booking Date | Time', sortable: true, render: (row) => {

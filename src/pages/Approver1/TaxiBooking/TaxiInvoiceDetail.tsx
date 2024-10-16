@@ -87,7 +87,7 @@ const Detail: React.FC = () => {
     const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
-    const access_token = localStorage.getItem('approver2_access_token');
+    const access_token = localStorage.getItem('approver1_access_token');
     const [isuueType, setIssueType] = useState([]);
     const [rating, setRating] = useState(null);
     const [Comment, setComment] = useState('');
