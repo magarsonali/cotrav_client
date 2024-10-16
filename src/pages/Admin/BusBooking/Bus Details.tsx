@@ -73,9 +73,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-    const [fileSize, setFileSize] = useState<string | null>(null);
-    const [error, setError] = useState('');
-    const [DutySlip, setDutyslip] = useState<{ ticket: string }>({ ticket: '' });
+    const [Ticket,setTicket]=useState('');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -203,9 +201,8 @@ const ActiveUnassignBusDetail : React.FC = () => {
                 const bookings = responseData.response.BookingDetail.People;
                 const Company = data.InvoiceDetail || [];
                 // const invoice_id = Company[0].id;
-                const ticket=Company.ticket;
-                // console.log(ticket)
-                setDutyslip(ticket);
+                const Billslip=Company.ticket;
+                setTicket(Billslip);
                 const status = data.invoice_status;
                 if (Company.length > 0 && Company[0].id) {
                     const invoice_id = data.invoice_id;
@@ -413,30 +410,23 @@ const ActiveUnassignBusDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
-      useEffect(() => {
-        const checkFileSize = async () => {
-            try {
-                const response = await fetch(DutySlip.ticket);
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                
-                // Get the size of the file from the response body
-                const blob = await response.blob();
-                const size = blob.size; // Size in bytes
-                console.log('File Size:', size);
-                setFileSize(size ? `${size} bytes` : 'Size not available');
-                console.log(fileSize);
-            } catch (err) {
-                setError('Failed to fetch file size: ');
-                console.error(err);
-            }
-        };
+      const [isFileAvailable, setIsFileAvailable] = useState(true);
 
-        if (rowData.ticket) {
-            checkFileSize();
-        }
-    }, [rowData.ticket]);
+      useEffect(() => {
+        // Check if the file is available
+        const checkFile = async () => {
+          try {
+            const response = await fetch(Ticket, { method: 'HEAD' });
+            if (!response.ok) {
+              setIsFileAvailable(false);
+            }
+          } catch (error) {
+            setIsFileAvailable(false);
+          }
+        };
+    
+        checkFile();
+      }, [Ticket]);
     //   console.log(Company.length);
     return (
         <div className="panel">
@@ -1506,121 +1496,6 @@ const ActiveUnassignBusDetail : React.FC = () => {
                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
-                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                            <table className="w-full table-auto table-striped">
-                                                <tbody>
-                                                    {Company.map((CompanyData, index) => (
-                                                        <React.Fragment key={index}>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Invoice Date</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
-                                                            </tr>
-
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Management Fee</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">GST</td>
-                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Sub Total</td>
-                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
-                                                            </tr>
-
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.ticket ? (
-                                                                  <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
-                                                                  {' '}
-                                                                  Click To Open
-                                                              </a>
-                                                                ) : (
-                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                )}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
-                                                            </tr>
-                                                        </React.Fragment>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                          
-                          {Data.is_assign ==1 && (
-                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                    <div className="py-7 px-6 cards-top-border">
-                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
-                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                            <table className="w-full table-auto table-striped">
-                                                <tbody>
-                                                    {/* {passengerData.map((passenger, index) => (
-                                                        <React.Fragment key={index}>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Passenger Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                            </tr>
-                                                        </React.Fragment>
-                                                    ))} */}
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Bus Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Operator Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
-                                                    </tr>
-                                                    {/* <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Seat Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
-                                                    </tr> */}
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">PRN Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Operator Contact</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Boarding Point </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Boarding Date |Time </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                          )}
-                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                    <div className="py-7 px-6 cards-top-border">
                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                             <table className="w-full table-auto table-striped">
@@ -1685,6 +1560,123 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                     </div>
                                 </div>
                             </div>
+                            {Data.is_assign ==1 && (
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {/* {passengerData.map((passenger, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Passenger Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                        </React.Fragment>
+                                                    ))} */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.assign_time}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Bus Type</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Operator Name</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
+                                                    </tr>
+                                                    {/* <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
+                                                    </tr> */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Ticket Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">PRN Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Operator Contact</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Boarding Point </td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Boarding Date |Time </td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          )}
+                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {Company.map((CompanyData, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Sub Total</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.ticket ? (
+                                                                  <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
+                                                            </tr>
+                                                        </React.Fragment>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          
+                         
+                          
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -1787,14 +1779,38 @@ const ActiveUnassignBusDetail : React.FC = () => {
                        
                    
                          <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5" >
+                         {Company.map((CompanyData, index) => (
                             <div className="  Height-adjustments w-full h-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                {Company.map((CompanyData, index) => (
+                           {CompanyData.ticket ?(
+                           <> {isFileAvailable ? (
+                                                        <>
+                              
                                     <React.Fragment key={index}>
                                         <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
                                     </React.Fragment>
-                                ))}
+                              
+                                </>
+                            ) : (
+                                <img
+                                src="/assets/images/ticketnotfound.png"
+                                alt="File not available"
+                                className="w-full h-full"
+                            
+                                />
+                            )}</>
+                        ):(
+                            <img
+                                src="/assets/images/ticketnotfound.png"
+                                alt="File not available"
+                                className="w-full h-full"
+                            
+                                />
+                        )}
+                               
                             </div>
+                              ))}
                         </div>
+                        
                         </div>
                    
                    
