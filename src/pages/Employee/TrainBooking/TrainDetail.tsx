@@ -144,7 +144,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             const [datePart, timePart] = part.trim().split(' ');
             const formattedDate = formatDate(datePart); // Format date
             const formattedTime = formatTime(timePart); // Format time with AM/PM
-            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
+            return `${formattedDate} | ${formattedTime}`; // Combine formatted date and time
         };
     
         // Format both date-time parts

@@ -260,11 +260,11 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -273,7 +273,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Prority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_}<br/>{rowData.bus_type_priority_1}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>
@@ -362,8 +362,8 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
-                                                                  <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
+                                                    <td className="mb-5 mr-5 table-cell">{invoice.ticket ? (
+                                                                  <a href={invoice.ticket} target="blank" style={{color:'blue'}}>
                                                                   {' '}
                                                                   Click To Open
                                                               </a>

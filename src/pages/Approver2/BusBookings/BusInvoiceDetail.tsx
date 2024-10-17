@@ -273,7 +273,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Prority Requested</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_}<br/>{rowData.bus_type_priority_1}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.bus_type_priority_1} <br/>{rowData.bus_type_priority_2}<br/>{rowData.bus_type_priority_3}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup City</td>

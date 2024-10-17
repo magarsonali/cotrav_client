@@ -149,7 +149,7 @@ const ActveUnassignBustDetail : React.FC = () => {
             const [datePart, timePart] = part.trim().split(' ');
             const formattedDate = formatDate(datePart); // Format date
             const formattedTime = formatTime(timePart); // Format time with AM/PM
-            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
+            return `${formattedDate} | ${formattedTime}`; // Combine formatted date and time
         };
     
         // Format both date-time parts
@@ -1067,10 +1067,7 @@ window.location.reload();
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.status_company}</td>
-                                        </tr>
+                                      
                                         {has_assessment_codes && (
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
