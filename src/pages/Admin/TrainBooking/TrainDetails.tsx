@@ -78,7 +78,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     // console.log(index);
     const [rowData, setRowData] = useState(location.state?.rowData);
     var paramsId = useParams(); // Destructure 'id' from the params
-    const [Data, setData] = useState<PackageData>();
+    const [Data, setData] = useState<PackageData | undefined>(undefined);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [companyData, setCompanyData] = useState<Company[]>([]);
     const access_token = localStorage.getItem('admin_access_token');
@@ -220,22 +220,25 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    setRowData(data);
+
                     const bookings = responseData.response.BookingDetail.People;
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(data);
-                    const status = company[0].status;
-                    setStatus(status);
-                    // console.log(status);
+                    
+                    if(company){
+                        const Status = company[0].status;
+                        setStatus(Status);
+                        setCompanyData(company);
+                    }
+                    
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const id = data.invoice_id;
 
-                    setStatus(status);
                     setInvoice(id);
                     setData(data);
-                    // console.log(id)
+                    console.log(bookings);
                     setPassengerData(bookings);
-                    setCompanyData(company);
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
@@ -502,9 +505,13 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 </div>
             ) : (
                 <div className="flex flex-wrap justify-center ">
-                    {Data && (
+                   <>
+                   {Data && (
+                
                         <div>
-                            {Data.booking_status == 'Cancelled By SPOC' && (
+                            
+                            
+                             {Data.booking_status == 'Cancelled By SPOC' && ( 
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -515,11 +522,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                                    <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                                    <td className="mb-5 mr-5 table-cell">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -651,7 +658,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Boarding Date Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_datetime_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -659,57 +666,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        {/* <div className="md:py-6 md:px-8  ">
-                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                        <div className="py-7 px-6 cards-top-border">
-                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
-                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                            {companyData.map((Company, index) => (
-                                                    <React.Fragment key={index}>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Company.created)}</td>
-                                                </tr>
-                                                
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Payment Gateway Charge</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Company.surcharge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Management Fee</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Company.taxivaxi_charge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">GST</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Company.taxivaxi_tax_charge}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Sub Total</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Company.sub_total}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                            <td className="mb-5 mr-5 table-cell">  <a href={Company.ticket} target="_blank" style={{ color: 'blue' }}>Click To Open</a></td>
-                                                        </tr>
-                                                    
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
-                                                </tr>
-                                                </React.Fragment>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> */}
+                                    
                                         <div>
                                             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -787,7 +744,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                            )}
+                            )} 
                             {Data.booking_status === 'Assigned' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div>
@@ -838,7 +795,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.date_of_journey}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
 
                                                                 <tr>
@@ -981,7 +938,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Boarding Date Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_datetime_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1231,7 +1188,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                 </div>
                             )}
 
-                            {Data.booking_status == 'Approved' && (
+                            {Data.booking_status == '"Approved"' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1870,7 +1827,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                 </div>
                             )}
                         </div>
-                    )}
+                    )}</>
                 </div>
             )}
         </div>

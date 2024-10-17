@@ -185,7 +185,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             });
     
             // Return formatted date and time
-            return `${formattedDate} ${formattedTime}`;
+            return `${formattedDate} | ${formattedTime}`;
         });
     
         // Join the formatted parts with the original delimiter
@@ -244,7 +244,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -385,7 +385,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -695,55 +695,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                     </div>
                 </div>
                 <div>
-                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
-                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className=" w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Bus Type</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.bus_type_allocated}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Operator Name</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.operator_name}</td>
-                                                </tr>
-                                                {/* <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Seat Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
-                                                </tr> */}
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">PRN Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Operator Contact</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.operator_contact}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Boarding Point</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point_taxivaxi}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Boarding Date </td>
-                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+               
                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -838,7 +790,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
@@ -981,7 +933,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -1187,7 +1139,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -1326,7 +1278,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>

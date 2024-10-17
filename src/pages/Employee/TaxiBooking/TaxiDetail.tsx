@@ -451,10 +451,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
+                                            {Package === 'Outstation' &&(
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -654,10 +656,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
+                                            {Package === 'Outstation' &&(
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -857,10 +861,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
+                                            {Package === 'Outstation' &&(
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -1061,10 +1067,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
+                                            {Package === 'Outstation' &&(
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
+                                            )}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>

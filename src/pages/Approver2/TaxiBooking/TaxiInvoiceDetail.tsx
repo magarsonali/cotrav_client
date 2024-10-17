@@ -66,6 +66,7 @@ const Unbilled : React.FC = () => {
   const [Package, setPackage]=useState('');
   const [loading, setLoading] = useState(true); // State to track loading
   const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+  const [Ticket ,setTicket]=useState('');
   useEffect(() => {
       const fetchData = async () => {
           try {
@@ -94,6 +95,8 @@ const Unbilled : React.FC = () => {
                   const data = responseData.response.BookingDetail;
                   const Packages= data.tour_type_name;
                   setPackage(Packages);
+                  const Billslip=data.duty_slip;
+                  setTicket(Billslip);
                   const unbilledbookings = responseData.response.BookingDetail.People;
                   const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                   setData(data);
@@ -191,6 +194,33 @@ const Unbilled : React.FC = () => {
         return 'text-black'; // default color
     }
   };
+  const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+  useEffect(() => {
+    if (!rowData.duty_slip) {
+        setIsFileAvailable(false); // If no duty_slip, mark as not available
+        // setLoading(false);
+        return;
+      }
+    // Check if the file is available
+    const checkFile = async () => {
+      try {
+        const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+        if (response.ok) {
+            setIsFileAvailable(true); // File exists
+          } else {
+            console.error("File not found. Status:", response.status); // Log status if not OK
+            setIsFileAvailable(false); // File does not exist
+          }
+      } catch (error) {
+        setIsFileAvailable(false);
+      }
+    };
+
+    checkFile();
+  }, [Ticket]);
+
   return (
     <div className="panel">
            {loading ? ( // Display loader if loading state is true
@@ -248,10 +278,12 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                         </tr>
+                                        {Package ==='Outstation' &&(
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                         </tr>
+                                        )}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -336,18 +368,7 @@ const Unbilled : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                 </tr>
 
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Pickup Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        {Data.pickup_date}|{Data.pickup_time}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Drop Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        {Data.drop_time}|{Data.drop_time}
-                                                    </td>
-                                                </tr>
+                                                
 
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Hours Done</td>
@@ -400,10 +421,14 @@ const Unbilled : React.FC = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                     <td className="mb-5 mr-5 table-cell">
-                                                        <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                            {' '}
-                                                            Click To Open
-                                                        </a>
+                                                    {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -488,18 +513,6 @@ const Unbilled : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                 </tr>
 
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Pickup Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        {Data.pickup_date}|{Data.pickup_time}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Drop Time</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                        {Data.drop_time}|{Data.drop_time}
-                                                    </td>
-                                                </tr>
 
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Hours Done</td>
@@ -640,18 +653,7 @@ const Unbilled : React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                         </tr>
 
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Pickup Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">
-                                                                {Data.pickup_date}|{Data.pickup_time}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Drop Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">
-                                                                {Data.drop_date}|{Data.drop_time}
-                                                            </td>
-                                                        </tr>
+                                                        
 
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Hours Done</td>
