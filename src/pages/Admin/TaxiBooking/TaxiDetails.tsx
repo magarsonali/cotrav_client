@@ -578,7 +578,7 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -600,12 +600,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                 </tr>
-                                                                {Package === 'Outstation' &&(
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                 </tr>
-                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -858,12 +856,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                 </tr>
-                                                                {Package === 'Outstation' &&(
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                 </tr>
-                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1087,12 +1083,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                 </tr>
-                                                                {Package === 'Outstation' &&(
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                 </tr>
-                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1316,12 +1310,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                 </tr>
-                                                                {Package === 'Outstation' &&(
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                 </tr>
-                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1550,12 +1542,10 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                     </tr>
-                                                                    {Package === 'Outstation' &&(
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                     </tr>
-                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1817,12 +1807,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                 </tr>
-                                                                {Package === 'Outstation' &&(
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                                                 </tr>
-                                                                )}                   
+
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
