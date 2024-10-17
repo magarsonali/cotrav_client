@@ -642,10 +642,7 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Package</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
-                                                            </tr>
+                                                           
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.taxi_type_name} </td>
@@ -664,10 +661,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                             </tr>
+                                                            {Package === 'Outstation' &&(
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.drop_location}</td>
                                                             </tr>
+                                                            )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -756,7 +755,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                     </tr>
 
-                                                                    <tr>
+                                                                    {/* <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.pickup_date}|{Data.pickup_time}
@@ -767,7 +766,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.drop_date}|{Data.drop_time}
                                                                         </td>
-                                                                    </tr>
+                                                                    </tr> */}
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Hours Done</td>
@@ -910,7 +909,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                     </tr>
 
-                                                                    <tr>
+                                                                    {/* <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.pickup_date}|{Data.pickup_time}
@@ -921,7 +920,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.drop_date}|{Data.drop_time}
                                                                         </td>
-                                                                    </tr>
+                                                                    </tr> */}
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Days Done</td>
@@ -1065,7 +1064,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                     </tr>
 
-                                                                    <tr>
+                                                                    {/* <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.pickup_date}|{Data.pickup_time}
@@ -1076,7 +1075,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.drop_time}|{Data.drop_time}
                                                                         </td>
-                                                                    </tr>
+                                                                    </tr> */}
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Days Done</td>

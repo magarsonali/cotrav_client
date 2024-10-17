@@ -122,7 +122,7 @@ const Detail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-
+    const [Ticket ,setTicket] = useState('');
    
     useEffect(() => {
         // Fetch data from API
@@ -250,6 +250,8 @@ const Detail: React.FC = () => {
                     setPackage(Packages);
                     const status = data.invoice_status;
                     const id = data.invoice_id;
+                    const Billslip=data.duty_slip;
+                    setTicket(Billslip)
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
                     setInvoice(id);
@@ -271,6 +273,34 @@ const Detail: React.FC = () => {
             fetchData();
         }
     }, [paramsId.id]);
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!rowData.duty_slip) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
+  
+        
     const handlesubmit = async () => {
         try {
             if (access_token) {
@@ -637,55 +667,20 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Extra Hours</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Base Rate</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Driver Charge</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.driver}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Others(Parking, Toll, etc)</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.extras}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Tax</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.tax}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Management Fee</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">GST</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                        <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>No Email Attatchment</td>
-                                                    </tr>
+                                                                   
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                         <td className="mb-5 mr-5 table-cell">
-                                                            <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                {' '}
-                                                                Click To Open
-                                                            </a>
+                                                        {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                         </td>
-                                                    </tr> */}
+                                                    </tr> 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -830,10 +825,14 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                {' '}
-                                                                                Click To Open
-                                                                            </a>
+                                                                        {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -982,10 +981,14 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                {' '}
-                                                                                Click To Open
-                                                                            </a>
+                                                                        {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -1073,10 +1076,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                            {' '}
-                                                                            Click To Open
-                                                                        </a>
+                                                                    {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1125,10 +1132,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                            {' '}
-                                                                            Click To Open
-                                                                        </a>
+                                                                   { isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1185,10 +1196,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                            {' '}
-                                                                            Click To Open
-                                                                        </a>
+                                                                    {isFileAvailable ? (
+                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1489,7 +1504,30 @@ const Detail: React.FC = () => {
 
                             <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5">
                                 <div className=" Height-adjustments w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                    <iframe className="w-full h-full" src={Data.duty_slip}></iframe>
+                                {rowData.duty_slip ?(
+                                        <>
+                         {isFileAvailable === null ? (
+         <img
+         src="/assets/images/ticketnotfound.png"
+         alt="File not available"
+         className="w-full h-full"
+     
+         />
+      ) : isFileAvailable ? (
+        <iframe className="w-full h-full" src={rowData.duty_slip    }></iframe>
+      ) : (
+        <img
+        src="/assets/images/ticketnotfound.png"
+        alt="File not available"
+        className="w-full h-full"
+    
+        />
+      )}</>):( <img
+        src="/assets/images/ticketnotfound.png"
+        alt="File not available"
+        className="w-full h-full"
+    
+        />)}
                                 </div>
                             </div>
                         </div>

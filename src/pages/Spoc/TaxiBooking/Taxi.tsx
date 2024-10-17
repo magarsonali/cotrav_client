@@ -2096,11 +2096,11 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Car | Driver Details  </span>
-                                                                      <span className="data">{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>
+                                                                      <span className="data">{row.taxi_type_name}<br/>{row.driver_name}<br/>{row.driver_contact}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return <span>{row.taxi_type_name}<br/>{row.drive_name}<br/>{row.driver_contact}</span>; // or return an empty string, or a different JSX element
+                                                                  return <span>{row.taxi_type_name}<br/>{row.driver_name}<br/>{row.driver_contact}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                          

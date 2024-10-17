@@ -1022,10 +1022,7 @@ const Detail: React.FC = () => {
                                     <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
                                     <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
                                 </tr>
-                                <tr>
-                                        <td className="mb-5 mr-5 table-cell">Preferred Trains</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
-                                    </tr>
+                              
                                 {Data && (
                                 <tr>
                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
@@ -1116,7 +1113,7 @@ const Detail: React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Boarding Time</td>
+                                            <td className="mb-5 mr-5 table-cell">Boarding Point</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
                                         </tr>
                                         <tr>
