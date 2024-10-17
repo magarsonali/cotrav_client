@@ -20,9 +20,6 @@ interface Passenger {
 }
 
 interface PackageData {
-    pickup_datetime_taxivaxi: string;
-    date_of_journey: string;
-    booking_datetime: string;
     requested_from_time: string;
     requested_to_time: string;
     booking_status: string;
@@ -33,7 +30,7 @@ interface PackageData {
     hour_rate: string;
     base_rate: string;
     user_email: string;
-    time_range:string;
+    
 }
 
 const ActiveUnassignedTrainDetail: React.FC = () => {
@@ -71,20 +68,18 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    const data = responseData.response;
-                    const  Data=responseData.response.BookingDetail;
+                    const data = responseData.response.BookingDetail;
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
-                    setData(Data);
+                    setData(data);
                     setPassengerData(bookings);
                     setLoading(false); // Set loading state to true while fetching data
                 }
-                setLoading(false);
             } catch (error) {
-                // console.error('Error fetching data:', error);
-                 // Set loading state to true while fetching data
+                console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -92,128 +87,48 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             fetchData();
         }
     }, [rowData]);
-    // const formatDate = (dateString: string) => {
-    //     const date = new Date(dateString);
-    //     const options: Intl.DateTimeFormatOptions = {
-    //         day: '2-digit',
-    //         month: 'short',
-    //         year: 'numeric',
-    //         hour: '2-digit',
-    //         minute: '2-digit',
-    //         hour12: true,
-    //     };
-    //     const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
-    //     return formattedDate;
-    // };
-    const formatDateTime = (dateTimeStr: string) => {
-        // Split the dateTimeStr into two parts using "::"
+
+     const formatDate = (dateTimeStr: string) => {
+        // Split the date and time parts
         const parts = dateTimeStr.split('::');
     
         if (parts.length < 2) {
-            return ''; // If the string format is incorrect, return an empty string
+            return ''; // Handle case where format is incorrect
         }
     
-        // Helper function to format date in 'DD MMM YYYY'
-        const formatDate = (dateStr: string) => {
-            const [year, month, day] = dateStr.split('-');
-            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`; // Return formatted date as 'DD MMM YYYY'
-        };
-    
-        // Helper function to format time
-        const formatTime = (timeStr: string) => {
-            const [hour, minute] = timeStr.split(':');
-            let formattedHour = parseInt(hour);
-            let period = 'AM';
-    
-            // Convert to 12-hour format
-            if (formattedHour >= 12) {
-                period = 'PM';
-                if (formattedHour > 12) {
-                    formattedHour -= 12;
-                }
-            } else if (formattedHour === 0) {
-                formattedHour = 12;
-            }
-    
-            return `${formattedHour}:${minute} ${period}`;
-        };
-    
-        // Function to format each date-time part
-        const formatDateTimePart = (part: string) => {
+        // Process each part
+        const formattedParts = parts.map(part => {
+            // Split the part into date and time
             const [datePart, timePart] = part.trim().split(' ');
-            const formattedDate = formatDate(datePart); // Format date
-            const formattedTime = formatTime(timePart); // Format time with AM/PM
-            return `${formattedDate} ${formattedTime}`; // Combine formatted date and time
-        };
     
-        // Format both date-time parts
-        const formattedStart = formatDateTimePart(parts[0]);
-        const formattedEnd = formatDateTimePart(parts[1]);
+            // Parse the date
+            const date = new Date(datePart + ' ' + timePart);
     
-        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
-    };
-    
-   
-    
-    
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-    
-        if (isNaN(date.getTime())) {
-            return "Invalid date"; // Handle invalid date strings
-        }
-    
-        const dateOptions: Intl.DateTimeFormatOptions = {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-        };
-    
-        const timeOptions: Intl.DateTimeFormatOptions = {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true, // 12-hour format with AM/PM
-        };
-    
-        // Format the date and time
-        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
-    
-        // Regex to check if the input string has the correct date and time format
-        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
-        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
-        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
-    
-        // Convert the input date string to the expected format
-        const inputDate = new Date(dateString);
-        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
-    
-        // If the entire string is properly formatted, return it
-        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
-            return `${inputFormattedDate} | ${inputFormattedTime}`;
-        } 
-    
-        // If only the date part is formatted correctly
-        const [datePart, timePart] = dateString.split(' ');
-    
-        if (dateRegex.test(formattedDate)) {
-            // If time is properly formatted, return the date with the given time
-            if (timePart && timeRegex.test(formattedTime)) {
-                return `${formattedDate} | ${formattedTime}`;
-            } else {
-                // Otherwise, return the date with the corrected time
-                return `${formattedDate}| ${formattedTime}`;
+            if (isNaN(date.getTime())) {
+                return ''; // Handle invalid date case
             }
-        } 
     
-        // If neither date nor time are in the correct format, return the fully formatted date and time
-        return `${formattedDate} | ${formattedTime}`;
+            // Format the date in 'DD-MMM-YYYY' format
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+    
+            // Format the time in 12-hour format with AM/PM
+            const formattedTime = date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+    
+            // Return formatted date and time
+            return `${formattedDate} ${formattedTime}`;
+        });
+    
+        // Join the formatted parts with the original delimiter
+        return formattedParts.join(' To ');
     };
-    
-    
-    
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -249,8 +164,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             ) : (
             <div className="flex flex-wrap justify-center ">
                 {Data.booking_status == 'Pending Approval' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -263,7 +178,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -290,7 +205,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -298,7 +213,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -314,7 +229,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -356,7 +271,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -387,8 +302,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 )}
                 {Data.booking_status == 'Approved' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -401,7 +316,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -428,7 +343,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -436,7 +351,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -452,7 +367,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -494,7 +409,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -525,8 +440,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 )}
                 {Data.booking_status == 'Accepted By TaxiVaxi' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -539,7 +454,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -566,7 +481,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -574,7 +489,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -590,7 +505,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -632,7 +547,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -663,8 +578,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 )}
                 {Data.booking_status == 'Rejected By Approver' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -677,7 +592,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -704,7 +619,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -712,7 +627,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -728,7 +643,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -770,7 +685,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -801,8 +716,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 )}
                  {Data.booking_status == 'Cancelled By SPOC' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -815,7 +730,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -842,7 +757,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -850,7 +765,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -866,7 +781,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -908,7 +823,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -941,7 +856,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 {Data.booking_status== 'Assigned' &&(
         <div className='grid  lg:grid-cols-3'>
             <div>
-           <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+           <div className=" md:py-6 md:px-8 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -954,7 +869,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time	:</td>
-                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time	</td>
@@ -989,7 +904,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                     <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">
-                                            {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.date_of_journey)}
+                                            {formatDate(Data.requested_to_time)}<br/>To<br/>{formatDate(Data.requested_from_time)}
                                             </td>
                                         </tr>
                                          )}
@@ -999,7 +914,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                     {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -1015,7 +930,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             </div>
             </div>
             <div>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+             <div className="md:py-6 md:px-8  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED COACH DETAILS</h5>
@@ -1047,13 +962,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Boarding Point</td>
+                                                <td className="mb-5 mr-5 table-cell">Boarding Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
-                                                
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Boarding Date Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
+                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1062,7 +976,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                         </div>
                     </div>
                     <div>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+            <div className=" md:py-6 md:px-8 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -1091,7 +1005,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
             </div>
             </div>
-           <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+            <div className="py-4 px-6">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
@@ -1114,7 +1028,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                         </div>
                     </div>
             <div>
-          <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+            <div className=" md:py-6 md:px-8  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                     <div className="py-7 px-6 cards-top-border">
                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1157,8 +1071,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             </div>
                 )}
                 {Data.booking_status == 'Rejected By TaxiVaxi' &&(
-                  <div className='grid md:grid-cols-3 lg:grid-cols-3'>
-            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className='grid lg:grid-cols-3'>
+            <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -1171,7 +1085,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
@@ -1198,7 +1112,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -1206,7 +1120,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </tr>
                                         {has_assessment_codes && (
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
+                                            <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                         </tr>
                                         )}
@@ -1222,7 +1136,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -1264,7 +1178,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
                 </div>
                 <div>
-                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                <div className="py-4 px-6 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
