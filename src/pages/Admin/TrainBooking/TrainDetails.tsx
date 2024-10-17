@@ -110,6 +110,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
+                // console.log('hello');
                 formData.append('access_token', access_token);
 
                 const response = await fetch(`${API_BASE_URL}/trains/getAllAdminTrainBookings`, {
@@ -193,6 +194,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
             </div>
         );
     };
+ 
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -220,7 +222,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const bookings = responseData.response.BookingDetail.People;
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    console.log(data);
+                    // console.log(data);
                     const status = company[0].status;
                     setStatus(status);
                     // console.log(status);
@@ -246,6 +248,8 @@ const ActiveUnassignTrainDetail: React.FC = () => {
             fetchData();
         }
     }, [paramsId.id]);
+    // console.log();
+  
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 

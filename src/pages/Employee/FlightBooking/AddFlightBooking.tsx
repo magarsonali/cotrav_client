@@ -40,9 +40,9 @@ interface InputState {
     id_proof_no: string;
     // employeeDetails: Employee[];
 }
-interface StationOption{
+interface StationOption {
     value: string;
-    label:string;
+    label: string;
 }
 interface Assessment {
     id: number;
@@ -52,6 +52,11 @@ interface Assessment {
 interface Assessment_city {
     id: number;
     name: string;
+}
+interface Airport {
+    airport_municipality: string;
+    airport_name: string;
+    airport_iata_code: string;
 }
 interface Employee {
     id: string;
@@ -72,6 +77,30 @@ interface codeOption {
     label: string;
 }
 
+// function autocomplete(searchQuery) {
+//     const autocompleteList = document.getElementById("autocomplete-list");
+//     autocompleteList.innerHTML = ""; // Clear any previous results
+
+//     if (!searchQuery) return; // Don't display if no input
+
+//     // Filter the airport data based on the search query
+//     const filteredData = airportData.filter(airport =>
+//         airport.airport_municipality.toLowerCase().includes(searchQuery.toLowerCase()) ||
+//         airport.airport_iata_code.toLowerCase().includes(searchQuery.toLowerCase())
+//     );
+
+//     // Populate the dropdown with filtered data
+//     filteredData.forEach(airport => {
+//         const optionDiv = document.createElement("div");
+//         optionDiv.textContent = `${airport.airport_municipality} / ${airport.airport_name} (${airport.airport_iata_code})`;
+//         optionDiv.addEventListener("click", function() {
+//             document.getElementById("searchInput").value = optionDiv.textContent;
+//             autocompleteList.innerHTML = ""; // Clear the list after selection
+//         });
+//         autocompleteList.appendChild(optionDiv);
+//     });
+// }
+
 const AddTaxiBookings: React.FC = () => {
     useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
@@ -79,7 +108,7 @@ const AddTaxiBookings: React.FC = () => {
     // const formState = useFormState();
     const access_token = localStorage.getItem('employee_access_token');
     const admin_id = localStorage.getItem('employee_admin_id');
-    const Employee_admin_id = localStorage.getItem('employee_admin_id')=='1';
+    const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
     const user_type = localStorage.getItem('userRole');
@@ -91,28 +120,28 @@ const AddTaxiBookings: React.FC = () => {
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     const currentRole = localStorage.getItem('currentRole');
-    const [is_flight,setIsFlight]=useState<boolean | null >(null);
-    const [is_flight_0,setIsFlight_0]=useState<boolean | null >(null);
-    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
-    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
-    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    const [is_flight, setIsFlight] = useState<boolean | null>(null);
+    const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
+    const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
+    const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
+    const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
-    
+
     useEffect(() => {
         if (currentRole) {
             const is_flight_0 = localStorage.getItem(`${currentRole}_is_flight`) == '0';
             const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
             const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
             const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-           
+            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) === '1';
+
             setHasAuthLevel(has_auth_level);
             setHasAuthLevel_2(has_auth_level_2);
             setIsFlight(is_flight);
             setIsFlight_0(is_flight_0);
             setHasAsessementCodes(has_assessment_codes);
         }
-    }, [currentRole]); 
+    }, [currentRole]);
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -125,38 +154,38 @@ const AddTaxiBookings: React.FC = () => {
         clearErrors,
     } = useForm<InputState>();
 
-    const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
-        console.log('Selected place:', place);
-        let city = '';
-        const addressComponents = place.address_components;
+    // const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
+    //     console.log('Selected place:', place);
+    //     let city = '';
+    //     const addressComponents = place.address_components;
 
-        if (addressComponents) {
-            for (let i = 0; i < addressComponents.length; i++) {
-                if (addressComponents[i].types.includes('locality')) {
-                    city = addressComponents[i].long_name;
-                    break;
-                }
-            }
-        }
+    //     if (addressComponents) {
+    //         for (let i = 0; i < addressComponents.length; i++) {
+    //             if (addressComponents[i].types.includes('locality')) {
+    //                 city = addressComponents[i].long_name;
+    //                 break;
+    //             }
+    //         }
+    //     }
 
-        setFromCity(place.formatted_address || '');
-    };
-    const handleSelect2 = (field: string, place: google.maps.places.PlaceResult) => {
-        // console.log('Selected place:', place);
-        let city = '';
-        const addressComponents = place.address_components;
+    //     setFromCity(place.formatted_address || '');
+    // };
+    // const handleSelect2 = (field: string, place: google.maps.places.PlaceResult) => {
+    //     // console.log('Selected place:', place);
+    //     let city = '';
+    //     const addressComponents = place.address_components;
 
-        if (addressComponents) {
-            for (let i = 0; i < addressComponents.length; i++) {
-                if (addressComponents[i].types.includes('locality')) {
-                    city = addressComponents[i].long_name;
-                    break;
-                }
-            }
-        }
+    //     if (addressComponents) {
+    //         for (let i = 0; i < addressComponents.length; i++) {
+    //             if (addressComponents[i].types.includes('locality')) {
+    //                 city = addressComponents[i].long_name;
+    //                 break;
+    //             }
+    //         }
+    //     }
 
-        setToCity(place.formatted_address || '');
-    };
+    //     setToCity(place.formatted_address || '');
+    // };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
@@ -294,8 +323,6 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
 
-    
-
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -341,136 +368,77 @@ const AddTaxiBookings: React.FC = () => {
         try {
             setButtonDisabled(true); // Disable the button
             console.log(admin_id);
-           
-                if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                   
-                    // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
-                    // const user_type  ='userRole';
-                    const send_sms = '1';
-                    const send_email = '1';
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    // formData.append('has_single_employee', hasSingleEmployee.toString());
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('group_id', group_id);
-                    formData.append('subgroup_id', subgroup_id);
-                    formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_city);
-                    formData.append('to_city', inputValues.to_city);
-                    formData.append('departure_date', inputValues.departure_date);
-                    formData.append('spoc_comment', inputValues.spoc_comment);
-                    formData.append('preferred_flight', inputValues.Preferred);
-                    formData.append('ass_code', inputValues.assessment_code);
-                    formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('trip_type', inputValues.Trip_Type);
-                    formData.append('seat_type', selectClass);
-                    formData.append('return_date', inputValues.Return_DateTime);
-                    formData.append('send_sms', send_sms);
-                    formData.append('send_email', send_email);
-                    formData.append('no_of_seats', numberOfEmployees.toString());
-                    // console.log(formData.toString());
-                    const confirmation = await Swal.fire({
-                        title: 'Confirm Booking',
-                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
-                        // text: 'Are you sure you want to add the flight booking?',
-                        // icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#008000',
-                        cancelButtonColor: '#d33',
-                        cancelButtonText:'No, cancel!',
-                        confirmButtonText: 'Yes, confirm!',
-                        customClass: 'sweet-alerts',
+            if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                // const token ='f1f3402b6adbcf051f458ade9733abbd';
+
+                // const user_type  ='userRole';
+                const send_sms = '1';
+                const send_email = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // formData.append('has_single_employee', hasSingleEmployee.toString());
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+                formData.append('group_id', group_id);
+                formData.append('subgroup_id', subgroup_id);
+                formData.append('reason_booking', inputValues.bookingReason);
+                formData.append('from_city', inputValues.from_city);
+                formData.append('to_city', inputValues.to_city);
+                formData.append('departure_date', inputValues.departure_date);
+                formData.append('spoc_comment', inputValues.spoc_comment);
+                formData.append('preferred_flight', inputValues.Preferred);
+                formData.append('ass_code', inputValues.assessment_code);
+                formData.append('assessment_city', inputValues.assessment_city);
+                formData.append('trip_type', inputValues.Trip_Type);
+                formData.append('seat_type', selectClass);
+                formData.append('return_date', inputValues.Return_DateTime);
+                formData.append('send_sms', send_sms);
+                formData.append('send_email', send_email);
+                formData.append('no_of_seats', numberOfEmployees.toString());
+                // console.log(formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Confirm Booking',
+                    html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+                    // text: 'Are you sure you want to add the flight booking?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    cancelButtonText: 'No, cancel!',
+                    confirmButtonText: 'Yes, confirm!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    // console.log(inputValues.pickupDateTime);
+                    const response = await fetch(`${API_BASE_URL}/employee/addFlightBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
                     });
 
-                    if (confirmation.isConfirmed) {
-                        // console.log(inputValues.pickupDateTime);
-                        const response = await fetch(`${API_BASE_URL}/employee/addFlightBooking`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
+                    const data = await response.json();
+                    console.log(data);
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.Message;
 
-                        const data = await response.json();
-                        console.log(data);
-                        if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
-
-                            navigate('/Employee/Flight', { state: { message } });
-                        } else {
-                            const message2 = data.error;
-                           alert(message2);
-                        }
-                    } //   console.log(data);
-                }
-            
+                        navigate('/Employee/Flight', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                    }
+                } //   console.log(data);
+            }
         } catch (error) {
             // console.error('Error adding booking:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-    
-    useEffect(() => {
-        fetchStation();
-    }, []);
-    const [allAirports, setAllAirports] = useState<any[]>([]); // Store all the fetched airport data
-    const [Stationoption, setStationOptions]= useState<StationOption[]>([]);
-    const fetchStation = async () => {
-        try {
-            if (allAirports.length === 0 && access_token) {  // Only fetch if not already fetched
-                setLoading(true); // Set loading state to true while fetching data
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-    
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAirports`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-                const data = await response.json();
-    
-                const airportData = data.airports || data.response || data;
-                const formattedOptions: StationOption[] = airportData.map((station: any) => ({
-                    key: station.id,
-                    value: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
-                    label: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
-                }));
-    
-                setStationOptions(formattedOptions); // Set formatted options
-                setAllAirports(airportData); // Store the entire airport data
-                setLoading(false);
-            }
-        } catch (error) {
-            console.error('Error fetching airports:', error);
-            setLoading(false);
-        }
-    };
-    
 
-    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName:string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, from_city: selectedOption.value });
-          } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, from_city: '' });
-          }
-    };
-    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, to_city: selectedOption.value });
-          } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, to_city: '' });
-          }
-    };
- 
-   
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -568,14 +536,134 @@ const AddTaxiBookings: React.FC = () => {
         return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
 
+    useEffect(() => {
+        fetchStation();
+    }, []);
+    const [rowAirport, setRowAirport] = useState<Airport[]>([]);
+    const [allAirports, setAllAirports] = useState<any[]>([]); // Store all the fetched airport data
+    const [Stationoption, setStationOptions] = useState<StationOption[]>([]);
+    const fetchStation = async () => {
+        try {
+            if (allAirports.length === 0 && access_token) {
+                setLoading(true); // Set loading state to true while fetching data
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/flights/getAllAirports`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+
+                // Check for expected data structure
+                const airportData = data.response || []; // Assuming response contains airport data
+                const formattedOptions: StationOption[] = airportData.map((station: any) => ({
+                    key: station.id,
+                    value: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
+                    label: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
+                }));
+
+                setRowAirport(airportData); // Set the array of airport data
+                setStationOptions(formattedOptions); // Set formatted options
+                setAllAirports(airportData); // Store all airport data
+                setLoading(false);
+            }
+        } catch (error) {
+            console.error('Error fetching airports:', error);
+            setLoading(false);
+        }
+    };
+
+    // console.log(rowAirport);
+
+    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, from_city: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, from_city: '' });
+        }
+    };
+    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, to_city: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, to_city: '' });
+        }
+    };
+
+    const SortAirport = (searchQuery: string) => {
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const searchInput = document.getElementById('searchInput');
+
+        if (!autocompleteList || !searchInput) {
+            console.error('Autocomplete list or search input element not found');
+            return;
+        }
+
+        // Clear previous autocomplete results
+        autocompleteList.innerHTML = '';
+        const query = String(searchQuery).trim();
+
+        // Return if the search query is empty
+        if (!query) {
+            console.log('Empty search query, returning...');
+            return;
+        }
+
+        // Ensure rowAirport is defined and is an array
+        if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
+            console.error('rowAirport is not an array or is undefined:', rowAirport);
+            return;
+        }
+
+        // Filter the airport data based on the search query
+        const filteredData = rowAirport.filter(
+            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+        );
+
+        // Handle no matching results
+        if (filteredData.length === 0) {
+            const noResultDiv = document.createElement('div');
+            noResultDiv.textContent = 'No results found';
+            autocompleteList.appendChild(noResultDiv);
+            return;
+        }
+
+        // Populate the dropdown with filtered data
+        filteredData.forEach((airport: any) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.textContent = `${airport.airport_municipality} / ${airport.airport_name} (${airport.airport_iata_code})`;
+
+            // Add click event to select the option
+            optionDiv.addEventListener('click', function () {
+                // Ensure the value is a string
+                (searchInput as HTMLInputElement).value = optionDiv.textContent || '';
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+                console.log('Airport selected:', optionDiv.textContent); // Debugging alert
+            });
+
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
+        });
+    };
+// const handleCity = ()=>{
+//     const City = document.getElementById('searchInput')
+// }
     return (
         <div className="panel" id="justify_pills">
-              {loading ? ( // Display loader if loading state is true
+            {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
-            <><h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5><form className="md:space-y-2 ml-4" onSubmit={handleSubmit(OnSubmit)}>
+                <>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
+                    <form className="md:space-y-2 ml-4" onSubmit={handleSubmit(OnSubmit)}>
                         <div className="grid lg:grid-cols-2 ">
                             <div className="lg:grid-rows-6">
                                 <div className="flex flex-row items-center w-full gap-4 mt-5 ">
@@ -590,7 +678,7 @@ const AddTaxiBookings: React.FC = () => {
                                             onChange={(e) => {
                                                 handleInputChange('Trip_Type', e.target.value);
                                                 clearErrors('Trip_Type');
-                                            } }
+                                            }}
                                         >
                                             <option value="">--Select--</option>
                                             <option value="One Way">One Way</option>
@@ -611,7 +699,7 @@ const AddTaxiBookings: React.FC = () => {
                                             onChange={(e) => {
                                                 handleSelectClass(e.target.value);
                                                 clearErrors('class');
-                                            } }
+                                            }}
                                         >
                                             <option value="">--Select--</option>
                                             <option value="Economy">Economy</option>
@@ -625,8 +713,20 @@ const AddTaxiBookings: React.FC = () => {
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                         From City<span>*</span>
                                     </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
+                                    <div className="sm:flex-row flex-col  w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Search by name or code"
+                                            className="form-input "
+                                            // onKeyUp={SortAirport}
+                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value)}
+                                        />
+
+                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+
+                                        {/* <Controller
                                             name="from_city"
                                             control={control}
                                             rules={{ required: 'Select the Station' }}
@@ -646,12 +746,9 @@ const AddTaxiBookings: React.FC = () => {
                                                     placeholder="--Select--"
                                                     classNamePrefix="select"
                                                     styles={selectStyles} />
-                                            )} />
-                                        {errors.from_city && (
-                                            <p style={{ color: 'red', fontSize: '10px' }}>
-                                                {String(errors.from_city.message)}
-                                            </p>
-                                        )}
+                                            )} /> */}
+
+                                        {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
                                     </div>
                                 </div>
 
@@ -659,8 +756,20 @@ const AddTaxiBookings: React.FC = () => {
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                         To City<span>*</span>
                                     </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
+                                    <div className="sm:flex-row flex-col  w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Search by name or code"
+                                            className="form-input "
+                                            
+                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value)}
+                                            // onBlur={handleCity()}
+                                        />
+
+                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+                                        {/* <Controller
                                             name="to_city"
                                             control={control}
                                             rules={{ required: 'Select the Station' }}
@@ -668,17 +777,19 @@ const AddTaxiBookings: React.FC = () => {
                                                 <Select
                                                     id="to_city"
                                                     className="Select text-white-dark"
-
-                                                    value={Stationoption.find(option => option.value === inputValues.to_city)}
-                                                    onChange={(selectedOption) => { handleToStationChange(selectedOption, 'to_city'), field.onChange(selectedOption); clearErrors('to_city'); } }
+                                                    value={Stationoption.find((option) => option.value === inputValues.to_city)}
+                                                    onChange={(selectedOption) => {
+                                                        handleToStationChange(selectedOption, 'to_city'), field.onChange(selectedOption);
+                                                        clearErrors('to_city');
+                                                    }}
                                                     options={Stationoption}
                                                     isClearable
                                                     placeholder="--Select--"
                                                     classNamePrefix="select"
-
-
-                                                    styles={selectStyles} />
-                                            )} />
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        /> */}
                                         {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
                                         {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
                                     </div>
@@ -702,13 +813,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             handleCityChange(selectedOption, 'assessment_city');
                                                             field.onChange(selectedOption);
                                                             clearErrors('assessment_city');
-                                                        } }
+                                                        }}
                                                         options={options}
                                                         isClearable
                                                         placeholder="--Select--"
                                                         classNamePrefix="select"
-                                                        styles={selectStyles} />
-                                                )} />
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
                                             {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
                                         </div>
                                     </div>
@@ -749,7 +862,8 @@ const AddTaxiBookings: React.FC = () => {
                                                         ref={ref} // Set ref
                                                     />
                                                 );
-                                            } } />
+                                            }}
+                                        />
                                         {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                     </div>
                                 </div>
@@ -767,7 +881,8 @@ const AddTaxiBookings: React.FC = () => {
                                             onChange={(e) => {
                                                 handleInputChange('spoc_comment', e.target.value);
                                                 clearErrors('spoc_comment');
-                                            } } />
+                                            }}
+                                        />
                                         {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                                     </div>
                                 </div>
@@ -786,7 +901,8 @@ const AddTaxiBookings: React.FC = () => {
                                             onChange={(e) => {
                                                 handleInputChange('Preferred', e.target.value);
                                                 clearErrors('Preferred');
-                                            } } />
+                                            }}
+                                        />
                                         {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                         {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                                     </div>
@@ -806,7 +922,8 @@ const AddTaxiBookings: React.FC = () => {
                                             onChange={(e) => {
                                                 handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
-                                            } } />
+                                            }}
+                                        />
 
                                         {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                         {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -831,13 +948,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             handleCodeChange(selectedOption, 'assessment_code');
                                                             clearErrors('assessment_code');
                                                             field.onChange(selectedOption);
-                                                        } }
+                                                        }}
                                                         options={codeoptions}
                                                         isClearable
                                                         placeholder="--Select--"
                                                         classNamePrefix="select"
-                                                        styles={selectStyles} />
-                                                )} />
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
                                             {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                         </div>
                                     </div>
@@ -873,8 +992,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                 handleInputChange('Return_DateTime', selectedDate2);
                                                                 field.onChange(selectedDate2);
                                                             }
-                                                        } } />
-                                                )} />
+                                                        }}
+                                                    />
+                                                )}
+                                            />
                                             {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
                                         </div>
                                     </div>
@@ -905,7 +1026,8 @@ const AddTaxiBookings: React.FC = () => {
             </div>
         </div>
     )} */}
-                    </form></>
+                    </form>
+                </>
             )}
         </div>
     );
