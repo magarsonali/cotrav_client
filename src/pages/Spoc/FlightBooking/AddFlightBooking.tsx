@@ -991,7 +991,7 @@ return (
                                             
                                         />
 
-                                        <div id="autocomplete-list" className="autocomplete-items2 text-xs"></div>
+                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
 
                                         {/* <Controller
                                             name="from_city"
@@ -1041,7 +1041,7 @@ return (
                                             // onBlur={handleCity()}
                                         />
 
-                                        <div id="autocomplete-list2" className="autocomplete-items2 text-xs"></div>
+                                        <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
                                         {/* <Controller
                                             name="to_city"
                                             control={control}
