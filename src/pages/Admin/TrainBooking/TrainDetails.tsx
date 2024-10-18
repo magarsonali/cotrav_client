@@ -224,7 +224,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                     const bookings = responseData.response.BookingDetail.People;
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    
+                    console.log(company)
                     if(company){
                         const Status = company[0].status;
                         setStatus(Status);
@@ -237,8 +237,9 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                     setInvoice(id);
                     setData(data);
-                    console.log(bookings);
+                    
                     setPassengerData(bookings);
+                    console.log(bookings);
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
@@ -1188,7 +1189,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                 </div>
                             )}
 
-                            {Data.booking_status == '"Approved"' && (
+                            {Data.booking_status == 'Approved' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
