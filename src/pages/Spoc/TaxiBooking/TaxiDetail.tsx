@@ -751,10 +751,10 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -991,10 +991,10 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                         </tr>
-                                        <tr>
+                                        {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr>
+                                        </tr> */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>

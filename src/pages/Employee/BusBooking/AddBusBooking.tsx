@@ -562,7 +562,7 @@ const AddBusBookings: React.FC = () => {
                 <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD BUS BOOKINGS</h5>
             </div>
             <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
-                <div className="grid lg:grid-cols-2 ">
+                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                     <div className="lg:grid-rows-6  ">
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
