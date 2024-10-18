@@ -35,13 +35,20 @@ interface PackageData {
     user_email: string;
     time_range:string;
 }
+interface Company{
+    invoice_status_str: string;
+    ticket: string;
+    total_ex_surcharge: string;
+    created: string;
+
+}
 
 const ActiveUnassignedTrainDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    // const [companyData, setCompanyData] = useState<Company[]>([]);
+    const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('employee_access_token');
@@ -79,6 +86,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     // console.log(Invoice);
                     setData(Data);
                     setPassengerData(bookings);
+                    setCompanyData(Invoice);
                     setLoading(false); // Set loading state to true while fetching data
                 }
                 setLoading(false);
@@ -124,11 +132,11 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
         const formatTime = (timeStr: string) => {
             const [hour, minute] = timeStr.split(':');
             let formattedHour = parseInt(hour);
-            let period = 'AM';
+            let period = 'am';
     
             // Convert to 12-hour format
             if (formattedHour >= 12) {
-                period = 'PM';
+                period = 'pm';
                 if (formattedHour > 12) {
                     formattedHour -= 12;
                 }
@@ -1013,6 +1021,27 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     </div>
                 </div>
             </div>
+            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
+                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className=" w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
             </div>
             <div>
             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
@@ -1061,6 +1090,50 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                             </div>
                         </div>
                     </div>
+                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {companyData.map((Company, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Company.created)}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Company.ticket ? (
+                                                                        <a href={Company.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                            {' '}
+                                                                            Click To Open
+                                                                        </a>
+                                                                    ) : (
+                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
+                                                            </tr>
+                                                        </React.Fragment>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                     <div>
             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1091,27 +1164,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 </div>
             </div>
             </div>
-           <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
-                            <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                <div className="py-7 px-6 cards-top-border">
-                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                        <table className=" w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Company Comment</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+          
                     </div>
             <div>
           <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
