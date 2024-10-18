@@ -129,11 +129,11 @@ const ActveUnassignBustDetail : React.FC = () => {
         const formatTime = (timeStr: string) => {
             const [hour, minute] = timeStr.split(':');
             let formattedHour = parseInt(hour);
-            let period = 'AM';
+            let period = 'am';
     
             // Convert to 12-hour format
             if (formattedHour >= 12) {
-                period = 'PM';
+                period = 'pm';
                 if (formattedHour > 12) {
                     formattedHour -= 12;
                 }
