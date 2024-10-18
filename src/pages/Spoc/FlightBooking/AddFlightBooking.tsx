@@ -13,6 +13,7 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import IconLoader from '../../../components/Icon/IconLoader';
 
 // import { Form, Input, useFormState } from 'informed';
 
@@ -926,6 +927,12 @@ const formatDateTime = (dateTime:any) => {
 
 return (
         <div className="panel" id="justify_pills">
+            {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : (
+                <>
             <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
 
             <form className="md:space-y-2 md:p-5 center "  onSubmit={handleSubmit(OnSubmit)} >
@@ -991,7 +998,7 @@ return (
                                             
                                         />
 
-                                        <div id="autocomplete-list" className="autocomplete-items2 text-xs"></div>
+                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
 
                                         {/* <Controller
                                             name="from_city"
@@ -1041,7 +1048,7 @@ return (
                                             // onBlur={handleCity()}
                                         />
 
-                                        <div id="autocomplete-list2" className="autocomplete-items2 text-xs"></div>
+                                        <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
                                         {/* <Controller
                                             name="to_city"
                                             control={control}
@@ -1477,6 +1484,8 @@ return (
                     </div>
                 )}
             </form>
+            </>
+            )}
         </div>
     );
 };

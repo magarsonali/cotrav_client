@@ -149,7 +149,7 @@ const AddHotelBookings: React.FC = () => {
         check_out: '',
         pickupTo: '',
         Preferred: '',
-        room_occupancy: '',
+        room_occupancy: 'single',
         boarding: '',
         assessment_code: '',
         assessment_city: '',
@@ -804,6 +804,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -816,7 +817,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
