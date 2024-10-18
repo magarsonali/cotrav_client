@@ -39,6 +39,11 @@ interface InputState {
     id_proof_no:string;
     // employeeDetails: Employee[];
 }
+interface Airport {
+    airport_municipality: string;
+    airport_name: string;
+    airport_iata_code: string;
+}
 interface Assessment {
     id: number;
     assessment_code: string;
@@ -100,6 +105,7 @@ const AddTaxiBookings: React.FC = () => {
     const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
     const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    const [loading, setLoading] = useState(true);
     
     useEffect(() => {
         if (currentRole) {
@@ -509,8 +515,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_city);
-                    formData.append('to_city', inputValues.to_city);
+                    formData.append('from_city', FromCity);
+                    formData.append('to_city', ToCity);
                     formData.append('departure_date', inputValues.departure_date);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
@@ -590,8 +596,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_city);
-                    formData.append('to_city', inputValues.to_city);
+                    formData.append('from_city', FromCity);
+                    formData.append('to_city', ToCity);
                     formData.append('departure_date', inputValues.departure_date);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
@@ -651,14 +657,16 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
     useEffect(() => {
         fetchStation();
     }, []);
-
-    const [Stationoption, setStationOptions]= useState<StationOption[]>([]);
+    const [rowAirport, setRowAirport] = useState<Airport[]>([]);
+    const [allAirports, setAllAirports] = useState<any[]>([]); // Store all the fetched airport data
+    const [Stationoption, setStationOptions] = useState<StationOption[]>([]);
     const fetchStation = async () => {
         try {
-            if (access_token) {
+            if (allAirports.length === 0 && access_token) {
+                setLoading(true); // Set loading state to true while fetching data
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-    
+
                 const response = await fetch(`${API_BASE_URL}/flights/getAllAirports`, {
                     method: 'POST',
                     headers: {
@@ -666,42 +674,155 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     },
                     body: formData.toString(),
                 });
+
                 const data = await response.json();
-                
-                // Assuming the actual airport data is inside a key like "response" or similar
-                const airportData = data.airports || data.response || data; // Adjust according to the structure
-    
-                const formatted: StationOption[] = airportData.map((station: any) => ({
+
+                // Check for expected data structure
+                const airportData = data.response || []; // Assuming response contains airport data
+                const formattedOptions: StationOption[] = airportData.map((station: any) => ({
                     key: station.id,
                     value: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
                     label: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
                 }));
-    
-                setStationOptions(formatted);
+
+                setRowAirport(airportData); // Set the array of airport data
+                setStationOptions(formattedOptions); // Set formatted options
+                setAllAirports(airportData); // Store all airport data
+                setLoading(false);
             }
         } catch (error) {
             console.error('Error fetching airports:', error);
+            setLoading(false);
         }
     };
-    
 
-    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName:string) => {
+    // console.log(rowAirport);
+
+    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, from_city: selectedOption.value });
-          } else {
+        } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, from_city: '' });
-          }
+        }
     };
-    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
+    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, to_city: selectedOption.value });
-          } else {
+        } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, to_city: '' });
-          }
+        }
     };
- 
+
+    const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const searchInput = document.getElementById('searchInput');
+    
+        if (!autocompleteList || !searchInput) {
+            console.error('Autocomplete list or search input element not found');
+            return;
+        }
+    
+        // Clear previous autocomplete results
+        autocompleteList.innerHTML = '';
+        const query = String(searchQuery).trim();
+    
+        // Return if the search query is empty
+        if (!query) {
+            // console.log('Empty search query, returning...');
+            return;
+        }
+    
+        // Ensure rowAirport is defined and is an array
+        if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
+            console.error('rowAirport is not an array or is undefined:', rowAirport);
+            return;
+        }
+    
+        // Filter the airport data based on the search query
+        const filteredData = rowAirport.filter(
+            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+        );
+    
+        // Handle no matching results
+        if (filteredData.length === 0) {
+            const noResultDiv = document.createElement('div');
+            noResultDiv.textContent = 'No results found';
+            autocompleteList.appendChild(noResultDiv);
+            return;
+        }
+    
+        // Populate the dropdown with filtered data
+        filteredData.forEach((airport: any) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
+    
+            // Add click event to select the option
+            optionDiv.addEventListener('click', function () {
+                const selectedText = optionDiv.textContent || '';
+                (searchInput as HTMLInputElement).value = selectedText; // Set input value
+                setFromCity(selectedText); // Update state with the selected airport
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+            });
+    
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
+        });
+    };
+    const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
+        const autocompleteList2 = document.getElementById('autocomplete-list2');
+        const searchInput2 = document.getElementById('searchInput2');
+    
+        if (!autocompleteList2 || !searchInput2) {
+            console.error('Autocomplete list or search input element not found');
+            return;
+        }
+    
+        // Clear previous autocomplete results
+        autocompleteList2.innerHTML = '';
+        const query = String(searchQuery).trim();
+    
+        // Return if the search query is empty
+        if (!query) {
+            // console.log('Empty search query, returning...');
+            return;
+        }
+    
+        // Ensure rowAirport is defined and is an array
+        if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
+            console.error('rowAirport is not an array or is undefined:', rowAirport);
+            return;
+        }
+    
+        // Filter the airport data based on the search query
+        const filteredData = rowAirport.filter(
+            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+        );
+    
+        // Handle no matching results
+        if (filteredData.length === 0) {
+            const noResultDiv = document.createElement('div');
+            noResultDiv.textContent = 'No results found';
+            autocompleteList2.appendChild(noResultDiv);
+            return;
+        }
+    
+        // Populate the dropdown with filtered data
+        filteredData.forEach((airport: any) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
+    
+            // Add click event to select the option
+            optionDiv.addEventListener('click', function () {
+                const selectedText = optionDiv.textContent || '';
+                (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
+                setToCity(selectedText); // Update state with the selected airport
+                autocompleteList2.innerHTML = ''; // Clear the list after selection
+            });
+    
+            autocompleteList2.appendChild(optionDiv); // Add the option to the list
+        });
+    }; 
 const selectStyles = {
     option: (styles: any, { isSelected }: any) => ({
       ...styles,
@@ -812,7 +933,7 @@ return (
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className='lg:grid-rows-6'>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Trip Type<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -832,7 +953,7 @@ return (
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Select Class<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -850,68 +971,105 @@ return (
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            From City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="from_city"
-                        control={control}
-                        rules={{ required: 'Select the Station' }}
-                        render={({ field }) => (
-                        <Select
-                            id="from_city"
-                            className="Select text-white-dark"
-                         
-                            value={Stationoption.find(option => option.value === inputValues.from_city) }
-                            onChange={(selectedOption)=>{handleFromStationChange(selectedOption,'from_city'),field.onChange(selectedOption);clearErrors('from_city')}}
-                            options={Stationoption}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            
-                            
-                            styles={selectStyles}
-                            />
-                        )}
-                        />
-                           {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.from_city}</div> */}
-                        </div>
-                    </div>
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            To City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="to_city"
-                        control={control}
-                        rules={{ required: 'Select the Station' }}
-                        render={({ field }) => (
-                        <Select
-                            id="to_city"
-                            className="Select text-white-dark"
-                         
-                            value={Stationoption.find(option => option.value === inputValues.to_city) }
-                            onChange={(selectedOption)=>{handleToStationChange(selectedOption,'to_city'),field.onChange(selectedOption);clearErrors('to_city')}}
-                            options={Stationoption}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            
-                            
-                            styles={selectStyles}
-                            />
-                        )}
-                        />
-                           {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
-                            {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
-                        </div>
-                    </div>
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        From City<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Enter City"
+                                            className="form-input "
+                                            // onKeyUp={SortAirport}
+                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)}
+                                            {...register('from_city', { required: 'Enter From City' })}
+                                            onChange={(e) => {
+                                                handleInputChange('from_city', e.target.value);
+                                                clearErrors('from_city');
+                                            }}
+                                            
+                                        />
+
+                                        <div id="autocomplete-list" className="autocomplete-items2 text-xs"></div>
+
+                                        {/* <Controller
+                                            name="from_city"
+                                            control={control}
+                                            rules={{ required: 'Select the Station' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="from_city"
+                                                    className="Select text-white-dark"
+                                                    value={Stationoption.find(option => option.value === inputValues.from_city)}
+                                                    onChange={(selectedOption) => {
+                                                        handleFromStationChange(selectedOption, 'from_city');
+                                                        field.onChange(selectedOption);
+                                                        clearErrors('from_city');
+                                                    } }
+                                                    onFocus={fetchStation} // Fetch station options when the field is focused
+                                                    options={Stationoption} // Use the fetched and formatted station options
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles} />
+                                            )} /> */}
+
+                                        {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        To City<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput2"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Enter City"
+                                            className="form-input "
+                                            {...register('to_city', { required: 'Enter To City' })}
+                                            onChange={(e) => {
+                                                handleInputChange('to_city', e.target.value);
+                                                clearErrors('to_city');
+                                            }}
+                                            
+                                            
+                                            onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
+                                            // onBlur={handleCity()}
+                                        />
+
+                                        <div id="autocomplete-list2" className="autocomplete-items2 text-xs"></div>
+                                        {/* <Controller
+                                            name="to_city"
+                                            control={control}
+                                            rules={{ required: 'Select the Station' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="to_city"
+                                                    className="Select text-white-dark"
+                                                    value={Stationoption.find((option) => option.value === inputValues.to_city)}
+                                                    onChange={(selectedOption) => {
+                                                        handleToStationChange(selectedOption, 'to_city'), field.onChange(selectedOption);
+                                                        clearErrors('to_city');
+                                                    }}
+                                                    options={Stationoption}
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        /> */}
+                                        {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
+                                        {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
+                                    </div>
+                                </div>
                     {has_assessment_codes && (
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -941,7 +1099,7 @@ return (
                     )}
                      {hasSingleEmployee === 0 && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5 ">
-                            <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Number Of Employee<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -961,7 +1119,7 @@ return (
 
                     <div className='lg:grid-rows-6'>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Departure Date<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -999,7 +1157,7 @@ return (
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1017,7 +1175,7 @@ return (
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Preferred Flight<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1037,7 +1195,7 @@ return (
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Booking Reason/ Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1059,7 +1217,7 @@ return (
                     </div>
                     {has_assessment_codes && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code / Project Code <span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1089,7 +1247,7 @@ return (
                     )}
                       {Return && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Return Date<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">

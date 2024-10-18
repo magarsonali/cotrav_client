@@ -83,7 +83,8 @@ const AddTrainBookings : React.FC = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
-    const [station, setStations] = useState<Stations[]>([]);
+    const [FromCity, setFromCity] = useState<string>('');
+    const [ToCity, setToCity] = useState<string>('');
     // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // const is_train = localStorage.getItem('spoc_is_train')=='1';
@@ -99,6 +100,7 @@ const AddTrainBookings : React.FC = () => {
     const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
     const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
+    const [loading, setLoading] = useState(true);
     
     useEffect(() => {
         if (currentRole) {
@@ -565,8 +567,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_station);
-                    formData.append('to_city', inputValues.to_station);
+                    formData.append('from_city', FromCity);
+                    formData.append('to_city', ToCity);
                     formData.append('boarding_point', inputValues.boarding);
                     formData.append('coach_type_priority_1', inputValues.coach_priority_1);
                     formData.append('coach_type_priority_2', inputValues.coach_priority_2);
@@ -665,8 +667,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('from_city', inputValues.from_station);
-                    formData.append('to_city', inputValues.to_station);
+                    formData.append('from_city', FromCity);
+                    formData.append('to_city', ToCity);
                     formData.append('boarding_point', inputValues.boarding);
                     formData.append('coach_type_priority_1', inputValues.coach_priority_1);
                     formData.append('coach_type_priority_2', inputValues.coach_priority_2);
@@ -757,18 +759,21 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
     };
     
 
+   
+    // Function to fetch station
     useEffect(() => {
         fetchStation();
     }, []);
-
-    // Function to fetch station
-    const [Stationoption, setStationOptions]= useState<StationOption[]>([]);
+    const [station, setStations] = useState<Stations[]>([]);
+    const [allStations, setAllStations] = useState<any[]>([]); // Store all the fetched airport data
+    const [Stationoption, setStationOptions] = useState<StationOption[]>([]);
     const fetchStation = async () => {
         try {
-            if (access_token) {
+            if (allStations.length === 0 && access_token) {
+                setLoading(true); // Set loading state to true while fetching data
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-
+    
                 const response = await fetch(`${API_BASE_URL}/trains/getAllStations`, {
                     method: 'POST',
                     headers: {
@@ -776,42 +781,120 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     },
                     body: formData.toString(),
                 });
+    
                 const data = await response.json();
-                // console.log(data);
-                const data2 = data.response.Stations;
-                const formatted : StationOption[]= data2.map((Station: any)=> ({
-                    key:Station.id,
-                    value:`${Station.station_name}(${Station.station_code})`,
-                    label:`${Station.station_name}(${Station.station_code})`
-                }))
-                //  console.log(data);
-                // console.log(data2);
-                setStationOptions(formatted);
-                // setStations(data2);
+                console.log(data);
+                // Check for expected data structure
+                const stationData = data.response.Stations || []; // Corrected to fetch from response.Stations
+                  
+                const formattedOptions: StationOption[] = stationData.map((station: any) => ({
+                    key: station.id,
+                    value: `${station.station_name}(${station.station_code})`,
+                    label: `${station.station_name}(${station.station_code})`
+                }));
+                    
+                setStations(stationData); // Set the array of station data
+                setStationOptions(formattedOptions); // Set formatted options
+                setAllStations(stationData); // Store all station data
+                setLoading(false);
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            console.error('Error fetching stations:', error);
+            setLoading(false);
         }
     };
+    
 
-    const handleFromStationChange = (selectedOption: SingleValue<StationOption>, fieldName:string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, from_station: selectedOption.value });
-          } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, from_station: '' });
-          }
-    };
-    const handleToStationChange = (selectedOption: SingleValue<codeOption>, fieldName:string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, to_station: selectedOption.value });
-          } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, to_station: '' });
-          }
-    };
+    // console.log(rowAirport);
 
    
+    const SortStation = (searchQuery: string, setFromCity: (value: string) => void) => {
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const searchInput = document.getElementById('searchInput');
+        
+        if (!autocompleteList || !searchInput) {
+            console.error('Autocomplete list or search input element not found');
+            return;
+        }
+    
+        autocompleteList.innerHTML = ''; // Clear previous autocomplete results
+        const query = String(searchQuery).trim();
+    
+        if (!query) return;
+    
+        // Filter the station data based on the search query
+        const filteredData = station.filter(
+            (station: Stations) =>
+                station.station_name?.toLowerCase().includes(query.toLowerCase()) ||
+                station.station_code?.toLowerCase().includes(query.toLowerCase())
+        );
+    
+        if (filteredData.length === 0) {
+            const noResultDiv = document.createElement('div');
+            noResultDiv.textContent = 'No results found';
+            autocompleteList.appendChild(noResultDiv);
+            return;
+        }
+    
+        filteredData.forEach((station: Stations) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.textContent = `${station.station_name} (${station.station_code})`;
+    
+            // Add click event to select the option
+            optionDiv.addEventListener('click', function () {
+                const selectedText = optionDiv.textContent || '';
+                (searchInput as HTMLInputElement).value = selectedText; // Set input value
+                setFromCity(selectedText); // Update state with the selected station
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+            });
+    
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
+        });
+    };
+    
+    const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) => {
+        const autocompleteList = document.getElementById('autocomplete-list2');
+        const searchInput = document.getElementById('searchInput2');
+        
+        if (!autocompleteList || !searchInput) {
+            console.error('Autocomplete list or search input element not found');
+            return;
+        }
+    
+        autocompleteList.innerHTML = ''; // Clear previous autocomplete results
+        const query = String(searchQuery).trim();
+    
+        if (!query) return;
+    
+        // Filter the station data based on the search query
+        const filteredData = station.filter(
+            (station: Stations) =>
+                station.station_name?.toLowerCase().includes(query.toLowerCase()) ||
+                station.station_code?.toLowerCase().includes(query.toLowerCase())
+        );
+    
+        if (filteredData.length === 0) {
+            const noResultDiv = document.createElement('div');
+            noResultDiv.textContent = 'No results found';
+            autocompleteList.appendChild(noResultDiv);
+            return;
+        }
+    
+        filteredData.forEach((station: Stations) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.textContent = `${station.station_name} (${station.station_code})`;
+    
+            // Add click event to select the option
+            optionDiv.addEventListener('click', function () {
+                const selectedText = optionDiv.textContent || '';
+                (searchInput as HTMLInputElement).value = selectedText; // Set input value
+                setToCity(selectedText); // Update state with the selected station
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+            });
+    
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
+        });
+    };
    
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -839,66 +922,83 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                     <div className='lg:grid-rows-6 '>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            From Station<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="from_city"
-                        control={control}
-                        rules={{ required: 'Select the Station' }}
-                        render={({ field }) => (
-                        <Select
-                            id="from_city"
-                            className="Select text-white-dark"
-                         
-                            value={Stationoption.find(option => option.value === inputValues.from_station) }
-                            onChange={(selectedOption)=>{handleFromStationChange(selectedOption,'from_city'),field.onChange(selectedOption);clearErrors('from_city')}}
-                            options={Stationoption}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            
-                            
-                            styles={selectStyles}
-                            />
-                        )}
-                        />
-                           {errors.from_city&& <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
-                           
-                        </div>
-                    </div>
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                            To Station<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="to_station"
-                        control={control}
-                        rules={{ required: 'Select the Station' }}
-                        render={({ field }) => (
-                        <Select
-                            id="to_station"
-                            className="Select input text-white-dark"
-                         
-                            value={Stationoption.find(option => option.value === inputValues.to_station) }
-                            onChange={(selectedOption)=>{handleToStationChange(selectedOption,'to_station'),field.onChange(selectedOption);clearErrors('to_station')}}
-                            options={Stationoption}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                            />
-                        )}
-                        />
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    From Station<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Enter City"
+                                            className="form-input "
+                                            // onKeyUp={SortAirport}
+                                            onKeyUp={(e) => SortStation((e.target as HTMLInputElement).value, setFromCity)}
+                                            {...register('from_station', { required: 'Enter From Station' })}
+                                            onChange={(e) => {
+                                                handleInputChange('from_station', e.target.value);
+                                                clearErrors('from_station');
+                                            }}
+                                            
+                                        />
+
+                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+
+                                        {/* <Controller
+                                            name="from_city"
+                                            control={control}
+                                            rules={{ required: 'Select the Station' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="from_city"
+                                                    className="Select text-white-dark"
+                                                    value={Stationoption.find(option => option.value === inputValues.from_city)}
+                                                    onChange={(selectedOption) => {
+                                                        handleFromStationChange(selectedOption, 'from_city');
+                                                        field.onChange(selectedOption);
+                                                        clearErrors('from_city');
+                                                    } }
+                                                    onFocus={fetchStation} // Fetch station options when the field is focused
+                                                    options={Stationoption} // Use the fetched and formatted station options
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles} />
+                                            )} /> */}
+
+                                        {errors.from_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_station.message)}</p>}
+                                    </div>
+                                </div>
+                     <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        To Station<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <input
+                                            type="text"
+                                            id="searchInput2"
+                                            // value={FromCity} // Set the input's value to the state
+                                            placeholder="Enter City"
+                                            className="form-input "
+                                            {...register('to_station', { required: 'Enter To Station' })}
+                                            onChange={(e) => {
+                                                handleInputChange('to_station', e.target.value);
+                                                clearErrors('to_station');
+                                            }}
+                                            
+                                            
+                                            onKeyUp={(e) => SortStation2((e.target as HTMLInputElement).value, setToCity)}
+                                            // onBlur={handleCity()}
+                                        />
+
+                                        <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
                            {errors.to_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_station.message)}</p>}
                             
                         </div>
                         
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="pickup_time_from" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Pickup Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -936,7 +1036,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="pickup_time_to" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Pickup Time To<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -972,7 +1072,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Boarding Stations<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -993,7 +1093,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     </div>
                     {has_assessment_codes && (
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Assessment Code / Project Code<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1024,7 +1124,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     {hasSingleEmployee === 0 && (
                     
                         <div className="flex flex-row items-center w-full gap-4 mt-5 ">
-                            <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Number Of Employee<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
@@ -1051,7 +1151,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
 
                     <div className='lg:grid-rows-6 '>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Coach Type Priority 1<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1079,7 +1179,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Coach Type Priority 2<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1107,7 +1207,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Coach Type Priority 3<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1136,7 +1236,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Preferred Trains Name/Number <span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1156,7 +1256,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Booking Reason/ Comment<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
@@ -1176,7 +1276,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     </div>
                     {has_assessment_codes && (
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Assessment City<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">

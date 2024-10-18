@@ -640,7 +640,7 @@ margin-left: auto;
     
 }
 .autocomplete-items {
-    border: 1px solid #d4d4d400;
+    /* border: 1px solid #d4d4d400; */
     max-height: 200px;
     overflow-y: auto;
     background-color: white;
@@ -651,10 +651,10 @@ margin-left: auto;
 .autocomplete-items div {
     padding: 10px;
     cursor: pointer;
-    background-color: #fff;
+    background-color: #e9e9e9;
 }
 .autocomplete-items div:hover {
-    background-color: #e9e9e9;
+    background-color: gray;
 }
 .auto-complete-container{
     width: 300px !important;
