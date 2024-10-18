@@ -3045,7 +3045,7 @@ const formatDate = (dateString: string) => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return rowData.spoc_accept_time; // or return an empty string, or a different JSX element
+                                                      return formatDate(rowData.spoc_accept_time); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 { accessor: 'admin_accept_time', title: 'Admin Clearness Date | Time	', sortable: true , render: (rowData) => {
@@ -3058,7 +3058,7 @@ const formatDate = (dateString: string) => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return rowData.admin_accept_time; // or return an empty string, or a different JSX element
+                                                      return formatDate(rowData.admin_accept_time); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
 
