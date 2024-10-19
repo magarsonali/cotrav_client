@@ -820,7 +820,7 @@ const Detail: React.FC = () => {
                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                         <td className="mb-5 mr-5 table-cell">
                                                         {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -974,7 +974,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                         {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -1130,7 +1130,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                         {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -1225,7 +1225,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                     {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -1281,7 +1281,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                     {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -1345,7 +1345,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                     {isFileAvailable ? (
-                                                                                <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
                                                                                 </a>
@@ -1557,7 +1557,7 @@ const Detail: React.FC = () => {
      
          />
       ) : isFileAvailable ? (
-        <iframe className="w-full h-full" src={rowData.duty_slip    }></iframe>
+        <iframe className="w-full h-full" src={Data.duty_slip    }></iframe>
       ) : (
         <img
         src="/assets/images/ticketnotfound.png"

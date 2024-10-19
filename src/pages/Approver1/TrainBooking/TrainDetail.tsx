@@ -143,6 +143,55 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+    const formatDateTime = (dateTimeStr: string) => {
+        // Split the dateTimeStr into two parts using "::"
+        const parts = dateTimeStr.split('::');
+    
+        if (parts.length < 2) {
+            return ''; // If the string format is incorrect, return an empty string
+        }
+    
+        // Helper function to format date in 'DD MMM YYYY'
+        const formatDate = (dateStr: string) => {
+            const [year, month, day] = dateStr.split('-');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`; // Return formatted date as 'DD MMM YYYY'
+        };
+    
+        // Helper function to format time
+        const formatTime = (timeStr: string) => {
+            const [hour, minute] = timeStr.split(':');
+            let formattedHour = parseInt(hour);
+            let period = 'am';
+    
+            // Convert to 12-hour format
+            if (formattedHour >= 12) {
+                period = 'pm';
+                if (formattedHour > 12) {
+                    formattedHour -= 12;
+                }
+            } else if (formattedHour === 0) {
+                formattedHour = 12;
+            }
+    
+            return `${formattedHour}:${minute} ${period}`;
+        };
+    
+        // Function to format each date-time part
+        const formatDateTimePart = (part: string) => {
+            const [datePart, timePart] = part.trim().split(' ');
+            const formattedDate = formatDate(datePart); // Format date
+            const formattedTime = formatTime(timePart); // Format time with AM/PM
+            return `${formattedDate} |  ${formattedTime}`; // Combine formatted date and time
+        };
+    
+        // Format both date-time parts
+        const formattedStart = formatDateTimePart(parts[0]);
+        const formattedEnd = formatDateTimePart(parts[1]);
+    
+        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
+    };
+    
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -219,7 +268,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -357,7 +406,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -495,7 +544,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -633,7 +682,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -771,7 +820,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
@@ -1126,7 +1175,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                            <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                         </tr>
                                         <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
