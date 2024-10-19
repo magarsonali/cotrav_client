@@ -801,22 +801,23 @@ const Detail: React.FC = () => {
                     {Company.map((CompanyData, index) => (
                             <div className="  Height-adjustments w-full h-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                            {CompanyData.ticket ?(
-                           <> {isFileAvailable ? (
-                                                        <>
-                              
-                                    <React.Fragment key={index}>
-                                        <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
-                                    </React.Fragment>
-                              
-                                </>
-                            ) : (
-                                <img
-                                src="/assets/images/ticketnotfound.png"
-                                alt="File not available"
-                                className="w-full h-full"
-                            
-                                />
-                            )}</>
+                           <>   {isFileAvailable === null ? (
+                            <img
+                            src="/assets/images/ticketnotfound.png"
+                            alt="File not available"
+                            className="w-full h-full"
+                        
+                            />
+                         ) : isFileAvailable ? (
+                           <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
+                         ) : (
+                           <img
+                           src="/assets/images/ticketnotfound.png"
+                           alt="File not available"
+                           className="w-full h-full"
+                       
+                           />
+                         )}</>
                         ):(
                             <img
                                 src="/assets/images/ticketnotfound.png"
