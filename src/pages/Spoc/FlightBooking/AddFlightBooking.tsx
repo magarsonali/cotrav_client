@@ -443,24 +443,26 @@ const AddTaxiBookings: React.FC = () => {
                 newErrors[employeeKey] = `Select Employee`;
                 valid = false;
             }
-            if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                newErrors[contactKey] = `Enter Contact Number `;
-                valid = false;
-            }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
-                valid = false;
-            }
-            if (employee && (!employee.age || employee.age.trim() === '')) {
-                newErrors[ageKey] = `Enter Age for Employee`;
-                valid = false;
-            } else if (employee && employee.age && (!/^\d+$/.test(employee.age.trim()) || parseInt(employee.age.trim()) < 1 || parseInt(employee.age.trim()) > 99)) {
-                newErrors[ageKey] = `Age  must be a number between 1 and 99`;
-                valid = false;
-            }
-            if (employee && (!employee.gender || employee.gender.trim() === '')) {
-                newErrors[genderKey] = `Select Gender for Employee `;
-                valid = false;
-            }
+            // if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+            //     newErrors[contactKey] = `Enter Contact Number `;
+            //     valid = false;
+            // }else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+            //     newErrors[contactKey] = `Contact Number must be exactly 10 digits`;
+            //     valid = false;
+            // }
+            // if (employee && (!employee.age || employee.age.trim() === '')) {
+            //     newErrors[ageKey] = `Enter Age for Employee`;
+            //     valid = false;
+
+            
+            // } else if (employee && employee.age && (!/^\d+$/.test(employee.age.trim()) || parseInt(employee.age.trim()) < 1 || parseInt(employee.age.trim()) > 99)) {
+            //     newErrors[ageKey] = `Age  must be a number between 1 and 99`;
+            //     valid = false;
+            // }
+            // if (employee && (!employee.gender || employee.gender.trim() === '')) {
+            //     newErrors[genderKey] = `Select Gender for Employee `;
+            //     valid = false;
+            // }
             
         }
     }

@@ -358,7 +358,7 @@ const Dashboard : React.FC = () => {
             // console.error('Error fetching data:', error);
         }
     };
-
+console.log(access_token);
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true
