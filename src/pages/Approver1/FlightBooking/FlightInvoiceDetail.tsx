@@ -183,11 +183,11 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                                 
                                     <tbody>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                     </tr>
                                     <tr>
-                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time	:</td>
+                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time	</td>
                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                     </tr>
                                     <tr>
@@ -403,7 +403,7 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                                             </tr> */}
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                <td className="mb-5 mr-5 table-cell">Voucher</td>
                                                 <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
                                             </tr>
                                             <tr>

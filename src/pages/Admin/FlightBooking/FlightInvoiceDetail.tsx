@@ -169,11 +169,11 @@ const UnbilledFlightDetail : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking ID:</td>
+                                                <td className="mb-5 mr-5">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5">Booking Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -363,7 +363,7 @@ const UnbilledFlightDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5">Vouchar</td>
+                                                    <td className="mb-5 mr-5">Voucher</td>
                                                     <td className="mb-5 mr-5 table-cell">
                                                         <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                             {' '}

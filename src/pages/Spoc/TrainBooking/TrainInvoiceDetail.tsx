@@ -95,6 +95,7 @@ const Detail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+    const [Ticket, setTicket]=useState('')
     useEffect(() => {
         // Fetch data from API
         unbilliedData();
@@ -220,11 +221,14 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                    
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     // console.log('Passenger Data:', bookings); // Add this line to debug
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(company);
+                    console.log(company);
+                    const Billslip=company[0].ticket;
+                    console.log(Billslip)
+                    setTicket(Billslip);
                     const status = company[0].status;
                     setStatus(status);
                     // console.log(status);
@@ -474,7 +478,33 @@ const Detail: React.FC = () => {
         return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
     
-    
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+        console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     
     return (
         <div className="panel">
@@ -700,7 +730,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {Company.ticket ? (
+                                                                    {isFileAvailable ? (
                                                                         <a href={Company.ticket} target="blank" style={{ color: 'blue' }}>
                                                                             {' '}
                                                                             Click To Open

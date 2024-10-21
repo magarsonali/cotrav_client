@@ -183,32 +183,32 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
       const [isFileAvailable, setIsFileAvailable] = useState(false);
   
 
-    useEffect(() => {
-      if (!rowData.voucher) {
-          setIsFileAvailable(false); // If no duty_slip, mark as not available
-          // setLoading(false);
-          return;
-        }
-      // Check if the file is available
-      const checkFile = async () => {
-        try {
-          const response = await fetch(Ticket, { method: 'HEAD' });
-          if (response.ok) {
-              setIsFileAvailable(true); // File exists
-              console.log(isFileAvailable);
-            } else {
-              console.error("File not found. Status:", response.status); // Log status if not OK
-              setIsFileAvailable(false); 
-              // File does not exist
+      useEffect(() => {
+        //   if (!Ticket) {
+        //       setIsFileAvailable(false); // If no duty_slip, mark as not available
+        //       // setLoading(false);
+        //       return;
+        //     }
+            // console.log(Ticket)
+          // Check if the file is available
+          const checkFile = async () => {
+            try {
+              const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+              if (response.ok) {
+                  setIsFileAvailable(true); // File exists
+                } else {
+                  console.error("File not found. Status:", response.status); // Log status if not OK
+                  setIsFileAvailable(false); // File does not exist
+                }
+                console.log(isFileAvailable);
+            } catch (error) {
+              setIsFileAvailable(false);
             }
-            console.log(isFileAvailable);
-        } catch (error) {
-          setIsFileAvailable(false);
-        }
-      };
-  
-      checkFile();
-    }, [Ticket]);
+            
+          };
+      
+          checkFile();
+        }, [Ticket]);
     return (
         <div className="panel">
                {loading ? ( // Display loader if loading state is true

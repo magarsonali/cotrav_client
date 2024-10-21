@@ -98,7 +98,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-
+    const [Ticket,setTicket]=useState('');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -230,7 +230,9 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                         setStatus(Status);
                         setCompanyData(company);
                     }
-                    
+                    const Billslip= company[0].ticket;
+                    setTicket(Billslip);
+
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const id = data.invoice_id;
@@ -434,6 +436,32 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     return (
         <div className="panel">
             {status === '2' && renderNavigationButtons()}
@@ -879,7 +907,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {Company.ticket ? (
+                                                                                {isFileAvailable ? (
                                                                                     <a href={Company.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open

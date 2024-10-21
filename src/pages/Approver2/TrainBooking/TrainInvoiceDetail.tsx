@@ -48,6 +48,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver2_access_token');
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const [Ticket,setTicket]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -78,6 +79,8 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
+                    const Billslip=Invoice.ticket;
+                    setTicket(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
@@ -241,6 +244,32 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+      const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     return (
           <div className="panel">
         <div className="flex flex-wrap justify-center ">
@@ -368,14 +397,14 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
 
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
-                                                                  <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
-                                                                  {' '}
-                                                                  Click To Open
-                                                              </a>
-                                                                ) : (
-                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                )}
+                                                    <td className="mb-5 mr-5 table-cell"> {isFileAvailable ? (
+                                                                                    <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                        {' '}
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
                                                                 </td>
                                                 </tr>
                                                 <tr>

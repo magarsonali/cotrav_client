@@ -2478,7 +2478,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 {
@@ -2643,7 +2643,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true , render: (row) => {
@@ -2847,7 +2847,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date | Time', sortable: true , render: (row) => {
@@ -3038,7 +3038,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 { accessor: 'comment_client', title: 'Admin Comment', sortable: true, render: (row) => {
@@ -3228,7 +3228,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 {
@@ -3393,7 +3393,7 @@ const Flight: React.FC = () => {
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.sub_total); // or return an empty string, or a different JSX element
+                                                      return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'payment_date', title: 'Payment Date', sortable: true , render: (row) => {
