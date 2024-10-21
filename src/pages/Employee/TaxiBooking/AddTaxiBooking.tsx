@@ -988,7 +988,7 @@ const AddTaxiBookings: React.FC = () => {
         if (type === 1) {
             await Swal.fire({
                 // icon: 'success',
-                title: 'demo.cotrav.co says',
+                title: 'No Packages Available',
                 text: 'No Package of this city found. Please select another',
                 padding: '2em',
                 customClass: 'sweet-alerts',

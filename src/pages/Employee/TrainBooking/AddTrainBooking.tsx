@@ -516,7 +516,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
 const [station, setStations] = useState<Stations[]>([]);
 const [allStations, setAllStations] = useState<any[]>([]); // Store all the fetched airport data
 const [Stationoption, setStationOptions] = useState<StationOption[]>([]);
-console.log(access_token);
+// console.log(access_token);
 const fetchStation = async () => {
     try {
         if (allStations.length === 0 && access_token) {
@@ -533,7 +533,7 @@ const fetchStation = async () => {
             });
 
             const data = await response.json();
-            console.log(data);
+            // console.log(data);
             // Check for expected data structure
             const stationData = data.response.Stations || []; // Corrected to fetch from response.Stations
               
