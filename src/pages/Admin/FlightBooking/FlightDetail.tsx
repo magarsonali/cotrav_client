@@ -1600,6 +1600,10 @@ const ActiveUnassignFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Vochar</td>
                                                 <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
                                             </tr> */}
+                                             <tr>
+                                                <td className="mb-5 mr-5 table-cell">Voucher</td>
+                                                <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
+                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>

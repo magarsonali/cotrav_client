@@ -86,6 +86,7 @@ const UnbilledHotelDetail : React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+    const [Ticket,setTicket]= useState('');
     useEffect(() => {
         // Fetch data from API
         unbilliedData();
@@ -209,6 +210,9 @@ const UnbilledHotelDetail : React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const  status = data.invoice_status;
                     const  id = data.invoice_id;
+                    const Billslip=data.voucher;
+                    setTicket(Billslip);
+                    console.log(Billslip);
                     setStatus(status);
                     setinvoice(id);
                     // console.log(data);
@@ -418,6 +422,36 @@ const UnbilledHotelDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+
+      const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+    //   if (!Ticket) {
+    //       setIsFileAvailable(false); // If no duty_slip, mark as not available
+    //       // setLoading(false);
+    //       return;
+    //     }
+        // console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+            console.log(isFileAvailable);
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+        
+      };
+  
+      checkFile();
+    }, [Ticket]);
     return (
         <div className="panel">
             {status==='1'&& renderNavigationButtons(
@@ -495,6 +529,7 @@ const UnbilledHotelDetail : React.FC = () => {
             <div className="flex flex-wrap justify-center ">
                 {Data && ( 
                 <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
+                    <div>
                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                             <div className="py-7 px-6 cards-top-border">
@@ -557,6 +592,7 @@ const UnbilledHotelDetail : React.FC = () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                     <div className=" grid-rows-3">
                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -663,10 +699,14 @@ const UnbilledHotelDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Voucher</td>
-                                                    <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target="blank" style={{color:'blue'}}>
-                                                                {' '}
-                                                                Click To Open
-                                                            </a>
+                                                    <td className="mb-5 mr-5 table-cell"> {isFileAvailable ? (
+                                                                                <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                         </td>
                                                 </tr>
                                                 <tr>

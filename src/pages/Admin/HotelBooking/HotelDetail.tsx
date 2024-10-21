@@ -92,7 +92,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-
+    const [Ticket , setTicket]=useState('');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -216,6 +216,8 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const status = data.invoice_status;
                     const id = data.invoice_id;
+                    const Billslip=data.ticket;
+                    setTicket(Billslip);
                     setStatus(status);
                     setinvoice(id);
 
@@ -416,6 +418,35 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+    //   if (!Ticket) {
+    //       setIsFileAvailable(false); // If no duty_slip, mark as not available
+    //       // setLoading(false);
+    //       return;
+    //     }
+        // console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+            console.log(isFileAvailable);
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+        
+      };
+  
+      checkFile();
+    }, [Ticket]);
     // Render details using rowData...
     return (
         <div className="panel">
@@ -491,6 +522,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                 <div className="flex flex-wrap justify-center ">
                     {rowData.status == 'Approved' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                            
                             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -655,7 +687,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status_company == 'Approved' && (
+                    {rowData.status == 'Pending for Bucket Approval' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1486,7 +1518,9 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                         </div>
                     )}
                     {rowData.status == 'Assigned' && (
+                       
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                             <p>hI</p>
                             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -1693,6 +1727,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                     )}
                     {rowData.status == 'Assigned and Invoice Created' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                           
                             <div>
                                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1880,10 +1915,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Vouchar</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
-                                                                        {' '}
-                                                                        Click To Open
-                                                                    </a>
+                                                                {isFileAvailable ? (
+                                                                                <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                            )}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -2140,7 +2179,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.invoice_status_str == 'Unbilled' && (
+                    {/* {rowData.invoice_status_str == 'Unbilled' && (
                         <div className="panel">
                             <div className="flex flex-wrap justify-center ">
                                 {Data && (
@@ -2433,8 +2472,8 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    )}
-                    {rowData.invoice_status_str == '' && (
+                    )} */}
+                    {/* {rowData.invoice_status_str == '' && (
                         <div className="panel">
                             <div className="flex flex-wrap justify-center ">
                                 {Data && (
@@ -2727,7 +2766,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    )}
+                    )} */}
                 </div>
             )}
         </div>

@@ -48,6 +48,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const [Ticket,setTicket]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -78,6 +79,8 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
+                    const Billslip= Invoice.ticket;
+                    setTicket(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
@@ -216,7 +219,33 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
-    
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+        console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+              console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -261,11 +290,11 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -368,14 +397,15 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
 
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
-                                                                  <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
-                                                                  {' '}
-                                                                  Click To Open
-                                                              </a>
-                                                                ) : (
-                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                )}
+                                                    <td className="mb-5 mr-5 table-cell"> 
+                                                        {isFileAvailable ? (
+                                                                                    <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                        {' '}
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
                                                                 </td>
                                                 </tr>
                                                 <tr>
