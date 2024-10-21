@@ -15,6 +15,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    ticket: string | undefined;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -49,7 +50,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')==='1';
-
+    const [Ticket ,setTicket]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -80,6 +81,9 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
+                    const Billslip=data.ticket;
+                    setTicket(Billslip);
+                    console.log(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
@@ -217,6 +221,23 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
+    const [isFileAvailable, setIsFileAvailable] = useState(true);
+
+    useEffect(() => {
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(Ticket, { method: 'HEAD' });
+          if (!response.ok) {
+            setIsFileAvailable(false);
+          }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -362,8 +383,9 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">{invoice.ticket ? (
-                                                                  <a href={invoice.ticket} target="blank" style={{color:'blue'}}>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        {isFileAvailable ? (
+                                                                  <a href={Data.ticket} target="blank"  style={{color:'blue'}}>
                                                                   {' '}
                                                                   Click To Open
                                                               </a>
