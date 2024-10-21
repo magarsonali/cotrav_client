@@ -644,9 +644,9 @@ margin-left: auto;
     max-height: 200px;
     overflow-y: auto;
     background-color: white;
-    position: absolute;
+    position: relative;
     z-index: 99;
-    width: 27.8% !important;
+    width: 80% !important;
 }
 .autocomplete-items div {
     padding: 10px;

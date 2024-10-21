@@ -516,7 +516,7 @@ const AddTaxiBookings: React.FC = () => {
             // Set the minDate to the same day as pickup_time_from
             // minDate.setHours(0, 0, 0, 0);
             setMinDateTo(minDate);
-            console.log(minDate);
+            // console.log(minDate);
         } else {
             setMinDateTo(null); // No min date if pickup_time_from is not set
         }
