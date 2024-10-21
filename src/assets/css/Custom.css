@@ -646,11 +646,7 @@ margin-left: auto;
     background-color: white;
     position: relative;
     z-index: 99;
-<<<<<<< HEAD
     width: 80% !important;
-=======
-    width: 29.3% !important;
->>>>>>> 5279783ce9352099c306a4aed90d3bd0971111c9
 }
 .autocomplete-items div {
     padding: 10px;
