@@ -942,7 +942,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             
                                         />
 
-                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+                                        <div id="autocomplete-list" className="autocomplete-items  text-xs"></div>
 
                                         {/* <Controller
                                             name="from_city"

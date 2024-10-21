@@ -1487,7 +1487,10 @@ const handleTabClick = (status:any) => {
                                                                 const Rejectbooking=()=> {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
-                                                            
+                                                                    const { status_taxivaxi } = rowData
+                                                                    if (status_taxivaxi === 'Accepted') {
+                                                                      return null; // Hide the Cancel button
+                                                                    }
                                                                     return (
                                                                         isCancelled ? (
                                                                             <p style={{color:'red'}}>
