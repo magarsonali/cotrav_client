@@ -1946,13 +1946,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2118,13 +2118,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2327,13 +2327,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"   onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  return  <button className="btn btn- details-button" onClick={() => handleClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2516,13 +2516,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2835,8 +2835,8 @@ const OrderSorting: React.FC = () => {
                                                                          
                                                                           <span className="data">
                                                                               <button 
-                                                                                  className="btn btn-primary datatable-icon" 
-                                                                                  style={{ backgroundColor: '#785eff' }} 
+                                                                                  className="btn btn-primary datatable-icon details-button" 
+                                                                                 
                                                                                   onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                               >
                                                                                   Details
@@ -2847,8 +2847,8 @@ const OrderSorting: React.FC = () => {
                                                               } else {
                                                                   return (
                                                                       <button 
-                                                                          className="btn btn-primary" 
-                                                                          style={{ backgroundColor: '#785eff' }} 
+                                                                          className="btn btn-primary details-button" 
+                                                                          
                                                                           onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                       >
                                                                           Details
@@ -3042,13 +3042,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3227,13 +3227,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3430,13 +3430,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3594,13 +3594,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3775,13 +3775,13 @@ const OrderSorting: React.FC = () => {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                     Details
                                                                 </button></span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                   Details
                                                               </button>; // or return an empty string, or a different JSX element
                                                                 }

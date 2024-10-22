@@ -1937,13 +1937,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2080,13 +2080,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2259,13 +2259,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2437,13 +2437,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2810,8 +2810,8 @@ const Reject = async (rowData:any) => {
                                                                           <span className="label">Employee Email </span>
                                                                           <span className="data">
                                                                               <button 
-                                                                                  className="btn btn-primary datatable-icon" 
-                                                                                  style={{ backgroundColor: '#785eff' }} 
+                                                                                  className="btn btn-primary datatable-icon details-button" 
+                                                                                 
                                                                                   onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
                                                                               >
                                                                                   Details
@@ -2822,8 +2822,8 @@ const Reject = async (rowData:any) => {
                                                               } else {
                                                                   return (
                                                                       <button 
-                                                                          className="btn btn-primary" 
-                                                                          style={{ backgroundColor: '#785eff' }} 
+                                                                          className="btn btn-primary details-button" 
+                                                                          
                                                                           onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
                                                                       >
                                                                           Details
@@ -3002,13 +3002,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3186,13 +3186,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3371,13 +3371,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3531,13 +3531,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3704,13 +3704,13 @@ const Reject = async (rowData:any) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"onClick={() => handleInvoiceClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleInvoiceClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button"  onClick={() => handleInvoiceClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
