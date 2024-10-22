@@ -1296,7 +1296,7 @@ const Hotel: React.FC = () => {
           isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
           ) : (
-            <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+            <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
               Approve
             </button>
           )
@@ -1860,7 +1860,7 @@ const Hotel: React.FC = () => {
                                                                   </p>
                                                                   
                                                               ) : (
-                                                                  <button className="btn btn-danger datatable-icon"  onClick={() => handleReject(rowData)}>
+                                                                  <button className="btn btn-danger datatable-icon danger"  onClick={() => handleReject(rowData)}>
                                                                       Reject
                                                                   </button>
                                                               )

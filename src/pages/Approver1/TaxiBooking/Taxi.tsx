@@ -1077,7 +1077,7 @@ const handleTabClick = (status:any) => {
           isAccepted ? (
             <p style={{ color: 'green' }}>Accepted</p>
           ) : (
-            <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+            <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
               Accept 
             </button>
           )
@@ -1593,7 +1593,7 @@ const handleTabClick = (status:any) => {
                                                                           </p>
                                                                           
                                                                       ) : (
-                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleReject(rowData)}>
+                                                                          <button className="btn btn-danger datatable-icon danger"  onClick={() => handleReject(rowData)}>
                                                                               Reject
                                                                           </button>
                                                                       )

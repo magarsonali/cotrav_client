@@ -1907,7 +1907,7 @@ const Reject = async (rowData:any) => {
                                                                       </p>
                                                                       
                                                                   ) : (
-                                                                    <button className="btn btn-danger datatable-icon" onClick={() => handleCancel(rowData)}>
+                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancel(rowData)}>
                                                                     Cancel
                                                                 </button>
                                                                   )
@@ -2677,7 +2677,7 @@ const Reject = async (rowData:any) => {
                                                               <div className="table-row">
                                                                 <span className="label">Approve  </span>
                                                                 <span className="data"> {!visibleButtons[rowData.reference_no] ? (
-                                                                  <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                  <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                       Approve
                                                                   </button>
                                                               ) : (
@@ -2688,7 +2688,7 @@ const Reject = async (rowData:any) => {
                                                           } else {
                                                             return <div>
                                                             {!visibleButtons[rowData.reference_no] ? (
-                                                                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                <button className="btn btn-success success" onClick={() => handleAccept(rowData)}>
                                                                     Approve
                                                                 </button>
                                                             ) : (
@@ -2754,7 +2754,7 @@ const Reject = async (rowData:any) => {
                                                               <span className="label">Reject</span>
                                                               <span className="data">
                                                                 <button
-                                                                  className="btn btn-danger datatable-icon"
+                                                                  className="btn btn-danger datatable-icon danger"
                                                                   onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                 >
                                                                   Reject
@@ -2766,7 +2766,7 @@ const Reject = async (rowData:any) => {
                                                           return (
                                                             <div>
                                                               <button
-                                                                className="btn btn-danger"
+                                                                className="btn btn-danger danger"
                                                                 onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                               >
                                                                 Reject

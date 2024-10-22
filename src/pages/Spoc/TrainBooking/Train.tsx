@@ -1925,7 +1925,7 @@ const confirmation = await Swal.fire({
                                                                           </p>
                                                                           
                                                                       ) : (
-                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleCancel(rowData)}>
+                                                                          <button className="btn btn-danger datatable-icon danger"  onClick={() => handleCancel(rowData)}>
                                                                               Cancel
                                                                           </button>
                                                                       )
@@ -2714,7 +2714,7 @@ const confirmation = await Swal.fire({
                                                               <div className="table-row">
                                                                 <span className="label">Approve  </span>
                                                                 <span className="data"> {!visibleButtons[rowData.reference_no] ? (
-                                                                  <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                  <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                       Approve
                                                                   </button>
                                                               ) : (
@@ -2725,7 +2725,7 @@ const confirmation = await Swal.fire({
                                                           } else {
                                                             return <div>
                                                             {!visibleButtons[rowData.reference_no] ? (
-                                                                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                <button className="btn btn-success success" onClick={() => handleAccept(rowData)}>
                                                                     Approve
                                                                 </button>
                                                             ) : (
@@ -2749,7 +2749,7 @@ const confirmation = await Swal.fire({
                                                                   <span className="label">Reject</span>
                                                                   <span className="data">
                                                                     <button
-                                                                      className="btn btn-danger datatable-icon"
+                                                                      className="btn btn-danger datatable-icon danger"
                                                                       onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                     >
                                                                       Reject
@@ -2761,7 +2761,7 @@ const confirmation = await Swal.fire({
                                                               return (
                                                                 <div>
                                                                   <button
-                                                                    className="btn btn-danger"
+                                                                    className="btn btn-danger danger"
                                                                     onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                   >
                                                                     Reject
@@ -3582,7 +3582,19 @@ const confirmation = await Swal.fire({
                                                               return row.reference_no; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: '', title: 'Bill ID', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
+                                                        { accessor: '', title: 'Bill ID', sortable: true ,render: (rowData) => {
+                                                          const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                          if (isMobileView) {
+                                                            return (
+                                                              <div className="table-row">
+                                                                <span className="label">Bill ID</span>
+                                                                <span className="data">{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>
+                                                              </div>
+                                                            );
+                                                          } else {
+                                                            return <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
+                                                          }
+                                                        },},
 
                                                         { accessor: 'user_name', title: 'SPOC Name	', sortable: true ,render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed

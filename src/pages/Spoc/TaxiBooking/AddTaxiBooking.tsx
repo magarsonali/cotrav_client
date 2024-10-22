@@ -564,6 +564,9 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const PickcupLocationElement = document.getElementById('PickupLocation1') as HTMLInputElement;
+                    const Pickup = PickcupLocationElement.value;
+                    console.log(Pickup);
                     const tour_type = '1';
                     const days = '0';
                     const send_sms = '1';
@@ -586,7 +589,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('expected_kms', inputValues.expectedKmsUsage);
                     formData.append('booking_type', inputValues.taxiType);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('pickup_location', pickupLocation);
+                    formData.append('pickup_location', Pickup);
                     formData.append('rate_id', selectedPackage);
                     formData.append('pickup_datetime', inputValues.pickupDateTime);
                     formData.append('no_of_seats', numberOfEmployees.toString());
@@ -600,7 +603,9 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    formData.forEach( (val, key) =>{
+                        console.log(key + " : " + val);
+                    })
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -718,6 +723,12 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const PickcupLocationElement = document.getElementById('PickupLocation2') as HTMLInputElement;
+                    const Pickup = PickcupLocationElement.value;
+                    // console.log(Pickup);
+                    const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
+                    const Drop = DropLocationElement.value;
+                    console.log(Drop);
                     const tour_type = '2';
                     const send_sms = '1';
                     const send_email = '1';
@@ -737,8 +748,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('suggested_package', inputValues.selectedPackage2);
                     formData.append('booking_type', inputValues.taxiType2);
                     formData.append('reason_booking', inputValues.bookingReason2);
-                    formData.append('pickup_location', pickUpLocation2);
-                    formData.append('drop_location', dropLocation);
+                    formData.append('pickup_location', Pickup);
+                    formData.append('drop_location', Drop);
                     formData.append('rate_id', selectedPackage2);
                     formData.append('pickup_datetime', inputValues.pickupDateTime2);
                     formData.append('send_sms', send_sms);
@@ -752,6 +763,9 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
                         }
                     });
+                    // formData.forEach( (val, key) =>{
+                    //     console.log(key + " : " + val);
+                    // })
                     // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -876,6 +890,12 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const PickcupLocationElement = document.getElementById('PickupLocation3') as HTMLInputElement;
+                    const Pickup = PickcupLocationElement.value;
+                    // console.log(Pickup);
+                    const DropLocationElement = document.getElementById('droplocation2') as HTMLInputElement;
+                    const Drop = DropLocationElement.value;
+                    // console.log(Pickup);
                     const tour_type = '0';
                     const send_sms = '1';
                     const send_email = '1';
@@ -896,8 +916,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('assessment_city', inputValues.assessment_city3);
                    
                     formData.append('reason_booking', inputValues.bookingReason3);
-                    formData.append('drop_location', inputValues.dropLocation3);
-                    formData.append('pickup_location',inputValues.pickupLocation3);
+                    formData.append('drop_location', Drop);
+                    formData.append('pickup_location',Pickup);
                    
                     formData.append('pickup_datetime', inputValues.pickupDateTime3);
                     formData.append('send_sms', send_sms);
@@ -924,7 +944,9 @@ const AddTaxiBookings: React.FC = () => {
                         confirmButtonText: 'Yes, confirm!',
                         customClass: 'sweet-alerts',
                     });
-
+                    formData.forEach( (val, key) =>{
+                        console.log(key + " : " + val);
+                    })
                     // console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
@@ -1958,7 +1980,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {spoc_admin_id && (
+                        {/* {spoc_admin_id && ( */}
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1970,7 +1992,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        )}  
+                        {/* )}   */}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
@@ -2041,6 +2063,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 // apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                                                 language="en"
+                                                id="PickupLocation1"
                                                 className="form-input"
                                                 onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
                                                 options={{
@@ -2548,6 +2571,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
+                                                id='PickupLocation2'
                                                 // value={inputValues.pickupLocation2}
                                                 // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
                                                 // country="country:in|country:ca"
@@ -2605,6 +2629,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 language="en"
                                                 className="form-input ml-0.5 sm:ml-0"
                                                 // isSearchable={true}
+                                                id='droplocation1'
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                                 options={{
                                                     types: ['geocode'],
@@ -2968,6 +2993,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
                                                 className="form-input"
+                                                id="PickupLocation3"
                                                 onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
                                                 options={{
                                                     types: ['geocode'],
@@ -3021,6 +3047,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 language="en"
                                                 className="form-input ml-1 sm:ml-0"
                                                 // isSearchable={true}
+                                                id='droplocation2'
                                                 onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
                                                 options={{
                                                     types: ['geocode'],

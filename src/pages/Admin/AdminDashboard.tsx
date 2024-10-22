@@ -1487,7 +1487,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={handleOnClick}>
+                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button"  onClick={handleOnClick}>
                                         Search
                                     </button>
                                 </div>
@@ -1571,7 +1571,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleONNClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2 details-button"  onClick={() => handleONNClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1654,7 +1654,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2 details-button"  onClick={() => handleClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1739,7 +1739,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2 details-button"  onClick={() => handleActionClick()}>
                                         Search
                                     </button>
                                 </div>
@@ -1822,7 +1822,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionsClick()}>
+                                    <button type="button" className="btn btn-primary  mb-2 ml-2 mt-2 details-button"  onClick={() => handleActionsClick()}>
                                         Search
                                     </button>
                                 </div>

@@ -1790,13 +1790,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data" ><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                                  <span className="data" ><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -1929,13 +1929,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data" ><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
+                                                                  <span className="data" ><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return  <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
+                                                              return  <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleActionClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2107,13 +2107,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data" ><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
+                                                                  <span className="data" ><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
+                                                              return <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleOnClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2285,13 +2285,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data" > <button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
+                                                                  <span className="data" > <button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return   <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
+                                                              return   <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleONNClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2549,13 +2549,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data"><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleunbilledClick(rowData)}>
+                                                                  <span className="data"><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleunbilledClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleunbilledClick(rowData)}>
+                                                              return <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleunbilledClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -2745,7 +2745,7 @@ const formatDate = (dateString: string) => {
                                                                   <span className="label">Approve</span>
                                                                   <span className="data"> <div>
                                                                 {!visibleButtons[rowData.reference_no] ? (
-                                                                    <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                    <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                         Approve
                                                                     </button>
                                                                 ) : (
@@ -2757,7 +2757,7 @@ const formatDate = (dateString: string) => {
                                                             } else {
                                                               return <div>
                                                               {!visibleButtons[rowData.reference_no] ? (
-                                                                  <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                  <button className="btn btn-success success" onClick={() => handleAccept(rowData)}>
                                                                       Approve
                                                                   </button>
                                                               ) : (
@@ -2831,7 +2831,7 @@ const formatDate = (dateString: string) => {
                                                               <span className="label">Reject</span>
                                                               <span className="data">
                                                                 <button
-                                                                  className="btn btn-danger datatable-icon"
+                                                                  className="btn btn-danger datatable-icon danger"
                                                                   onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                 >
                                                                   Reject
@@ -2843,7 +2843,7 @@ const formatDate = (dateString: string) => {
                                                           return (
                                                             <div>
                                                               <button
-                                                                className="btn btn-danger"
+                                                                className="btn btn-danger danger"
                                                                 onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                               >
                                                                 Reject
@@ -2867,7 +2867,7 @@ const formatDate = (dateString: string) => {
                                                                        <span className="label">Details</span>
                                                                       <span className="data">
                                                                           <button 
-                                                                              className="btn btn-primary datatable-icon" 
+                                                                              className="btn btn-primary datatable-icon details-button " 
                                                                               style={{ backgroundColor: '#785eff' }} 
                                                                               onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                           >
@@ -2879,7 +2879,7 @@ const formatDate = (dateString: string) => {
                                                           } else {
                                                               return (
                                                                   <button 
-                                                                      className="btn btn-primary" 
+                                                                      className="btn btn-primary details-button" 
                                                                       style={{ backgroundColor: '#785eff' }} 
                                                                       onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                   >
@@ -3072,13 +3072,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details</span>
-                                                                  <span className="data"><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
+                                                                  <span className="data"><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
+                                                              return <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleClearClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3257,13 +3257,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details </span>
-                                                                  <span className="data"><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
+                                                                  <span className="data"><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
+                                                              return <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleUnderClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3427,13 +3427,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details </span>
-                                                                  <span className="data"><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
+                                                                  <span className="data"><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return <button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
+                                                              return <button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handleUnpaidClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }
@@ -3609,13 +3609,13 @@ const formatDate = (dateString: string) => {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Details </span>
-                                                                  <span className="data"><button className="btn btn-primary datatable-icon" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
+                                                                  <span className="data"><button className="btn btn-primary datatable-icon details-button " style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
                                                                 Details
                                                             </button></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return<button className="btn btn-primary" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
+                                                              return<button className="btn btn-primary details-button" style={{backgroundColor:'#785eff'}} onClick={() => handlePaidClick(rowData)}>
                                                               Details
                                                           </button>; // or return an empty string, or a different JSX element
                                                             }

@@ -1702,8 +1702,8 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                             
                                                                                     onClick={() => handleClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -1713,7 +1713,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button"  onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -1900,9 +1900,9 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details</span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                <button 
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                    
                                                                                     onClick={() => handleActionClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -1912,7 +1912,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button"  onClick={() => handleActionClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -2136,8 +2136,8 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                   
                                                                                     onClick={() => handleOnClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -2147,7 +2147,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleOnClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button"  onClick={() => handleOnClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -2373,8 +2373,8 @@ const Flight: React.FC = () => {
                                                                             <span className="data">
                                                                                 {' '}
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                   
                                                                                     onClick={() => handleONNClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -2384,7 +2384,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleONNClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button"  onClick={() => handleONNClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -2692,8 +2692,8 @@ const Flight: React.FC = () => {
                                                                             <span className="data">
                                                                                 {' '}
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                    
                                                                                     onClick={() => handleUnbilledClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -2703,7 +2703,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnbilledClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleUnbilledClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -2982,7 +2982,7 @@ const Flight: React.FC = () => {
                                                                                 {' '}
                                                                                 <div>
                                                                                     {!visibleButtons[rowData.reference_no] ? (
-                                                                                        <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                                        <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                                             Approve
                                                                                         </button>
                                                                                     ) : (
@@ -2996,7 +2996,7 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div>
                                                                             {!visibleButtons[rowData.reference_no] ? (
-                                                                                <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                                <button className="btn btn-success success" onClick={() => handleAccept(rowData)}>
                                                                                     Approve
                                                                                 </button>
                                                                             ) : (
@@ -3070,7 +3070,7 @@ const Flight: React.FC = () => {
                                                                   <span className="label">Reject</span>
                                                                   <span className="data">
                                                                     <button
-                                                                      className="btn btn-danger datatable-icon"
+                                                                      className="btn btn-danger datatable-icon danger"
                                                                       onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                     >
                                                                       Reject
@@ -3082,7 +3082,7 @@ const Flight: React.FC = () => {
                                                               return (
                                                                 <div>
                                                                   <button
-                                                                    className="btn btn-danger"
+                                                                    className="btn btn-danger danger"
                                                                     onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                   >
                                                                     Reject
@@ -3108,8 +3108,8 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                    
                                                                                     onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                                 >
                                                                                     Details
@@ -3120,8 +3120,8 @@ const Flight: React.FC = () => {
                                                                 } else {
                                                                     return (
                                                                         <button
-                                                                            className="btn btn-primary"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            className="btn btn-primary details-button"
+                                                                            
                                                                             onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
                                                                         >
                                                                             Details
@@ -3385,8 +3385,8 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details</span>
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                    
                                                                                     onClick={() => handleClearClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -3396,7 +3396,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleClearClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button"  onClick={() => handleClearClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -3659,8 +3659,8 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details</span>
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                  
                                                                                     onClick={() => handleUnderClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -3670,7 +3670,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnderClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleUnderClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -3902,8 +3902,8 @@ const Flight: React.FC = () => {
                                                                             <span className="label">Details</span>
                                                                             <span className="data">
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                  
                                                                                     onClick={() => handleUnpaidClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -3913,7 +3913,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnpaidClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleUnpaidClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     );
@@ -4164,8 +4164,8 @@ const Flight: React.FC = () => {
                                                                             <span className="data">
                                                                                 {' '}
                                                                                 <button
-                                                                                    className="btn btn-primary datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                   
                                                                                     onClick={() => handlePaidClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -4175,7 +4175,7 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handlePaidClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handlePaidClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     );

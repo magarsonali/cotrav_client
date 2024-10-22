@@ -333,7 +333,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
             </div>
             </div>
             )}
-              {rowData.status_company == 'Approved' &&(
+              {rowData.status == 'Pending for Bucket Approval' &&(
        <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
          <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1290,7 +1290,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                     </tr>
                                     {has_assessment_codes && (
                                     <tr>

@@ -366,9 +366,11 @@ const AddBusBookings: React.FC = () => {
             return;
         }
     };
-    // console.log(inputValues.pickup_time_from);
-    // console.log(inputValues.pickup_time_to);
-    //     //Formsubmit
+
+    const removeNonAsciiCharacters = (text:any) => {
+        // Use a regular expression to match and remove non-ASCII characters
+        return text.replace(/[^\x00-\x7F]/g, '');
+    };
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const OnSubmit = async () => {
        
@@ -382,6 +384,15 @@ const AddBusBookings: React.FC = () => {
               
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                    
+                    const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+                    const pickup = pickupLocationElement.value;
+                    
+                    const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+                    const drop = DropLocationElement.value;
+                    console.log(drop);
+                    const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
+                    const Boarding = BoardingLocationElement.value;
+                    console.log(drop);
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -392,9 +403,9 @@ const AddBusBookings: React.FC = () => {
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('pickup_city', inputValues.pickupLocation);
-                    formData.append('drop_city', inputValues.dropLocation);
-                    formData.append('boarding_point', inputValues.boarding);
+                    formData.append('pickup_city',pickup);
+                    formData.append('drop_city', drop);
+                    formData.append('boarding_point', Boarding);
                     formData.append('bus_type_priority_1', inputValues.busPriority_1);
                     formData.append('bus_type_priority_2', inputValues.busPriority_2);
                     formData.append('bus_type_priority_3', inputValues.busPriority_3);
@@ -427,7 +438,9 @@ const AddBusBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    // formData.forEach( (val, key) =>{
+                    //     console.log(key + " : " + val);
+                    // })
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
@@ -930,7 +943,7 @@ const AddBusBookings: React.FC = () => {
                                 render={({ field }) => (
                                     <ReactGoogleAutocomplete
                                         apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                        language="en"
+                                        // language="en"
                                         className="form-input"
                                         id="boarding"
                                         // value={inputValues.boarding}

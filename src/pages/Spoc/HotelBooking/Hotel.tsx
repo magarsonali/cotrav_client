@@ -1929,7 +1929,7 @@ const Hotel : React.FC = () => {
                                                                             </p>
                                                                             
                                                                         ) : (
-                                                                            <button className="btn btn-danger datatable-icon"  onClick={() => handleCancel(rowData)}>
+                                                                            <button className="btn btn-danger datatable-icon danger"  onClick={() => handleCancel(rowData)}>
                                                                                 Cancel
                                                                             </button>
                                                                         )
@@ -2854,7 +2854,7 @@ const Hotel : React.FC = () => {
                                                                   <div className="table-row">
                                                                     <span className="label">Approve  </span>
                                                                     <span className="data"> {!visibleButtons[rowData.reference_no] ? (
-                                                                      <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                      <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                           Approve
                                                                       </button>
                                                                   ) : (
@@ -2865,7 +2865,7 @@ const Hotel : React.FC = () => {
                                                               } else {
                                                                 return <div>
                                                                 {!visibleButtons[rowData.reference_no] ? (
-                                                                    <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
+                                                                    <button className="btn btn-success success" onClick={() => handleAccept(rowData)}>
                                                                         Approve
                                                                     </button>
                                                                 ) : (
@@ -2888,7 +2888,7 @@ const Hotel : React.FC = () => {
                                                                 <span className="label">Reject</span>
                                                                 <span className="data">
                                                                   <button
-                                                                    className="btn btn-danger datatable-icon"
+                                                                    className="btn btn-danger datatable-icon danger"
                                                                     onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                   >
                                                                     Reject
@@ -2900,7 +2900,7 @@ const Hotel : React.FC = () => {
                                                             return (
                                                               <div>
                                                                 <button
-                                                                  className="btn btn-danger"
+                                                                  className="btn btn-danger danger"
                                                                   onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                 >
                                                                   Reject

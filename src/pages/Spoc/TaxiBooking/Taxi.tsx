@@ -1904,7 +1904,7 @@ const OrderSorting: React.FC = () => {
                                                                           </p>
                                                                           
                                                                       ) : (
-                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleCancel(rowData)}>
+                                                                          <button className="btn btn-danger datatable-icon danger"  onClick={() => handleCancel(rowData)}>
                                                                               Cancel
                                                                           </button>
                                                                       )
@@ -2766,7 +2766,7 @@ const OrderSorting: React.FC = () => {
                                                                   
                                                                     <div>
                                                                         {!visibleButtons[rowData.reference_no] ? (
-                                                                            <button className="btn btn-success datatable-icon" onClick={() => handleAccept(rowData)}>
+                                                                            <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                                                                                 Approve
                                                                             </button>
                                                                         ) : (
@@ -2799,7 +2799,7 @@ const OrderSorting: React.FC = () => {
                                                                   <span className="label">Reject</span>
                                                                   <span className="data">
                                                                     <button
-                                                                      className="btn btn-danger datatable-icon"
+                                                                      className="btn btn-danger datatable-icon danger"
                                                                       onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                     >
                                                                       Reject
@@ -2811,7 +2811,7 @@ const OrderSorting: React.FC = () => {
                                                               return (
                                                                 <div>
                                                                   <button
-                                                                    className="btn btn-danger"
+                                                                    className="btn btn-danger danger"
                                                                     onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                   >
                                                                     Reject

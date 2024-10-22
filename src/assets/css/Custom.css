@@ -475,6 +475,7 @@ border-radius: 0px !important;
      .button_color:hover {
         background-image: linear-gradient(135deg, #3c2f80, #6c5ce7); /* background color on hover */
         color: #fff; /* text color on hover */
+        box-shadow: 0px 4px 10px #6c5ce7;
     }
 
      .mantine-Pagination-item[data-active]{
@@ -485,6 +486,7 @@ border-radius: 0px !important;
      }
      .details-button:hover{
         background-image: linear-gradient(135deg, #3c2f80, #6c5ce7);
+        box-shadow: 0px 4px 10px #6c5ce7;
      }
 .footer-list{
     text-decoration: none !important;
@@ -671,3 +673,9 @@ margin-left: auto;
     z-index: 1100;
 }
 
+.success:hover{
+    background-color:#00783c !important;
+}
+.danger:hover{
+    background-color: #cf1d27 !important;
+}
