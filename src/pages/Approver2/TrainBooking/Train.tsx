@@ -27,6 +27,7 @@ interface InputState {
     people_id: string;
     Assessment_code: string;
     Data: string;
+    Comment:string;
 }
 interface Booking {
     booking_datetime: string;
@@ -149,6 +150,7 @@ const Train: React.FC = () => {
       people_id: '',
       Assessment_code: '',
       Data: '',
+      Comment:'',
   });
 
   const [minDate, setMinDate] = useState<string>('');
@@ -1237,16 +1239,33 @@ const handleActionClick9 = (rowData: RowData) => {
 
   
  
+   
   //canncel Booking
-  const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-  const handleCancel = async (rowData: RowData) => {
+  const [modal5, setModal5] = useState(false);
+    const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
+        const handleReject = (rowData: RowData) => {
+          setSelectedRowData(rowData); // Store the rowData in state
+          setModal5(true); // Open the modal
+        };
+      //canncel Booking
+      const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+     
+    
+    const Reject = async (rowData:any) => {
+      const { reference_no: referenceNo} = rowData;
     try {
+       
        
         if (access_token) {
             const id = rowData.id;
+            const send_sms='1';
+            const send_email ='1';
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
+            formData.append('send_sms',send_sms);
+            formData.append('send_email',send_email);
+            formData.append('auth_reject_reason',InputValues.Comment);
 
             // Show confirmation dialog
             const confirmation = await Swal.fire({
@@ -1409,6 +1428,91 @@ const handleActionClick9 = (rowData: RowData) => {
 
   return (
     <div>
+      <div className="mb-5">
+    <Transition appear show={modal5} as={Fragment}>
+        <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+            <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0"
+                enterTo="opacity-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100"
+                leaveTo="opacity-0"
+            >
+                <div className="fixed inset-0" />
+            </Transition.Child>
+
+            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                    <Transition.Child
+                        as={Fragment}
+                        enter="ease-out duration-300"
+                        enterFrom="opacity-0 scale-95"
+                        enterTo="opacity-100 scale-100"
+                        leave="ease-in duration-200"
+                        leaveFrom="opacity-100 scale-100"
+                        leaveTo="opacity-0 scale-95"
+                    >
+                        <Dialog.Panel
+                            as="div"
+                            className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                        >
+                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                <div className="text-sm font-bold">Comment</div>
+                                <button
+                                    type="button"
+                                    className="text-white-dark hover:text-dark"
+                                    style={{ color: 'red' }}
+                                    onClick={() => setModal5(false)}
+                                >
+                                    <IconX />
+                                </button>
+                            </div>
+
+                            <div className="p-5">
+                                <div className="flex sm:flex-row flex-col">
+                                    <label
+                                        htmlFor="horizontalAssessmentCode"
+                                        className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                    >
+                                        Comment
+                                    </label>
+                                    <textarea
+                                        id="horizontalAssessmentCode"
+                                        // type="text"
+                                        placeholder="Enter Your Comment"
+                                        value={InputValues.Comment}
+                                        onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                        className="textarea"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="mt-8 flex items-center justify-end">
+                                    <button
+                                        type="button"
+                                        className="btn btn-danger test2"
+                                        onClick={() => setModal5(false)}
+                                    >
+                                        Close
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                        onClick={() => Reject(selectedRowData)}
+                                    >
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </Dialog.Panel>
+                    </Transition.Child>
+                </div>
+            </div>
+        </Dialog>
+    </Transition>
+</div>
   <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
@@ -1775,45 +1879,45 @@ const handleActionClick9 = (rowData: RowData) => {
                                                         
                                                         },
                                                         {
-                                                            accessor: 'Reject_booking',
-                                                            title: 'Reject Booking',
-                                                            sortable: false,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                const Rejctbooking = ()=> {
-                                                                    const id = rowData.id;
-                                                                    const isCancelled = cancelledIds.includes(id);
-                                                                    const { status_taxivaxi } = rowData
-                                                                    if (status_taxivaxi === 'Accepted') {
-                                                                      return null; // Hide the Cancel button
-                                                                    }
-                                                                    return (
-                                                                        isCancelled ? (
-                                                                            <p style={{color:'red'}}>
-                                                                                Rejected
-                                                                            </p>
-                                                                            
-                                                                        ) : (
-                                                                            <button className="btn btn-danger datatable-icon" onClick={() => handleCancel(rowData)}>
-                                                                                Reject
-                                                                            </button>
-                                                                        )
-                                                                    );
-                                                                    
-                                                                }
-                                                                if (isMobileView) {
+                                                          accessor: 'Reject_booking',
+                                                          title: 'Reject Booking',
+                                                          sortable: false,
+                                                          render: (rowData) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const Rejectbooking=()=> {
+                                                                  const id = rowData.id;
+                                                                  const isCancelled = cancelledIds.includes(id);
+                                                                  const { status_taxivaxi } = rowData
+                                                                  const { status_company } = rowData
+                                                                  if (status_taxivaxi === 'Accepted' || status_company==='Approved') {
+                                                                    return null; // Hide the Cancel button
+                                                                  }
                                                                   return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Reject Booking   </span>
-                                                                      <span className="data">{Rejctbooking()}</span>
-                                                                    </div>
+                                                                      isCancelled ? (
+                                                                          <p style={{color:'red'}}>
+                                                                              Rejected
+                                                                          </p>
+                                                                          
+                                                                      ) : (
+                                                                          <button className="btn btn-danger datatable-icon"  onClick={() => handleReject(rowData)}>
+                                                                              Reject
+                                                                          </button>
+                                                                      )
                                                                   );
-                                                                } else {
-                                                                  return Rejctbooking(); // or return an empty string, or a different JSX element
-                                                                }
+                                                                  
                                                               }
-                                                            
-                                                        },
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Reject Booking</span>
+                                                                    <span className="data" >{Rejectbooking()}</span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                      },
                                                           {
                                                               accessor: 'details',
                                                               title: 'Details',
