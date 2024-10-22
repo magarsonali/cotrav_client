@@ -472,12 +472,19 @@ border-radius: 0px !important;
         background-color:#785eff !important;
         border-color: #785eff !important;
      }
+     .button_color:hover {
+        background-image: linear-gradient(135deg, #3c2f80, #6c5ce7); /* background color on hover */
+        color: #fff; /* text color on hover */
+    }
 
      .mantine-Pagination-item[data-active]{
         background-color: #785eff !important;
      }
      .details-button{
         background-color:#785eff !important;
+     }
+     .details-button:hover{
+        background-color: #3c2f80 !important;
      }
 .footer-list{
     text-decoration: none !important;

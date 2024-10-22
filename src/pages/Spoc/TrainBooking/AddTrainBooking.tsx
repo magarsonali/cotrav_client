@@ -1083,7 +1083,10 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 className="form-input"
                                 value={inputValues.boarding}
                                 {...register('Boarding', { required: 'Enter the Boarding Point' })}
-                                onChange={(e) => {handleInputChange('boarding', e.target.value);clearErrors('Boarding')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('boarding', alphanumericValue);clearErrors('Boarding')}}
                                 // onBlur={() => handleInputBlur('boarding')}
                                 
                             />
@@ -1247,7 +1250,10 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 className="form-input"
                                 value={inputValues.Preferred}
                                 {...register('Preferred', { required: 'Enter the Preferred Train' })}
-                                onChange={(e) => {handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('Preferred', alphanumericValue);clearErrors('Preferred')}}
                                 // onBlur={() => handleInputBlur('Preferred')}
                                 
                             />
@@ -1267,7 +1273,10 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 className="textarea"
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('bookingReason', alphanumericValue);clearErrors('bookingReason')}}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />
                                {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
@@ -1456,7 +1465,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                 {has_auth_level && is_train && (
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm}   disabled={buttonDisabled} >
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm}   disabled={buttonDisabled} >
                                                 Apply For Approval And Book
                                             </button>
                                         </div>
