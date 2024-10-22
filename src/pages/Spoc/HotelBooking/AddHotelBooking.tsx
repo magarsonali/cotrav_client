@@ -73,6 +73,7 @@ interface codeOption {
 interface CityOption {
     value: string;
     label: string;
+    key:string;
 }
 const AddHotelBookings: React.FC = () => {
     useAuth();
@@ -452,6 +453,7 @@ const AddHotelBookings: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
+                console.log(data);
                 const data2 = data.response.Cities;
                 const formatted: CityOption[] = data.response.Cities.map((city: any) => ({
                     key: city.id,
@@ -466,14 +468,24 @@ const AddHotelBookings: React.FC = () => {
             console.error('Error fetching cities:', error);
         }
     };
-    const handleCityChange = (selectedOption: SingleValue<CityOption>, fieldName: string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, Location: selectedOption.value });
-        } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, Location: '' });
-        }
-    };
+    const [city_Id, setCityId] = useState<string | null>(null);
+
+// Modified handleCityChange function
+const handleCityChange = (selectedOption: any, field: string) => {
+    if (selectedOption) {
+        // Set the city_Id based on the selected city's key (id)
+        setCityId(selectedOption.key);
+    } else {
+        // Clear the city_Id if no city is selected
+        setCityId(null);
+    }
+    
+    // Update your inputValues or handle other logic as needed
+    setInputValues((prevState) => ({
+        ...prevState,
+        [field]: selectedOption ? selectedOption.value : '',
+    }));
+};
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -702,10 +714,11 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
-                    formData.append('to_city', inputValues.Location);
-                    formData.append('from_city', inputValues.From_city);
+                    formData.append('to_city', inputValues.nearby_location);
+                    formData.append('from_city',inputValues.Location);
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
+                    formData.append('city_id', city_Id ?? '');
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('preferred_hotel', inputValues.Preferred);
@@ -779,12 +792,14 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
-                    formData.append('to_city', inputValues.Location);
-                    formData.append('from_city', inputValues.From_city);
+                    formData.append('to_city', inputValues.nearby_location);
+                    formData.append('from_city', inputValues.Location);
                     formData.append('room_type', inputValues.Room_type1);
                     formData.append('room_type_2', inputValues.Room_type2);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('send_sms', send_sms);
+                    formData.append('city_id', city_Id ?? '');
+
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     
@@ -800,7 +815,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -855,7 +870,9 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('nearby_location', inputValues.nearby_location);
-                    formData.append('to_city', inputValues.Location);
+                    formData.append('to_city', inputValues.nearby_location);
+                    formData.append('from_city', inputValues.Location);
+                    formData.append('city_id', city_Id ?? '');
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('employee_id_1', '');
                     formData.append('contact_1"', '');
@@ -942,53 +959,36 @@ const AddHotelBookings: React.FC = () => {
             <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="lg:grid-rows-6">
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Visiting City<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="Location"
-                                    control={control}
-                                    rules={{ required: 'Select the City' }}
-                                    render={({ field }) => (
-                                        <Select
-                                            id="Location"
-                                            className="Select input text-white-dark"
-                                            value={cityoptions.find((option) => option.value === inputValues.Location)}
-                                            onChange={(selectedOption) => {
-                                                handleCityChange(selectedOption, 'Location');
-                                                clearErrors('Location');
-                                                field.onChange(selectedOption);
-                                            }}
-                                            options={cityoptions}
-                                            isClearable
-                                            placeholder="--Select--"
-                                            classNamePrefix="select"
-                                            styles={selectStyles}
-                                        />
-                                    )}
-                                />
-                                {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
-                                {/* <select
-                                id="ctnSelect1"
-                                className="form-select text-white-dark"
-                                onChange={(e) => handle('Location', e.target.value)}
-                                // onBlur={() => handleInputBlur('Location')}
-                                // onChange={(e)=> handle}
-                                value={inputValues.Location}
-                                required
-                            >
-                                <option value="">Select a city</option>
-                                {cities.length > 0 &&
-                                    cities.map((city) => (
-                                        <option key={city.id} value={city.name}>
-                                            {city.name}
-                                        </option>
-                                    ))}
-                            </select> */}
-                            </div>
-                        </div>
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+        Visiting City<span>*</span>
+    </label>
+    <div className="sm:flex-row flex-col center w-full">
+        <Controller
+            name="Location"
+            control={control}
+            rules={{ required: 'Select the City' }}
+            render={({ field }) => (
+                <Select
+                    id="Location"
+                    className="Select input text-white-dark"
+                    value={cityoptions.find((option) => option.value === inputValues.Location)}
+                    onChange={(selectedOption) => {
+                        handleCityChange(selectedOption, 'Location');
+                        clearErrors('Location');
+                        field.onChange(selectedOption);
+                    }}
+                    options={cityoptions}
+                    isClearable
+                    placeholder="--Select--"
+                    classNamePrefix="select"
+                    styles={selectStyles}
+                />
+            )}
+        />
+        {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
+    </div>
+</div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Check-in Datetime<span>*</span>

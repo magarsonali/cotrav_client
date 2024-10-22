@@ -1178,37 +1178,37 @@ const Taxi: React.FC = () => {
                                                                 }
                                                             },
                                                         },
-                                                        {
-                                                            accessor: 'FeedBack',
-                                                            title: 'Add FeedBack',
-                                                            sortable: false,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                const isDisabled = rowData.status_tv === 'Pending'; // Check if the status is 'Pending'
+                                                        // {
+                                                        //     accessor: 'FeedBack',
+                                                        //     title: 'Add FeedBack',
+                                                        //     sortable: false,
+                                                        //     render: (rowData) => {
+                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                        //         const isDisabled = rowData.status_tv === 'Pending'; // Check if the status is 'Pending'
                                                         
-                                                                const buttonContent = (
-                                                                    <button
-                                                                        className="btn btn-primary button_color datatable-icon"
-                                                                        onClick={() => handleIconClick()}
-                                                                        disabled={isDisabled} // Disable button if status is 'Pending'
-                                                                        style={{ cursor: isDisabled ? 'not-allowed' : 'pointer' }} // Change cursor for disabled state
-                                                                    >
-                                                                        <IconPlus />
-                                                                    </button>
-                                                                );
+                                                        //         const buttonContent = (
+                                                        //             <button
+                                                        //                 className="btn btn-primary button_color datatable-icon"
+                                                        //                 onClick={() => handleIconClick()}
+                                                        //                 disabled={isDisabled} // Disable button if status is 'Pending'
+                                                        //                 style={{ cursor: isDisabled ? 'not-allowed' : 'pointer' }} // Change cursor for disabled state
+                                                        //             >
+                                                        //                 <IconPlus />
+                                                        //             </button>
+                                                        //         );
                                                         
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Add FeedBack </span>
-                                                                            <span className="data">{buttonContent}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return buttonContent;
-                                                                }
-                                                            },
-                                                        },
+                                                        //         if (isMobileView) {
+                                                        //             return (
+                                                        //                 <div className="table-row">
+                                                        //                     <span className="label">Add FeedBack </span>
+                                                        //                     <span className="data">{buttonContent}</span>
+                                                        //                 </div>
+                                                        //             );
+                                                        //         } else {
+                                                        //             return buttonContent;
+                                                        //         }
+                                                        //     },
+                                                        // },
                                                         
 
                                                         {
