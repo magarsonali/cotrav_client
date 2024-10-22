@@ -1176,7 +1176,11 @@ return (
                                 className="textarea"
                                 value={inputValues.spoc_comment}
                                 {...register('spoc_comment', { required: 'Enter your Opinion' })}
-                                onChange={(e) => {handleInputChange('spoc_comment', e.target.value);clearErrors('spoc_comment')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('spoc_comment', alphanumericValue);
+                                    clearErrors('spoc_comment')}}
                                 // onBlur={() => handleInputBlur('spoc_comment')}
                                 
                             />
@@ -1195,7 +1199,11 @@ return (
                                 className="textarea"
                                 value={inputValues.Preferred}
                                 {...register('Preferred', { required: 'Enter the Preferred Flight' })}
-                                onChange={(e) => {handleInputChange('Preferred', e.target.value);clearErrors('Preferred')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('Preferred', alphanumericValue);
+                                    clearErrors('Preferred')}}
                                 
                                 // onBlur={() => handleInputBlur('Preferred')}
                             />
@@ -1215,7 +1223,12 @@ return (
                                 className="textarea"
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
+                                onChange={(e) => {
+                                    const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('bookingReason', alphanumericValue);
+                                    clearErrors('bookingReason')}}
                                 
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />

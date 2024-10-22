@@ -1072,7 +1072,10 @@ const AddBusBookings: React.FC = () => {
                                 value={inputValues.Preferred}
                                 {...register('Preferred', { required: 'Enter the preferred Bus' })}
                                 onChange={(e) => {
-                                    handleInputChange('Preferred', e.target.value);
+                                    const value = e.target.value;
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('Preferred', alphanumericValue);
+                                    // handleInputChange('Preferred', e.target.value);
                                     clearErrors('Preferred');
                                 }}
                                 // onBlur={() => handleInputBlur('Preferred')}
@@ -1127,7 +1130,10 @@ const AddBusBookings: React.FC = () => {
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                 onChange={(e) => {
-                                    handleInputChange('bookingReason', e.target.value);
+                                    const value = e.target.value;
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('bookingReason', alphanumericValue);
+                                    // handleInputChange('bookingReason', e.target.value);
                                     clearErrors('bookingReason');
                                 }}
                                 // onBlur={() => handleInputBlur('bookingReason')}
