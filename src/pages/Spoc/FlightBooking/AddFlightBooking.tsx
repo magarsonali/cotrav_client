@@ -998,7 +998,7 @@ return (
                                                 clearErrors('from_city');
                                             }}
                                             
-                                        />
+                                       autoComplete='off' />
 
                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
 
@@ -1044,7 +1044,7 @@ return (
                                                 handleInputChange('to_city', e.target.value);
                                                 clearErrors('to_city');
                                             }}
-                                            
+                                            autoComplete='off'
                                             
                                             onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
                                             // onBlur={handleCity()}

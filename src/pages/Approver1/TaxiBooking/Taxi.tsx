@@ -931,12 +931,12 @@ const handleTabClick = (status:any) => {
             const send_email ='1';
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
-                formData.append('cancel_reason',InputValues.Comment);
+                formData.append('reason_cancel',InputValues.Comment);
     
                 formData.append('send_sms',send_sms);
                 formData.append('send_email',send_email);
                 // Show confirmation dialog
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
                   text: 'Are you sure you want to reject this booking?',
@@ -958,6 +958,7 @@ const handleTabClick = (status:any) => {
                     });
     
                     const data = await response.json();
+                    console.log(data);
                     if (response.ok) {
                         // Display success message
                       setModal5(false);

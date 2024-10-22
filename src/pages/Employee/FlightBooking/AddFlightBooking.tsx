@@ -779,7 +779,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 handleInputChange('from_city', e.target.value);
                                                 clearErrors('from_city');
                                             }}
-                                            
+                                             autoComplete='off'
                                             // onKeyUp={SortAirport}
                                             onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)}
                                             
@@ -829,7 +829,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 handleInputChange('to_city', e.target.value);
                                                 clearErrors('to_city');
                                             }}
-                                            
+                                             autoComplete='off'
                                             onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
                                             // onBlur={handleCity()}
                                         />

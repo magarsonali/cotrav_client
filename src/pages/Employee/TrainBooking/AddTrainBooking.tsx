@@ -14,6 +14,7 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import { Autocomplete } from '@mantine/core';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -691,7 +692,9 @@ const selectStyles = {
                                             onChange={(e) => {
                                                 handleInputChange('from_station', e.target.value);
                                                 clearErrors('from_station');
+                                            
                                             }}
+                                             autoComplete='off'
                                             
                                         />
 
@@ -738,7 +741,7 @@ const selectStyles = {
                                                 handleInputChange('to_station', e.target.value);
                                                 clearErrors('to_station');
                                             }}
-                                            
+                                             autoComplete='off'
                                             
                                             onKeyUp={(e) => SortStation2((e.target as HTMLInputElement).value, setToCity)}
                                             // onBlur={handleCity()}

@@ -1244,9 +1244,9 @@ const handleActionClick9 = (rowData: RowData) => {
             formData.append('booking_id', id);
             formData.append('send_sms',send_sms);
             formData.append('send_email',send_email);
-            formData.append('auth_reject_reason',InputValues.Comment);
+            formData.append('reason_cancel',InputValues.Comment);
             // Show confirmation dialog
-            // console.log(formData.toString());
+            console.log(formData.toString());
             const confirmation = await Swal.fire({
               title: 'Reject Booking',
               text: 'Are you sure you want to reject this booking?',
@@ -1268,6 +1268,7 @@ const handleActionClick9 = (rowData: RowData) => {
                 });
 
                 const data = await response.json();
+                // console.log(data);
                 if (response.ok) {
                   setModal5(false);
                     // Update UI to reflect cancellation

@@ -1265,7 +1265,7 @@ const handleActionClick9 = (rowData: RowData) => {
             formData.append('booking_id', id);
             formData.append('send_sms',send_sms);
             formData.append('send_email',send_email);
-            formData.append('auth_reject_reason',InputValues.Comment);
+            formData.append('reason_cancel',InputValues.Comment);
 
             // Show confirmation dialog
             const confirmation = await Swal.fire({

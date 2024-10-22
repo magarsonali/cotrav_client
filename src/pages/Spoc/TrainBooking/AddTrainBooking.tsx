@@ -939,6 +939,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                                 handleInputChange('from_station', e.target.value);
                                                 clearErrors('from_station');
                                             }}
+                                            autoComplete='off'
                                             
                                         />
 
@@ -989,7 +990,8 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                             
                                             onKeyUp={(e) => SortStation2((e.target as HTMLInputElement).value, setToCity)}
                                             // onBlur={handleCity()}
-                                        />
+                                       
+                                            autoComplete='off'/>
 
                                         <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
                            {errors.to_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_station.message)}</p>}

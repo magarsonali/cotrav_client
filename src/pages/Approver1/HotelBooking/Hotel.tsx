@@ -1206,8 +1206,8 @@ const Hotel: React.FC = () => {
                 formData.append('send_email',send_email);
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
-                formData.append('auth_reject_reason',InputValues.Comment);
-    // console.log(formData.toString());
+                formData.append('reason_cancel',InputValues.Comment);
+    console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
@@ -1231,6 +1231,7 @@ const Hotel: React.FC = () => {
                     });
     
                     const data = await response.json();
+                    // console.log(data);
                     if (response.ok) {
                        setModal5(false);
     
