@@ -1169,8 +1169,11 @@ const AddHotelBookings: React.FC = () => {
                                     className="textarea"
                                     value={inputValues.bookingReason}
                                     {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                    onChange={(e) => {
-                                        handleInputChange('bookingReason', e.target.value);
+                                    onChange={(e) => {const value = e.target.value;
+                                        // Only allow alphabets and numbers (alphanumeric characters)
+                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                        handleInputChange('bookingReason', alphanumericValue);
+                                        
                                         clearErrors('bookingReason');
                                     }}
                                     // onBlur={() => handleInputBlur('bookingReason')}
@@ -1251,7 +1254,11 @@ const AddHotelBookings: React.FC = () => {
                                     value={inputValues.Preferred}
                                     {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
                                     onChange={(e) => {
-                                        handleInputChange('Preferred', e.target.value);
+                                        const value = e.target.value;
+                                        // Only allow alphabets and numbers (alphanumeric characters)
+                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                        handleInputChange('Preferred', alphanumericValue);
+                                        // handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
                                     // onBlur={() => handleInputBlur('bookingReason')}
@@ -1514,7 +1521,7 @@ const AddHotelBookings: React.FC = () => {
                 {has_auth_level && is_hotel && (
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
                                 Apply For Approval And Book
                             </button>
                         </div>
