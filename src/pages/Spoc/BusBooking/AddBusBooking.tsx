@@ -389,10 +389,10 @@ const AddBusBookings: React.FC = () => {
                     
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
-                    console.log(drop);
+                    // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
-                    console.log(drop);
+                    // console.log(drop);
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -482,6 +482,14 @@ const AddBusBookings: React.FC = () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+                    const pickup = pickupLocationElement.value;
+                    
+                    const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+                    const drop = DropLocationElement.value;
+                    // console.log(drop);
+                    const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
+                    const Boarding = BoardingLocationElement.value;
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -492,9 +500,9 @@ const AddBusBookings: React.FC = () => {
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
-                    formData.append('pickup_city', inputValues.pickupLocation);
-                    formData.append('drop_city', inputValues.dropLocation);
-                    formData.append('boarding_point', inputValues.boarding);
+                    formData.append('pickup_city', pickup);
+                    formData.append('drop_city', drop);
+                    formData.append('boarding_point', Boarding);
                     formData.append('bus_type_priority_1', inputValues.busPriority_1);
                     formData.append('bus_type_priority_2', inputValues.busPriority_2);
                     formData.append('bus_type_priority_3', inputValues.busPriority_3);

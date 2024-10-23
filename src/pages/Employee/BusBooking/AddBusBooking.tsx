@@ -337,7 +337,12 @@ const AddBusBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
             console.log('hello');
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
-              
+                const PickcupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+                const Pickup = PickcupLocationElement.value;
+                const DropocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+                const Drop = DropocationElement.value;
+                const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
+                const Boarding = BoardingLocationElement.value;
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();
@@ -348,9 +353,9 @@ const AddBusBookings: React.FC = () => {
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('reason_booking', inputValues.bookingReason);
-                formData.append('pickup_city', inputValues.pickupLocation);
-                formData.append('drop_city', inputValues.dropLocation);
-                formData.append('boarding_point', inputValues.boarding);
+                formData.append('pickup_city', Pickup);
+                formData.append('drop_city', Drop);
+                formData.append('boarding_point', Boarding);
                 formData.append('bus_type_priority_1', inputValues.busPriority_1);
                 formData.append('bus_type_priority_2', inputValues.busPriority_2);
                 formData.append('bus_type_priority_3', inputValues.busPriority_3);
@@ -879,7 +884,10 @@ const AddBusBookings: React.FC = () => {
                                     value={inputValues.Preferred}
                                     {...register('Preferred', { required: 'Enter the preferred Bus' })}
                                     onChange={(e) => {
-                                        handleInputChange('Preferred', e.target.value);
+                                        const value = e.target.value;
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('Preferred', alphanumericValue);
+                                        // handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
                                     // onBlur={() => handleInputBlur('Preferred')}
@@ -933,8 +941,10 @@ const AddBusBookings: React.FC = () => {
                                     className="textarea"
                                     value={inputValues.bookingReason}
                                     {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                    onChange={(e) => {
-                                        handleInputChange('bookingReason', e.target.value);
+                                    onChange={(e) => {const value = e.target.value;
+                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                        handleInputChange('bookingReason', alphanumericValue);
+                                        // handleInputChange('bookingReason', e.target.value);
                                         clearErrors('bookingReason');
                                     }}
                                     // onBlur={() => handleInputBlur('bookingReason')}
