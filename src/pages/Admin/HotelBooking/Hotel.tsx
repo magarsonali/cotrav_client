@@ -176,7 +176,7 @@ const Hotel : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -239,7 +239,7 @@ const Hotel : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -365,7 +365,7 @@ const Hotel : React.FC = () => {
                     setUnAssignedRecords(unassignedbookings);
                     setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -407,7 +407,7 @@ const Hotel : React.FC = () => {
                     setAssignedRecords(assignedbookings);
                     setAssignedRecordsData(assignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -450,7 +450,7 @@ const Hotel : React.FC = () => {
                     setArchivedRecords(archivedBookings);
                     setArchivedRecordsData(archivedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -492,7 +492,7 @@ const Hotel : React.FC = () => {
                     setRejectedRecords(rejectedBookings);
                     setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -535,7 +535,7 @@ const Hotel : React.FC = () => {
                     setUnbilledRecords(unbilledBookings);
                     setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -579,7 +579,7 @@ const Hotel : React.FC = () => {
                 setPendingRecords(pendingBookings);
                 setPendingRecordsData(pendingBookings.slice(0, pageSize));
             } else {
-                console.error('Error: Response data is not an array');
+                // console.error('Error: Response data is not an array');
             }
         } 
     }catch (error) {
@@ -623,7 +623,7 @@ const Hotel : React.FC = () => {
                     setClearedRecords(clearBookings);
                     setClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -667,7 +667,7 @@ const Hotel : React.FC = () => {
                     setCorreactionRecords(Bookings);
                     setCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -711,7 +711,7 @@ const Hotel : React.FC = () => {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -755,7 +755,7 @@ const Hotel : React.FC = () => {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -1349,7 +1349,7 @@ const Hotel : React.FC = () => {
               }
           }
       } catch (error) {
-          console.error('Error during rejection process:', error);
+          // console.error('Error during rejection process:', error);
       }
   };
     return (

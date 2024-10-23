@@ -76,7 +76,7 @@ const PendingSpocApprovalFlightDetail : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };

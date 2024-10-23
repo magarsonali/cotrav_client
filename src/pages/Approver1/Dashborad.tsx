@@ -282,7 +282,7 @@ setPieData2(pieData2);
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };

@@ -165,7 +165,7 @@ const TaxiEmployee : React.FC = () => {
             // console.log(data2);
             setCities(data2); // Set the fetched cities to state
         } catch (error) {
-            console.error('Error fetching cities:', error);
+            // console.error('Error fetching cities:', error);
         }
     };
     useEffect(() => {
@@ -198,7 +198,7 @@ const TaxiEmployee : React.FC = () => {
                 setSpoc(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const [errors, setErrors] = useState<Partial<InputState>>({});
@@ -271,10 +271,10 @@ const TaxiEmployee : React.FC = () => {
                     // // window.location.reload();
                     // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 }
-                console.log(data);
+                // console.log(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const handleEditClick = (rowData: any) => {
@@ -355,7 +355,7 @@ const TaxiEmployee : React.FC = () => {
                 
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const [serviceDates, setServiceDates] = useState<ServiceView[]>([]);
@@ -392,11 +392,11 @@ const TaxiEmployee : React.FC = () => {
                     // setModal4(true);
                     // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 } else {
-                    console.error('Error fetching data:', responseData.error);
+                    // console.error('Error fetching data:', responseData.error);
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     const fetchData = async () => {
@@ -429,11 +429,11 @@ const TaxiEmployee : React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -512,7 +512,7 @@ const TaxiEmployee : React.FC = () => {
                 return responseData.response.People; // Return the AssCodes array
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
     };
@@ -523,10 +523,10 @@ const TaxiEmployee : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }
     };
 
@@ -1136,12 +1136,12 @@ const TaxiEmployee : React.FC = () => {
                                                     )}
                                                 </div>
                                                 <div className="flex justify-between">
-                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
+                                                    <button type="button" className={`btn btn-primary button_color ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
                                                         Back
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2"
+                                                        className="btn btn-primary ltr:ml-auto button_color rtl:mr-auto mr-2"
                                                         onClick={() => {
                                                             if (activeTab === 2) {
                                                                 handleSubmit();
@@ -1324,7 +1324,7 @@ const TaxiEmployee : React.FC = () => {
                                                 </tbody>
                                             </table>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal4(false)}>
+                                                <button type="button" className="btn btn-primary danger test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal4(false)}>
                                                     Close
                                                 </button>
                                             </div>

@@ -79,7 +79,7 @@ const Bills: React.FC = () => {
             setLoading(false); // Set loading state to false when data fetching is complete
         }
     } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -118,11 +118,11 @@ const Bills: React.FC = () => {
                 setUnAssignedRecords(unassignedbookings);
                 setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
             } else {
-                console.error('Error: Response data is not an array');
+                // console.error('Error: Response data is not an array');
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -160,11 +160,11 @@ const Bills: React.FC = () => {
                 setAssignedRecords(assignedbookings);
                 setAssignedRecordsData(assignedbookings.slice(0, pageSize));
             } else {
-                console.error('Error: Response data is not an array');
+                // console.error('Error: Response data is not an array');
             }
         } 
     }catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {

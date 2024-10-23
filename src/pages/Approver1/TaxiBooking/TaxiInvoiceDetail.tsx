@@ -159,7 +159,7 @@ const Detail: React.FC = () => {
                     setBookingIds(bookingIds); // Update state here
                     // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -289,7 +289,7 @@ const Detail: React.FC = () => {
           if (response.ok) {
               setIsFileAvailable(true); // File exists
             } else {
-              console.error("File not found. Status:", response.status); // Log status if not OK
+            //   console.error("File not found. Status:", response.status); // Log status if not OK
               setIsFileAvailable(false); // File does not exist
             }
         } catch (error) {
@@ -461,7 +461,7 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            // console.error('Error fetching additional data:', error);
         }
     };
     const Reject = async () => {
@@ -515,7 +515,7 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            // console.error('Error fetching additional data:', error);
         }
     };
     const getStatusClass = (status: any) => {

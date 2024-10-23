@@ -135,7 +135,7 @@ const OrderSorting: React.FC = () => {
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -180,11 +180,11 @@ const OrderSorting: React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -417,7 +417,7 @@ const OrderSorting: React.FC = () => {
                 return responseData.response.Subgroups; // Return the AssCodes array
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
     };
@@ -430,10 +430,10 @@ const OrderSorting: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         } finally {
             setButtonDisabled(false);
         }
@@ -688,7 +688,7 @@ const OrderSorting: React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center  justify-end">
-                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="button" className="btn btn-primary button_color test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Add Sub Group
                                                 </button>
                                             </div>
