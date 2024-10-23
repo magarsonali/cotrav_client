@@ -191,7 +191,7 @@ const AddTaxiBookings: React.FC = () => {
     // const [city, setCity] = useState<string>('');
 
     const handleSelect = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
-        console.log('handleSelect called with place:', place); // Check what place contains
+        // console.log('handleSelect called with place:', place); // Check what place contains
 
         let city = '';
         const addressComponents = place.address_components;
@@ -205,7 +205,7 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         const formattedAddress = place.formatted_address || '';
-        console.log('Formatted Address:', formattedAddress); // Check the address value
+        // console.log('Formatted Address:', formattedAddress); // Check the address value
         setPickupLocation(formattedAddress);
 
         if (fieldName === 'pickupLocation') {
@@ -242,7 +242,7 @@ const AddTaxiBookings: React.FC = () => {
     // const [city, setCity] = useState<string>('');
 
     const handleSelect3 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
-        console.log('handleSelect called with place:', place); // Check what place contains
+        // console.log('handleSelect called with place:', place); // Check what place contains
 
         let city = '';
         const addressComponents = place.address_components;
@@ -281,7 +281,7 @@ const AddTaxiBookings: React.FC = () => {
     // const [city, setCity] = useState<string>('');
 
     const handleSelect2 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult) => {
-        console.log('handleSelect called with place:', place); // Check what place contains
+        // console.log('handleSelect called with place:', place); // Check what place contains
 
         let city = '';
         const addressComponents = place.address_components;
@@ -295,7 +295,7 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         const formattedAddress = place.formatted_address || '';
-        console.log('Formatted Address:', formattedAddress); // Check the address value
+        // console.log('Formatted Address:', formattedAddress); // Check the address value
         setPickupLocation2(formattedAddress);
 
         if (fieldName === 'pickupLocation2') {
@@ -566,7 +566,7 @@ const AddTaxiBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const PickcupLocationElement = document.getElementById('PickupLocation1') as HTMLInputElement;
                     const Pickup = PickcupLocationElement.value;
-                    console.log(Pickup);
+                    // console.log(Pickup);
                     const tour_type = '1';
                     const days = '0';
                     const send_sms = '1';
@@ -604,7 +604,7 @@ const AddTaxiBookings: React.FC = () => {
                         }
                     });
                     formData.forEach( (val, key) =>{
-                        console.log(key + " : " + val);
+                        // console.log(key + " : " + val);
                     })
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -730,7 +730,7 @@ const AddTaxiBookings: React.FC = () => {
                     // console.log(Pickup);
                     const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
-                    console.log(Drop);
+                    // console.log(Drop);
                     const tour_type = '2';
                     const send_sms = '1';
                     const send_email = '1';
@@ -794,7 +794,7 @@ const AddTaxiBookings: React.FC = () => {
 
                         const data = await response.json();
 
-                        console.log(data);
+                        // console.log(data);
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -952,7 +952,7 @@ const AddTaxiBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
                     formData.forEach( (val, key) =>{
-                        console.log(key + " : " + val);
+                        // console.log(key + " : " + val);
                     })
                     // console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
@@ -966,7 +966,7 @@ const AddTaxiBookings: React.FC = () => {
 
                         const data = await response.json();
 
-                        console.log(data);
+                        // console.log(data);
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -1559,7 +1559,7 @@ const AddTaxiBookings: React.FC = () => {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllTaxiTypes`, {
                     method: 'POST',
@@ -1676,12 +1676,12 @@ const AddTaxiBookings: React.FC = () => {
 
                         if (data.success === '1') {
                             const data2 = data.response.Pkages;
-                            console.log(data2);
+                            // console.log(data2);
 
                             const data3 = data2[0].package_name;
                             // console.log(dara);
                             setSuggestedPackage(data3);
-                            console.log(data3);
+                            // console.log(data3);
                             setPackage(data2);
                         } else {
                             setPackage([]);
@@ -1722,7 +1722,7 @@ const AddTaxiBookings: React.FC = () => {
                         formData.append('user_type', user_type);
                         formData.append('access_token', access_token);
 
-                        console.log(formData.toString());
+                        // console.log(formData.toString());
 
                         const response = await fetch(`${API_BASE_URL}/taxis/getRateByCityAndTaxi`, {
                             method: 'POST',
@@ -1752,7 +1752,7 @@ const AddTaxiBookings: React.FC = () => {
                         console.error('Access token is not defined');
                     }
                 } else {
-                    console.log('Please select both pickupCity2 and taxiType2');
+                    // console.log('Please select both pickupCity2 and taxiType2');
                     // Handle case where one or both fields are not selected
                 }
             }
@@ -1992,7 +1992,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {/* {spoc_admin_id && ( */}
+                        {spoc_admin_id && (
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -2004,7 +2004,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {/* )}   */}
+                         )}  
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>

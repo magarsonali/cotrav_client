@@ -132,7 +132,7 @@ const Dashboard : React.FC = () => {
         series: [],
     });
     const access_token = localStorage.getItem('spoc_access_token');
-    console.log(access_token);
+    // console.log(access_token);
     useEffect(() => {
         fetchData();
     }, []);
@@ -358,7 +358,7 @@ const Dashboard : React.FC = () => {
             // console.error('Error fetching data:', error);
         }
     };
-console.log(access_token);
+// console.log(access_token);
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true

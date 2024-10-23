@@ -135,7 +135,7 @@ const AddTaxiBookings: React.FC = () => {
       } = useForm<InputState>();    
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
-        console.log('Selected place:', place);
+        // console.log('Selected place:', place);
         let city = '';
         const addressComponents = place.address_components;
 
@@ -542,7 +542,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     
                     const confirmation = await Swal.fire({
@@ -612,7 +612,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                     formData.append('send_sms',send_sms);
                     formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         // text: 'Are you sure you want to add the flight booking?',
@@ -638,7 +638,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage 
                         });
 
                         const data = await response.json();
-                        console.log(data);
+                        // console.log(data);
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -905,7 +905,7 @@ useEffect(() => {
         // Set the minDate to the same day as pickup_time_from
         // minDate.setHours(0, 0, 0, 0);
         setMinDateTo(minDate);
-        console.log(minDate)
+        // console.log(minDate)
     } else {
         setMinDateTo(null); // No min date if pickup_time_from is not set
     }

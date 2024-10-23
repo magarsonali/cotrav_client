@@ -335,7 +335,7 @@ const AddBusBookings: React.FC = () => {
     const OnSubmit = async () => {
         try {
             setButtonDisabled(true); // Disable the button
-            console.log('hello');
+            // console.log('hello');
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const PickcupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
                 const Pickup = PickcupLocationElement.value;
@@ -409,7 +409,7 @@ const AddBusBookings: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
-                        console.log(message);
+                        // console.log(message);
 
                         navigate('/Employee/Bus', { state: { message } });
                     } else {

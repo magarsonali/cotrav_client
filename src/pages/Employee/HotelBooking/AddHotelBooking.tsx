@@ -305,7 +305,7 @@ const AddHotelBookings : React.FC = () => {
             }
         }
 
-        console.log('Extracted city:', city);
+        // console.log('Extracted city:', city);
 
         setInputValues((prevValues) => ({
             ...prevValues,
@@ -604,7 +604,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
                    
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',

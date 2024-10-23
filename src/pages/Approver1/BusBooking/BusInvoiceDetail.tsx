@@ -83,7 +83,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                     // console.log(Invoice);
                     const Billslip=data.ticket;
                     setTicket(Billslip);
-                    console.log(Billslip);
+                    // console.log(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);

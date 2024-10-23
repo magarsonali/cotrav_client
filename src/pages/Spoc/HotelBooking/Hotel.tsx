@@ -574,7 +574,7 @@ const Hotel : React.FC = () => {
                 const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
 
-                console.log(unbilledBookings);
+                // console.log(unbilledBookings);
                 if (Array.isArray(unbilledBookings)) {
                     setUnbilledRecords(unbilledBookings);
                     setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
@@ -1387,7 +1387,7 @@ const Hotel : React.FC = () => {
               formData.append('invoice_id', invoiceId);
               formData.append('rejected_by', rejected_by);
               formData.append('comment', InputValues.Comment);
-  console.log(formData.toString());
+  // console.log(formData.toString());
               const confirmation = await Swal.fire({
                   title: 'Reject Booking',
                   text: 'Are You Sure You Want To Reject This Hotel Booking?',

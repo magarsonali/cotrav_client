@@ -212,7 +212,7 @@ const UnbilledHotelDetail : React.FC = () => {
                     const  id = data.invoice_id;
                     const Billslip=data.voucher;
                     setTicket(Billslip);
-                    console.log(Billslip);
+                    // console.log(Billslip);
                     setStatus(status);
                     setinvoice(id);
                     // console.log(data);
@@ -443,7 +443,7 @@ const UnbilledHotelDetail : React.FC = () => {
               console.error("File not found. Status:", response.status); // Log status if not OK
               setIsFileAvailable(false); // File does not exist
             }
-            console.log(isFileAvailable);
+            // console.log(isFileAvailable);
         } catch (error) {
           setIsFileAvailable(false);
         }

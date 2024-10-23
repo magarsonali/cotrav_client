@@ -228,7 +228,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
           // setLoading(false);
           return;
         }
-        console.log(Ticket)
+        // console.log(Ticket)
       // Check if the file is available
       const checkFile = async () => {
         try {

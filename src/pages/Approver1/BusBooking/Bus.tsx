@@ -1160,7 +1160,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                 });
 
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
                 if (response.ok) {
                     setModal5(false);
                     setInputValues({

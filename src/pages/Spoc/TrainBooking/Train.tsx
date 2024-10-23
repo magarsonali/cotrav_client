@@ -1324,8 +1324,8 @@ const confirmation = await Swal.fire({
     };
     const handlePendingClick = (rowData: RowData , index:number, id:any) => {
       // Navigate to home page with data
-      console.log(index);
-      console.log(id);
+      // console.log(index);
+      // console.log(id);
       navigate(`/Spoc/Train/Invoice/view/${rowData.id}`, { state: { rowData , index, id} });
   };
     const handleAdd = () => {

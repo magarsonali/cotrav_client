@@ -136,9 +136,9 @@ const Detail: React.FC = () => {
         if (currentBookingIndex < data2 - 1) {
           const nextIndex = currentBookingIndex + 1;
           setCurrentBookingIndex(nextIndex);
-          console.log(currentBookingIndex);
+        //   console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[nextIndex]);
-          console.log(fetchBookingId);
+        //   console.log(fetchBookingId);
           navigate(`/Spoc/Bus/Invoice/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
       };
@@ -148,9 +148,9 @@ const Detail: React.FC = () => {
         if (currentBookingIndex > 0) {
           const prevIndex = currentBookingIndex - 1;
           setCurrentBookingIndex(prevIndex);
-          console.log(currentBookingIndex);
+        //   console.log(currentBookingIndex);
           setFetchBookingId(bookingIds[prevIndex]);
-          console.log(fetchBookingId);
+        //   console.log(fetchBookingId);
           navigate(`/Spoc/Bus/Invoice/view/${bookingIds[prevIndex]}`, { state: { rowData } });
         }
       };

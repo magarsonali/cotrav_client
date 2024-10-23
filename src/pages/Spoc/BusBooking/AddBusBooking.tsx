@@ -375,7 +375,7 @@ const AddBusBookings: React.FC = () => {
     const OnSubmit = async () => {
        
         if (!validateForm(employeeDetails)) return false;
-        console.log('hi');
+        // console.log('hi');
 
 
         try {
@@ -543,7 +543,7 @@ const AddBusBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
 
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                             method: 'POST',
@@ -712,7 +712,7 @@ const AddBusBookings: React.FC = () => {
             // Set the minDate to the same day as pickup_time_from
             // minDate.setHours(0, 0, 0, 0);
             setMinDateTo(minDate);
-            console.log(minDate)
+            // console.log(minDate)
         } else {
             setMinDateTo(null); // No min date if pickup_time_from is not set
         }

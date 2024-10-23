@@ -82,7 +82,7 @@ const Detail: React.FC = () => {
                 const data =responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
                 const company = responseData.response.BookingDetail.InvoiceDetail;
-                console.log( bookings); // Add this line to debug
+                // console.log( bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
                 setCompanyData(company);

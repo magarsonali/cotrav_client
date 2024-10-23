@@ -261,7 +261,7 @@ const Detail : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('invoice_id', invoice_id);
-console.log(formData.toString());
+// console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve This Flight Booking',
@@ -288,7 +288,7 @@ console.log(formData.toString());
                     }
 
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
                         // navigate('/Spoc/Taxi');
@@ -344,7 +344,7 @@ console.log(formData.toString());
                     }
 
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
                         // navigate('/Spoc/Taxi');
