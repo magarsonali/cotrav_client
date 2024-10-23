@@ -200,7 +200,7 @@ const Employee: React.FC = () => {
                 setSpoc(data);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -232,7 +232,7 @@ const Employee: React.FC = () => {
             // console.log(data2);
             setCities(data2); // Set the fetched cities to state
         } catch (error) {
-            console.error('Error fetching cities:', error);
+            // console.error('Error fetching cities:', error);
         }
     };
     const handleSumbit = async () => {
@@ -295,7 +295,7 @@ const Employee: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const validateForm = () => {
@@ -395,7 +395,7 @@ const Employee: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     const handleEditClick = (rowData: any) => {
@@ -450,11 +450,11 @@ const Employee: React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -568,7 +568,7 @@ const Employee: React.FC = () => {
                 return responseData.response.People; // Return the AssCodes array
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
     };
@@ -582,10 +582,10 @@ const Employee: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }finally{
             setButtonDisabled(false);
         }
@@ -839,10 +839,10 @@ const Employee: React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger  danger test2" onClick={() => setModal1(false)}>
                                                     cancel
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleSumbit}>
+                                                <button type="button" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleSumbit}>
                                                     Save
                                                 </button>
                                             </div>
@@ -1074,10 +1074,10 @@ const Employee: React.FC = () => {
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleAddEmployee}>
+                                                <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleAddEmployee}>
                                                     Add Employee
                                                 </button>
                                             </div>

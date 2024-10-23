@@ -134,11 +134,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     setBookingIds(bookingIds); // Update state here
                     // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     // console.log(bookingIds);
@@ -224,7 +224,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                     const bookings = responseData.response.BookingDetail.People;
                     const company = responseData.response.BookingDetail.InvoiceDetail;
-                    console.log(company)
+                    // console.log(company)
                     if(company){
                         const Status = company[0].status;
                         setStatus(Status);
@@ -241,7 +241,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     setData(data);
                     
                     setPassengerData(bookings);
-                    console.log(bookings);
+                    // console.log(bookings);
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
@@ -452,7 +452,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
           if (response.ok) {
               setIsFileAvailable(true); // File exists
             } else {
-              console.error("File not found. Status:", response.status); // Log status if not OK
+            //   console.error("File not found. Status:", response.status); // Log status if not OK
               setIsFileAvailable(false); // File does not exist
             }
         } catch (error) {

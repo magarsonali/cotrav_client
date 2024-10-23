@@ -188,12 +188,12 @@ const Group : React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
                 setLoading(false);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -263,7 +263,7 @@ const Group : React.FC = () => {
         try {
             // console.log('hello');
             if (access_token) {
-                console.log('7');
+                // console.log('7');
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('budget', budget);
@@ -296,7 +296,7 @@ const Group : React.FC = () => {
                         body: formData,
                     });
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         const message = data.response.message;
                         
@@ -337,7 +337,7 @@ const Group : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     
@@ -369,7 +369,7 @@ const Group : React.FC = () => {
                 }
             // }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     const location = useLocation();
@@ -431,7 +431,7 @@ const Group : React.FC = () => {
           return responseData.response.Groups; // Return the AssCodes array
         }
      } catch (error) {
-          console.error('Error fetching data', error);
+        //   console.error('Error fetching data', error);
           throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
       };
@@ -447,7 +447,7 @@ const Group : React.FC = () => {
             // console.error('No data to download');
           }
         } catch (error) {
-          console.error('Error downloading data:', error);
+        //   console.error('Error downloading data:', error);
         }
         finally{
             setButtonDisabled(false);
@@ -583,10 +583,10 @@ const Group : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center  justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
                                                     close
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
+                                                <button type="button" className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
                                                     Save
                                                 </button>
                                             </div>
@@ -828,10 +828,10 @@ const Group : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex sm:items-center  justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="button" className="btn btn-primary test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
+                                                <button type="button" className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Save
                                                 </button>
                                             </div>

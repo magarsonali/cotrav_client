@@ -137,11 +137,11 @@ const Detail: React.FC = () => {
                     setBookingIds(bookingIds); // Update state here
                     // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
         }
     };
     // console.log(bookingIds);
@@ -232,7 +232,7 @@ const Detail: React.FC = () => {
                     setPackage(Packages);
                     const Billslip=data.duty_slip;
                     setTicket(Billslip);
-                    console.log(Ticket);
+                    // console.log(Ticket);
                     const id = data.invoice_id;
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
@@ -271,7 +271,7 @@ const Detail: React.FC = () => {
         if (response.ok) {
             setIsFileAvailable(true); // File exists
           } else {
-            console.error("File not found. Status:", response.status); // Log status if not OK
+            // console.error("File not found. Status:", response.status); // Log status if not OK
             setIsFileAvailable(false); // File does not exist
           }
       } catch (error) {

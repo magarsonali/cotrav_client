@@ -83,14 +83,14 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
                     
                     setTicket(Billslip);
                     setData(data);
-                    console.log(Billslip)
+                    // console.log(Billslip)
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
                     // console.log(passengerData);
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
 
                 setLoading(false); // Set loading state to true while fetching data
             }
@@ -197,10 +197,10 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
               if (response.ok) {
                   setIsFileAvailable(true); // File exists
                 } else {
-                  console.error("File not found. Status:", response.status); // Log status if not OK
+                //   console.error("File not found. Status:", response.status); // Log status if not OK
                   setIsFileAvailable(false); // File does not exist
                 }
-                console.log(isFileAvailable);
+                // console.log(isFileAvailable);
             } catch (error) {
               setIsFileAvailable(false);
             }

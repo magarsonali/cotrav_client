@@ -175,7 +175,7 @@ const Taxi: React.FC = () => {
                     setUnassignedRecords(unassignedbookings);
                     setUnassignedRecordsData(unassignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Assigned
@@ -185,7 +185,7 @@ const Taxi: React.FC = () => {
                     setAssignedRecords(assignedbookings);
                     setAssignedRecordsData(assignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Archived
@@ -198,7 +198,7 @@ const Taxi: React.FC = () => {
                     setArchivedRecords(archivedbookings);
                     setArchivedRecordsData(archivedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Cancelled
@@ -208,7 +208,7 @@ const Taxi: React.FC = () => {
                     setCancelledRecords(rejectedbookings);
                     setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Pending SPOC
@@ -219,7 +219,7 @@ const Taxi: React.FC = () => {
                     setSpocapproRecords(pendingSpocBookings);
                     setSpocapproRecordsData(pendingSpocBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Pending Admin
@@ -230,7 +230,7 @@ const Taxi: React.FC = () => {
                     setAdminapproRecords(pendingAdminBookings);
                     setAdminapproRecordsData(pendingAdminBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 
@@ -242,7 +242,7 @@ const Taxi: React.FC = () => {
                     setUnbilledRecords(ClearForBillingBookings);
                     setUnbilledRecordsData(ClearForBillingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //UnderCorreaction
@@ -253,7 +253,7 @@ const Taxi: React.FC = () => {
                     setPendingRecords(UnderCorrectionBookings);
                     setPendingRecordsData(UnderCorrectionBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Unbilled
@@ -264,7 +264,7 @@ const Taxi: React.FC = () => {
                     setBillunpaidRecords(UnbilledBookings);
                     setBillunpaidRecordsData(UnbilledBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 //Billed
@@ -275,7 +275,7 @@ const Taxi: React.FC = () => {
                     setBillpaidRecords(billedBookings);
                     setBillpaidRecordsData(billedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
 
 
@@ -284,7 +284,7 @@ const Taxi: React.FC = () => {
                 setloading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -333,7 +333,7 @@ const handleTabClick = (status:any) => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -345,10 +345,10 @@ const handleTabClick = (status:any) => {
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }
     };
 
@@ -384,7 +384,7 @@ const handleTabClick = (status:any) => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -397,10 +397,10 @@ const handleTabClick = (status:any) => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }
     };
 
@@ -958,7 +958,7 @@ const handleTabClick = (status:any) => {
                     });
     
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     // console.log(data);
                     if (response.ok) {
                       setModal5(false);
@@ -985,7 +985,7 @@ const handleTabClick = (status:any) => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -1062,7 +1062,7 @@ const handleTabClick = (status:any) => {
            }
          }
        } catch (error) {
-         console.error('Error accepting booking:', error);
+        //  console.error('Error accepting booking:', error);
          // Handle error, e.g., display a generic error message
          Swal.fire({
            title: 'Error',

@@ -240,7 +240,7 @@ const Taxi: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -353,7 +353,7 @@ const Taxi: React.FC = () => {
                     setUnAssignedRecords(unassignedbookings);
                     setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -395,7 +395,7 @@ const Taxi: React.FC = () => {
                     setAssignedRecords(assignedbookings);
                     setAssignedRecordsData(assignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -438,7 +438,7 @@ const Taxi: React.FC = () => {
                     setArchivedRecords(archivedBookings);
                     setArchivedRecordsData(archivedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -480,7 +480,7 @@ const Taxi: React.FC = () => {
                     setRejectedRecords(rejectedBookings);
                     setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -524,7 +524,7 @@ const Taxi: React.FC = () => {
                     setUnbilledRecords(unbilledBookings);
                     setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -572,7 +572,7 @@ const Taxi: React.FC = () => {
                     // const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -616,7 +616,7 @@ const Taxi: React.FC = () => {
                     setClearedRecords(clearBookings);
                     setClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -655,12 +655,12 @@ const Taxi: React.FC = () => {
                 const data = responseData.response;
                 const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                console.log(correctionBookings);
+                // console.log(correctionBookings);
                 if (Array.isArray(correctionBookings)) {
                     setCorreactionRecords(correctionBookings);
                     setCorreactionRecordsData(correctionBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -704,7 +704,7 @@ const Taxi: React.FC = () => {
                     setUnpaidRecords(unpaidBookings);
                     setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -748,7 +748,7 @@ const Taxi: React.FC = () => {
                     setPaidRecords(paidBookings);
                     setPaidRecordsData(paidBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -1442,7 +1442,7 @@ useEffect(() => {
               }
           }
       } catch (error) {
-          console.error('Error during rejection process:', error);
+          // console.error('Error during rejection process:', error);
       }
   };
     return (

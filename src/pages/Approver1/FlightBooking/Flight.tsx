@@ -165,7 +165,7 @@ const Flight : React.FC = () => {
                 setloading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
@@ -223,7 +223,7 @@ const Flight : React.FC = () => {
                 return responseData.response.Bookings;
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -236,10 +236,10 @@ const Flight : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }
     };
 
@@ -283,7 +283,7 @@ const Flight : React.FC = () => {
                
             
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error;
         }
     };
@@ -295,10 +295,10 @@ const Flight : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel2(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }
     };
     
@@ -345,11 +345,11 @@ const Flight : React.FC = () => {
                     setUnassignedRecords(Unassignedbookings);
                     setUnassignedRecordsData(Unassignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -421,11 +421,11 @@ const Flight : React.FC = () => {
                     setassignedRecords(assignedbookings);
                     setAssignedRecordsData(assignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -503,11 +503,11 @@ const Flight : React.FC = () => {
                     setArchivedRecords(archivedbookings);
                     setArchivedRecordsData(archivedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -584,11 +584,11 @@ const Flight : React.FC = () => {
                     setCancelledRecords(rejectedbookings);
                     setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -665,11 +665,11 @@ const Flight : React.FC = () => {
                     setSpocapproRecords(pendingBookings);
                     setSpocapproRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -746,11 +746,11 @@ const Flight : React.FC = () => {
                     setAdminapproRecords(pendingBookings);
                     setAdminapproRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -827,11 +827,11 @@ const Flight : React.FC = () => {
                     setUnbilledRecords(pendingBookings);
                     setUnbilledRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -908,11 +908,11 @@ const Flight : React.FC = () => {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -989,11 +989,11 @@ const Flight : React.FC = () => {
                     setBillunpaidRecords(billedBookings);
                     setBillunpaidRecordsData(billedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -1071,11 +1071,11 @@ const Flight : React.FC = () => {
                     setBillpaidRecords(pendingBookings);
                     setBillpaidRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
     useEffect(() => {
@@ -1187,7 +1187,7 @@ const Flight : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -1266,7 +1266,7 @@ const Flight : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error accepting booking:', error);
+            // console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
             // Swal.fire({
             //     title: 'Error',

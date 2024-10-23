@@ -88,11 +88,11 @@ const Rate : React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -164,7 +164,7 @@ const Rate : React.FC = () => {
           return responseData.response.Rates; // Return the AssCodes array
         }
      } catch (error) {
-          console.error('Error fetching data', error);
+          // console.error('Error fetching data', error);
           throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
       };
@@ -180,7 +180,7 @@ const Rate : React.FC = () => {
             // console.error('No data to download');
           }
         } catch (error) {
-          console.error('Error downloading data:', error);
+          // console.error('Error downloading data:', error);
         }finally{
             setButtonDisabled(false);
         }

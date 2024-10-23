@@ -207,7 +207,7 @@ const loderData = async () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -274,7 +274,7 @@ const loderData = async () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -335,7 +335,7 @@ const loderData = async () => {
                     setUnassignedRecords(unassignedbookings);
                     setUnassignedRecordsData(unassignedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -417,7 +417,7 @@ const loderData = async () => {
                 setassignedRecords(assignedbookings);
                 setAssignedRecordsData(assignedbookings.slice(0, pageSize));
             } else {
-                console.error('Error: Response data is not an array');
+                // console.error('Error: Response data is not an array');
             }
         }
         } catch (error) {
@@ -503,7 +503,7 @@ const loderData = async () => {
                     setArchivedRecords(archivedbookings);
                     setArchivedRecordsData(archivedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -586,7 +586,7 @@ const loderData = async () => {
                     setCancelledRecords(rejectedbookings);
                     setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -667,7 +667,7 @@ const loderData = async () => {
                     setSpocapproRecords(pendingBookings);
                     setSpocapproRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -748,7 +748,7 @@ const loderData = async () => {
                     setAdminapproRecords(pendingBookings);
                     setAdminapproRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -829,7 +829,7 @@ const loderData = async () => {
                     setUnbilledRecords(pendingBookings);
                     setUnbilledRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -910,7 +910,7 @@ const loderData = async () => {
                     setPendingRecords(pendingBookings);
                     setPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -990,7 +990,7 @@ const loderData = async () => {
                     setBillunpaidRecords(pendingBookings);
                     setBillunpaidRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -1071,7 +1071,7 @@ const loderData = async () => {
                     setBillpaidRecords(billedBookings);
                     setBillpaidRecordsData(billedBookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
             }
         } catch (error) {
@@ -1160,7 +1160,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                 });
 
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
                 if (response.ok) {
                     setModal5(false);
                     setInputValues({

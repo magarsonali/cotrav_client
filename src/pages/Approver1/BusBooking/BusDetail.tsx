@@ -53,7 +53,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             try {
                
                 setLoading(true); // Set loading state to true while fetching data
-                console.log(access_token);
+                // console.log(access_token);
                 if (access_token) {
                     // console.log('keo');
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
@@ -77,7 +77,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);

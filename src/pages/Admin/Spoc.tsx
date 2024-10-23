@@ -223,12 +223,12 @@ const OrderSorting : React.FC = () => {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // console.error('Error: Response data is not an array');
                 }
                 setLoading(false);
             }
         } catch (error) {
-            console.error('Error fetching data');
+            // console.error('Error fetching data');
         }
     };
 
@@ -306,7 +306,7 @@ const OrderSorting : React.FC = () => {
                 setSubgroupId(subgroupId);
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false);
         }
     };
@@ -359,7 +359,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_hotel', checkboxValues.is_hotel.toString());
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
@@ -424,7 +424,7 @@ const OrderSorting : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false);
         }
     };
@@ -453,7 +453,7 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_train', checkboxValues.is_train ? '1' : '0');
                 formData.append('is_meal', checkboxValues.is_meal ? '1' : '0');
                 formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm',
                     text: 'Are you sure you want to edit Spoc Details ?',
@@ -479,7 +479,7 @@ const OrderSorting : React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
-                        console.log('Success Message:', message);
+                        // console.log('Success Message:', message);
                         setModal1(false);
                         window.location.reload();
                         setInputValues({
@@ -516,7 +516,7 @@ const OrderSorting : React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching data:', error);
+            // console.error('Error fetching data:', error);
             setLoading(false);
         }
     };
@@ -579,7 +579,7 @@ const OrderSorting : React.FC = () => {
                 return responseData.response.Employees; // Return the AssCodes array
             }
         } catch (error) {
-            console.error('Error fetching data', error);
+            // console.error('Error fetching data', error);
             throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
     };
@@ -592,10 +592,10 @@ const OrderSorting : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                console.error('No data to download');
+                // console.error('No data to download');
             }
         } catch (error) {
-            console.error('Error downloading data:', error);
+            // console.error('Error downloading data:', error);
         }finally{
             setButtonDisabled(false);
         }
@@ -927,12 +927,12 @@ const OrderSorting : React.FC = () => {
                                                     )}
                                                 </div>
                                                 <div className="flex justify-between">
-                                                    <button type="button" className={`btn btn-primary ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
+                                                    <button type="button" className={`btn btn-primary button_color ml-2 ${activeTab === 1 ? 'hidden' : ''}`} onClick={() => setActiveTab(1)}>
                                                         Back
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className="btn btn-primary ltr:ml-auto rtl:mr-auto mr-2"
+                                                        className="btn btn-primary button_color ltr:ml-auto rtl:mr-auto mr-2"
                                                         onClick={() => {
                                                             if (activeTab === 2) {
                                                                 handleSubmit();
@@ -1216,10 +1216,10 @@ const OrderSorting : React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div className="flex justify-end items-center mt-8">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
                                                         Cancel
                                                     </button>
-                                                    <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
+                                                    <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
                                                         Save changes
                                                     </button>
                                                 </div>
