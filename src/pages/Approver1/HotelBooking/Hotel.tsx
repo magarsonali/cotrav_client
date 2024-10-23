@@ -1207,7 +1207,7 @@ const Hotel: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
                 formData.append('reason_cancel',InputValues.Comment);
-    console.log(formData.toString());
+    // console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
@@ -1234,6 +1234,15 @@ const Hotel: React.FC = () => {
                     // console.log(data);
                     if (response.ok) {
                        setModal5(false);
+                       setInputValues({
+                        fromdate: '',
+                        todate: '',
+                        bookingtype: '',
+                        people_id: '',
+                        Assessment_code: '',
+                        Data: '',
+                        Comment:'',
+                      })
     
                         // Update UI to reflect cancellation
                         setCancelledIds(prevIds => [...prevIds, id]);

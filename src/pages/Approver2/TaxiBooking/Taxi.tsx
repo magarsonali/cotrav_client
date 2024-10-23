@@ -1268,12 +1268,21 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                 });
 
                 const data = await response.json();
-                if (response.ok) {
-                    // Display success message
+                 // console.log(data);
+                 if (response.ok) {
                   setModal5(false);
+                  setInputValues({
+                   fromdate: '',
+                   todate: '',
+                   bookingtype: '',
+                   people_id: '',
+                   Assessment_code: '',
+                   Data: '',
+                   Comment:'',
+                 })
 
-                    // Update UI to reflect cancellation
-                    setCancelledIds(prevIds => [...prevIds, id]);
+                   // Update UI to reflect cancellation
+                   setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
                     // Handle error or display error message
                     Swal.fire({

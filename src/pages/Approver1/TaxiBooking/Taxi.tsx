@@ -936,7 +936,7 @@ const handleTabClick = (status:any) => {
                 formData.append('send_sms',send_sms);
                 formData.append('send_email',send_email);
                 // Show confirmation dialog
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
                   text: 'Are you sure you want to reject this booking?',
@@ -959,12 +959,21 @@ const handleTabClick = (status:any) => {
     
                     const data = await response.json();
                     console.log(data);
+                    // console.log(data);
                     if (response.ok) {
-                        // Display success message
                       setModal5(false);
-    
-                        // Update UI to reflect cancellation
-                        setCancelledIds(prevIds => [...prevIds, id]);
+                      setInputValues({
+                       fromdate: '',
+                       todate: '',
+                       bookingtype: '',
+                       people_id: '',
+                       Assessment_code: '',
+                       Data: '',
+                       Comment:'',
+                     })
+   
+                       // Update UI to reflect cancellation
+                       setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
                         Swal.fire({

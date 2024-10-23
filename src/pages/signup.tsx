@@ -143,15 +143,22 @@ const RecoverIdBox = () => {
 
             if (response.ok && data.success === '1') {
                 // Show SweetAlert for success
-                // setInputValues({
-                //   Location: '',
-                //   Company_name: '',
-                //   contact: '',
-                //   contact_person: '',
-                //   client_type: '',
-                //   remark: '',
-                //   email: '',
-                // })
+                setInputValues({
+                    Location: '',
+                    Company_name: '',
+                    contact: '',
+                    contact_person: '',
+                    client_type: '',
+                    remark: '',
+                    email: '',
+                    Location2: '',
+                    Company_name2: '',
+                    contact2: '',
+                    contact_person2: '',
+                    client_type2: '',
+                    remark2: '',
+                    email2: '',
+                })
                 await Swal.fire({
                     title: 'Success!',
                     text: 'Sign up request sent successfully',
@@ -199,22 +206,29 @@ const RecoverIdBox = () => {
             });
 
             const data = await response.json();
-            console.log(data);
+            // console.log(data);
 
             // Safely check if data.response exists and is not null
             const dataError = data?.response?.error || 'Unknown error';
 
             if (response.ok && data.success === '1') {
                 // Show SweetAlert for success
-                // setInputValues({
-                //   Location: '',
-                //   Company_name: '',
-                //   contact: '',
-                //   contact_person: '',
-                //   client_type: '',
-                //   remark: '',
-                //   email: '',
-                // })
+                setInputValues({
+                    Location: '',
+                    Company_name: '',
+                    contact: '',
+                    contact_person: '',
+                    client_type: '',
+                    remark: '',
+                    email: '',
+                    Location2: '',
+                    Company_name2: '',
+                    contact2: '',
+                    contact_person2: '',
+                    client_type2: '',
+                    remark2: '',
+                    email2: '',
+                })
                 await Swal.fire({
                     title: 'Success!',
                     text: 'Sign up request sent successfully',

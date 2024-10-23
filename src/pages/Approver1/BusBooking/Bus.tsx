@@ -1163,6 +1163,15 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                 console.log(data);
                 if (response.ok) {
                     setModal5(false);
+                    setInputValues({
+                      fromdate: '',
+                      todate: '',
+                      bookingtype: '',
+                      people_id: '',
+                      Assessment_code: '',
+                      Data: '',
+                      Comment:'',
+                    })
                     // Update UI to reflect cancellation
                     setCancelledIds(prevIds => [...prevIds, id]);
                 } else {

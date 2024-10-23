@@ -1137,7 +1137,7 @@ const Flight : React.FC = () => {
                 formData.append('send_sms',send_sms);
                 formData.append('send_email',send_email);
                 formData.append('reason_cancel',InputValues.Comment);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
@@ -1160,13 +1160,21 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
 
-                    const data = await response.json();
-                    if (response.ok) {
-                       
-
-                        // Update UI to reflect cancellation
-                        setCancelledIds((prevIds) => [...prevIds, id]);
-                        setModal5(false);
+                     // console.log(data);
+                     if (response.ok) {
+                      setModal5(false);
+                      setInputValues({
+                       fromdate: '',
+                       todate: '',
+                       bookingtype: '',
+                       people_id: '',
+                       Assessment_code: '',
+                       Data: '',
+                       Comment:'',
+                     })
+   
+                       // Update UI to reflect cancellation
+                       setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
                         Swal.fire({

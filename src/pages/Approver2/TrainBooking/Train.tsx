@@ -1290,17 +1290,21 @@ const handleActionClick9 = (rowData: RowData) => {
                 });
 
                 const data = await response.json();
+                // console.log(data);
                 if (response.ok) {
-                    // Display success message
-                    Swal.fire({
-                        title: 'Booking Cancelled',
-                        text: 'The booking has been successfully cancelled.',
-                        icon: 'success',
-                        customClass:'sweet-alerts',
-                    });
+                  setModal5(false);
+                  setInputValues({
+                   fromdate: '',
+                   todate: '',
+                   bookingtype: '',
+                   people_id: '',
+                   Assessment_code: '',
+                   Data: '',
+                   Comment:'',
+                 })
 
-                    // Update UI to reflect cancellation
-                    setCancelledIds(prevIds => [...prevIds, id]);
+                   // Update UI to reflect cancellation
+                   setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
                     // Handle error or display error message
                     Swal.fire({

@@ -2111,7 +2111,7 @@ const Reject = async (rowData:any) => {
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                     <div>
-                                                        <button className="btn btn-success test2 mbutton_color r-2" onClick={() => setModal1(true)}>
+                                                        <button className="btn btn-success test2 button_color mr-2" onClick={() => setModal1(true)}>
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div>

@@ -1227,10 +1227,21 @@ const loderData = async () => {
                 });
 
                 const data = await response.json();
-                if (response.ok) {
-                    setModal5(false);
-                    // Update UI to reflect cancellation
-                    setCancelledIds(prevIds => [...prevIds, id]);
+                 // console.log(data);
+                 if (response.ok) {
+                  setModal5(false);
+                  setInputValues({
+                   fromdate: '',
+                   todate: '',
+                   bookingtype: '',
+                   people_id: '',
+                   Assessment_code: '',
+                   Data: '',
+                   Comment:'',
+                 })
+
+                   // Update UI to reflect cancellation
+                   setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
                     // Handle error or display error message
                     Swal.fire({
