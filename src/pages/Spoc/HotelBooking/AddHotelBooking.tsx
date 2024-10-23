@@ -681,6 +681,9 @@ const AddHotelBookings: React.FC = () => {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
                 if (access_token && admin_id_1 && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
+                    
                     const admin_id_1 = '1';
                     const send_sms = '1';
                     const send_email = '1';
@@ -701,7 +704,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
@@ -759,6 +762,9 @@ const AddHotelBookings: React.FC = () => {
                         //   console.log(data);
                     } //   console.log(data);
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
+                    
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
                     const send_sms = '1';
@@ -778,7 +784,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
@@ -839,6 +845,9 @@ const AddHotelBookings: React.FC = () => {
                 }
             } else if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
+                    
                     const formData = new URLSearchParams();
                     const send_sms = '1';
                     const send_email = '1';
@@ -854,7 +863,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('employee_id_1', '');

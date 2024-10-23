@@ -502,6 +502,8 @@ const formatForApi = (dateString: string) => {
             setButtonDisabled(true); // Disable the button
            
                 if (access_token && Employee_admin_id && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
                     const Employee_admin_id = '1';
                     const send_sms='1';
                     const send_email ='1';
@@ -522,7 +524,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
@@ -569,6 +571,8 @@ const formatForApi = (dateString: string) => {
                         //   console.log(data);
                     } //   console.log(data);
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
                     console.log('hello');
@@ -589,7 +593,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('from_city', inputValues.From_city);
                     formData.append('room_type', inputValues.Room_type1);
@@ -638,6 +642,8 @@ const formatForApi = (dateString: string) => {
                 }
              else {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
+                    const Nearby = NearbyLocationElement.value;
                     const formData = new URLSearchParams();
                     const send_sms='1';
                     const send_email ='1';
@@ -654,7 +660,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('dep_datetime', formatForApi(inputValues.check_out));
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
-                    formData.append('nearby_location', inputValues.nearby_location);
+                    formData.append('nearby_location', Nearby);
                     formData.append('to_city', inputValues.Location);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('employee_id_1', '');
@@ -1044,7 +1050,10 @@ const formatForApi = (dateString: string) => {
                                 value={inputValues.Preferred}
                                 {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
                                 onChange={(e) => {
-                                    handleInputChange('Preferred', e.target.value);
+                                    const value = e.target.value;
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('Preferred', alphanumericValue);
+                                    // handleInputChange('Preferred', e.target.value);
                                     clearErrors('Preferred');
                                 }}
                                 // onBlur={() => handleInputBlur('bookingReason')}
@@ -1125,7 +1134,10 @@ const formatForApi = (dateString: string) => {
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                 onChange={(e) => {
-                                    handleInputChange('bookingReason', e.target.value);
+                                    const value = e.target.value;
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    handleInputChange('bookingReason', alphanumericValue);
+                                    // handleInputChange('bookingReason', e.target.value);
                                     clearErrors('bookingReason');
                                 }}
                                 // onBlur={() => handleInputBlur('bookingReason')}

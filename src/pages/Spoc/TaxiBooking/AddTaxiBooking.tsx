@@ -644,6 +644,8 @@ const AddTaxiBookings: React.FC = () => {
                     }
                 }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
+                const PickcupLocationElement = document.getElementById('PickupLocation1') as HTMLInputElement;
+                const Pickup = PickcupLocationElement.value;
                 const tour_type = '1';
                 const days = '0';
                 const send_sms = '1';
@@ -669,7 +671,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('expected_kms', inputValues.expectedKmsUsage);
                 formData.append('booking_type', inputValues.taxiType);
                 formData.append('reason_booking', inputValues.bookingReason);
-                formData.append('pickup_location', inputValues.pickupLocation);
+                formData.append('pickup_location', Pickup);
                 formData.append('pickup_datetime', inputValues.pickupDateTime);
                 formData.append('employee_id_1', '');
                 formData.append('send_sms', send_sms);
@@ -805,6 +807,11 @@ const AddTaxiBookings: React.FC = () => {
                     }
                 }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
+                const PickcupLocationElement = document.getElementById('PickupLocation2') as HTMLInputElement;
+                const Pickup = PickcupLocationElement.value;
+                // console.log(Pickup);
+                const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
+                const Drop = DropLocationElement.value;
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
@@ -827,8 +834,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('suggested_package', inputValues.selectedPackage2);
                 formData.append('booking_type', inputValues.taxiType2);
                 formData.append('reason_booking', inputValues.bookingReason2);
-                formData.append('pickup_location', pickUpLocation2);
-                formData.append('drop_location', dropLocation);
+                formData.append('pickup_location', Pickup);
+                formData.append('drop_location', Drop);
                 formData.append('rate_id', selectedPackage2);
                 formData.append('pickup_datetime', inputValues.pickupDateTime2);
                 formData.append('no_of_seats', numberOfEmployees2.toString());
@@ -972,6 +979,11 @@ const AddTaxiBookings: React.FC = () => {
                     }
                 }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
+                const PickcupLocationElement = document.getElementById('PickupLocation3') as HTMLInputElement;
+                    const Pickup = PickcupLocationElement.value;
+                    // console.log(Pickup);
+                    const DropLocationElement = document.getElementById('droplocation2') as HTMLInputElement;
+                    const Drop = DropLocationElement.value;
                 const tour_type = '0';
                 const send_sms = '1';
                 const send_email = '1';
@@ -992,8 +1004,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('assessment_city', inputValues.assessment_city3);
                
                 formData.append('reason_booking', inputValues.bookingReason3);
-                formData.append('drop_location', inputValues.dropLocation3);
-                formData.append('pickup_location',inputValues.pickupLocation3);
+                formData.append('drop_location', Drop);
+                formData.append('pickup_location',Pickup);
                
                 formData.append('pickup_datetime', inputValues.pickupDateTime3);
                 formData.append('send_sms', send_sms);

@@ -945,7 +945,10 @@ const AddTaxiBookings: React.FC = () => {
                                             value={inputValues.spoc_comment}
                                             {...register('spoc_comment', { required: 'Enter your Opinion' })}
                                             onChange={(e) => {
-                                                handleInputChange('spoc_comment', e.target.value);
+                                                const value = e.target.value;
+                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                handleInputChange('spoc_comment', alphanumericValue);
+                                                // handleInputChange('spoc_comment', e.target.value);
                                                 clearErrors('spoc_comment');
                                             }}
                                         />
@@ -965,7 +968,10 @@ const AddTaxiBookings: React.FC = () => {
                                             value={inputValues.Preferred}
                                             {...register('Preferred', { required: 'Enter the Preferred Flight' })}
                                             onChange={(e) => {
-                                                handleInputChange('Preferred', e.target.value);
+                                                const value = e.target.value;
+                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                handleInputChange('Preferred', alphanumericValue);
+                                                // handleInputChange('Preferred', e.target.value);
                                                 clearErrors('Preferred');
                                             }}
                                         />
@@ -985,8 +991,10 @@ const AddTaxiBookings: React.FC = () => {
                                             className="textarea"
                                             value={inputValues.bookingReason}
                                             {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                            onChange={(e) => {
-                                                handleInputChange('bookingReason', e.target.value);
+                                            onChange={(e) => {const value = e.target.value;
+                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                handleInputChange('bookingReason', alphanumericValue);
+                                             // handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
                                             }}
                                         />
