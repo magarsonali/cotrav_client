@@ -944,7 +944,7 @@ const handleTabClick = (status:any) => {
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
                   cancelButtonColor: '#3085d6',
-                  confirmButtonText: 'Yes, cancel it!',
+                  confirmButtonText: 'Yes, Reject it!',
                   customClass:'sweet-alerts',
               });
                 if (confirmation.isConfirmed) {
@@ -1085,10 +1085,10 @@ const handleTabClick = (status:any) => {
     
         return (
           isAccepted ? (
-            <p style={{ color: 'green' }}>Accepted</p>
+            <p style={{ color: 'green' }}>Approved</p>
           ) : (
             <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
-              Accept 
+              Approve 
             </button>
           )
         );
@@ -1151,7 +1151,7 @@ const handleTabClick = (status:any) => {
                                             htmlFor="horizontalAssessmentCode"
                                             className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                            Comment
+                                            Enter Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"

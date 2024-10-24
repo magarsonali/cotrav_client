@@ -1145,7 +1145,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
               showCancelButton: true,
               confirmButtonColor: '#d33',
               cancelButtonColor: '#3085d6',
-              confirmButtonText: 'Yes, cancel it!',
+              confirmButtonText: 'Yes, Reject it!',
               customClass:'sweet-alerts',
           });
 
@@ -1447,7 +1447,7 @@ const Download = () => {
                                             htmlFor="horizontalAssessmentCode"
                                             className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                            Comment
+                                           Enter Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"

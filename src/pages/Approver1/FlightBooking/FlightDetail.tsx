@@ -62,7 +62,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                 const data2 = data.Flights;
                 const data3 = data2[0].passenger_data;
                 // console.log(data3);
-                const data4 = data3[0].people_id;
+                const data4 = data3.people_id;
                 console.log(data4);
                 const bookings = responseData.response.BookingDetail.People;
                 const peoples= bookings[0].id;
