@@ -1087,7 +1087,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 {...register('Boarding', { required: 'Enter the Boarding Point' })}
                                 onChange={(e) => {const value = e.target.value;
                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('boarding', alphanumericValue);clearErrors('Boarding')}}
                                 // onBlur={() => handleInputBlur('boarding')}
                                 
@@ -1277,7 +1277,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                 onChange={(e) => {const value = e.target.value;
                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('bookingReason', alphanumericValue);clearErrors('bookingReason')}}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />

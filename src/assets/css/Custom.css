@@ -477,7 +477,7 @@ border-radius: 0px !important;
         color: #fff; /* text color on hover */
         /* box-shadow: 2px 4px 10px rgba(173, 163, 245, 0.6) !important ; */
     }
-
+  
      .mantine-Pagination-item[data-active]{
         background-color: #785eff !important;
      }
@@ -500,6 +500,11 @@ border-radius: 0px !important;
 }
 .footer_font{
     font-size: 14px !important;
+}
+.footer_font:hover{
+    /* text-decoration: solid !important; */
+    color:rgb(239, 239, 239)  !important;
+    font-size: 15px !important;
 }
 .footer_font_label{
     font-size: 20px !important;

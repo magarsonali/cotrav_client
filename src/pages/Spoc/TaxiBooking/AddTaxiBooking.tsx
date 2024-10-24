@@ -1697,12 +1697,12 @@ const AddTaxiBookings: React.FC = () => {
 
                         // Update state or do something with the response data if needed
                     } else {
-                        console.error('Access token is not defined');
+                        // console.error('Access token is not defined');
                     }
                 }
             }
         } catch (error) {
-            console.error('Error fetching:', error);
+            // console.error('Error fetching:', error);
         }
 
         try {
@@ -1749,7 +1749,7 @@ const AddTaxiBookings: React.FC = () => {
 
                         // Update state or do something with the response data if needed
                     } else {
-                        console.error('Access token is not defined');
+                        // console.error('Access token is not defined');
                     }
                 } else {
                     // console.log('Please select both pickupCity2 and taxiType2');
@@ -1757,7 +1757,7 @@ const AddTaxiBookings: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching:', error);
+            // console.error('Error fetching:', error);
         }
     }; 
     const optionsArray = Array.from({ length: employeeOptions }, (_, i) => i + 1);
@@ -2793,7 +2793,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 value={inputValues.bookingReason2}
                                                 onChange={(e) => {const value = e.target.value;
                                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                     handleInputChange('bookingReason2', alphanumericValue);
                                                    }}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
@@ -3124,7 +3124,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 value={inputValues.bookingReason3}
                                                 onChange={(e) => {const value = e.target.value;
                                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                     handleInputChange('bookingReason3', alphanumericValue);}}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
                                             />

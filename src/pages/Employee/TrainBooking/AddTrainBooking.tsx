@@ -839,7 +839,10 @@ const selectStyles = {
                                 className="form-input"
                                 value={inputValues.boarding}
                                 {...register('Boarding', { required: 'Enter the Boarding Point' })}
-                                onChange={(e) => {handleInputChange('boarding', e.target.value);clearErrors('Boarding')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                    handleInputChange('boarding', alphanumericValue);}}
                                 // onBlur={() => handleInputBlur('boarding')}
                                 
                             />
@@ -998,7 +1001,10 @@ const selectStyles = {
                                 className="textarea"
                                 value={inputValues.bookingReason}
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                onChange={(e) => {handleInputChange('bookingReason', e.target.value);clearErrors('bookingReason')}}
+                                onChange={(e) => {const value = e.target.value;
+                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                    handleInputChange('bookingReason', alphanumericValue);clearErrors('bookingReason')}}
                                 // onBlur={() => handleInputBlur('bookingReason')}
                             />
                                {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}

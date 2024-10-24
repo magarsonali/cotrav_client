@@ -41,10 +41,10 @@ const Footer = () => {
                                         
                                     </li>
                                
-                            
+                                
                                     <li className='p-1 '>
                                     <a href="https://www.facebook.com/Cotravofficial/" target='_blank' className='flex'>
-                                    <IconFacebook fill={true} className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Facbook</span>
+                                    <IconFacebook fill={true} className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Facebook</span>
 
                                     </a>
                                         
