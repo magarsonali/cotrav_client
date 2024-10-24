@@ -205,9 +205,12 @@ const SerchTaxi : React.FC = () => {
         const to = from + pageSize;
         setRecordsData([...initialRecords.slice(from, to)]);
     }, [page, pageSize, initialRecords]);
-
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value.toLowerCase().includes(search.toLowerCase())));
+        const filteredData = initialRecords.filter((item) =>
+            Object.values(item).some((value) => 
+                value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())
+            )
+        );
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
