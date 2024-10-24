@@ -59,12 +59,14 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                 const responseData = await response.json();
                 // console.log(responseData);
                 const data = responseData.response.BookingDetail;
-                // const data2 = data.Flights;
-                // const data3 = data2[0].passenger_data;
+                const data2 = data.Flights;
+                const data3 = data2[0].passenger_data;
                 // console.log(data3);
+                const data4 = data3[0].people_id;
+                console.log(data4);
                 const bookings = responseData.response.BookingDetail.People;
                 const peoples= bookings[0].id;
-                console.log(peoples);
+                // console.log(peoples);
                 // console.log('Passenger Data:', bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
