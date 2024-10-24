@@ -1677,7 +1677,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 placeholder="Reason/Comment For Booking"
                                                 className="textarea"
                                                 value={inputValues.bookingReason}
-                                                onChange={(e) => handleInputChange('bookingReason', e.target.value)}
+                                                onChange={(e) =>{const value = e.target.value;
+                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('bookingReason', alphanumericValue);}}
                                                 // onBlur={() => handleInputBlur('bookingReason')}
                                             />
                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
@@ -1970,7 +1973,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 placeholder="Reason/Comment For Booking"
                                                 className="textarea"
                                                 value={inputValues.bookingReason2}
-                                                onChange={(e) => handleInputChange('bookingReason2', e.target.value)}
+                                                onChange={(e) => {const value = e.target.value;
+                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('bookingReason2', alphanumericValue)}}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
                                             />
                                             {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
@@ -2166,7 +2172,10 @@ const AddTaxiBookings: React.FC = () => {
                                                 placeholder="Reason/Comment For Booking"
                                                 className="textarea"
                                                 value={inputValues.bookingReason3}
-                                                onChange={(e) => handleInputChange('bookingReason3', e.target.value)}
+                                                onChange={(e) => {const value = e.target.value;
+                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('bookingReason3', alphanumericValue)}}
                                                 // onBlur={() => handleInputBlur('bookingReason2')}
                                             />
                                             {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}

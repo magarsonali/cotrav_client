@@ -2309,18 +2309,17 @@ const Download = () => {
                                                       return (row.pickup_city); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
-                                                { accessor: 'drop_city', title: 'To City', sortable: true, render: (row) => {
+                                                  { accessor: 'drop_city', title: 'To City', sortable: true, render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">To City</span>
-
-                                                          <span className="data">{(row.drop_city)}</span>
+                                                          <span className="data">{rowData.drop_city}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return (row.referdrop_cityence_no); // or return an empty string, or a different JSX element
+                                                      return rowData.drop_city; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'booking_datetime', title: 'Booking Date |Time	', sortable: true ,render: (row) => {

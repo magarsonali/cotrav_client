@@ -1051,7 +1051,7 @@ const formatForApi = (dateString: string) => {
                                 {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
                                 onChange={(e) => {
                                     const value = e.target.value;
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('Preferred', alphanumericValue);
                                     // handleInputChange('Preferred', e.target.value);
                                     clearErrors('Preferred');
@@ -1135,7 +1135,7 @@ const formatForApi = (dateString: string) => {
                                 {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                 onChange={(e) => {
                                     const value = e.target.value;
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('bookingReason', alphanumericValue);
                                     // handleInputChange('bookingReason', e.target.value);
                                     clearErrors('bookingReason');

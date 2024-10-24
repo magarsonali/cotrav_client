@@ -1178,7 +1178,7 @@ return (
                                 {...register('spoc_comment', { required: 'Enter your Opinion' })}
                                 onChange={(e) => {const value = e.target.value;
                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('spoc_comment', alphanumericValue);
                                     clearErrors('spoc_comment')}}
                                 // onBlur={() => handleInputBlur('spoc_comment')}
@@ -1201,7 +1201,7 @@ return (
                                 {...register('Preferred', { required: 'Enter the Preferred Flight' })}
                                 onChange={(e) => {const value = e.target.value;
                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('Preferred', alphanumericValue);
                                     clearErrors('Preferred')}}
                                 
@@ -1226,7 +1226,7 @@ return (
                                 onChange={(e) => {
                                     const value = e.target.value;
                                     // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                     handleInputChange('bookingReason', alphanumericValue);
                                     clearErrors('bookingReason')}}
                                 
