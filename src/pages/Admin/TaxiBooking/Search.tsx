@@ -64,6 +64,7 @@ const SerchTaxi : React.FC = () => {
     useEffect(() => {
         if (location.state && location.state.inputValues) {
             setInputValues(location.state.inputValues);
+            console.log(inputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -116,11 +117,11 @@ const SerchTaxi : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id',inputValues.reference_no);
                 formData.append('pickup_date',inputValues.date)
-                formData.append('spoc_id',inputValues.spoc_name);
+                formData.append('spoc_name',inputValues.spoc_name);
                 formData.append('pickup_location',inputValues.pickup_location);
              
-                console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/taxis/searchTaxiBookings`, {
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -161,11 +162,11 @@ const SerchTaxi : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id',inputValues.reference_no);
                 formData.append('pickup_date',inputValues.date)
-                formData.append('spoc_id',inputValues.spoc_name);
+                formData.append('spoc_name',inputValues.spoc_name);
                 formData.append('pickup_location',inputValues.pickup_location);
              
-                console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/taxis/searchTaxiBookings`, {
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -178,7 +179,7 @@ const SerchTaxi : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -278,7 +279,15 @@ const SerchTaxi : React.FC = () => {
                     value={inputValues.pickup_location}
                     onChange={(e) => handleInputChange('pickup_location', e.target.value)}
                 />
-                <select
+                 <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Spoc Name"
+                            value={inputValues.spoc_name}
+                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                        />
+                {/* <select
                     id="ctnSelect1"
                     className="form-select text-white-dark w-full"
                     value={inputValues.spoc_name}
@@ -292,7 +301,7 @@ const SerchTaxi : React.FC = () => {
                                 {Spoc.user_name}
                             </option>
                         ))}
-                </select>
+                </select> */}
                 <input
                     id="horizontalCode_desc"
                     type="date"
@@ -300,7 +309,7 @@ const SerchTaxi : React.FC = () => {
                     value={inputValues.date}
                     onChange={(e) => handleInputChange('date', e.target.value)}
                 />
-                <button className="btn btn-success" onClick={handleSearch}>Search</button>
+                <button className="btn btn-success button_color" onClick={handleSearch}>Search</button>
             </div>
         
                 </div>

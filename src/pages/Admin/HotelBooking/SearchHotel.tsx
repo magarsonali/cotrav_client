@@ -127,12 +127,12 @@ const searchHotel : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no3);
                 formData.append('pickup_date', inputValues.date3);
-                formData.append('spoc_id', inputValues.spoc_name3);
+                formData.append('spoc_name', inputValues.spoc_name3);
                 formData.append('pnr_no', inputValues.prn_no2);
                 formData.append('city', inputValues.city2);
 
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/hotels/searchHotelBookings `, {
+                const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -170,12 +170,12 @@ const searchHotel : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no3);
                 formData.append('pickup_date', inputValues.date3);
-                formData.append('spoc_id', inputValues.spoc_name3);
+                formData.append('spoc_name', inputValues.spoc_name3);
                 formData.append('pnr_no', inputValues.prn_no2);
                 formData.append('city', inputValues.city2);
 
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/hotels/searchHotelBookings `, {
+                const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -188,7 +188,7 @@ const searchHotel : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -293,7 +293,15 @@ const searchHotel : React.FC = () => {
                             value={inputValues.city2}
                             onChange={(e) => handleInputChange('city2', e.target.value)}
                         />
-                        <select
+                         <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Spoc Name"
+                            value={inputValues.spoc_name3}
+                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                        />
+                        {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
                             value={inputValues.spoc_name3}
@@ -307,9 +315,9 @@ const searchHotel : React.FC = () => {
                                         {Spoc.user_name}
                                     </option>
                                 ))}
-                        </select>
+                        </select> */}
                         <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date3} onChange={(e) => handleInputChange('date3', e.target.value)} />
-                        <button className="btn btn-success" onClick={handleSearch}>
+                        <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>

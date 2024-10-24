@@ -57,8 +57,14 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                 }
 
                 const responseData = await response.json();
+                // console.log(responseData);
                 const data = responseData.response.BookingDetail;
+                // const data2 = data.Flights;
+                // const data3 = data2[0].passenger_data;
+                // console.log(data3);
                 const bookings = responseData.response.BookingDetail.People;
+                const peoples= bookings[0].id;
+                console.log(peoples);
                 // console.log('Passenger Data:', bookings); // Add this line to debug
                 setData(data);
                 setPassengerData(bookings);
@@ -558,10 +564,10 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Flight Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                            </tr>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.ticket_no}</td>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">PRN Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
@@ -769,10 +775,10 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Flight Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
                                             </tr>
-                                            <tr>
+                                            {/* <tr>
                                                 <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                            </tr>
+                                                <td className="mb-5 mr-5 table-cell">{rowData.ticket_no}</td>
+                                            </tr> */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">PRN Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>

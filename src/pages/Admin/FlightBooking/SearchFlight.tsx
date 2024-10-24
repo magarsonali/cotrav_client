@@ -125,12 +125,12 @@ const serachFlight = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no4);
                 formData.append('pickup_date', inputValues.date4);
-                formData.append('spoc_id', inputValues.spoc_name4);
+                formData.append('spoc_name', inputValues.spoc_name4);
                 formData.append('pnr_no', inputValues.prn_no3);
                 formData.append('city', inputValues.city3);
 
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/flights/searchFlightBookings `, {
+                const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings `, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -169,12 +169,12 @@ const serachFlight = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no4);
                 formData.append('pickup_date', inputValues.date4);
-                formData.append('spoc_id', inputValues.spoc_name4);
+                formData.append('spoc_name', inputValues.spoc_name4);
                 formData.append('pnr_no', inputValues.prn_no3);
                 formData.append('city', inputValues.city3);
 
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/flights/searchFlightBookings `, {
+                const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -291,7 +291,15 @@ const serachFlight = () => {
                             value={inputValues.city3}
                             onChange={(e) => handleInputChange('city3', e.target.value)}
                         />
-                        <select
+                         <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Spoc Name"
+                            value={inputValues.spoc_name4}
+                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                        />
+                        {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
                             value={inputValues.spoc_name4}
@@ -305,9 +313,9 @@ const serachFlight = () => {
                                         {Spoc.user_name}
                                     </option>
                                 ))}
-                        </select>
+                        </select> */}
                         <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date4} onChange={(e) => handleInputChange('date4', e.target.value)} />
-                        <button className="btn btn-success" onClick={handleSearch}>
+                        <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>

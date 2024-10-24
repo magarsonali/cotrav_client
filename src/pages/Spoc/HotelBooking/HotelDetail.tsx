@@ -58,7 +58,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.BookingDetail;
                 const bookings = responseData.response.BookingDetail.People;
                 // console.log('Passenger Data:', bookings); // Add this line to debug

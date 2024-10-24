@@ -399,7 +399,7 @@ const AddBusBookings: React.FC = () => {
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -441,6 +441,7 @@ const AddBusBookings: React.FC = () => {
                     // formData.forEach( (val, key) =>{
                     //     console.log(key + " : " + val);
                     // })
+                    console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
@@ -496,7 +497,7 @@ const AddBusBookings: React.FC = () => {
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);

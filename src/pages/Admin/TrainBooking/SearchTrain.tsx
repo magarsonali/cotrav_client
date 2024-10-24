@@ -118,12 +118,12 @@ const SearchTrain : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id',inputValues.reference_no2);
                 formData.append('pickup_date',inputValues.date2)
-                formData.append('spoc_id',inputValues.spoc_name2);
+                formData.append('spoc_name',inputValues.spoc_name2);
                 formData.append('pnr_no',inputValues.prn_no1);
                 formData.append('city',inputValues.city1);
              
                 console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
+                const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -163,12 +163,12 @@ const SearchTrain : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id',inputValues.reference_no2);
                 formData.append('pickup_date',inputValues.date2)
-                formData.append('spoc_id',inputValues.spoc_name2);
+                formData.append('spoc_name',inputValues.spoc_name2);
                 formData.append('pnr_no',inputValues.prn_no1);
                 formData.append('city',inputValues.city1);
              
-                console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/trains/searchTrainBookings`, {
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -181,7 +181,7 @@ const SearchTrain : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -286,7 +286,15 @@ const SearchTrain : React.FC = () => {
                     value={inputValues.city1}
                     onChange={(e) => handleInputChange('city1', e.target.value)}
                 />
-                <select
+                 <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Spoc Name"
+                            value={inputValues.spoc_name2}
+                            onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
+                        />
+                {/* <select
                     id="ctnSelect1"
                     className="form-select text-white-dark w-full"
                     value={inputValues.spoc_name2}
@@ -300,7 +308,7 @@ const SearchTrain : React.FC = () => {
                                 {Spoc.user_name}
                             </option>
                         ))}
-                </select>
+                </select> */}
                 <input
                     id="horizontalCode_desc"
                     type="date"
@@ -308,7 +316,7 @@ const SearchTrain : React.FC = () => {
                     value={inputValues.date2}
                     onChange={(e) => handleInputChange('date2', e.target.value)}
                 />
-                <button className="btn btn-success" onClick={handleSearch}>Search</button>
+                <button className="btn btn-success button_color" onClick={handleSearch}>Search</button>
             </div>
         
                 </div>

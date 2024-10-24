@@ -1446,7 +1446,7 @@ const dashborad: React.FC = () => {
                                         </label>
                                         <input
                                             id="horizontalPassword"
-                                            type="date"
+                                            type="datetime-local"
                                             className="form-input text-white-dark"
                                             value={inputValues.date}
                                             onChange={(e) => handleInputChange('date', e.target.value)}
@@ -1456,7 +1456,15 @@ const dashborad: React.FC = () => {
                                         <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Select Spoc
                                         </label>
-                                        <select
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={inputValues.spoc_name}
+                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                        />
+                                        {/* <select
                                             id="ctnSelect1"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name}
@@ -1470,7 +1478,7 @@ const dashborad: React.FC = () => {
                                                         {Spoc.user_name}
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </select> */}
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1513,7 +1521,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PRN NO
+                                            PNR NO
                                         </label>
                                         <input
                                             id="horizontalPassword"
@@ -1553,7 +1561,15 @@ const dashborad: React.FC = () => {
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
-                                        <select
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={inputValues.spoc_name1}
+                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                        />
+                                        {/* <select
                                             id="ctnSelect1"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name1}
@@ -1567,7 +1583,7 @@ const dashborad: React.FC = () => {
                                                         {Spoc.user_name}
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </select> */}
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1596,7 +1612,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PRN NO
+                                            PNR NO
                                         </label>
                                         <input
                                             id="horizontalPassword"
@@ -1636,7 +1652,15 @@ const dashborad: React.FC = () => {
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
-                                        <select
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={inputValues.spoc_name2}
+                                            onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
+                                        />
+                                        {/* <select
                                             id="ctnSelect1"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name2}
@@ -1650,7 +1674,7 @@ const dashborad: React.FC = () => {
                                                         {Spoc.user_name}
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </select> */}
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1681,7 +1705,7 @@ const dashborad: React.FC = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="hotelprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PRN NO
+                                            PNR NO
                                         </label>
                                         <input
                                             id="hotelprn"
@@ -1721,7 +1745,15 @@ const dashborad: React.FC = () => {
                                         <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
-                                        <select
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={inputValues.spoc_name3}
+                                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                                        />
+                                        {/* <select
                                             id="hotelspoc"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name3}
@@ -1735,7 +1767,7 @@ const dashborad: React.FC = () => {
                                                         {Spoc.user_name}
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </select> */}
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1804,7 +1836,15 @@ const dashborad: React.FC = () => {
                                         <label htmlFor="flightspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
                                         </label>
-                                        <select
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={inputValues.spoc_name4}
+                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                        />
+                                        {/* <select
                                             id="flightspoc"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name4}
@@ -1818,7 +1858,7 @@ const dashborad: React.FC = () => {
                                                         {Spoc.user_name}
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </select> */}
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">

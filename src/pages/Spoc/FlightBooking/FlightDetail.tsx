@@ -563,7 +563,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_no}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">PRN Number</td>
@@ -775,7 +775,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_no}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">PRN Number</td>

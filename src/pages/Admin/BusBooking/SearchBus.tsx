@@ -124,12 +124,12 @@ const SearhBus : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no1);
                 formData.append('pickup_date', inputValues.date1);
-                formData.append('spoc_id', inputValues.spoc_name1);
+                formData.append('spoc_name', inputValues.spoc_name1);
                 formData.append('pnr_no', inputValues.prn_no);
                 formData.append('city', inputValues.city);
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/bus/searchBusBookings`, {
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -168,12 +168,12 @@ const SearhBus : React.FC = () => {
                 formData.append('user', user);
                 formData.append('booking_id', inputValues.reference_no1);
                 formData.append('pickup_date', inputValues.date1);
-                formData.append('spoc_id', inputValues.spoc_name1);
+                formData.append('spoc_name', inputValues.spoc_name1);
                 formData.append('pnr_no', inputValues.prn_no);
                 formData.append('city', inputValues.city);
 
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/bus/searchBusBookings`, {
+                const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -288,7 +288,15 @@ const SearhBus : React.FC = () => {
                             value={inputValues.city}
                             onChange={(e) => handleInputChange('city', e.target.value)}
                         />
-                        <select
+                          <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Spoc Name"
+                            value={inputValues.spoc_name1}
+                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                        />
+                        {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
                             value={inputValues.spoc_name1}
@@ -302,9 +310,9 @@ const SearhBus : React.FC = () => {
                                         {Spoc.user_name}
                                     </option>
                                 ))}
-                        </select>
+                        </select> */}
                         <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date1} onChange={(e) => handleInputChange('date1', e.target.value)} />
-                        <button className="btn btn-success" onClick={handleSearch}>
+                        <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>
