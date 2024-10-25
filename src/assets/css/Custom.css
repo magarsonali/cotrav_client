@@ -501,6 +501,9 @@ border-radius: 0px !important;
 .footer_font{
     font-size: 14px !important;
 }
+.icon_effect:hover{
+    width:16px !important;
+}
 .footer_font:hover{
     /* text-decoration: solid !important; */
     color:rgb(239, 239, 239)  !important;

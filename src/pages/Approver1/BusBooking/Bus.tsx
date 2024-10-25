@@ -1124,6 +1124,16 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
   const [cancelledIds, setCancelledIds] = useState<string[]>([]);
   const Reject = async (rowData:any) => {
     const { reference_no: referenceNo} = rowData;
+    if (!InputValues.Comment.trim()) {
+      Swal.fire({
+          // title: 'Error',
+          title: 'Rejection reason is required',
+          confirmButtonColor: '#d33',
+          // icon: 'error',
+          customClass: 'sweet-alerts',
+      });
+      return; // Exit if the comment is empty
+  }
     try {
        
         if (access_token) {
@@ -1397,6 +1407,18 @@ const Download = () => {
    
 };
 
+const handleClear= ()=>{
+  setModal5(false);
+  setInputValues({
+    fromdate: '',
+    todate: '',
+    bookingtype: '',
+    people_id: '',
+    Assessment_code: '',
+    Data: '',
+    Comment:'',
+  })
+}
     return (
         <div>
           <div className="mb-5">
@@ -1430,12 +1452,12 @@ const Download = () => {
                                 className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
                             >
                                 <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                    <div className="text-sm font-bold">Comment</div>
+                                    <div className="text-sm font-bold">Reason</div>
                                     <button
                                         type="button"
                                         className="text-white-dark hover:text-dark"
                                         style={{ color: 'red' }}
-                                        onClick={() => setModal5(false)}
+                                        onClick={() => handleClear()}
                                     >
                                         <IconX />
                                     </button>
@@ -1464,7 +1486,7 @@ const Download = () => {
                                         <button
                                             type="button"
                                             className="btn btn-danger test2"
-                                            onClick={() => setModal5(false)}
+                                            onClick={() => handleClear()}
                                         >
                                             Close
                                         </button>
