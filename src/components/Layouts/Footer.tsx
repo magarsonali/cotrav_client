@@ -30,12 +30,12 @@ const Footer = () => {
                                 <ul>
                                     <li className='p-1 '>
                                        <a href="https://www.instagram.com/cotravofficial/" target='_blank' className="flex "> 
-                                       <IconInstagram className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Instagram</span>
+                                       <IconInstagram className='icon icon_effect' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Instagram</span>
                                        </a>
                                     </li>
                                     <li className='p-1 '>
                                         <a href="https://x.com/cotravofficial" target='_blank' className='flex'>
-                                        <IconTwitter fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Twitter</span>
+                                        <IconTwitter fill={true} className='icon icon_effect'/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Twitter</span>
 
                                         </a>
                                         
@@ -44,14 +44,14 @@ const Footer = () => {
                                 
                                     <li className='p-1 '>
                                     <a href="https://www.facebook.com/Cotravofficial/" target='_blank' className='flex'>
-                                    <IconFacebook fill={true} className='icon' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Facebook</span>
+                                    <IconFacebook fill={true} className='icon icon_effect' />&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Facebook</span>
 
                                     </a>
                                         
                                     </li>
                                     <li className='p-1 '>
                                     <a href="https://www.linkedin.com/company/cotravofficial" target='_blank' className='flex'>
-                                    <IconLinkedin fill={true} className='icon'/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Linkedin</span>
+                                    <IconLinkedin fill={true} className='icon icon_effect   '/>&nbsp;&nbsp;&nbsp;<span className='mt-1 footer_font'>Linkedin</span>
                                     </a>
                                         
                                     </li>
