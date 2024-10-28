@@ -334,6 +334,16 @@ const ActiveUnassignBusDetail : React.FC = () => {
         }
     };
     const Reject = async () => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         try {
             if (access_token) {
                 const rejected_by = 'Admin';
@@ -389,6 +399,13 @@ const ActiveUnassignBusDetail : React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
+    const handleClear= ()=>{
+        setModal1(false);
+        setInputValues({
+        //  
+          Comment:'',
+        })
+      }
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -463,15 +480,15 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Comment</div>
-                                            <button type="button" className="text-white-dark hover:text-dark"  style={{color:'red'}} onClick={() => setModal1(false)}>
+                                            <div className="text-lg font-bold">Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark"  style={{color:'red'}} onClick={() => handleClear()}>
                                                 <IconX/>
                                             </button>
                                         </div>
                                         <div className="p-5">
                                             <div className="flex flex-row items-center w-full gap-4">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter Your Comment
+                                                    Enter The Rejection Reason
                                                 </label>
                                                 <input
                                                     id="horizontalAssessmentCode"
@@ -484,7 +501,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                                 />
                                             </div>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>

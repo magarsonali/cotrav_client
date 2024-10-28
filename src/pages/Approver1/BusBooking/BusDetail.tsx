@@ -48,6 +48,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     const access_token = localStorage.getItem('approver1_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const [modal1, setModal1] = useState(false);
     useEffect(() => {
         const fetchData = async () => {
             try {

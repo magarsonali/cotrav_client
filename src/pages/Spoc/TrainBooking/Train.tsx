@@ -1390,6 +1390,16 @@ const confirmation = await Swal.fire({
   
   const Reject = async (rowData:any) => {
       const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+      if (!InputValues.Comment.trim()) {
+        Swal.fire({
+            // title: 'Error',
+            title: 'Rejection reason is required',
+            confirmButtonColor: '#d33',
+            // icon: 'error',
+            customClass: 'sweet-alerts',
+        });
+        return; // Exit if the comment is empty
+    }
       try {
           if (access_token) {
               const formData = new URLSearchParams();
@@ -1433,6 +1443,18 @@ const confirmation = await Swal.fire({
           console.error('Error during rejection process:', error);
       }
   };
+  const handleClear= ()=>{
+    setModal5(false);
+    setInputValues({
+      fromdate: '',
+      todate: '',
+      bookingtype: '',
+      people_id: '',
+      Assessment_code: '',
+      Data: '',
+      Comment:'',
+    })
+  }
     return (
         <div>
            <div className="mb-5">
@@ -1466,12 +1488,12 @@ const confirmation = await Swal.fire({
                                 className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
                             >
                                 <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                    <div className="text-sm font-bold">Comment</div>
+                                    <div className="text-sm font-bold">Reason</div>
                                     <button
                                         type="button"
                                         className="text-white-dark hover:text-dark"
                                         style={{ color: 'red' }}
-                                        onClick={() => setModal5(false)}
+                                        onClick={() => handleClear()}
                                     >
                                         <IconX />
                                     </button>
@@ -1483,7 +1505,7 @@ const confirmation = await Swal.fire({
                                             htmlFor="horizontalAssessmentCode"
                                             className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                            Comment
+                                            Enter The Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"
@@ -1500,7 +1522,7 @@ const confirmation = await Swal.fire({
                                         <button
                                             type="button"
                                             className="btn btn-danger test2"
-                                            onClick={() => setModal5(false)}
+                                            onClick={() => handleClear()}
                                         >
                                             Close
                                         </button>

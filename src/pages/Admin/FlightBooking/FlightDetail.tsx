@@ -358,6 +358,16 @@ const ActiveUnassignFlightDetail : React.FC = () => {
         }
     };
     const Reject = async () => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -435,6 +445,7 @@ const ActiveUnassignFlightDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+      
     // Render details using rowData...
     return (
 
