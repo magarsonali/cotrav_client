@@ -58,13 +58,20 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
     
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    const status = data.status;
+
+                    // console.log(status);
                     const flights = data.Flights;
-                    const passenger = flights[0].passenger_data;
+                    
                     const bookings = responseData.response.BookingDetail.People;
     
                     setData(data);
                     setPassengerData(bookings);
-                    setTicket(passenger);  // Ensure Ticket is set to an array, not a string
+                    if(status==='Assigned'|| status==='Invoice Created'){
+                    const passenger = flights[0].passenger_data;
+                    setTicket(passenger); 
+                    }
+                     // Ensure Ticket is set to an array, not a string
                     setLoading(false); // Set loading state to false after fetching data
                 }
             } catch (error) {
@@ -675,9 +682,9 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                     </td>
                 </tr>
 
-                {/* Find the matching ticket for this passenger */}
-                {Ticket.filter(ticket => ticket.people_id === passenger.id).map((ticket:any, ticketIndex:any) => (
+                {/* Find the matching ticket for this passenger */}    {Ticket.filter(ticket => ticket.people_id === passenger.id).map((ticket:any, ticketIndex:any) => (
                     <tr key={ticketIndex}>
+            
                         <td className="mb-5 mr-5 table-cell">Ticket Number</td>
                         <td className="mb-5 mr-5 table-cell">{ticket.ticket_no}</td>
                     </tr>

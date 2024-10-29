@@ -239,7 +239,9 @@ const Employee: React.FC = () => {
         try {
             // console.log('hello');
             if (access_token) {
-                if (!validateForm()) return;
+              
+                if (!validateForm2()) return;
+                console.log('hello');
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('people_id', inputValues.id);
@@ -275,7 +277,7 @@ const Employee: React.FC = () => {
                     confirmButtonText: 'Edit',
                     customClass: 'sweet-alerts',
                 });
-
+ 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
@@ -319,10 +321,20 @@ const Employee: React.FC = () => {
         return Object.keys(newErrors).length === 0;
     };
 
+    const validateForm2 = () => {
+        const newErrors: Partial<InputState> = {};
+       
+        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+        
+    };
     const handleAddEmployee = async () => {
         if (!validateForm()) return;
+        
         try {
             if (access_token) {
+              
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);

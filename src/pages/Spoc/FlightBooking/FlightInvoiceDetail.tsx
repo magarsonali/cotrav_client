@@ -19,6 +19,7 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
+    id:string;
     // Add other properties if needed
 }
 // interface Company {
@@ -205,7 +206,8 @@ const Detail : React.FC = () => {
             </div>
         );
     };
-
+    const [Ticket, setTicket] = useState<any[]>([]); 
+  
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -228,17 +230,25 @@ const Detail : React.FC = () => {
                     if (!response.ok) {
                         throw new Error('Network response was not ok');
                     }
-
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                   
+                    const bookings = responseData.response.BookingDetail.People;
+    // console.log(bookings);
+                    // setData(data);
+                    // setPassengerData(bookings);
+                    const flights = data.Flights;
+                    const passenger = flights[0].passenger_data;
+                    setTicket(passenger);  // Ensure Ticket is set to an array, not a string
+                    setLoading(false); // Set loading state to false after fetching data
+                  
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const status = data.invoice_status;
                     const id = data.invoice_id;
-                    const bookings = responseData.response.BookingDetail.People;
-                    setStatus(status);
+            setStatus(status);
                     setInvoice(id);
-                    setData(data);
+                    // setData(data);
                     // console.log(id)
                     setData(data);
 
@@ -630,10 +640,7 @@ const Detail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Flight Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.flight_number}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                <td className="mb-5 mr-5 table-cell">{Data.ticket_no}</td>
-                                            </tr>
+                                           
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">PRN Number</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
@@ -728,35 +735,47 @@ const Detail : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className="w-full table-auto table-striped">
-                                        <tbody>
+                                <tbody>
                                             {passengerData.map((passenger, index) => (
-                                                <React.Fragment key={index}>
-                                                   <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{textAlign:'center'}}>Passenger {index + 1}</td></tr>
-                                                   <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Employee Id</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Name</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Email</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Contact Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
-                                                        <td className="mb-5 mr-5 table-cell">
-                                                            {passenger.id_proof_type} | {passenger.id_proof_no}
-                                                        </td>
-                                                    </tr>
-                                                </React.Fragment>
-                                            ))}
-                                        </tbody>
+            <React.Fragment key={index}>
+                <tr>
+                    <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                        Passenger {index + 1}
+                    </td>
+                </tr>
+                <tr>
+                    <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                    <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                </tr>
+                <tr>
+                    <td className="mb-5 mr-5 table-cell">Name</td>
+                    <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                </tr>
+                <tr>
+                    <td className="mb-5 mr-5 table-cell">Email</td>
+                    <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                </tr>
+                <tr>
+                    <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                </tr>
+                <tr>
+                    <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                    <td className="mb-5 mr-5 table-cell">
+                        {passenger.id_proof_type} | {passenger.id_proof_no}
+                    </td>
+                </tr>
+
+                {/* Find the matching ticket for this passenger */}
+                {Ticket.filter(ticket => ticket.people_id === passenger.id).map((ticket:any, ticketIndex:any) => (
+                    <tr key={ticketIndex}>
+                        <td className="mb-5 mr-5 table-cell">Ticket Number</td>
+                        <td className="mb-5 mr-5 table-cell">{ticket.ticket_no}</td>
+                    </tr>
+                ))}
+            </React.Fragment>
+        ))}
+    </tbody>
                                     </table>
                                 </div>
                             </div>
