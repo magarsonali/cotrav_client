@@ -71,6 +71,7 @@ interface codeOption {
     label: string;
 }
 interface CityOption {
+    key:string;
     value: string;
     label: string;
 }
@@ -437,6 +438,11 @@ const AddHotelBookings: React.FC = () => {
 
     // Function to fetch cities
     const [cityoptions, setcityOptions] = useState<CityOption[]>([]);
+    const [selectedCityId, setSelectedCityId] = useState<string | null>(null); // State to store selected city ID
+
+    useEffect(() => {
+        fetchCities();
+    }, []);
 
     const fetchCities = async () => {
         try {
@@ -452,28 +458,28 @@ const AddHotelBookings: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                const data2 = data.response.Cities;
                 const formatted: CityOption[] = data.response.Cities.map((city: any) => ({
                     key: city.id,
                     value: city.name,
                     label: city.name,
                 }));
                 setcityOptions(formatted);
-                // console.log(data2);
-                // setCities(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
     };
+
     const handleCityChange = (selectedOption: SingleValue<CityOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, Location: selectedOption.value });
+            setSelectedCityId(selectedOption.key); // Store selected city ID
         } else {
-            // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, Location: '' });
+            setSelectedCityId(null); // Clear selected city ID when option is cleared
         }
     };
+
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -713,6 +719,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('city_id', selectedCityId||'');
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -793,7 +800,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    
+                    formData.append('city_id', selectedCityId||'');
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -806,7 +813,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -874,6 +881,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('id_proof_no_1', '');
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
+                    formData.append('city_id', selectedCityId||'');
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -957,27 +965,27 @@ const AddHotelBookings: React.FC = () => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
-                                    name="Location"
-                                    control={control}
-                                    rules={{ required: 'Select the City' }}
-                                    render={({ field }) => (
-                                        <Select
-                                            id="Location"
-                                            className="Select input text-white-dark"
-                                            value={cityoptions.find((option) => option.value === inputValues.Location)}
-                                            onChange={(selectedOption) => {
-                                                handleCityChange(selectedOption, 'Location');
-                                                clearErrors('Location');
-                                                field.onChange(selectedOption);
-                                            }}
-                                            options={cityoptions}
-                                            isClearable
-                                            placeholder="--Select--"
-                                            classNamePrefix="select"
-                                            styles={selectStyles}
-                                        />
-                                    )}
-                                />
+                    name="Location"
+                    control={control}
+                    rules={{ required: 'Select the City' }}
+                    render={({ field }) => (
+                        <Select
+                            id="Location"
+                            className="Select input text-white-dark"
+                            value={cityoptions.find((option) => option.value === inputValues.Location)}
+                            onChange={(selectedOption) => {
+                                handleCityChange(selectedOption, 'Location');
+                                clearErrors('Location');
+                                field.onChange(selectedOption);
+                            }}
+                            options={cityoptions}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                        />
+                    )}
+                />
                                 {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
                                 {/* <select
                                 id="ctnSelect1"
@@ -1260,11 +1268,7 @@ const AddHotelBookings: React.FC = () => {
                                     value={inputValues.Preferred}
                                     {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
                                     onChange={(e) => {
-                                        const value = e.target.value;
-                                    // Only allow alphabets and numbers (alphanumeric characters)
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                    handleInputChange('Preferred', alphanumericValue);
-                                        // handleInputChange('Preferred', e.target.value);
+                                        handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
                                     // onBlur={() => handleInputBlur('bookingReason')}

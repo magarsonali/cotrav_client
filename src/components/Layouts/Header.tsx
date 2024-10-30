@@ -99,7 +99,7 @@ const Header: React.FC = () => {
         if (storedRoles) {
             try {
                 const rolesArray = JSON.parse(storedRoles);
-                console.log('Parsed Roles Array:', rolesArray); // Debugging line
+                // console.log('Parsed Roles Array:', rolesArray); // Debugging line
                 setAvailableRoles(rolesArray);
             } catch (error) {
                 console.error('Error parsing stored roles:', error);

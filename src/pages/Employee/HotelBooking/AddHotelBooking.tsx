@@ -72,6 +72,7 @@ interface codeOption {
 }
 interface CityOption {
     value: string;
+    key:string;
     label: string;
 }
 const AddHotelBookings : React.FC = () => {
@@ -365,6 +366,12 @@ const AddHotelBookings : React.FC = () => {
     // Function to fetch cities
     const [cityoptions, setcityOptions] = useState<CityOption[]>([]);
 
+    const [selectedCityId, setSelectedCityId] = useState<string | null>(null); // State to store selected city ID
+
+    useEffect(() => {
+        fetchCities();
+    }, []);
+
     const fetchCities = async () => {
         try {
             if (access_token) {
@@ -379,28 +386,28 @@ const AddHotelBookings : React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                const data2 = data.response.Cities;
                 const formatted: CityOption[] = data.response.Cities.map((city: any) => ({
                     key: city.id,
                     value: city.name,
                     label: city.name,
                 }));
                 setcityOptions(formatted);
-                // console.log(data2);
-                // setCities(data2); // Set the fetched cities to state
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
         }
     };
+
     const handleCityChange = (selectedOption: SingleValue<CityOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, Location: selectedOption.value });
+            setSelectedCityId(selectedOption.key); // Store selected city ID
         } else {
-            // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, Location: '' });
+            setSelectedCityId(null); // Clear selected city ID when option is cleared
         }
     };
+
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -533,6 +540,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('send_email',send_email);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('city_id', selectedCityId||'');
 
                   
                     // console.log('Form Data:', formData.toString());
@@ -575,7 +583,7 @@ const formatForApi = (dateString: string) => {
                     const Nearby = NearbyLocationElement.value;
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
-                    console.log('hello');
+                    // console.log('hello');
                     const send_sms='1';
                     const send_email ='1';
 
@@ -603,12 +611,15 @@ const formatForApi = (dateString: string) => {
                     formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
 
-                   
+                    formData.append('city_id', selectedCityId||'');
+
+                  
+                    // console.log('Form Data:', formData.toString());
                     // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
-                        text: 'Are you sure you want to add the hotel booking?',
+                        html: '<span style="color: green;">Are you sure you want to add the hotel booking?</span>',
                         // icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',

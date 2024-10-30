@@ -1327,7 +1327,7 @@ const loderData = async () => {
                 localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
                 return newHiddenIds;
               });
-            }, 2000);
+            }, 50000);
           } else {
             // Handle error or display error message
             Swal.fire({

@@ -1250,6 +1250,98 @@ const handleAccept = async (rowData: RowData) => {
       // console.error('Error fetching additional data:', error);
   }
 };
+const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+ 
+
+// Function to handle cancellation request
+const handleCancel = async (rowData: RowData) => {
+    try {
+       
+        if (access_token) {
+            const id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
+
+            // Show confirmation dialog
+            const confirmation = await Swal.fire({
+                title: 'Confirm Cancellation',
+                text: 'Are you sure you want to cancel this booking?',
+                // icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#d33',
+                // cancelButtonText:'No',
+                confirmButtonText: 'Yes, cancel it!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+                // Proceed with cancellation
+                const response = await fetch(`${API_BASE_URL}/flights/rejectSpocFlightBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                console.log(data);
+                if (response.ok) {
+                    // Display success message
+                    Swal.fire({
+                        title: 'Booking Cancelled',
+                        text: 'The booking has been successfully cancelled.',
+                        color: "#716add",
+                        icon: 'success',
+                        customClass:'sweet-alerts',
+                    });
+
+                    // Update UI to reflect cancellation
+                    setCancelledIds(prevIds => [...prevIds, id]);
+                } else {
+                    // Handle error or display error message
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Failed to cancel booking. Please try again later.',
+                        icon: 'error',
+                        customClass:'sweet-alerts',
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        // console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while processing your request. Please try again later.',
+            icon: 'error',
+            customClass:'sweet-alerts',
+        });
+    }
+};
+
+// Function to render cancel button with proper status
+const renderCancelButton = (rowData: RowData) => {
+    const id = rowData.id;
+
+    // Check if the booking is already cancelled or if cancellation request is successful
+    const isCancelled = cancelledIds.includes(id);
+
+    return (
+        <>
+            {isCancelled ? (
+                <p style={{ color: 'red' }}>Cancelled</p>
+            ) : (
+                <button className="btn btn-danger" onClick={() => handleCancel(rowData)}>
+                    Cancel Booking
+                </button>
+            )}
+        </>
+    );
+};
 const handleComment = async (rowData: RowData) => {
     const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
     const comment = comments[referenceNo];
@@ -1848,6 +1940,47 @@ const handleClear= ()=>{
                                                             },
                                                           
                                                       },
+                                                      {
+                                                        accessor: 'Cancel_booking',
+                                                        title: 'Cancel Booking',
+                                                        sortable: false,
+                                                        render: (rowData) => {
+                                                          const isMobileView = window.innerWidth <= 768;
+                                                          const Rejectbooking=()=> {
+                                                              const id = rowData.id;
+                                                              const isCancelled = cancelledIds.includes(id);
+                                                              const { status_company } = rowData
+                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
+                                                                return null; // Hide the Cancel button
+                                                              }
+                                                        
+                                                              return (
+                                                                  isCancelled ? (
+                                                                      <p style={{color:'red'}}>
+                                                                          Cancel
+                                                                      </p>
+                                                                      
+                                                                  ) : (
+                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancel(rowData)}>
+                                                                    Cancel
+                                                                </button>
+                                                                  )
+                                                              );
+                                                              
+                                                          }
+                                                          if (isMobileView) {
+                                                            return (
+                                                              <div className="table-row">
+                                                                <span className="label">Cancel Booking</span>
+                                                                <span className="data" >{Rejectbooking()}</span>
+                                                              </div>
+                                                            );
+                                                          } else {
+                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                          }
+                                                        },
+                                                      },
+                                                      
                                                         {
                                                             accessor: 'Details',
                                                             title: 'Details',

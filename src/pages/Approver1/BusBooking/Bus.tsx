@@ -1261,7 +1261,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                 localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
                 return newHiddenIds;
               });
-            }, 2000);
+            }, 50000);
           } else {
             // Handle error or display error message
             Swal.fire({
