@@ -221,7 +221,7 @@ const Footer = () => {
                     FAQ
                 </a>
             </div>
-            <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Cotrav All rights reserved.</div>
+            <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
         </div>
     );
 };
