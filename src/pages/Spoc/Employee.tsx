@@ -1,0 +1,1434 @@
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { Fragment, useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../store';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import IconBell from '../../components/Icon/IconBell';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import IconCode from '../../components/Icon/IconCode';
+import IconPencil from '../../components/Icon/IconPencil';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../components/Icon/IconX';
+import withReactContent from 'sweetalert2-react-content';
+import Swal from 'sweetalert2';
+import IconLoader from '../../components/Icon/IconLoader';
+import IconMenuMore from '../../components/Icon/Menu/IconMenuMore';
+import IconPlus from '../../components/Icon/IconPlus';
+import { API_BASE_URL } from '../API';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
+import IconUser from '../../components/Icon/IconUser';
+import useAuth from '../UseAuth';
+
+interface RowData {
+    [key: string]: string;
+    id: string;
+    people_name: string;
+    people_email: string;
+    people_cid: string;
+    people_contact: string;
+    gender: string;
+    date_of_birth: string;
+    aadhar_card_number: string;
+    is_active: string;
+    spoc_name: string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
+}
+interface InputState {
+    people_name: string;
+    people_email: string;
+    people_cid: string;
+    people_contact: string;
+    gender: string;
+    date_of_birth: string;
+    aadhar_card_number: string;
+    is_active: string;
+    spoc_name: string;
+    Location: string;
+    Age: string;
+    band: string;
+    department: string;
+    designation: string;
+    id: string;
+}
+interface City {
+    id: number;
+    name: string;
+    place_id: string;
+}
+interface Spoc {
+    id: number;
+    user_name: string;
+    subgroup_name: string;
+}
+
+const Employee: React.FC = () => {
+    useAuth();
+    const dispatch = useDispatch();
+    // const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(setPageTitle('Employee'));
+    }, [dispatch]);
+
+    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
+    const navigate = useNavigate();
+    const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    // const [tourType, setTourType] = useState([]);
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
+    const [recordsData, setRecordsData] = useState<RowData[]>([]);
+    const [search, setSearch] = useState('');
+    const [cities, setCities] = useState<City[]>([]);
+
+    const access_token = localStorage.getItem('spoc_access_token');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const [loading, setLoading] = useState(true); // State to track loading
+
+    const [inputValues, setInputValues] = useState<InputState>({
+        people_name: '',
+        people_email: '',
+        people_cid: '',
+        people_contact: '',
+        gender: '',
+        date_of_birth: '',
+        aadhar_card_number: '',
+        is_active: '',
+        spoc_name: '',
+        Location: '',
+        Age: '',
+        band: '',
+        department: '',
+        designation: '',
+        id: '',
+    });
+
+    useEffect(() => {
+        // Fetch data from API
+        fetchData();
+    }, []);
+
+    const handleInputChange = (field: keyof InputState, value: string) => {
+        if (field === 'aadhar_card_number') {
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
+            if (numericValue.length <= 12) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 12) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Aadhar card number must be 12 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
+                });
+            }
+        } else if (field === 'people_contact') {
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 10) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Contact number must be 10 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [field]: value,
+            });
+            setErrors({
+                ...errors,
+                [field]: '',
+            });
+        }
+    };
+
+    const [errors, setErrors] = useState<Partial<InputState>>({});
+
+    const [spoc, setSpoc] = useState<Spoc[]>([]);
+    useEffect(() => {
+        // Fetch data from API
+        fetchspocData();
+    }, []);
+    // console.log(access_token);
+    const fetchspocData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // console.log(responseData);
+                const data = responseData.response.Employees;
+                // console.log(data);
+                setSpoc(data);
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    useEffect(() => {
+        // Fetch data from API
+        fetchCities();
+    }, []);
+    const fetchCities = async () => {
+        try {
+            const access_token = '07ff2b094c6bb0a7f9be21e8beba6de5';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+            const data = await response.json();
+            const data2 = data.response.Cities;
+            // console.log(data);
+            // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
+            //     key: city.id,
+            //     value:city.name,
+            //     label:city.name,
+            // }));
+            // setcityOptions(formatted);
+            // console.log(data2);
+            setCities(data2); // Set the fetched cities to state
+        } catch (error) {
+            // console.error('Error fetching cities:', error);
+        }
+    };
+    const handleSumbit = async () => {
+        try {
+            // console.log('hello');
+            if (access_token) {
+              
+                if (!validateForm2()) return;
+                // console.log('hello');
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('people_id', inputValues.id);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('spoc_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                formData.append('is_active', inputValues.is_active);
+                // formData.append('designation',inputValues.designation);
+                // formData.append('department',inputValues.department);
+                // formData.append('band',inputValues.band);
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/editPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                const confirmation = await Swal.fire({
+                    title: 'Edit Employee Details',
+                    html: '<span style="color: green;">Are you sure you Want to edit Employee Details ?</span>',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Edit',
+                    customClass: 'sweet-alerts',
+                });
+ 
+                if (confirmation.isConfirmed) {
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        // console.log('Success Message:', message);
+                        setModal1(false);
+                        window.location.reload();
+                        navigate('/Admin/Employee', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        // console.log('Error Message:', message2);
+                        alert(message2);
+                        // setModal1(false);
+                        // window.location.reload();
+                        // navigate('/Admin/Employee', { state: { message2 } });
+                    }
+                    // console.log(data);
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    const validateForm = () => {
+        const newErrors: Partial<InputState> = {};
+        if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
+        if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
+        if (!inputValues.people_contact) newErrors.people_contact = 'Contact Number is required';
+        // if (!inputValues.people_email) newErrors.people_email = 'Email is required';
+        if (!inputValues.people_email) {
+            newErrors.people_email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
+            newErrors.people_email = 'Email is invalid';
+        }
+        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
+        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
+        if (!inputValues.gender) newErrors.gender = 'Gender is required';
+        if (!inputValues.aadhar_card_number) newErrors.aadhar_card_number = 'Adhar Card Number is required';
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const validateForm2 = () => {
+        const newErrors: Partial<InputState> = {};
+       
+        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+        
+    };
+    const handleAddEmployee = async () => {
+        if (!validateForm()) return;
+        
+        try {
+            if (access_token) {
+              
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // formData.append('user_id', inputValues.id);
+                formData.append('people_name', inputValues.people_name);
+                formData.append('people_cid', inputValues.people_cid);
+                formData.append('user_id', inputValues.spoc_name);
+                formData.append('people_contact', inputValues.people_contact);
+                formData.append('people_email', inputValues.people_email);
+                formData.append('date_of_birth', inputValues.date_of_birth);
+                formData.append('gender', inputValues.gender);
+                formData.append('home_city', inputValues.Location);
+                formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                // formData.append('is_active',inputValues.is_active);
+                // formData.append('designation',inputValues.designation);
+                // formData.append('department',inputValues.department);
+                // formData.append('band',inputValues.band);
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/addPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                const confirmation = await Swal.fire({
+                    title: 'Confirm',
+                    text: 'Are you sure you want to add New Employee ?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Add',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        // console.log('Success Message:', message);
+                        setModal2(false);
+                        window.location.reload();
+                        setInputValues({
+                            people_name: '',
+                            people_email: '',
+                            people_cid: '',
+                            people_contact: '',
+                            gender: '',
+                            date_of_birth: '',
+                            aadhar_card_number: '',
+                            is_active: '',
+                            spoc_name: '',
+                            Location: '',
+                            Age: '',
+                            band: '',
+                            department: '',
+                            designation: '',
+                            id: '',
+                        })
+                        navigate('/Admin/Employee', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // console.log('Error Message:', message2);
+                        // setModal2(false);
+                        // // window.location.reload();
+                        // navigate('/Admin/Employee', { state: { message2 } });
+                    }
+                    // console.log(data);
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    const handleEditClick = (rowData: any) => {
+        setInputValues({
+            people_name: rowData.people_name,
+            people_cid: rowData.people_cid,
+            people_contact: rowData.people_contact,
+            people_email: rowData.people_email,
+            date_of_birth: rowData.date_of_birth,
+            gender: rowData.gender,
+            aadhar_card_number: rowData.aadhar_card_number,
+            is_active: rowData.is_active,
+            spoc_name: rowData.spoc_name,
+            Location: '',
+            Age: rowData.Age,
+            band: rowData.band,
+            department: rowData.department,
+            designation: rowData.designation,
+            id: rowData.id,
+        });
+        setModal1(true);
+    };
+
+    const fetchData = async () => {
+        try {
+            if (access_token) {
+                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.People;
+                // setLoading(false);
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData([...initialRecords.slice(from, to)]);
+    }, [page, pageSize, initialRecords]);
+
+    useEffect(() => {
+        const filteredData = initialRecords.filter((item) => {
+            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+        });
+        setRecordsData(filteredData.slice(0, pageSize));
+        setPage(1);
+    }, [search]);
+
+    useEffect(() => {
+        const sortedData = [...initialRecords].sort((a, b) => {
+            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? -1 : 1;
+            }
+            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+                return sortStatus.direction === 'asc' ? 1 : -1;
+            }
+            return 0;
+        });
+        setRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [sortStatus]);
+
+    const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    const location = useLocation();
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setMessage(location.state.message);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+
+    useEffect(() => {
+        if (location.state?.message2) {
+            setMessage2(location.state.message2);
+            const fadeTimer = setTimeout(() => {
+                setFadeOut(true);
+                const removeMessageTimer = setTimeout(() => {
+                    setMessage2('');
+                    setFadeOut(false);
+                    navigate(location.pathname, { replace: true, state: {} });
+                }, 1000);
+                return () => clearTimeout(removeMessageTimer);
+            }, 5000);
+            return () => clearTimeout(fadeTimer);
+        }
+    }, [location.state, navigate]);
+    const fetchDownloadData = async (): Promise<any> => {
+        try {
+            if (access_token) {
+                const user = 'cadmin';
+                const Download = '1';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('is_download', Download);
+
+                const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // const data = responseData.response.People;
+                //   console.log(responseData);
+                return responseData.response.People; // Return the AssCodes array
+            }
+        } catch (error) {
+            // console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
+        }
+    };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+
+    const handleDownloadClick = async () => {
+        try {
+            setButtonDisabled(true);
+            const data = await fetchDownloadData();
+            // console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                // console.error('No data to download');
+            }
+        } catch (error) {
+            // console.error('Error downloading data:', error);
+        }finally{
+            setButtonDisabled(false);
+        }
+    };
+
+    const downloadExcel = (data: any) => {
+        const worksheet = XLSX.utils.json_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
+        saveAs(blob, 'Employee.xlsx');
+    };
+
+    return (
+        <div>
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold">Edit Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}}onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5 ml-3">
+                                            <form className="space-y-3">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee ID
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="text"
+                                                        value={inputValues.people_cid}
+                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                </div>
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Name
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_name}
+                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                    />
+                                                </div>
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Email
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalid"
+                                                        type="email"
+                                                        className="form-input"
+                                                        value={inputValues.people_email}
+                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Contact Number
+                                                    </label>
+                                                    <input
+                                                        id="people_contact"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_contact}
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+                                                </div>
+                                                {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Base Location City
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select input-width"
+                                                        onChange={(e) => handleInputChange('Location', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.Location}
+                                                        required
+                                                    >
+                                                        <option value="">Select Base Location City</option>
+                                                        {cities.length > 0 &&
+                                                            cities.map((city) => (
+                                                                <option key={city.id} value={city.id}>
+                                                                    {city.name}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                    
+                                                </div>
+                                                {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Date Of Birth
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Band
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.band}
+                                                        onChange={(e) => handleInputChange('band', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Department
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.department}
+                                                        onChange={(e) => handleInputChange('department', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Designation
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.designation}
+                                                        onChange={(e) => handleInputChange('designation', e.target.value)}
+                                                    />
+                                                </div>
+
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Gender
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select input-width"
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">Select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Aadhar Card Number
+                                                    </label>
+                                                    <input
+                                                        id="aadhar_card_number"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.aadhar_card_number}
+                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full  gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select input-width"
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.spoc_name}
+                                                        required
+                                                    >
+                                                        <option value="">Select </option>
+                                                        {spoc.length > 0 &&
+                                                            spoc.map((Spoc) => (
+                                                                <option key={Spoc.id} value={Spoc.id}>
+                                                                    {Spoc.user_name}({Spoc.subgroup_name})
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Is Active
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select input-width"
+                                                        value={inputValues.is_active}
+                                                        onChange={(e) => handleInputChange('is_active', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="1">Yes</option>
+                                                        <option value="0">No</option>
+                                                    </select>
+                                                </div>
+                                            </form>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger  danger test2" onClick={() => setModal1(false)}>
+                                                    cancel
+                                                </button>
+                                                <button type="button" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleSumbit}>
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-lg font-bold text-center get-text-middle">Add New Employee</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal2(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5 ml-3">
+                                            <form className="space-y-3">
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee Name<span>*</span>
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        placeholder="Employee Name"
+                                                        value={inputValues.people_name}
+                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                     {errors.people_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_name}</div>}
+                                                    </div>
+                                                </div>
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee ID<span>*</span>
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        placeholder="Employee ID"
+                                                        value={inputValues.people_cid}
+                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                        className="form-input"
+                                                    />
+                                                    {errors.people_cid && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_cid}</div>}
+                                                </div>
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Contact Number
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="people_contact"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_contact}
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+                                                      {errors.people_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_contact}</div>}
+                                                    </div>
+                                                </div>
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee Email<span>*</span>
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="email"
+                                                        className="form-input"
+                                                        placeholder="Employee Email"
+                                                        value={inputValues.people_email}
+                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                    />
+                                                    {errors.people_email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_email}</div>}
+                                                    </div>
+                                                </div>
+                                                
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select "
+                                                       
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                                        value={inputValues.spoc_name}
+                                                        required
+                                                    >
+                                                        <option value="">Select </option>
+                                                        {spoc.length > 0 &&
+                                                            spoc.map((Spoc) => (
+                                                                <option key={Spoc.id} value={Spoc.id}>
+                                                                    {Spoc.user_name}(Subgroup- {Spoc.subgroup_name})
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                    {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
+                                                    </div>
+                                                </div>
+                                                
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Base Location City
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select"
+                                                        onChange={(e) => handleInputChange('Location', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('Location')}
+                                                        // onChange={(e)=> handle}
+                                                        value={inputValues.Location}
+                                                        required
+                                                    >
+                                                        <option value=""> Select Base Location City</option>
+                                                        {cities.length > 0 &&
+                                                            cities.map((city) => (
+                                                                <option key={city.id} value={city.id}>
+                                                                    {city.name}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                    {errors.Location && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
+                                                    </div>
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Date Of Birth<span>*</span>
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                    />
+                                                      {errors.date_of_birth && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.date_of_birth}</div>}
+                                                    </div>
+                                                </div>
+                                              
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Gender
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select  "
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    {errors.gender && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.gender}</div>}
+                                                    </div>
+                                                </div>
+                                               
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Aadhar Card Number
+                                                    </label>
+                                                    <div className="w-full sm:w-3/4">
+                                                    <input
+                                                        id="aadhar_card_number"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.aadhar_card_number}
+                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+                                                       {errors.aadhar_card_number && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>}
+                                                    </div>
+                                                </div>
+                                             
+                                            </form>
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal2(false)}>
+                                                    close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleAddEmployee}>
+                                                    Add Employee
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            {/* {loading ? ( 
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : ( */}
+                <div className="panel mt-6">
+                    {message && (
+                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message}
+                        </div>
+                    )}
+                    {message2 && (
+                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                            {message2}
+                        </div>
+                    )}
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                        <h5 className="font-semibold text-sm dark:text-white-light flex">
+                            <IconUser className="w-10 h-5 px-1" />
+                            Employees
+                        </h5>
+                        <div className="grid lg:grid-cols-2 ltr:ml-auto rtl:mr-auto flex gap-2">
+                            <div>
+                                <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                    Download&nbsp;Employee&nbsp;List
+                                </button>
+                            </div>
+                            {/* <div>
+                                <button className="btn btn-success test2 mr-2 button_color " onClick={() => setModal2(true)}>
+                                    Add&nbsp;New&nbsp;Employee
+                                </button>
+                            </div> */}
+                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        </div>
+                    </div>
+                    {/* {loading ? ( 
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : ( */}
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                {
+                                    accessor: 'people_name',
+                                    title: 'Employee Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee Name </span>
+                                              <span className="data">{row.people_name}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return row.people_name; // or return an empty string, or a different JSX element
+                                        }
+                                      }, 
+                                    
+                                },
+                                {
+                                    accessor: 'people_cid',
+                                    title: 'Employee ID',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee ID </span>
+                                              <span className="data">{row.people_cid}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return row.people_cid; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'people_email',
+                                    title: 'Employee Email',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee Email </span>
+                                              <span className="data">{row.people_email}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return row.people_email; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'people_contact',
+                                    title: 'Employee Mobile',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Employee Mobile </span>
+                                              <span className="data">{row.people_contact}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return row.people_contact; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'age',
+                                    title: 'Age',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Age </span>
+                                              <span className="data">{row.age ?row.age :'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.age ?row.age :'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'designation',
+                                    title: 'Designation',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Designation </span>
+                                              <span className="data">{row.designation ? row.designation:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.designation ? row.designation:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'band',
+                                    title: 'Band',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Band  </span>
+                                              <span className="data">{row.band ? row.band:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.band ? row.band:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'department',
+                                    title: 'Department',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Department  </span>
+                                              <span className="data">{row.department ? row.department:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.department ? row.department:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'group_name',
+                                    title: 'Group Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Group Name </span>
+                                              <span className="data">{row.group_name ? row.group_name:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.group_name ? row.group_name:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'subgroup_name',
+                                    title: 'Sub Group Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Sub Group Name </span>
+                                              <span className="data">{row.subgroup_name ? row.subgroup_name:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.subgroup_name ? row.subgroup_name:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'spoc_name',
+                                    title: 'Spoc Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Spoc Name </span>
+                                              <span className="data">{row.spoc_name ? row.spoc_name:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.spoc_name ? row.spoc_name:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'cost_centre_code',
+                                    title: 'Cost Center Code',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Cost Center Code </span>
+                                              <span className="data">{row.cost_centre_code ? row.cost_centre_code:'NA'}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (row.cost_centre_code ? row.cost_centre_code:'NA'); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'is_active',
+                                    title: 'Is Active',
+                                    sortable: true,
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        const IsActive=() => {
+                                            if (rowData.is_active === '1') {
+                                                return <span style={{ color: 'green' }}>Active</span>;
+                                            } else if (rowData.is_active === '0') {
+                                                return <span style={{ color: 'red' }}>Deactive</span>;
+                                            }
+                                            return 'NA';
+                                        }
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Is Active </span>
+                                              <span className="data">{IsActive()}</span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return (IsActive()); // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                                {
+                                    accessor: 'edit',
+                                    title: 'Edit',
+                                    sortable: false,
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                          return (
+                                            <div className="table-row">
+                                              <span className="label">Edit  </span>
+                                              <span className="data"onClick={() => handleEditClick(rowData)}>
+                                              <IconPencil className='datatable-icon' /></span>
+                                            </div>
+                                          );
+                                        } else {
+                                          return <div onClick={() => handleEditClick(rowData)}>
+                                          <IconPencil />
+                                      </div> ; // or return an empty string, or a different JSX element
+                                        }
+                                      },
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>  
+                    {/* )} */}
+                </div>
+            {/* )} */}
+        </div>
+    );
+};
+
+export default Employee;

@@ -646,7 +646,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                {/* {Admin_id && (
+                               
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Employee" className="nav-link">
                                         <div className="flex items-center">
@@ -655,7 +655,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                            )} */}
+                       
                                 {Admin_id && (
                                     <li className="menu nav-item relative">
                                         <NavLink to="/Spoc/TaxiEmployee" className="nav-link ">

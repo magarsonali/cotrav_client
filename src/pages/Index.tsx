@@ -355,7 +355,7 @@ const LoginWithOTP = () => {
         setEmailValidated(false); // Reset email validation
         setSelectUser(false);
         setrole(false);
-
+        setOtp('');
         setError('');
         setMessage('');
     };

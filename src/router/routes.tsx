@@ -95,7 +95,7 @@ const Spoc_ClearedForBillingTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/
 const Spoc_UnpaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnpaidTaxiDetails'));
 const Spoc_PaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PaidTaxiDetails'));
 const AddTaxiBooking = lazy(()=> import('../pages/Spoc/TaxiBooking/AddTaxiBooking'));
-
+const Spoc_Employee = lazy(()=> import('../pages/Spoc/Employee'));
 
 const Spoc_Bus = lazy(() => import('../pages/Spoc/BusBooking/Bus'));
 const Spoc_AssignedBus = lazy(() => import('../pages/Spoc/BusBooking/ActiveAssignedBusDetails'));
@@ -438,6 +438,10 @@ const routes = [
      {
         path: '/Spoc/Taxi',
         element: <Spoc_Taxi />,
+    },
+    {
+        path: '/Spoc/Employee',
+        element: <Spoc_Employee />,
     },
     {
         path: '/Spoc/Taxi/ActiveAssigned/view/:id',
