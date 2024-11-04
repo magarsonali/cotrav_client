@@ -299,7 +299,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('admin_admin_id', roleData.admin_id);
                 localStorage.setItem('userRole', 'admin');
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
-    
+                localStorage.setItem('has_auth_level',roleData.has_auth_level);
                 navigate('/Admin/Dashboard', { replace: true });
                 break;
             default:

@@ -155,6 +155,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
+      
     return (
         <div className="panel">
    {loading ? ( // Display loader if loading state is true
