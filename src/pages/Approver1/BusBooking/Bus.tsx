@@ -1469,7 +1469,7 @@ const handleClear= ()=>{
                                             htmlFor="horizontalAssessmentCode"
                                             className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                           Enter Rejection Reason
+                                           Enter The Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"

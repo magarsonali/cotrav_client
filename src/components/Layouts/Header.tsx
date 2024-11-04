@@ -49,6 +49,7 @@ const Header: React.FC = () => {
     const userName = localStorage.getItem('userName');
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_auth_level=localStorage.getItem('has_auth_level') == '1';
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -475,30 +476,29 @@ const Header: React.FC = () => {
                                         </NavLink>
                                     </li>
                                  )} 
-                                <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
-                                    <NavLink to="/Admin/Group" className="nav-link">
-                                        <div className="flex items-center">
-                                            <FontAwesomeIcon
-                                                icon={faUserGroup}
-                                                style={{ width: '13px' }}
-                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`}
-                                            />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
-                                        </div>
-                                    </NavLink>
-                                </li>
-                                <li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/SubGroup')}>
-                                    <NavLink to="/Admin/SubGroup" className="nav-link">
-                                        <div className="flex items-center">
-                                            <FontAwesomeIcon
-                                                icon={faPeopleGroup}
-                                                style={{ width: '15px' }}
-                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`}
-                                            />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
-                                        </div>
-                                    </NavLink>
-                                </li>
+                                 {has_auth_level &&(
+                                <><li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
+                                        <NavLink to="/Admin/Group" className="nav-link">
+                                            <div className="flex items-center">
+                                                <FontAwesomeIcon
+                                                    icon={faUserGroup}
+                                                    style={{ width: '13px' }}
+                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`} />
+                                                <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li><li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/SubGroup')}>
+                                            <NavLink to="/Admin/SubGroup" className="nav-link">
+                                                <div className="flex items-center">
+                                                    <FontAwesomeIcon
+                                                        icon={faPeopleGroup}
+                                                        style={{ width: '15px' }}
+                                                        className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`} />
+                                                    <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
+                                                </div>
+                                            </NavLink>
+                                        </li></>
+                                 )}
                                 <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Spoc')}>
                                     <NavLink to="/Admin/Spoc" className="nav-link">
                                         <div className="flex items-center">
