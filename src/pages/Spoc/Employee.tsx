@@ -435,9 +435,10 @@ const Employee: React.FC = () => {
         try {
             if (access_token) {
                 // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
+const user = 'spoc';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
+                formData.append('user_type', user);
                 // Fetch data from API
 
                 const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
@@ -554,14 +555,14 @@ const Employee: React.FC = () => {
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
-                const user = 'cadmin';
+                const user = 'spoc';
                 const Download = '1';
 
                 const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
+                formData.append('access_token',access_token);
+                formData.append('user_type', user);
                 formData.append('is_download', Download);
-
+// console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
                     method: 'POST',
                     headers: {
@@ -576,7 +577,7 @@ const Employee: React.FC = () => {
 
                 const responseData = await response.json();
                 // const data = responseData.response.People;
-                //   console.log(responseData);
+                  console.log(responseData);
                 return responseData.response.People; // Return the AssCodes array
             }
         } catch (error) {
@@ -1390,27 +1391,27 @@ const Employee: React.FC = () => {
                                         }
                                       },
                                 },
-                                {
-                                    accessor: 'edit',
-                                    title: 'Edit',
-                                    sortable: false,
-                                    render: (rowData) => {
-                                        const isMobileView = window.innerWidth <= 768;
-                                        if (isMobileView) {
-                                          return (
-                                            <div className="table-row">
-                                              <span className="label">Edit  </span>
-                                              <span className="data"onClick={() => handleEditClick(rowData)}>
-                                              <IconPencil className='datatable-icon' /></span>
-                                            </div>
-                                          );
-                                        } else {
-                                          return <div onClick={() => handleEditClick(rowData)}>
-                                          <IconPencil />
-                                      </div> ; // or return an empty string, or a different JSX element
-                                        }
-                                      },
-                                },
+                                // {
+                                //     accessor: 'edit',
+                                //     title: 'Edit',
+                                //     sortable: false,
+                                //     render: (rowData) => {
+                                //         const isMobileView = window.innerWidth <= 768;
+                                //         if (isMobileView) {
+                                //           return (
+                                //             <div className="table-row">
+                                //               <span className="label">Edit  </span>
+                                //               <span className="data"onClick={() => handleEditClick(rowData)}>
+                                //               <IconPencil className='datatable-icon' /></span>
+                                //             </div>
+                                //           );
+                                //         } else {
+                                //           return <div onClick={() => handleEditClick(rowData)}>
+                                //           <IconPencil />
+                                //       </div> ; // or return an empty string, or a different JSX element
+                                //         }
+                                //       },
+                                // },
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}

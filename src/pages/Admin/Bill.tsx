@@ -118,7 +118,7 @@ const Bills: React.FC = () => {
 
             const responseData = await response.json();
             const data = responseData.response;
-            const unassignedbookings = data.Bills;
+            const unassignedbookings = data.Bills.filter((booking: any) => booking.is_paid === '0');
             // console.log(unassignedbookings);
 
             if (Array.isArray(unassignedbookings)) {
@@ -165,7 +165,7 @@ const Bills: React.FC = () => {
 
             const responseData = await response.json();
             const data = responseData.response;
-            const assignedbookings =data.Bills;
+            const assignedbookings =data.Bills.filter((booking: any) => booking.is_paid === '1');
             // console.log(assignedbookings);
 
             if (Array.isArray(assignedbookings)) {

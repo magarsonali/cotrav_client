@@ -1404,7 +1404,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>  )}
-                    {loading ? ( // Display loader if loading state is true
+                    {/* {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
@@ -1464,21 +1464,7 @@ const dashborad: React.FC = () => {
                                             value={inputValues.spoc_name}
                                             onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                         />
-                                        {/* <select
-                                            id="ctnSelect1"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name}
-                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
+                                        
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1569,21 +1555,7 @@ const dashborad: React.FC = () => {
                                             value={inputValues.spoc_name1}
                                             onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
                                         />
-                                        {/* <select
-                                            id="ctnSelect1"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name1}
-                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
+                                      
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1660,21 +1632,7 @@ const dashborad: React.FC = () => {
                                             value={inputValues.spoc_name2}
                                             onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
                                         />
-                                        {/* <select
-                                            id="ctnSelect1"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name2}
-                                            onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
+                                      
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1753,21 +1711,7 @@ const dashborad: React.FC = () => {
                                             value={inputValues.spoc_name3}
                                             onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
                                         />
-                                        {/* <select
-                                            id="hotelspoc"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name3}
-                                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
+                                       
                                     </div>
                                 </form>
                                 <div className="button-center  mt-5">
@@ -1844,21 +1788,7 @@ const dashborad: React.FC = () => {
                                             value={inputValues.spoc_name4}
                                             onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
                                         />
-                                        {/* <select
-                                            id="flightspoc"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name4}
-                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
+                                      
                                     </div>
                                 </form>
                                 <div className="button-center mt-5">
@@ -1868,7 +1798,7 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>  
+                    </div>   */}
                 </div>
             
         </div>

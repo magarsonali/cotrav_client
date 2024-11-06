@@ -9,6 +9,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 
 interface RowData {
     [key: string]: string;
@@ -50,7 +53,7 @@ const SerchTaxi : React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const [inputValues, setInputValues] = useState<InputState>({
+    const [InputValues, setInputValues] = useState<InputState>({
         reference_no: '',
         pickup_datetime: '',
         spoc_name:'',
@@ -62,9 +65,9 @@ const SerchTaxi : React.FC = () => {
     };
     const location = useLocation();
     useEffect(() => {
-        if (location.state && location.state.inputValues) {
-            setInputValues(location.state.inputValues);
-            console.log(inputValues);
+        if (location.state && location.state.InputValues) {
+            setInputValues(location.state.InputValues);
+            console.log(InputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -102,10 +105,10 @@ const SerchTaxi : React.FC = () => {
     };
    
     useEffect(() => {
-        if (inputValues.reference_no || inputValues.pickup_location || inputValues.date || inputValues.spoc_name) {
+        if (InputValues.reference_no || InputValues.pickup_location || InputValues.date || InputValues.spoc_name) {
             fetchData();
         }
-    }, [inputValues]);
+    }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
@@ -115,10 +118,10 @@ const SerchTaxi : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',inputValues.reference_no);
-                formData.append('pickup_date',inputValues.date)
-                formData.append('spoc_name',inputValues.spoc_name);
-                formData.append('pickup_location',inputValues.pickup_location);
+                formData.append('booking_id',InputValues.reference_no);
+                formData.append('pickup_date',InputValues.date)
+                formData.append('spoc_name',InputValues.spoc_name);
+                formData.append('pickup_location',InputValues.pickup_location);
              
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
@@ -160,10 +163,10 @@ const SerchTaxi : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',inputValues.reference_no);
-                formData.append('pickup_date',inputValues.date)
-                formData.append('spoc_name',inputValues.spoc_name);
-                formData.append('pickup_location',inputValues.pickup_location);
+                formData.append('booking_id',InputValues.reference_no);
+                formData.append('pickup_date',InputValues.date)
+                formData.append('spoc_name',InputValues.spoc_name);
+                formData.append('pickup_location',InputValues.pickup_location);
              
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
@@ -271,7 +274,7 @@ const SerchTaxi : React.FC = () => {
                     type="text"
                     className="form-input w-auto"
                     placeholder="Booking ID"
-                    value={inputValues.reference_no}
+                    value={InputValues.reference_no}
                     onChange={(e) => handleInputChange('reference_no', e.target.value)}
                 />
                 <input
@@ -279,7 +282,7 @@ const SerchTaxi : React.FC = () => {
                     type="text"
                     className="form-input w-auto"
                     placeholder="Pickup Location"
-                    value={inputValues.pickup_location}
+                    value={InputValues.pickup_location}
                     onChange={(e) => handleInputChange('pickup_location', e.target.value)}
                 />
                  <input
@@ -287,13 +290,13 @@ const SerchTaxi : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Spoc Name"
-                            value={inputValues.spoc_name}
+                            value={InputValues.spoc_name}
                             onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                         />
                 {/* <select
                     id="ctnSelect1"
                     className="form-select text-white-dark w-full"
-                    value={inputValues.spoc_name}
+                    value={InputValues.spoc_name}
                     onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                     required
                 >
@@ -305,13 +308,24 @@ const SerchTaxi : React.FC = () => {
                             </option>
                         ))}
                 </select> */}
-                <input
-                    id="horizontalCode_desc"
-                    type="date"
-                    className="form-input w-auto"
-                    value={inputValues.date}
-                    onChange={(e) => handleInputChange('date', e.target.value)}
-                />
+   
+  <Flatpickr
+    data-enable-time
+    options={{
+      enableTime: false,  // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+      dateFormat: 'Y-m-d',
+      position: isRtl ? 'auto right' : 'auto left',
+    }}
+    value={InputValues.date}
+    onChange={(date: Date[]) => {
+      // Format the date before updating the state
+      const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+      handleInputChange('date', formattedDate); // Pass the formatted date to your handler
+    }}
+    placeholder='yyyy-mm-dd'
+    className="form-input text-white-dark"
+  />
+
                 <button className="btn btn-success button_color" onClick={handleSearch}>Search</button>
             </div>
         

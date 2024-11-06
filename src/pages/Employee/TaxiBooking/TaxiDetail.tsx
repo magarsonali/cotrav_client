@@ -220,9 +220,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             </tr>
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.approved_date)}</td>
-                                            </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
@@ -422,10 +425,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             </tr>
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.approved_date)}</td>
-                                            </tr>
-                                            
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -451,12 +456,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
-                                            {Package === 'Outstation' &&(
+                                            {/* {Package === 'Outstation' &&( */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
-                                            )}
+                                            {/* )} */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -627,9 +632,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             </tr>
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.approved_date)}</td>
-                                            </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
@@ -656,12 +664,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
-                                            {Package === 'Outstation' &&(
+                                            {/* {Package === 'Outstation' &&( */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
-                                            )}
+                                            {/* )} */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -832,10 +840,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             </tr>
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.approved_date)}</td>
-                                            </tr>
-                                            
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -861,12 +871,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
-                                            {Package === 'Outstation' &&(
+                                            {/* {Package === 'Outstation' &&( */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
-                                            )}
+                                            {/* )} */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
@@ -1038,10 +1048,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                             </tr>
                                            
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.approved_date)}</td>
-                                            </tr>
-                                            
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -1067,12 +1079,12 @@ const ActiveUnassignedTaxiDetail : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
-                                            {Package === 'Outstation' &&(
+                                            {/* {Package === 'Outstation' &&( */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
-                                            )}
+                                            {/* )} */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>

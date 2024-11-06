@@ -61,7 +61,7 @@ const searchHotel : React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const [inputValues, setInputValues] = useState<InputState>({
+    const [InputValues, setInputValues] = useState<InputState>({
         reference_no3: '',
         // pickup_datetime2: '',
         spoc_name3: '',
@@ -74,8 +74,8 @@ const searchHotel : React.FC = () => {
     };
     const location = useLocation();
     useEffect(() => {
-        if (location.state && location.state.inputValues) {
-            setInputValues(location.state.inputValues);
+        if (location.state && location.state.InputValues) {
+            setInputValues(location.state.InputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -112,10 +112,10 @@ const searchHotel : React.FC = () => {
         }
     };
     useEffect(() => {
-        if (inputValues.reference_no3 || inputValues.prn_no2 || inputValues.date3|| inputValues.spoc_name3 || inputValues.city2) {
+        if (InputValues.reference_no3 || InputValues.prn_no2 || InputValues.date3|| InputValues.spoc_name3 || InputValues.city2) {
             fetchData();
         }
-    }, [inputValues]);
+    }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
@@ -125,11 +125,11 @@ const searchHotel : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no3);
-                formData.append('pickup_date', inputValues.date3);
-                formData.append('spoc_name', inputValues.spoc_name3);
-                formData.append('pnr_no', inputValues.prn_no2);
-                formData.append('city', inputValues.city2);
+                formData.append('booking_id', InputValues.reference_no3);
+                formData.append('pickup_date', InputValues.date3);
+                formData.append('spoc_name', InputValues.spoc_name3);
+                formData.append('pnr_no', InputValues.prn_no2);
+                formData.append('city', InputValues.city2);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
@@ -168,11 +168,11 @@ const searchHotel : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no3);
-                formData.append('pickup_date', inputValues.date3);
-                formData.append('spoc_name', inputValues.spoc_name3);
-                formData.append('pnr_no', inputValues.prn_no2);
-                formData.append('city', inputValues.city2);
+                formData.append('booking_id', InputValues.reference_no3);
+                formData.append('pickup_date', InputValues.date3);
+                formData.append('spoc_name', InputValues.spoc_name3);
+                formData.append('pnr_no', InputValues.prn_no2);
+                formData.append('city', InputValues.city2);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
@@ -276,7 +276,7 @@ const searchHotel : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Booking ID"
-                            value={inputValues.reference_no3}
+                            value={InputValues.reference_no3}
                             onChange={(e) => handleInputChange('reference_no3', e.target.value)}
                         />
                         <input
@@ -284,7 +284,7 @@ const searchHotel : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="PRN NO"
-                            value={inputValues.prn_no2}
+                            value={InputValues.prn_no2}
                             onChange={(e) => handleInputChange('prn_no2', e.target.value)}
                         />
                         <input
@@ -292,7 +292,7 @@ const searchHotel : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Pickup Location"
-                            value={inputValues.city2}
+                            value={InputValues.city2}
                             onChange={(e) => handleInputChange('city2', e.target.value)}
                         />
                          <input
@@ -300,13 +300,13 @@ const searchHotel : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Spoc Name"
-                            value={inputValues.spoc_name3}
+                            value={InputValues.spoc_name3}
                             onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
                         />
                         {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
-                            value={inputValues.spoc_name3}
+                            value={InputValues.spoc_name3}
                             onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
                             required
                         >
@@ -318,7 +318,7 @@ const searchHotel : React.FC = () => {
                                     </option>
                                 ))}
                         </select> */}
-                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date3} onChange={(e) => handleInputChange('date3', e.target.value)} />
+                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={InputValues.date3} onChange={(e) => handleInputChange('date3', e.target.value)} />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>

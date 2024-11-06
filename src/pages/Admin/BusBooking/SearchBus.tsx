@@ -9,6 +9,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 
 interface RowData {
     [key: string]: string;
@@ -37,7 +40,7 @@ interface InputState {
     date1: string;
 }
 
-const SearhBus : React.FC = () => {
+const SearhBus: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -57,7 +60,7 @@ const SearhBus : React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const [inputValues, setInputValues] = useState<InputState>({
+    const [InputValues, setInputValues] = useState<InputState>({
         reference_no1: '',
         // pickup_datetime2: '',
         spoc_name1: '',
@@ -70,8 +73,8 @@ const SearhBus : React.FC = () => {
     };
     const location = useLocation();
     useEffect(() => {
-        if (location.state && location.state.inputValues) {
-            setInputValues(location.state.inputValues);
+        if (location.state && location.state.InputValues) {
+            setInputValues(location.state.InputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -107,26 +110,25 @@ const SearhBus : React.FC = () => {
             console.error('Error fetching data');
         }
     };
-    
+
     useEffect(() => {
-        if (inputValues.reference_no1 || inputValues.prn_no || inputValues.date1 || inputValues.spoc_name1 || inputValues.city) {
+        if (InputValues.reference_no1 || InputValues.prn_no || InputValues.date1 || InputValues.spoc_name1 || InputValues.city) {
             fetchData();
         }
-    }, [inputValues]);
+    }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
             if (access_token) {
-              
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no1);
-                formData.append('pickup_date', inputValues.date1);
-                formData.append('spoc_name', inputValues.spoc_name1);
-                formData.append('pnr_no', inputValues.prn_no);
-                formData.append('city', inputValues.city);
+                formData.append('booking_id', InputValues.reference_no1);
+                formData.append('pickup_date', InputValues.date1);
+                formData.append('spoc_name', InputValues.spoc_name1);
+                formData.append('pnr_no', InputValues.prn_no);
+                formData.append('city', InputValues.city);
 
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
@@ -166,11 +168,11 @@ const SearhBus : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no1);
-                formData.append('pickup_date', inputValues.date1);
-                formData.append('spoc_name', inputValues.spoc_name1);
-                formData.append('pnr_no', inputValues.prn_no);
-                formData.append('city', inputValues.city);
+                formData.append('booking_id', InputValues.reference_no1);
+                formData.append('pickup_date', InputValues.date1);
+                formData.append('spoc_name', InputValues.spoc_name1);
+                formData.append('pnr_no', InputValues.prn_no);
+                formData.append('city', InputValues.city);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
@@ -214,11 +216,7 @@ const SearhBus : React.FC = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => 
-                value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -251,7 +249,7 @@ const SearhBus : React.FC = () => {
         return formattedDate;
     };
 
-    const  handleSearchDeatils = (rowData: RowData) => {
+    const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
     };
@@ -260,7 +258,7 @@ const SearhBus : React.FC = () => {
         <div>
             <div className="panel mt-6">
                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                    <h5 className="font-semibold text-sm dark:text-white-light test">Search Train Bookings</h5>
+                    <h5 className="font-semibold text-sm dark:text-white-light test">Search Bus Bookings</h5>
 
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -273,7 +271,7 @@ const SearhBus : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Booking ID"
-                            value={inputValues.reference_no1}
+                            value={InputValues.reference_no1}
                             onChange={(e) => handleInputChange('reference_no1', e.target.value)}
                         />
                         <input
@@ -281,7 +279,7 @@ const SearhBus : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="PRN NO"
-                            value={inputValues.prn_no}
+                            value={InputValues.prn_no}
                             onChange={(e) => handleInputChange('prn_no', e.target.value)}
                         />
                         <input
@@ -289,21 +287,21 @@ const SearhBus : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Pickup Location"
-                            value={inputValues.city}
+                            value={InputValues.city}
                             onChange={(e) => handleInputChange('city', e.target.value)}
                         />
-                          <input
+                        <input
                             id="horizontalCode_desc"
                             type="text"
                             className="form-input w-auto"
                             placeholder="Spoc Name"
-                            value={inputValues.spoc_name1}
+                            value={InputValues.spoc_name1}
                             onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
                         />
                         {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
-                            value={inputValues.spoc_name1}
+                            value={InputValues.spoc_name1}
                             onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
                             required
                         >
@@ -315,67 +313,104 @@ const SearhBus : React.FC = () => {
                                     </option>
                                 ))}
                         </select> */}
-                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date1} onChange={(e) => handleInputChange('date1', e.target.value)} />
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                dateFormat: 'Y-m-d',
+                                position: isRtl ? 'auto right' : 'auto left',
+                            }}
+                            value={InputValues.date1}
+                            onChange={(date: Date[]) => {
+                                // Format the date before updating the state
+                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                handleInputChange('date1', formattedDate); // Pass the formatted date to your handler
+                            }}
+                            placeholder="yyyy-mm-dd"
+                            className="form-input text-white-dark"
+                        />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>
-                    </div>
-                    <div className="datatables">
-                        <DataTable
-                            highlightOnHover
-                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                            records={recordsData}
-                            columns={[
-                                { accessor: 'reference_no', title: 'ID', sortable: true },
-                                { accessor: 'pickup_city', title: 'Pickup City', sortable: true },
-                                { accessor: 'drop_city', title: 'Drop City', sortable: true },
-                                { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                                { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
-                                { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true ,render : (rowData:RowData) => formatDate(rowData.date_of_journey)},
-                                { accessor: 'bus_type_priority_1', title: 'Bus Type Requested(Assigned)', sortable: true },
-                                { accessor: 'user_name', title: 'SPOC Details', sortable: true ,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span>},
-                                { accessor: 'employee_name', title: 'Empolyee Details', sortable: true ,render: (rowData : RowData)=><span>{rowData.people_name}<br/>({rowData.people_contact})</span>},
-                                { accessor: 'status_auth_taxivaxi', title: ' TaxiVaxi Status', sortable: true,
-                                    render: (rowData: RowData) => {
-                                        if (rowData.status_auth_taxivaxi ==='0') {
-                                            return <span style={{ color: 'orange' }}>Pending</span>;
-                                        } else if (rowData.status_auth_taxivaxi ==='1') {
-                                            return <span style={{ color: 'blue' }}>Accepted</span>;
-                                        }else if(rowData.status_auth_taxivaxi === '2'){
-                                            return<span style={{ color:'red'}}>Rejected</span>
-                                        }else{
-                                            return<span style={{color:'green'}}>Assigned</span>
-                                        }
-                                        return null; // Return null or a default value if the status is not 0 or 1
-                                    },
-                                 },
-                                 {
-                                    accessor: 'actions',
-                                    title: 'Details',
-                                    sortable: false,
-                                    render: (rowData: RowData) => (
-                                        <div  onClick={() => handleSearchDeatils(rowData)}>
-                                           <IconSearch/>
-                                        </div>
-                                    ),
+                </div>
+                <div className="datatables">
+                    <DataTable
+                        highlightOnHover
+                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                        records={recordsData}
+                        columns={[
+                            { accessor: 'reference_no', title: 'ID', sortable: true },
+                            { accessor: 'pickup_city', title: 'Pickup City', sortable: true },
+                            { accessor: 'drop_city', title: 'Drop City', sortable: true },
+                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                            { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
+                            { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true, render: (rowData: RowData) => formatDate(rowData.date_of_journey) },
+                            { accessor: 'bus_type_priority_1', title: 'Bus Type Requested(Assigned)', sortable: true },
+                            {
+                                accessor: 'user_name',
+                                title: 'SPOC Details',
+                                sortable: true,
+                                render: (rowData: RowData) => (
+                                    <span>
+                                        {rowData.user_name}
+                                        <br />({rowData.user_contact})
+                                    </span>
+                                ),
+                            },
+                            {
+                                accessor: 'employee_name',
+                                title: 'Empolyee Details',
+                                sortable: true,
+                                render: (rowData: RowData) => (
+                                    <span>
+                                        {rowData.people_name}
+                                        <br />({rowData.people_contact})
+                                    </span>
+                                ),
+                            },
+                            {
+                                accessor: 'status_auth_taxivaxi',
+                                title: ' TaxiVaxi Status',
+                                sortable: true,
+                                render: (rowData: RowData) => {
+                                    if (rowData.status_auth_taxivaxi === '0') {
+                                        return <span style={{ color: 'orange' }}>Pending</span>;
+                                    } else if (rowData.status_auth_taxivaxi === '1') {
+                                        return <span style={{ color: 'blue' }}>Accepted</span>;
+                                    } else if (rowData.status_auth_taxivaxi === '2') {
+                                        return <span style={{ color: 'red' }}>Rejected</span>;
+                                    } else {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                    }
+                                    return null; // Return null or a default value if the status is not 0 or 1
                                 },
-                            ]}
-                            totalRecords={initialRecords.length}
-                            recordsPerPage={pageSize}
-                            page={page}
-                            onPageChange={(p) => setPage(p)}
-                            recordsPerPageOptions={PAGE_SIZES}
-                            onRecordsPerPageChange={setPageSize}
-                            sortStatus={sortStatus}
-                            onSortStatusChange={setSortStatus}
-                            minHeight={200}
-                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        />
-                    </div>
+                            },
+                            {
+                                accessor: 'actions',
+                                title: 'Details',
+                                sortable: false,
+                                render: (rowData: RowData) => (
+                                    <div onClick={() => handleSearchDeatils(rowData)}>
+                                        <IconSearch />
+                                    </div>
+                                ),
+                            },
+                        ]}
+                        totalRecords={initialRecords.length}
+                        recordsPerPage={pageSize}
+                        page={page}
+                        onPageChange={(p) => setPage(p)}
+                        recordsPerPageOptions={PAGE_SIZES}
+                        onRecordsPerPageChange={setPageSize}
+                        sortStatus={sortStatus}
+                        onSortStatusChange={setSortStatus}
+                        minHeight={200}
+                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                    />
                 </div>
             </div>
-        
+        </div>
     );
 };
 

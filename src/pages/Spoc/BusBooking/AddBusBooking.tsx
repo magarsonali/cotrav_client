@@ -136,12 +136,35 @@ const AddBusBookings: React.FC = () => {
         watch,
         clearErrors,
     } = useForm();
-    const createHandleSelect = (field: 'pickupLocation' | 'dropLocation' | 'boarding', place: google.maps.places.PlaceResult) => {
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            [field]: place.formatted_address || '',
+    // const createHandleSelect = (field: 'pickupLocation' | 'dropLocation' | 'boarding', place: google.maps.places.PlaceResult) => {
+    //     setInputValues((prevValues) => ({
+    //         ...prevValues,
+    //         [field]: place.formatted_address || '',
+    //     }));
+    // };
+    const createHandleSelect = (
+        field: 'pickupLocation' | 'dropLocation' | 'boarding',
+        place: google.maps.places.PlaceResult
+      ) => {
+        // Find the components that likely represent the city
+        const cityComponent = place.address_components?.find(component =>
+          component.types.includes("administrative_area_level_2") ||
+          component.types.includes("administrative_area_level_1") // State level as fallback
+        );
+      
+        // Use the city name from the relevant component
+        const city = cityComponent ? cityComponent.long_name : '';
+      
+        // Set only the city name in the state
+        setInputValues(prevValues => ({
+          ...prevValues,
+          [field]: city,
         }));
-    };
+      };
+      
+      
+      
+      
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     
 
@@ -231,7 +254,9 @@ const AddBusBookings: React.FC = () => {
         });
     };
 
-   
+    useEffect(() => {
+        fetchCode();
+    }, []);
 
     // Function to fetch code
     const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
@@ -242,6 +267,7 @@ const AddBusBookings: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('user_type', user_type);
                 formData.append('admin_id', admin_id);
+                // console.log(formData.toString());
                 // formData.append('show_all_assessment_codes',show_all_assessment_codes);
 
                 const response = await fetch(`${API_BASE_URL}/getAllCodesByServiceDate`, {
@@ -758,44 +784,41 @@ const AddBusBookings: React.FC = () => {
                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                     <div className='lg:grid-rows-6  '>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Pickup City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                            <Controller
-                                name="pickupLocation"
-                                control={control}
-                                rules={{ required: 'Enter the Pickup Location' }}
-                                render={({ field }) => (
-                                    <ReactGoogleAutocomplete
-                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                        language="en"
-                                        className="form-input"
-                                        id="pickupLocation"
-                                        // value={inputValues.pickupLocation}
-                                        // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                            handleInputChange('pickupLocation', e.target.value);
-                                            clearErrors('pickupLocation');
-                                        }}
-                                        // country="country:in|country:ca" // Limit to India and Canada (optional)
-                                        onPlaceSelected={(place) => {
-                                            field.onChange(place);
-                                            createHandleSelect('pickupLocation', place);
-                                        }}
-                                        options={{
-                                            types: ['geocode'],
-                                            componentRestrictions: { country: 'in' },
-                                        }}
-                                        // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
-                                        // isSearchable={true}
-                                        // onChange={()=>{ clearErrors('pickupLocation');}}
-                                    />
-                                )}
-                            />
-                            {errors.pickupLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupLocation.message)}</p>}
-                        </div>
-                    </div>
+  <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+    Pickup City<span>*</span>
+  </label>
+  <div className="sm:flex-row flex-col center w-full">
+    <Controller
+      name="pickupLocation"
+      control={control}
+      rules={{ required: 'Enter the Pickup Location' }}
+      render={({ field }) => (
+        <ReactGoogleAutocomplete
+          apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+          language="en"
+          className="form-input"
+          id="pickupLocation"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => {
+            handleInputChange('pickupLocation', e.target.value);
+            clearErrors('pickupLocation');
+          }}
+          onPlaceSelected={(place) => {
+            field.onChange(place);
+            createHandleSelect('pickupLocation', place);
+          }}
+          options={{
+            types: ['(cities)'], // Restrict to city names only
+            componentRestrictions: { country: 'in' },
+          }}
+        />
+      )}
+    />
+    {errors.pickupLocation && (
+      <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupLocation.message)}</p>
+    )}
+  </div>
+</div>
+
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Drop City/Location<span>*</span>
@@ -823,9 +846,9 @@ const AddBusBookings: React.FC = () => {
                                             createHandleSelect('dropLocation', place);
                                         }}
                                         options={{
-                                            types: ['geocode'],
+                                            types: ['(cities)'], // Restrict to city names only
                                             componentRestrictions: { country: 'in' },
-                                        }}
+                                          }}
                                     />
                                 )}
                             />

@@ -9,6 +9,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -51,7 +54,7 @@ const SearchTrain : React.FC = () => {
     const access_token = localStorage.getItem("admin_access_token");
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const [inputValues, setInputValues] = useState<InputState>({
+    const [InputValues, setInputValues] = useState<InputState>({
         reference_no2: '',
         // pickup_datetime2: '',
         spoc_name2:'',
@@ -64,8 +67,8 @@ const SearchTrain : React.FC = () => {
     };
     const location = useLocation();
     useEffect(() => {
-        if (location.state && location.state.inputValues) {
-            setInputValues(location.state.inputValues);
+        if (location.state && location.state.InputValues) {
+            setInputValues(location.state.InputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -103,10 +106,10 @@ const SearchTrain : React.FC = () => {
     };
    
     useEffect(() => {
-        if (inputValues.reference_no2 || inputValues.prn_no1 || inputValues.date2 || inputValues.spoc_name2 || inputValues.city1) {
+        if (InputValues.reference_no2 || InputValues.prn_no1 || InputValues.date2 || InputValues.spoc_name2 || InputValues.city1) {
             fetchData();
         }
-    }, [inputValues]);
+    }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
@@ -116,11 +119,11 @@ const SearchTrain : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',inputValues.reference_no2);
-                formData.append('pickup_date',inputValues.date2)
-                formData.append('spoc_name',inputValues.spoc_name2);
-                formData.append('pnr_no',inputValues.prn_no1);
-                formData.append('city',inputValues.city1);
+                formData.append('booking_id',InputValues.reference_no2);
+                formData.append('pickup_date',InputValues.date2)
+                formData.append('spoc_name',InputValues.spoc_name2);
+                formData.append('pnr_no',InputValues.prn_no1);
+                formData.append('city',InputValues.city1);
              
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
@@ -161,11 +164,11 @@ const SearchTrain : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',inputValues.reference_no2);
-                formData.append('pickup_date',inputValues.date2)
-                formData.append('spoc_name',inputValues.spoc_name2);
-                formData.append('pnr_no',inputValues.prn_no1);
-                formData.append('city',inputValues.city1);
+                formData.append('booking_id',InputValues.reference_no2);
+                formData.append('pickup_date',InputValues.date2)
+                formData.append('spoc_name',InputValues.spoc_name2);
+                formData.append('pnr_no',InputValues.prn_no1);
+                formData.append('city',InputValues.city1);
              
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
@@ -269,7 +272,7 @@ const SearchTrain : React.FC = () => {
                     type="text"
                     className="form-input w-auto"
                     placeholder="Booking ID"
-                    value={inputValues.reference_no2}
+                    value={InputValues.reference_no2}
                     onChange={(e) => handleInputChange('reference_no2', e.target.value)}
                 />
                 <input
@@ -277,7 +280,7 @@ const SearchTrain : React.FC = () => {
                     type="text"
                     className="form-input w-auto"
                     placeholder="PRN NO"
-                    value={inputValues.prn_no1}
+                    value={InputValues.prn_no1}
                     onChange={(e) => handleInputChange('prn_no1', e.target.value)}
                 />
                 <input
@@ -285,7 +288,7 @@ const SearchTrain : React.FC = () => {
                     type="text"
                     className="form-input w-auto"
                     placeholder="Pickup Location"
-                    value={inputValues.city1}
+                    value={InputValues.city1}
                     onChange={(e) => handleInputChange('city1', e.target.value)}
                 />
                  <input
@@ -293,13 +296,13 @@ const SearchTrain : React.FC = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Spoc Name"
-                            value={inputValues.spoc_name2}
+                            value={InputValues.spoc_name2}
                             onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
                         />
                 {/* <select
                     id="ctnSelect1"
                     className="form-select text-white-dark w-full"
-                    value={inputValues.spoc_name2}
+                    value={InputValues.spoc_name2}
                     onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
                     required
                 >
@@ -311,13 +314,22 @@ const SearchTrain : React.FC = () => {
                             </option>
                         ))}
                 </select> */}
-                <input
-                    id="horizontalCode_desc"
-                    type="date"
-                    className="form-input w-auto"
-                    value={inputValues.date2}
-                    onChange={(e) => handleInputChange('date2', e.target.value)}
-                />
+                <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                                            dateFormat: 'Y-m-d',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date2}
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date before updating the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                                            handleInputChange('date2', formattedDate); // Pass the formatted date to your handler
+                                                        }}
+                                                        placeholder="yyyy-mm-dd"
+                                                        className="form-input text-white-dark"
+                                                    />
                 <button className="btn btn-success button_color" onClick={handleSearch}>Search</button>
             </div>
         

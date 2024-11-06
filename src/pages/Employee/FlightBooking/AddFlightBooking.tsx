@@ -228,6 +228,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
     };
+    
 
     useEffect(() => {
         fetchCode();

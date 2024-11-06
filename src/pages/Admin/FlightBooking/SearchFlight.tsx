@@ -8,7 +8,9 @@ import IconBell from '../../../components/Icon/IconBell';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
-
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 
 
 interface RowData {
@@ -59,7 +61,7 @@ const serachFlight = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const [inputValues, setInputValues] = useState<InputState>({
+    const [InputValues, setInputValues] = useState<InputState>({
         reference_no4: '',
         // pickup_datetime2: '',
         spoc_name4: '',
@@ -72,8 +74,8 @@ const serachFlight = () => {
     };
     const location = useLocation();
     useEffect(() => {
-        if (location.state && location.state.inputValues) {
-            setInputValues(location.state.inputValues);
+        if (location.state && location.state.InputValues) {
+            setInputValues(location.state.InputValues);
         }
     }, [location.state]);
     useEffect(() => {
@@ -110,10 +112,10 @@ const serachFlight = () => {
         }
     };
     useEffect(() => {
-        if (inputValues.reference_no4 || inputValues.prn_no3|| inputValues.date4 || inputValues.spoc_name4 || inputValues.city3) {
+        if (InputValues.reference_no4 || InputValues.prn_no3|| InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
             fetchData();
         }
-    }, [inputValues]);
+    }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
@@ -123,11 +125,11 @@ const serachFlight = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no4);
-                formData.append('pickup_date', inputValues.date4);
-                formData.append('spoc_name', inputValues.spoc_name4);
-                formData.append('pnr_no', inputValues.prn_no3);
-                formData.append('city', inputValues.city3);
+                formData.append('booking_id', InputValues.reference_no4);
+                formData.append('pickup_date', InputValues.date4);
+                formData.append('spoc_name', InputValues.spoc_name4);
+                formData.append('pnr_no', InputValues.prn_no3);
+                formData.append('city', InputValues.city3);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings `, {
@@ -167,11 +169,11 @@ const serachFlight = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', inputValues.reference_no4);
-                formData.append('pickup_date', inputValues.date4);
-                formData.append('spoc_name', inputValues.spoc_name4);
-                formData.append('pnr_no', inputValues.prn_no3);
-                formData.append('city', inputValues.city3);
+                formData.append('booking_id', InputValues.reference_no4);
+                formData.append('pickup_date', InputValues.date4);
+                formData.append('spoc_name', InputValues.spoc_name4);
+                formData.append('pnr_no', InputValues.prn_no3);
+                formData.append('city', InputValues.city3);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings`, {
@@ -274,7 +276,7 @@ const serachFlight = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Booking ID"
-                            value={inputValues.reference_no4}
+                            value={InputValues.reference_no4}
                             onChange={(e) => handleInputChange('reference_no4', e.target.value)}
                         />
                         <input
@@ -282,7 +284,7 @@ const serachFlight = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="PRN NO"
-                            value={inputValues.prn_no3}
+                            value={InputValues.prn_no3}
                             onChange={(e) => handleInputChange('prn_no3', e.target.value)}
                         />
                         <input
@@ -290,7 +292,7 @@ const serachFlight = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Pickup Location"
-                            value={inputValues.city3}
+                            value={InputValues.city3}
                             onChange={(e) => handleInputChange('city3', e.target.value)}
                         />
                          <input
@@ -298,13 +300,13 @@ const serachFlight = () => {
                             type="text"
                             className="form-input w-auto"
                             placeholder="Spoc Name"
-                            value={inputValues.spoc_name4}
+                            value={InputValues.spoc_name4}
                             onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
                         />
                         {/* <select
                             id="ctnSelect1"
                             className="form-select text-white-dark w-full"
-                            value={inputValues.spoc_name4}
+                            value={InputValues.spoc_name4}
                             onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
                             required
                         >
@@ -316,7 +318,22 @@ const serachFlight = () => {
                                     </option>
                                 ))}
                         </select> */}
-                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={inputValues.date4} onChange={(e) => handleInputChange('date4', e.target.value)} />
+                      <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                                            dateFormat: 'Y-m-d',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date4}
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date before updating the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                                            handleInputChange('date4', formattedDate); // Pass the formatted date to your handler
+                                                        }}
+                                                        placeholder="yyyy-mm-dd"
+                                                        className="form-input text-white-dark"
+                                                    />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>

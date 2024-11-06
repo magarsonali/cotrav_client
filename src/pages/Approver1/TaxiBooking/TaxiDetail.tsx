@@ -291,9 +291,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                            </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_email ? (
@@ -327,12 +330,12 @@ const handlecomment=(e:any) =>{
                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                             </tr>
-                                            {Package === 'Outstation' &&(
+                                            {/* {Package === 'Outstation' &&( */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                             </tr>
-                                            )}
+                                            {/* )} */}
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -521,9 +524,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                        </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -548,12 +554,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                         </tr>
-                                        {Package === 'Outstation' &&(
+                                        {/* {Package === 'Outstation' &&( */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                         </tr>
-                                        )}
+                                        {/* )} */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -760,9 +766,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                        </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -787,12 +796,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                         </tr>
-                                        {Package === 'Outstation' &&(
+                                        {/* {Package === 'Outstation' &&( */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                         </tr>
-                                        )}
+                                        {/* )} */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1000,9 +1009,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                        </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -1027,12 +1039,12 @@ const handlecomment=(e:any) =>{
                                             <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                         </tr>
-                                        {Package === 'Outstation' &&(
+                                        {/* {Package === 'Outstation' &&( */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                         </tr>
-                                        )}
+                                        {/* )} */}
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1244,9 +1256,12 @@ const handlecomment=(e:any) =>{
                                                  <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                              </tr>
                                              <tr>
-                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                             </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                              <tr>
                                                  <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
@@ -1271,12 +1286,12 @@ const handlecomment=(e:any) =>{
                                                  <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                              </tr>
-                                             {Package === 'Outstation' &&(
+                                             {/* {Package === 'Outstation' &&( */}
                                              <tr>
                                                  <td className="mb-5 mr-5 table-cell">Drop Location</td>
                                                  <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
                                              </tr>
-                                             )}
+                                             {/* )} */}
                                              <tr>
                                                  <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                  <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>

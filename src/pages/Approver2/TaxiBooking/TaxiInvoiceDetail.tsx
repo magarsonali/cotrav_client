@@ -249,9 +249,12 @@ const Unbilled : React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.approved_date)}</td>
-                                        </tr>
+    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+    <td className="mb-5 mr-5 table-cell">
+        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
+    </td>
+</tr>
+
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
