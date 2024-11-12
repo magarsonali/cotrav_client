@@ -310,475 +310,135 @@ const Hotel : React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-    useEffect(() => {
-        loderData();
-    }, []);
-    const loderData = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-
-            if (access_token) {
-                // If access_token exists, proceed with making the API call
-                // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
-            const year = '2023';
-            const month = '5';
-            const from_date = '01/05/2023';
-            const to_date = '30/05/2023';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('month', month);
-                formData.append('year', year);
-                formData.append('from_date', from_date);
-                formData.append('to_date', to_date);
-            
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-            setLoading(false); // Set loading state to false when data fetching is complete
-        }
-    } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
-    
-    useEffect(() => {
-        // Fetch data from API
-        fetchData();
-    }, []);
-
-    const fetchData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-                // console.log(unassignedbookings);
-
-                if (Array.isArray(unassignedbookings)) {
-                    setUnAssignedRecords(unassignedbookings);
-                    setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-       
-        assignedData();
-    }, []);
-
-    const assignedData = async () => {
-        try {
-            if (access_token) {
-               
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
-                // console.log(assignedbookings);
-
-                if (Array.isArray(assignedbookings)) {
-                    setAssignedRecords(assignedbookings);
-                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
     useEffect(() => {
-        // Fetch data from API
-        ArchiveData();
-    }, []);
+      loderData();
+  }, []);
+  const loderData = async () => {
+      try {
+          setLoading(true); // Set loading state to true while fetching data
 
-    const ArchiveData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+          if (access_token) {
+              // If access_token exists, proceed with making the API call
+              // / const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+              const formData = new URLSearchParams();
+              formData.append('access_token', access_token);
 
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+              const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
+                  method: 'POST',
+                  headers: {
+                      'Content-Type': 'application/x-www-form-urlencoded',
+                  },
+                  body: formData.toString(),
+              });
+              const responseData = await response.json();
+              const data = responseData.response;
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+              const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
+              // console.log(unassignedbookings);
 
-                const responseData = await response.json();
-                const data = responseData.response;
-                const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
+              if (Array.isArray(unassignedbookings)) {
+                  setUnAssignedRecords(unassignedbookings);
+                  setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
 
-                // console.log(archivedBookings);
-                if (Array.isArray(archivedBookings)) {
-                    setArchivedRecords(archivedBookings);
-                    setArchivedRecordsData(archivedBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        CanncelData();
-    }, []);
+              const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
+              // console.log(assignedbookings);
 
-    const CanncelData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+              if (Array.isArray(assignedbookings)) {
+                  setAssignedRecords(assignedbookings);
+                  setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
+              const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+              // console.log(archivedBookings);
+              if (Array.isArray(archivedBookings)) {
+                  setArchivedRecords(archivedBookings);
+                  setArchivedRecordsData(archivedBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
+              const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
 
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+              // console.log(rejectedBookings);
+              if (Array.isArray(rejectedBookings)) {
+                  setRejectedRecords(rejectedBookings);
+                  setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
+              const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+              // console.log(unbilledBookings);
+              if (Array.isArray(unbilledBookings)) {
+                  setUnbilledRecords(unbilledBookings);
+                  setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
+              const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
-                const responseData = await response.json();
-                const data = responseData.response;
-                const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
+              // console.log(pendingBookings);
+              if (Array.isArray(pendingBookings)) {
+                  setPendingRecords(pendingBookings);
+                  setPendingRecordsData(pendingBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
 
-                // console.log(rejectedBookings);
-                if (Array.isArray(rejectedBookings)) {
-                    setRejectedRecords(rejectedBookings);
-                    setRejectedRecordsData(rejectedBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //unbilled
-    useEffect(() => {
-        // Fetch data from API
-        unbilliedData();
-    }, []);
+              const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
-    const unbilliedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
+              // console.log(clearBookings);
+              if (Array.isArray(clearBookings)) {
+                  setClearedRecords(clearBookings);
+                  setClearedRecordsData(clearBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+              const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+              // console.log(Bookings);
+              if (Array.isArray(Bookings)) {
+                  setCorreactionRecords(Bookings);
+                  setCorreactionRecordsData(Bookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
+              const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+              // console.log(unpaidBookings);
+              if (Array.isArray(unpaidBookings)) {
+                  setUnpaidRecords(unpaidBookings);
+                  setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
 
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+              const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
 
-                // console.log(unbilledBookings);
-                if (Array.isArray(unbilledBookings)) {
-                    setUnbilledRecords(unbilledBookings);
-                    setUnbilledRecordsData(unbilledBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //pending admin approval
+              // console.log(paidBookings);
+              if (Array.isArray(paidBookings)) {
+                  setPaidRecords(paidBookings);
+                  setPaidRecordsData(paidBookings.slice(0, pageSize));
+              } else {
+                  // console.error('Error: Response data is not an array');
+              }
 
-    useEffect(() => {
-        // Fetch data from API
-        pendingData();
-    }, []);
+              setLoading(false); // Set loading state to false when data fetching is complete
+          }
 
-    const pendingData = async () => {
-        try {
-            if(access_token){
-            // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            // Fetch data from API
-
-            const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-
-            const responseData = await response.json();
-            const data = responseData.response;
-            const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-            // console.log(pendingBookings);
-            if (Array.isArray(pendingBookings)) {
-                setPendingRecords(pendingBookings);
-                setPendingRecordsData(pendingBookings.slice(0, pageSize));
-            } else {
-                // console.error('Error: Response data is not an array');
-            }
-        } 
-    }catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //cleared for billing
-    useEffect(() => {
-        // Fetch data from API
-        clearedData();
-    }, []);
-
-    const clearedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(clearBookings);
-                if (Array.isArray(clearBookings)) {
-                    setClearedRecords(clearBookings);
-                    setClearedRecordsData(clearBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //pending correation
-    useEffect(() => {
-        // Fetch data from API
-        correactionData();
-    }, []);
-
-    const correactionData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(Bookings);
-                if (Array.isArray(Bookings)) {
-                    setCorreactionRecords(Bookings);
-                    setCorreactionRecordsData(Bookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //unpaid Bills
-    useEffect(() => {
-        // Fetch data from API
-        unpaidData();
-    }, []);
-
-    const unpaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
-
-                // console.log(unpaidBookings);
-                if (Array.isArray(unpaidBookings)) {
-                    setUnpaidRecords(unpaidBookings);
-                    setUnpaidRecordsData(unpaidBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //Paid Bills
-
-    useEffect(() => {
-        // Fetch data from API
-        paid();
-    }, []);
-
-    const paid = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminHotelBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-
-                // console.log(paidBookings);
-                if (Array.isArray(paidBookings)) {
-                    setPaidRecords(paidBookings);
-                    setPaidRecordsData(paidBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+      } catch (error) {
+          // console.error('Error fetching data:', error);
+          setLoading(false); // Ensure loading state is set to false in case of error
+      }
+  };
+   
     useEffect(() => {
         fetchbooking();
     }, []);

@@ -15,6 +15,9 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import * as XLSX from 'xlsx';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 import useAuth from '../../UseAuth';
 
 interface RowData {
@@ -388,47 +391,6 @@ const OrderSorting: React.FC = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
-
-
-
-    useEffect(() => {
-        // Fetch data from API
-        fetchData();
-    }, []);
-    
-
-    const fetchData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // console.log(data);
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
                 // console.log(unassignedbookings);
 
@@ -438,39 +400,6 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        assignedData();
-    }, []);
-
-    const assignedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
                 // console.log(assignedbookings);
 
@@ -480,40 +409,6 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    useEffect(() => {
-        // Fetch data from API
-        ArchiveData();
-    }, []);
-
-    const ArchiveData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
 
                 // console.log(archivedBookings);
@@ -523,39 +418,7 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        CanncelData();
-    }, []);
 
-    const CanncelData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
 
                 // console.log(bookings);
@@ -565,41 +428,7 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
-    //unbilled
-    useEffect(() => {
-        // Fetch data from API
-        unbilliedData();
-    }, []);
-
-    const unbilliedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
                 setDownloadUnbilled(unbilledBookings);
                 // console.log(unbilledBookings);
@@ -609,42 +438,6 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //pending admin approval
-
-    useEffect(() => {
-        // Fetch data from API
-        pendingData();
-    }, []);
-
-    const pendingData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                 // setDownloadAdminApproval(pendingBookings);
                 // console.log(pendingBookings);
@@ -654,41 +447,6 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //cleared for billing
-    useEffect(() => {
-        // Fetch data from API
-        clearedData();
-    }, []);
-
-    const clearedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
                 setDownloadClearForBilling(clearBookings);
                 // console.log(clearBookings);
@@ -698,41 +456,7 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
-    //pending correation
-    useEffect(() => {
-        // Fetch data from API
-        correactionData();
-    }, []);
-
-    const correactionData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const correactionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
                 setDownloadCorreaction(correactionBookings);
                 // console.log(Bookings);
@@ -742,41 +466,7 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
-    //unpaid Bills
-    useEffect(() => {
-        // Fetch data from API
-        unpaidData();
-    }, []);
-
-    const unpaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'bills');
                 setDownloadUnpaid(unpaidBookings);
                 // console.log(unpaidBookings);
@@ -786,41 +476,7 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //Paid Bills
 
-    useEffect(() => {
-        // Fetch data from API
-        paid();
-    }, []);
-
-    const paid = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/taxis/getAllSPOCTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
                 setDownloadPaid(paidBookings);
                 // console.log(paidBookings);
@@ -830,11 +486,14 @@ const OrderSorting: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {
-            // console.error('Error fetching data');
+            // console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
+
 
     useEffect(() => {
         setPage(1);
@@ -1707,17 +1366,29 @@ const OrderSorting: React.FC = () => {
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Date
-                                                    </label>
-                                                    <input
-                                                        id="horizontalPassword"
-                                                        type="datetime-local"
-                                                        className="form-input text-white-dark"
-                                                        value={InputValues.date}
-                                                        onChange={(e) => handleInputChange('date', e.target.value)}
-                                                    />
-                                                </div>
+  <label
+    htmlFor="horizontalPassword"
+    className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+  >
+    Pickup Date
+  </label>
+  <Flatpickr
+    data-enable-time
+    options={{
+      enableTime: false,  // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+      dateFormat: 'Y-m-d',
+      position: isRtl ? 'auto right' : 'auto left',
+    }}
+    value={InputValues.date}
+    onChange={(date: Date[]) => {
+      // Format the date before updating the state
+      const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+      handleInputChange('date', formattedDate); // Pass the formatted date to your handler
+    }}
+    placeholder='yyyy-mm-dd'
+    className="form-input text-white-dark"
+  />
+</div>
                                                 {/* <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc

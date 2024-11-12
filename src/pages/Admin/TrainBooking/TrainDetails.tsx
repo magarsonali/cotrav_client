@@ -220,9 +220,12 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    // console.log(data);
                     setRowData(data);
+                    setData(data);
 
                     const bookings = responseData.response.BookingDetail.People;
+                    setPassengerData(bookings);
                     const company = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(company)
                     if(company){
@@ -238,9 +241,9 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                     const id = data.invoice_id;
 
                     setInvoice(id);
-                    setData(data);
+                 
                     
-                    setPassengerData(bookings);
+                   
                     // console.log(bookings);
                     setLoading(false); // Set loading state to true while fetching data
                 }

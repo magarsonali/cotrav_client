@@ -477,7 +477,7 @@ const Employee: React.FC = () => {
             designation: rowData.designation || '',
             id: rowData.id || '',
         };
-        console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
+        // console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
 
         setInputValues(updatedValues);
         setModal1(true);

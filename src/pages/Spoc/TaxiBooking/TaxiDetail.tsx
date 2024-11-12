@@ -42,6 +42,7 @@ interface PackageData {
     kms_done: string;
     pickup_time: string;
     drop_time: string;
+    tour_type:string;
     hours_done: string;
     extra_hours: string;
     pickup_date: string;
@@ -78,6 +79,10 @@ interface PackageData {
     comment_taxivaxi: string;
     status:string;
     is_invoice:string;
+    approver1_name:string;
+    approver2_name:string;
+    approver2_contact:number;
+    approver1_contact:number;
 }
 
 
@@ -101,6 +106,8 @@ const Detail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
+    // console.log(has_auth_level);
 
     var paramsId = useParams(); // Destructure 'id' from the params
 
@@ -815,6 +822,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -916,7 +947,7 @@ const Detail: React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -982,11 +1013,11 @@ const Detail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             {Data && (
                                                                 <tr>
@@ -1000,6 +1031,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1158,7 +1213,7 @@ const Detail: React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1242,6 +1297,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1401,7 +1480,7 @@ const Detail: React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1485,6 +1564,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -2399,6 +2502,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
 
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-auto bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2575,7 +2702,7 @@ const Detail: React.FC = () => {
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -2680,6 +2807,30 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    {has_auth_level && (
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )}
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">

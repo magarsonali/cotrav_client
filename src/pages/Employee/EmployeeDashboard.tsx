@@ -369,7 +369,7 @@ const fetchData1 = async () => {
             const pieData = {
                 options: {
                     chart: {
-                        height: 300, // Add the height property
+                        height: 300,
                         type: 'pie',
                     },
                     labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
@@ -388,15 +388,27 @@ const fetchData1 = async () => {
                         show: false,
                     },
                     legend: {
-                        position: 'bottom', // Hide the legend
+                        position: 'bottom',
                     },
-                    
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function (val:any, opts:any) {
+                            return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                        },
+                        style: {
+                            fontSize: '10px',
+                        },
+                    },
                 },
                 series: values,
             };
-
+            
             setPieData(pieData);
-        }} catch (error) {
+            
+
+            
+        }} 
+        catch (error) {
             // console.error('Error fetching data:', error);
         }
     };

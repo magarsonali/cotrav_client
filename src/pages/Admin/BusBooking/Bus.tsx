@@ -322,42 +322,9 @@ const Bus: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-
-                setLoading(false); // Set loading state to false when data fetching is complete
-            }
-        } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        fetchData();
-    }, []);
-
-    const fetchData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
                 const responseData = await response.json();
                 const data = responseData.response;
+
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
                 // console.log(unassignedbookings);
 
@@ -367,39 +334,7 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        assignedData();
-    }, []);
 
-    const assignedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
                 // console.log(assignedbookings);
 
@@ -409,40 +344,6 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    useEffect(() => {
-        // Fetch data from API
-        ArchiveData();
-    }, []);
-
-    const ArchiveData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const archivedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
 
                 // console.log(archivedBookings);
@@ -452,39 +353,6 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
-        CanncelData();
-    }, []);
-
-    const CanncelData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const rejectedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
 
                 // console.log(rejectedBookings);
@@ -494,40 +362,6 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //unbilled
-    useEffect(() => {
-        // Fetch data from API
-        unbilliedData();
-    }, []);
-
-    const unbilliedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const unbilledBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
 
                 // console.log(unbilledBookings);
@@ -537,41 +371,6 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //pending admin approval
-
-    useEffect(() => {
-        // Fetch data from API
-        pendingData();
-    }, []);
-
-    const pendingData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
 
                 // console.log(pendingBookings);
@@ -581,41 +380,7 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
-    //cleared for billing
-    useEffect(() => {
-        // Fetch data from API
-        clearedData();
-    }, []);
-
-    const clearedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
 
                 // console.log(clearBookings);
@@ -625,41 +390,7 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
 
-    //pending correation
-    useEffect(() => {
-        // Fetch data from API
-        correactionData();
-    }, []);
-
-    const correactionData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
                 // console.log(Bookings);
@@ -669,41 +400,6 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    //unpaid Bills
-    useEffect(() => {
-        // Fetch data from API
-        unpaidData();
-    }, []);
-
-    const unpaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const unpaidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
 
                 // console.log(unpaidBookings);
@@ -713,41 +409,7 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    //Paid Bills
 
-    useEffect(() => {
-        // Fetch data from API
-        paid();
-    }, []);
-
-    const paid = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAdminBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
                 const paidBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
 
                 // console.log(paidBookings);
@@ -757,11 +419,24 @@ const Bus: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
+
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
+
         } catch (error) {
-            // console.error('Error fetching data');
+            // console.error('Error fetching data:', error);
+            setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
+   
+ 
+
+   
+   
+  
+
+
+    
 
     useEffect(() => {
         fetchbooking();

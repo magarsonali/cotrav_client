@@ -491,13 +491,13 @@ const AddTaxiBookings: React.FC = () => {
                     newErrors[employeeKey] = `Select Employee ${i + 1}`;
                     valid = false;
                 }
-                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                    newErrors[contactKey] = `Enter Contact Number ${i + 1}`;
-                    valid = false;
-                } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                    newErrors[contactKey] = `Contact Number ${i + 1} must be exactly 10 digits`;
-                    valid = false;
-                }
+                // if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+                //     newErrors[contactKey] = `Enter Contact Number ${i + 1}`;
+                //     valid = false;
+                // } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                //     newErrors[contactKey] = `Contact Number ${i + 1} must be exactly 10 digits`;
+                //     valid = false;
+                // }
             }
         }
 
@@ -542,13 +542,13 @@ const AddTaxiBookings: React.FC = () => {
                     newErrors[employeeKey2] = `Select Employee ${i + 1}`;
                     valid = false;
                 }
-                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                    newErrors[contactKey2] = `Enter Contact Number ${i + 1}`;
-                    valid = false;
-                } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                    newErrors[contactKey2] = `Contact Number ${i + 1} must be exactly 10 digits`;
-                    valid = false;
-                }
+                // if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+                //     newErrors[contactKey2] = `Enter Contact Number ${i + 1}`;
+                //     valid = false;
+                // } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                //     newErrors[contactKey2] = `Contact Number ${i + 1} must be exactly 10 digits`;
+                //     valid = false;
+                // }
             }
         }
 
@@ -589,13 +589,13 @@ const AddTaxiBookings: React.FC = () => {
                     newErrors[employeeKey3] = `Select Employee ${i + 1}`;
                     valid = false;
                 }
-                if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                    newErrors[contactKey3] = `Enter Contact Number ${i + 1}`;
-                    valid = false;
-                } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                    newErrors[contactKey3] = `Contact Number ${i + 1} must be exactly 10 digits`;
-                    valid = false;
-                }
+                // if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
+                //     newErrors[contactKey3] = `Enter Contact Number ${i + 1}`;
+                //     valid = false;
+                // } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
+                //     newErrors[contactKey3] = `Contact Number ${i + 1} must be exactly 10 digits`;
+                //     valid = false;
+                // }
             }
         }
 
@@ -604,10 +604,11 @@ const AddTaxiBookings: React.FC = () => {
     };
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const handleSubmit = async (event: any) => {
+        // console.log('hello');
         event.preventDefault();
         if (!validateForm(employeeDetails)) return;
 
-        // console.log('hello');
+       
         try {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
@@ -647,7 +648,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
-// console.log(formData.toString());
+console.log(formData.toString());
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id

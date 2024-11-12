@@ -504,7 +504,7 @@ const Header: React.FC = () => {
                                     <NavLink to="/Admin/Spoc" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faUser} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Spoc' ? 'active-icon-color' : ''}`} />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/Spoc' ? 'active-text-color' : ''}`}>{t('User')}</span>
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Spoc' ? 'active-text-color' : ''}`}>{t('Spoc')}</span>
                                         </div>
                                     </NavLink>
                                 </li>

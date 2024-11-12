@@ -181,6 +181,15 @@ const dashboard : React.FC = () => {
                         legend: {
                             position: 'bottom', // Hide the legend
                         },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
+                        },
                     },
                     series: values,
                 };
@@ -228,6 +237,15 @@ const dashboard : React.FC = () => {
                     legend: {
                         position: 'bottom', // Hide the legend
                     },
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function (val:any, opts:any) {
+                            return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                        },
+                        style: {
+                            fontSize: '10px',
+                        },
+                    },
                 },
                 series: values2,
             };
@@ -273,6 +291,15 @@ const pieData2 = {
         },
         legend: {
             position: 'bottom', // Hide the legend
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val:any, opts:any) {
+                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+            },
+            style: {
+                fontSize: '10px',
+            },
         },
     },
     series: values3,

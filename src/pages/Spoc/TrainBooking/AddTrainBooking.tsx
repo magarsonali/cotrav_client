@@ -1126,32 +1126,27 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         </div>
                     </div>
                     )}
-                    {hasSingleEmployee === 0 && (
-                    
-                        <div className="flex flex-row items-center w-full gap-4 mt-5 ">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Number Of Employee<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="ctnSelect1"
-                                    className="form-select text-white-dark"
-                                    // value={inputValues.numberOfEmployees}
-                                    // onBlur={() => handleInputBlur('suggestedPackage')}
-                                    onChange={(e)=>handleNumberOfEmployeesChange(e.target.value)}
-                                    
-                                >
-                                   
-                                   {Array.from({ length: employee.length }, (_, index) => (
-                                        <option key={index + 1} value={index + 1}>
-                                            {index + 1}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-                    
-                )}
+                   {hasSingleEmployee === 0 && (
+    <div className="flex flex-row items-center w-full gap-4 mt-5">
+        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+            Number Of Employee<span>*</span>
+        </label>
+        <div className="sm:flex-row flex-col center w-full">
+            <select
+                id="ctnSelect1"
+                className="form-select text-white-dark"
+                onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
+            >
+                {Array.from({ length: Math.min(employee.length, 6) }, (_, index) => (
+                    <option key={index + 1} value={index + 1}>
+                        {index + 1}
+                    </option>
+                ))}
+            </select>
+        </div>
+    </div>
+)}
+
                     </div>
 
                     <div className='lg:grid-rows-6 '>

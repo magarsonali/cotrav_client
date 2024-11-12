@@ -183,7 +183,7 @@ const Dashboard : React.FC = () => {
                 };
                 // console.log(Flight);
                 const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
-                const categories4 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const categories4 = ['Taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
                 const chartData = {
                     options: {
                         chart: {
@@ -208,6 +208,15 @@ const Dashboard : React.FC = () => {
                         legend: {
                             position: bottom, // Hide the legend
                         },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
+                        },
                     },
                     series: values,
                 };
@@ -222,7 +231,7 @@ const Dashboard : React.FC = () => {
                 };
                 // console.log(Flight);
                 const values2 = Object.values(Tpis).map((value: any) => parseInt(value));
-                const categories3 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const categories3 = ['Taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
                 const chartData2 = {
                     options: {
                         chart: {
@@ -247,6 +256,15 @@ const Dashboard : React.FC = () => {
                         legend: {
                             position: bottom, // Hide the legend
                         },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
+                        },
                     },
                     series: values2,
                 };
@@ -261,7 +279,7 @@ const Dashboard : React.FC = () => {
                 };
                 // console.log(Flight);
                 const values1 = Object.values(Upcoming).map((value: any) => parseInt(value));
-                const categories2 = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const categories2 = ['Taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
                 const chartData1 = {
                     options: {
                         chart: {
@@ -286,6 +304,15 @@ const Dashboard : React.FC = () => {
                         legend: {
                             position: bottom, // Hide the legend
                         },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
+                        },
                     },
                     series: values1,
                 };
@@ -300,7 +327,7 @@ const Dashboard : React.FC = () => {
                 };
                 // console.log(Flight);
                 const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
-                const categories = ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'];;
+                const categories = ['Taxi', ' Bus', 'Train', 'Hotel', 'Flight'];;
                 const pieData = {
                     options: {
                         chart: {
@@ -325,9 +352,19 @@ const Dashboard : React.FC = () => {
                         legend: {
                             position: bottom, // Hide the legend
                         },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
+                        },
                     },
                     series: valuespie,
                 };
+
 
                 setPieData(pieData);
 
