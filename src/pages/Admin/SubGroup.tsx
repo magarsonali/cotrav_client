@@ -85,11 +85,22 @@ const OrderSorting: React.FC = () => {
     });
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'subgroup_auth_contact') {
-            const numericValue = value.replace(/\D/g, '');
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
             if (numericValue.length <= 10) {
                 setInputValues({
                     ...inputValues,
                     [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 10) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Contact number must be 10 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
                 });
             }
         } else {
@@ -97,11 +108,11 @@ const OrderSorting: React.FC = () => {
                 ...inputValues,
                 [field]: value,
             });
+            setErrors({
+                ...errors,
+                [field]: '',
+            });
         }
-        setErrors({
-            ...errors,
-            [field]: '',
-        });
     };
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues((prevState) => ({
@@ -447,12 +458,32 @@ const OrderSorting: React.FC = () => {
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'SubGroup.xlsx');
     };
+const handleModal = async()=>{
+setModal1(false);
+    setInputValues({
+        subgroup_auth_email: '',
+        subgroup_auth_contact: '',
+        approve_password: '',
+        auth_name: '',
+        approve_id: '',
+        group_id: '',
+        subgroup_name: '',
+    });
+    setCheckboxValues({
+        is_bus: false,
+        is_train: false,
+        is_flight: false,
+        is_local: false,
+        is_outstation: false,
+        is_hotel: false,
+    });
 
+}
     return (
         <div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -477,8 +508,8 @@ const OrderSorting: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Add New Sub Group</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
+                                            <div className="text-sm font-bold">Add New Sub Group</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModal}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -688,6 +719,9 @@ const OrderSorting: React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center  justify-end">
+                                            <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
+                                                    close
+                                                </button>
                                                 <button type="button" className="btn btn-primary button_color test2  ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Add Sub Group
                                                 </button>

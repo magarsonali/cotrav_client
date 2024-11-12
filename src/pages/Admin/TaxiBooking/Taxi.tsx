@@ -1484,6 +1484,9 @@ const Taxi: React.FC = () => {
   };
   const handleClear = () => {
     setModal5(false);
+    setModal1(false);
+    setModal2(false);
+    
     setInputValues({
       fromdate: '',
       todate: '',
@@ -1502,7 +1505,7 @@ const Taxi: React.FC = () => {
     <div>
       <div className="mb-5">
         <Transition appear show={modal5} as={Fragment}>
-          <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+          <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-300"
@@ -1546,14 +1549,14 @@ const Taxi: React.FC = () => {
                       <div className="flex sm:flex-row flex-col">
                         <label
                           htmlFor="horizontalAssessmentCode"
-                          className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                          className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                         >
-                          Enter the Rejection Reason
+                          Rejection Reason
                         </label>
                         <textarea
                           id="horizontalAssessmentCode"
                           // type="text"
-                          placeholder="Enter Your Comment"
+                          placeholder="Enter rejection reason"
                           value={InputValues.Comment}
                           onChange={(e) => handleInputChange('Comment', e.target.value)}
                           className="textarea"
@@ -1587,7 +1590,7 @@ const Taxi: React.FC = () => {
       </div>
       <div className="">
         <Transition appear show={modal1} as={Fragment}>
-          <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+          <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-100" // Faster transition
@@ -1613,7 +1616,7 @@ const Taxi: React.FC = () => {
                   <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                       <div className="text-sm font-bold">Download Report</div>
-                      <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
+                      <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
                         <IconX />
                       </button>
                     </div>
@@ -1724,7 +1727,7 @@ const Taxi: React.FC = () => {
       </div>
       <div className="">
         <Transition appear show={modal2} as={Fragment}>
-          <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+          <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-300"
@@ -1750,7 +1753,7 @@ const Taxi: React.FC = () => {
                   <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                       <div className="text-sm font-bold">Search Taxi Booking</div>
-                      <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
+                      <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
                         <IconX />
                       </button>
                     </div>
@@ -1835,7 +1838,7 @@ const Taxi: React.FC = () => {
                                                 ))}
                                         </select> */}
                         </div>
-                        <div className="flex sm:flex-row flex-col">
+                        {/* <div className="flex sm:flex-row flex-col">
                           <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                             Operator Name
                           </label>
@@ -1847,7 +1850,7 @@ const Taxi: React.FC = () => {
                           // value={inputValues.operation_name}
                           // onChange={(e) => handleInputChange('operation_name', e.target.value)}
                           />
-                        </div>
+                        </div> */}
                         <div className="button-center mt-5">
                           <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}  >
                             Search

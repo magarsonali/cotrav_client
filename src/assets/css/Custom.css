@@ -281,6 +281,13 @@
     --tw-shadow-color:none !important;
     border-color:none !important;
  }
+ .btn-dark{
+    width:auto !important;
+    height: 25px !important;
+    font-size: 11px !important;
+    --tw-shadow-color:none !important;
+    border-color:none !important;
+ }
  .btn-danger{
     height: 25px !important;
     font-size: 11px !important;

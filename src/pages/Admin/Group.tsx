@@ -107,11 +107,22 @@ const Group : React.FC = () => {
     });
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'group_auth_contact') {
-            const numericValue = value.replace(/\D/g, '');
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
             if (numericValue.length <= 10) {
                 setInputValues({
                     ...inputValues,
                     [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 10) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Contact number must be 10 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
                 });
             }
         } else {
@@ -119,12 +130,12 @@ const Group : React.FC = () => {
                 ...inputValues,
                 [field]: value,
             });
+            setErrors({
+                ...errors,
+                [field]: '',
+            });
         }
-        setErrors({
-            ...errors,
-            [field]: '',
-        });
-    };
+    }
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues((prevState) => ({
             ...prevState,
@@ -247,8 +258,18 @@ const Group : React.FC = () => {
         const newErrors: Partial<InputState> = {};
         if (!inputValues.group_name) newErrors.group_name = 'Name is required';
         // if (!inputValues.auth_name) newErrors.auth_name = 'Approver Name is required';
-        if (!inputValues.group_auth_contact) newErrors.group_auth_contact = 'Contact Number is required';
-        if (!inputValues.group_auth_email) newErrors.group_auth_email = 'Email is required';
+        // if (!inputValues.group_auth_contact) newErrors.group_auth_contact = 'Contact Number is required';
+        if (!inputValues.group_auth_contact) {
+            newErrors.group_auth_contact = 'Contact Number is required';
+        } else if (inputValues.group_auth_contact.length !== 10) {
+            newErrors.group_auth_contact = 'Contact number must be 10 digits long';
+        }
+        if (!inputValues.group_auth_email) {
+            newErrors.group_auth_email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.group_auth_email)) {
+            newErrors.group_auth_email = 'Email is invalid';
+        }
+        // if (!inputValues.group_auth_email) newErrors.group_auth_email = 'Email is required';
         if (!inputValues.auth_name) newErrors.auth_name = 'Approver Name is required';
         if (!inputValues.approve_password) newErrors.approve_password = 'Password is required';
         if (!inputValues.approve_id) newErrors.approve_id = 'Approver ID is required';
@@ -277,8 +298,9 @@ const Group : React.FC = () => {
               
 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to add New Group ?',
+                    title: 'Add New Group ',
+                    // html: '<span style="color: green;">Are you sure you want to approve this hotel booking?</span>',
+                    html:'<span style="color:green">Are you sure you want to add New Group ?</span>' ,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -463,12 +485,38 @@ const Group : React.FC = () => {
         saveAs(blob, 'Group.xlsx');
       };
       const isMobileView = window.innerWidth <= 768;
-    
+    const handleModel = async() =>{
+        setModal1(false);
+        setModal2(false);
+        setInputValues({
+            group_auth_email: '',
+group_auth_contact: '',
+approve_password: '',
+auth_name: '',
+approve_id: '',
+group_name: '',
+
+group_auth_email2: '',
+auth_name2: '',
+group_name2: '',
+        });
+        setCheckboxValues({
+            is_bus: false,
+            is_train: false,
+            is_flight: false,
+            is_local: false,
+            is_outstation: false,
+            is_hotel: false,
+            is_radio: false,
+            is_meal: false,
+            is_frro: false,
+        });
+    }
     return (
         <div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -494,7 +542,7 @@ const Group : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Edit Group</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={handleModel}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -583,7 +631,7 @@ const Group : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center  justify-end">
-                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={handleModel}>
                                                     close
                                                 </button>
                                                 <button type="button" className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4" onClick={handleEdit}>
@@ -600,7 +648,7 @@ const Group : React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -625,8 +673,8 @@ const Group : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Add New Group</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal2(false)}>
+                                            <div className="text-sm font-bold">Add New Group</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModel}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -764,8 +812,8 @@ const Group : React.FC = () => {
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
                                                         Tour Type<span>*</span>
                                                     </label>
-                                                    <div className="Row flex-wrap">
-                                                        <div className="get-text-middle">
+                                                    <div className="Row">
+                                                      
                                                             <div className='grid grid-cols-3'>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
@@ -823,12 +871,12 @@ const Group : React.FC = () => {
                                                                 <span className="test2">Radio</span>
                                                             </label>
                                                          </div>
-                                                        </div>
+                                                       
                                                     </div>
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex sm:items-center  justify-end">
-                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal2(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={handleModel}>
                                                     close
                                                 </button>
                                                 <button type="button" className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>

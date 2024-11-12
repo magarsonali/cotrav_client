@@ -14,6 +14,9 @@ import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX';
 import useAuth from '../../UseAuth';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 
 interface RowData {
     [key: string]: string;
@@ -39,13 +42,19 @@ interface VisibleButtons {
 }
 
 interface InputState {
-    fromdate: string;
-    todate: string;
-    bookingtype: string;
-    people_id: string;
-    Assessment_code: string;
-    Data: string;
-    Comment:string;
+  fromdate: string;
+  todate: string;
+  bookingtype: string;
+  people_id: string;
+  Assessment_code: string;
+  Data: string;
+  Comment: string;
+  reference_no1: string;
+
+  spoc_name1: string;
+  prn_no: string;
+  city: string;
+  date1: string;
 }
 interface Booking {
     booking_datetime: string;
@@ -103,18 +112,24 @@ const Bus : React.FC = () => {
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const admin_id = localStorage.getItem("spoc_admin_id");
     const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const [error, setError] = useState<string>('');
 
     
 
     const [InputValues, setInputValues] = useState<InputState>({
-        fromdate: '',
+      fromdate: '',
         todate: '',
         bookingtype: '',
         people_id: '',
         Assessment_code: '',
         Data: '',
-        Comment:'',
+        Comment: '',
+        reference_no1: '',
+        spoc_name1: '',
+        date1: '',
+        city: '',
+        prn_no: '',
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -1218,17 +1233,24 @@ const Bus : React.FC = () => {
     
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const handleUnbilled = (rowData: RowData , index:number, id:any) => {
       // Navigate to home page with data
       // console.log(index);
       // console.log(id);
-      navigate(`/Spoc/Bus/Invoice/view/${rowData.id}`, { state: { rowData , index, id} });
+      navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData , index, id} });
   };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');
     };
+    const handleSearch = () => {
+      // Navigate to home page with data
+      navigate(`/Spoc/Bus/Search`, { state: { InputValues } });
+      // console.log(InputValues.date1);
+
+      // console.log(InputValues.date);
+  };
  //canncel Booking
  const [cancelledIds, setCancelledIds] = useState<string[]>([]);
  
@@ -1448,6 +1470,8 @@ const Reject = async (rowData:any) => {
 };
 const handleClear= ()=>{
   setModal5(false);
+  setModal2(false);
+  setModal1(false);
   setInputValues({
     fromdate: '',
     todate: '',
@@ -1455,7 +1479,12 @@ const handleClear= ()=>{
     people_id: '',
     Assessment_code: '',
     Data: '',
-    Comment:'',
+    Comment: '',
+    reference_no1: '',
+    spoc_name1: '',
+    date1: '',
+    city: '',
+    prn_no: '',
   })
 }
 
@@ -1507,14 +1536,14 @@ const handleClear= ()=>{
                                     <div className="flex sm:flex-row flex-col">
                                         <label
                                             htmlFor="horizontalAssessmentCode"
-                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                            Enter The Rejection Reason
+                                            Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"
                                             // type="text"
-                                            placeholder="Enter Your Comment"
+                                               placeholder="Enter the rejection reason"
                                             value={InputValues.Comment}
                                             onChange={(e) => handleInputChange('Comment', e.target.value)}
                                             className="textarea"
@@ -1548,7 +1577,7 @@ const handleClear= ()=>{
     </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1574,7 +1603,7 @@ const handleClear= ()=>{
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Download Report</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleClear}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -1641,7 +1670,7 @@ const handleClear= ()=>{
                                                 </div> */}
                                                 {error && <div className="text-red-200">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={handleClear}>
                                                         Close
                                                     </button>
                                                     <button
@@ -1650,6 +1679,142 @@ const handleClear= ()=>{
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
                                                         Download Report
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Search Bus Booking</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-5 ml-2 item-center">
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Booking ID
+                                                    </label>
+                                                    <input
+                                                        id="horizontalEmail"
+                                                        type="text"
+                                                        placeholder="Booking ID "
+                                                        className="form-input text-white-dark"
+                                                        value={InputValues.reference_no1}
+                                                        onChange={(e) => handleInputChange('reference_no1', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        PNR NO
+                                                    </label>
+                                                    <input
+                                                        id="horizontalPassword"
+                                                        type="text"
+                                                        placeholder="PRN"
+                                                        className="form-input text-white-dark"
+                                                        value={InputValues.prn_no}
+                                                        onChange={(e) => handleInputChange('prn_no', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        City
+                                                    </label>
+                                                    <input
+                                                        id="horizontalPassword"
+                                                        type="text"
+                                                        placeholder="City Name"
+                                                        className="form-input text-white-dark"
+                                                        value={InputValues.city}
+                                                        onChange={(e) => handleInputChange('city', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Journey Date
+                                                    </label>
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                                            dateFormat: 'Y-m-d',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date1}
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date before updating the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                                            handleInputChange('date1', formattedDate); // Pass the formatted date to your handler
+                                                        }}
+                                                        placeholder="yyyy-mm-dd"
+                                                        className="form-input text-white-dark"
+                                                    />
+                                                </div>
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        SPOC Name
+                                                    </label>
+                                                    <input
+                                                        id="horizontalPassword"
+                                                        type="text"
+                                                        placeholder="Spoc Name"
+                                                        className="form-input text-white-dark"
+                                                        value={InputValues.spoc_name1}
+                                                        onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                                    />
+                                                    {/* <select
+                                            id="ctnSelect1"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name1}
+                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select> */}
+                                                </div>
+                                                <div className="button-center mt-5">
+                                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
+                                                        Search
                                                     </button>
                                                 </div>
                                             </form>
@@ -1677,14 +1842,16 @@ const handleClear= ()=>{
                     {message2}
                 </div>
             )}
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                        {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}
-                        <div className="ltr:ml-auto rtl:mr-auto">
-                            <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
-                                ADD BUS BOOKING
-                            </button>
-                        </div>
+                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
+                            ADD BUS BOOKING
+                        </button>
+                        <button className="btn btn-dark test2  btn-sm"  onClick={() => setModal2(true)}>
+              Advance Serach
+            </button>
                     </div>
+                </div>
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                 <Tab.Group>
                 <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">

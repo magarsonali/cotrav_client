@@ -455,7 +455,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
 
 <div>
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -468,7 +468,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -487,13 +487,13 @@ const ActiveUnassignBusDetail : React.FC = () => {
                                         </div>
                                         <div className="p-5">
                                             <div className="flex flex-row items-center w-full gap-4">
-                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter The Rejection Reason
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    Rejection Reason
                                                 </label>
                                                 <input
                                                     id="horizontalAssessmentCode"
                                                     type="type"
-                                                    placeholder="Comment"
+                                                      placeholder="Enter rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="form-input"
@@ -1801,6 +1801,7 @@ const ActiveUnassignBusDetail : React.FC = () => {
                            {CompanyData.ticket ?(
                            <> {isFileAvailable ? (
                                                         <>
+                
                               
                                     <React.Fragment key={index}>
                                         <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>

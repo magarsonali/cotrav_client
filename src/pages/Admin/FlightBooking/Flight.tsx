@@ -123,6 +123,7 @@ const Flight: React.FC = () => {
         prn_no3: '',
         city3: '',
         date4: '',
+        
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -1266,11 +1267,33 @@ const Flight: React.FC = () => {
             // console.error('Error during rejection process:', error);
         }
     };
+    const handleClear = async()=>
+    {
+        setModal1(false);
+        setModal2(false);
+        setModal5(false);
+        setInputValues({
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '', 
+            reference_no4: '',
+            // pickup_location2: string;
+            // pickup_datetime2: string;
+            spoc_name4: '',
+            prn_no3: '',
+            city3: '',
+            date4: '',
+        })
+    }
     return (
         <div>
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
-                    <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+                    <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1297,20 +1320,20 @@ const Flight: React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Comment</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal5(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
                                                 <IconX />
                                             </button>
                                         </div>
 
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
-                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Comment
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                              Rejection Reason
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
                                                     // type="text"
-                                                    placeholder="Enter Your Comment"
+                                                     placeholder="Enter rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="textarea"
@@ -1319,7 +1342,7 @@ const Flight: React.FC = () => {
                                             </div>
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal5(false)}>
+                                                <button type="button" className="btn btn-danger test2" onClick={handleClear}>
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject(selectedRowData)}>
@@ -1336,7 +1359,7 @@ const Flight: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1451,7 +1474,7 @@ const Flight: React.FC = () => {
             </div>
             <div className="">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"

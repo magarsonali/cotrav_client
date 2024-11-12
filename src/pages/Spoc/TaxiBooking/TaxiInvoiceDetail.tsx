@@ -51,28 +51,25 @@ interface PackageData {
     taxi_model_name_o: string;
     user_email: string;
     city: string;
-    reference_no:string;
-    booking_date:string;
-    approved_date:string;
-    taxi_type_name:string;
-    pickup_location:string;
-    drop_location:string;
-    pickup_datetime:string;
-    ass_code:string;
-    reason_booking:string;
-invoice_created:string;
-bill_reference_no:string;
-user_name:string;
-user_contact:string;
-assign_date:string;
-taxi_reg_no:string;
-driver_name:string;
-driver_contact:string;
-comment_client:string;
-comment_taxivaxi:string;
-
-
-
+    reference_no: string;
+    booking_date: string;
+    approved_date: string;
+    taxi_type_name: string;
+    pickup_location: string;
+    drop_location: string;
+    pickup_datetime: string;
+    ass_code: string;
+    reason_booking: string;
+    invoice_created: string;
+    bill_reference_no: string;
+    user_name: string;
+    user_contact: string;
+    assign_date: string;
+    taxi_reg_no: string;
+    driver_name: string;
+    driver_contact: string;
+    comment_client: string;
+    comment_taxivaxi: string;
 }
 interface InputState {
     Comment: string;
@@ -122,8 +119,8 @@ const Detail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-    const [Ticket , setTicket] = useState('');
-   
+    const [Ticket, setTicket] = useState('');
+
     useEffect(() => {
         // Fetch data from API
         unbilliedData();
@@ -153,7 +150,7 @@ const Detail: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-              
+
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
                     setBookingIds(bookingIds); // Update state here
@@ -219,7 +216,6 @@ const Detail: React.FC = () => {
             </div>
         );
     };
-    
 
     useEffect(() => {
         const fetchData = async () => {
@@ -251,7 +247,7 @@ const Detail: React.FC = () => {
                     setPackage(Packages);
                     const status = data.invoice_status;
                     const id = data.invoice_id;
-                    const Billslip=data.duty_slip;
+                    const Billslip = data.duty_slip;
                     setTicket(Billslip);
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
@@ -522,49 +518,44 @@ const Detail: React.FC = () => {
             default:
                 return 'text-black'; // default color
         }
-
-       
-      
-            
     };
     const [isFileAvailable, setIsFileAvailable] = useState(false);
-  
 
     useEffect(() => {
-      if (!rowData.duty_slip) {
-          setIsFileAvailable(false); // If no duty_slip, mark as not available
-          // setLoading(false);
-          return;
+        if (!rowData.duty_slip) {
+            setIsFileAvailable(false); // If no duty_slip, mark as not available
+            // setLoading(false);
+            return;
         }
-      // Check if the file is available
-      const checkFile = async () => {
-        try {
-          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
-          if (response.ok) {
-              setIsFileAvailable(true); // File exists
-            } else {
-              console.error("File not found. Status:", response.status); // Log status if not OK
-              setIsFileAvailable(false); // File does not exist
+        // Check if the file is available
+        const checkFile = async () => {
+            try {
+                const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+                if (response.ok) {
+                    setIsFileAvailable(true); // File exists
+                } else {
+                    console.error('File not found. Status:', response.status); // Log status if not OK
+                    setIsFileAvailable(false); // File does not exist
+                }
+            } catch (error) {
+                setIsFileAvailable(false);
             }
-        } catch (error) {
-          setIsFileAvailable(false);
-        }
-      };
-  
-      checkFile();
+        };
+
+        checkFile();
     }, [Ticket]);
-    const handleClear= ()=>{
+    const handleClear = () => {
         setModal1(false);
         setInputValues({
-        //   fromdate: '',
-        //   todate: '',
-        //   bookingtype: '',
-        //   people_id: '',
-        //   Assessment_code: '',
-        //   Data: '',
-          Comment:'',
-        })
-      }
+            //   fromdate: '',
+            //   todate: '',
+            //   bookingtype: '',
+            //   people_id: '',
+            //   Assessment_code: '',
+            //   Data: '',
+            Comment: '',
+        });
+    };
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
@@ -602,7 +593,7 @@ const Detail: React.FC = () => {
                                             <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                                 <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                                     <div className="text-lg font-bold">Reason</div>
-                                                    <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => handleClear()}>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                         <IconX />
                                                     </button>
                                                 </div>
@@ -641,7 +632,7 @@ const Detail: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
                             <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
                                 <div>
-                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -657,17 +648,15 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
                                                             </tr>
                                                             <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                            </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                                             </tr>
-                                                           
+
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.taxi_type_name} </td>
@@ -716,7 +705,7 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                <div className="py-4 px-6">
+                                    <div className="py-4 px-6">
                                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED TAXI DETAILS</h5>
@@ -841,10 +830,10 @@ const Detail: React.FC = () => {
                                                         <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
                                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>No Email Attatchment</td>
                                                     </tr> */}
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                        <td className="mb-5 mr-5 table-cell">
-                                                        {isFileAvailable ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Duty Slip</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {isFileAvailable ? (
                                                                                 <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
@@ -852,8 +841,8 @@ const Detail: React.FC = () => {
                                                                             ) : (
                                                                                 <span style={{ color: 'red' }}>Duty Slip Not Available</span>
                                                                             )}
-                                                        </td>
-                                                    </tr>
+                                                                        </td>
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -998,7 +987,7 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                        {isFileAvailable ? (
+                                                                            {isFileAvailable ? (
                                                                                 <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
@@ -1154,7 +1143,7 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                        {isFileAvailable ? (
+                                                                            {isFileAvailable ? (
                                                                                 <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
@@ -1249,14 +1238,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {isFileAvailable ? (
-                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                    {' '}
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
-                                                                            )}
+                                                                        {isFileAvailable ? (
+                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                {' '}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1305,14 +1294,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {isFileAvailable ? (
-                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                    {' '}
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
-                                                                            )}
+                                                                        {isFileAvailable ? (
+                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                {' '}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1369,14 +1358,14 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {isFileAvailable ? (
-                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                    {' '}
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
-                                                                            )}
+                                                                        {isFileAvailable ? (
+                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                {' '}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span style={{ color: 'red' }}>Duty Slip Not Available</span>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1399,7 +1388,6 @@ const Detail: React.FC = () => {
                                         </div>
                                     )}
 
-                                    
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1425,7 +1413,7 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                   
+
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-auto bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1572,30 +1560,19 @@ const Detail: React.FC = () => {
 
                             <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5">
                                 <div className=" Height-adjustments w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                {rowData.duty_slip ?(
+                                    {rowData.duty_slip ? (
                                         <>
-                         {isFileAvailable === null ? (
-         <img
-         src="/assets/images/ticketnotfound.png"
-         alt="File not available"
-         className="w-full h-full"
-     
-         />
-      ) : isFileAvailable ? (
-        <iframe className="w-full h-full" src={Data.duty_slip    }></iframe>
-      ) : (
-        <img
-        src="/assets/images/ticketnotfound.png"
-        alt="File not available"
-        className="w-full h-full"
-    
-        />
-      )}</>):( <img
-        src="/assets/images/ticketnotfound.png"
-        alt="File not available"
-        className="w-full h-full"
-    
-        />)}
+                                            {isFileAvailable === null ? (
+                                                <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                            ) : isFileAvailable ? (
+                                                <iframe className="w-full h-full" src={Data.duty_slip}></iframe>
+                                            ) : (
+                                                <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                            )}
+                                        </>
+                                    ) : (
+                                        <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                    )}
                                 </div>
                             </div>
                         </div>

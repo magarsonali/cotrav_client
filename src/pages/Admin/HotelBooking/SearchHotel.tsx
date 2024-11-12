@@ -9,6 +9,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import IconSearch from '../../../components/Icon/IconSearch';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
+import Flatpickr from 'react-flatpickr';
+import { format } from 'date-fns'; // Import date-fns to handle date formatting
+import 'flatpickr/dist/flatpickr.css';
 
 
 
@@ -318,7 +321,22 @@ const searchHotel : React.FC = () => {
                                     </option>
                                 ))}
                         </select> */}
-                        <input id="horizontalCode_desc" type="date" className="form-input w-auto" value={InputValues.date3} onChange={(e) => handleInputChange('date3', e.target.value)} />
+                         <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                                            dateFormat: 'Y-m-d',
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date3}
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date before updating the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to your handler
+                                                        }}
+                                                        placeholder="yyyy-mm-dd"
+                                                        className="form-input text-white-dark"
+                                                    />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>

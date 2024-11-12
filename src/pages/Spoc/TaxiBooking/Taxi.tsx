@@ -278,6 +278,11 @@ const OrderSorting: React.FC = () => {
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
     };
+    
+  const handleSearch = () => {
+    navigate('/Spoc/Taxi/Search', { state: { InputValues } });
+    // console.log(InputValues.date);
+  };
 
     // useEffect(() => {
     //     EmployeeData();
@@ -392,10 +397,7 @@ const OrderSorting: React.FC = () => {
         }
     };
 
-    const handleSearch = async ()=>{
-      
 
-    }
 
     useEffect(() => {
         // Fetch data from API
@@ -1191,12 +1193,9 @@ const OrderSorting: React.FC = () => {
         // console.log('Row Data:', rowData); // Optional: log the row data as well
         //  console.log('ID:', id);
         // Navigate to home page with data and index
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData, index, id } });
+        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
     };
-    const handleInvoiceClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Spoc/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
-    };
+    
     const handleAdd = () => {
         navigate('/Spoc/Taxi/AddBooking');
     };
@@ -1465,6 +1464,8 @@ const OrderSorting: React.FC = () => {
     };
     const handleClear = () => {
         setModal5(false);
+        setModal1(false);
+        setModal2(false);
         setInputValues({
             fromdate: '',
             todate: '',
@@ -1483,7 +1484,7 @@ const OrderSorting: React.FC = () => {
         <div>
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
-                    <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+                    <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1517,13 +1518,13 @@ const OrderSorting: React.FC = () => {
 
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
-                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter The Rejection Reason
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                Rejection Reason
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
                                                     // type="text"
-                                                    placeholder="Enter Your Comment"
+                                                      placeholder="Enter the rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="textarea"
@@ -1549,7 +1550,7 @@ const OrderSorting: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1575,7 +1576,7 @@ const OrderSorting: React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-lg font-bold">Download Report</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -1625,7 +1626,7 @@ const OrderSorting: React.FC = () => {
                                                 </div>
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
                                                         Close
                                                     </button>
                                                     <button
@@ -1647,7 +1648,7 @@ const OrderSorting: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1672,13 +1673,13 @@ const OrderSorting: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Search Taxi Booking</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
+                                            <div className="text-sm font-bold">Search Taxi Booking</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <form className="space-y-5 ml-2 item-center " onClick={handleSearch}>
+                                            <form className="space-y-5 ml-2 item-center " >
                                                 <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Booking ID
@@ -1717,7 +1718,7 @@ const OrderSorting: React.FC = () => {
                                                         onChange={(e) => handleInputChange('date', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex sm:flex-row flex-col">
+                                                {/* <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
@@ -1728,7 +1729,7 @@ const OrderSorting: React.FC = () => {
                                                         className="form-input text-white-dark"
                                                         value={InputValues.spoc_name}
                                                         onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                                    />
+                                                    /> */}
                                                     {/* <select
                                             id="ctnSelect1"
                                             className="form-select text-white-dark"
@@ -1744,8 +1745,8 @@ const OrderSorting: React.FC = () => {
                                                     </option>
                                                 ))}
                                         </select> */}
-                                                </div>
-                                                <div className="flex sm:flex-row flex-col">
+                                                {/* </div> */}
+                                                {/* <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Operator Name
                                                     </label>
@@ -1757,9 +1758,9 @@ const OrderSorting: React.FC = () => {
                                                         // value={inputValues.operation_name}
                                                         // onChange={(e) => handleInputChange('operation_name', e.target.value)}
                                                     />
-                                                </div>
+                                                </div> */}
                                                 <div className="button-center mt-5">
-                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button"  >
+                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch} >
                                         Search
                                     </button>
                                 </div>
@@ -1793,11 +1794,13 @@ const OrderSorting: React.FC = () => {
                 </div>
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                    {/* <h5 className="font-semibold text-lg dark:text-white-light">Cancelled Taxi Booking</h5> */}
-                    <div className="ltr:ml-auto rtl:mr-auto">
+                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
                             ADD TAXI BOOKING
                         </button>
+                        <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
+              Advance Serach
+            </button>
                     </div>
                 </div>
                 <Tab.Group>
@@ -2632,7 +2635,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn- details-button" onClick={() => handleClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -3457,7 +3460,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                                     Details
                                                                                 </button>
                                                                             </span>
@@ -3465,7 +3468,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -3689,7 +3692,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                                     Details
                                                                                 </button>
                                                                             </span>
@@ -3697,7 +3700,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -3940,7 +3943,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                                     Details
                                                                                 </button>
                                                                             </span>
@@ -3948,7 +3951,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -4143,7 +4146,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                                     Details
                                                                                 </button>
                                                                             </span>
@@ -4151,7 +4154,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element
@@ -4364,7 +4367,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="label">Details </span>
                                                                             <span className="data">
                                                                                 {' '}
-                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                                <button className="btn btn-primary datatable-icon details-button" onClick={() => handleClick(rowData)}>
                                                                                     Details
                                                                                 </button>
                                                                             </span>
@@ -4372,7 +4375,7 @@ const OrderSorting: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return (
-                                                                        <button className="btn btn-primary details-button" onClick={() => handleInvoiceClick(rowData)}>
+                                                                        <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
                                                                             Details
                                                                         </button>
                                                                     ); // or return an empty string, or a different JSX element

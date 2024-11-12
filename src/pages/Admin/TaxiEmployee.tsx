@@ -21,6 +21,7 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
+import { useForm } from 'react-hook-form';
 
 interface RowData {
     [key: string]: string;
@@ -130,11 +131,21 @@ const TaxiEmployee : React.FC = () => {
         tagging_start_date: '',
         tagging_end_date: '',
     });
+    const {
+        register,
+        // handleSubmit,
+        setValue,
+        // formState: { errors },
+        control,
+        watch,
+        clearErrors,
+    } = useForm();
     const handle = (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
             [fieldName]: value,
         }));
+        clearErrors
     };
 
     useEffect(() => {
@@ -206,17 +217,41 @@ const TaxiEmployee : React.FC = () => {
         const newErrors: Partial<InputState> = {};
         if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
         if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
-        if (!inputValues.people_contact) newErrors.people_contact = 'Contact Number is required';
+        if (!inputValues.people_contact) {
+            newErrors.people_contact = 'Contact Number is required';
+        } else if (inputValues.people_contact.length !== 10) {
+            newErrors.people_contact = 'Contact number must be 10 digits long';
+        }
+        
+        if (!inputValues.people_email) {
+            newErrors.people_email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
+            newErrors.people_email = 'Email is invalid';
+        }
+       
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
         if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
-        if (!inputValues.aadhar_card_number) newErrors.aadhar_card_number = 'Adhar Card Number is required';
+   
         if(!inputValues.tagging_end_date) newErrors.tagging_end_date ='Select the Date';
         if(!inputValues.tagging_start_date) newErrors.tagging_start_date='Select the Date';
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
+    };
+    const validateForm2 = () => {
+        const newErrors: Partial<InputState> = {};
+       
+        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        if (!inputValues.people_contact) {
+            newErrors.people_contact = 'Contact Number is required';
+        } else if (inputValues.people_contact.length !== 10) {
+            newErrors.people_contact = 'Contact number must be 10 digits long';
+        }
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+        
     };
     useEffect(() => {
         // Fetch data from API
@@ -269,7 +304,7 @@ const TaxiEmployee : React.FC = () => {
                     // console.log('Error Message:', message2);
                     // setModal2(false);
                     // // window.location.reload();
-                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 }
                 // console.log(data);
             }
@@ -299,15 +334,69 @@ const TaxiEmployee : React.FC = () => {
         });
         setModal1(true);
     };
-    const handleInputChange = async (fieldName: keyof InputState, value: string) => {
-        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
+    const handleInputChange = (field: keyof InputState, value: string) => {
+        if (field === 'aadhar_card_number') {
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
+            if (numericValue.length <= 12) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 12) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Aadhar card number must be 12 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
+                });
+            }
+        } else if (field === 'people_contact') {
+            const numericValue = value.replace(/\D/g, ''); // Ensure numeric value only
+            if (numericValue.length <= 10) {
+                setInputValues({
+                    ...inputValues,
+                    [field]: numericValue,
+                });
+            }
+            if (numericValue.length !== 10) {
+                setErrors({
+                    ...errors,
+                    [field]: 'Contact number must be 10 digits long.',
+                });
+            } else {
+                setErrors({
+                    ...errors,
+                    [field]: '',
+                });
+            }
+        } else {
+            setInputValues({
+                ...inputValues,
+                [field]: value,
+            });
+            setErrors({
+                ...errors,
+                [field]: '',
+            });
+        }
     };
+    
     const handleEditTaxiEmployee = async (e: any) => {
         e.preventDefault();
 
         try {
+           
              if (access_token) {
-                if (!validateForm()) return;
+            // console.log('hello');
+
+              
+                // if (!validateForm2()) return;
+            // console.log('hello');
+              
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);
@@ -386,11 +475,11 @@ const TaxiEmployee : React.FC = () => {
                     setServiceDates(responseData.response.Dates);
                     setModal4(true);
                 } else if (responseData.success === '0') {
-                    const message2 = 'No Assessment Service Date found!';
-                    alert(message2);
+                    const message2 = 'No Service Date found!';
+                    // alert(message2);
                     // console.log('Error Message:', message2);
                     // setModal4(true);
-                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 } else {
                     // console.error('Error fetching data:', responseData.error);
                 }
@@ -473,16 +562,13 @@ const TaxiEmployee : React.FC = () => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
             day: '2-digit',
-            month: 'short',
+            month: '2-digit',
             year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-
+    
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
@@ -648,17 +734,23 @@ const TaxiEmployee : React.FC = () => {
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
-                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
                                                     <input
-                                                        id="horizontalvalidtill"
+                                                        id="people_contact"
                                                         type="text"
                                                         className="form-input"
                                                         value={inputValues.people_contact}
                                                         onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
                                                     />
                                                 </div>
+                                                {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)] pl-0 ">{errors.people_contact}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
@@ -676,28 +768,30 @@ const TaxiEmployee : React.FC = () => {
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Spoc
+                                                        Select Base Location City
                                                     </label>
                                                     <select
                                                         id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        onChange={(e) => handle('spoc_name', e.target.value)}
+                                                        className="form-select input-width"
+                                                        onChange={(e) => handleInputChange('Location', e.target.value)}
                                                         // onBlur={() => handleInputBlur('Location')}
                                                         // onChange={(e)=> handle}
-                                                        value={inputValues.spoc_name}
+                                                        value={inputValues.Location}
                                                         required
                                                     >
-                                                        <option value="">Select </option>
-                                                        {spoc.length > 0 &&
-                                                            spoc.map((Spoc) => (
-                                                                <option key={Spoc.id} value={Spoc.id}>
-                                                                    {Spoc.people_name}({Spoc.subgroup_name})
+                                                        <option value="">Select Base Location City</option>
+                                                        {cities.length > 0 &&
+                                                            cities.map((city) => (
+                                                                <option key={city.id} value={city.id}>
+                                                                    {city.name}
                                                                 </option>
                                                             ))}
                                                     </select>
+                                                    
                                                 </div>
+                                                {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Tagging Start Date<span>*</span>
@@ -1288,7 +1382,7 @@ const TaxiEmployee : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">All Service Dates</div>
+                                            <div className="text-sm font-bold">All Service Dates</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal4(false)}>
                                                 <IconX />
                                             </button>
@@ -1484,11 +1578,11 @@ const TaxiEmployee : React.FC = () => {
                                       return (
                                         <div className="table-row">
                                           <span className="label">Start Date </span>
-                                          <span className="data">{row.tagging_start_date}</span>
+                                          <span className="data">{formatDate(row.tagging_start_date)}</span>
                                         </div>
                                       );
                                     } else {
-                                      return row.tagging_start_date; // or return an empty string, or a different JSX element
+                                      return  formatDate(row.tagging_start_date); // or return an empty string, or a different JSX element
                                     }
                                   },},
                                 { accessor: 'tagging_end_date', title: 'End Date', sortable: true , render: (row) => {
@@ -1497,11 +1591,11 @@ const TaxiEmployee : React.FC = () => {
                                       return (
                                         <div className="table-row">
                                           <span className="label">End Date </span>
-                                          <span className="data">{row.tagging_end_date}</span>
+                                          <span className="data">{formatDate(row.tagging_end_date)}</span>
                                         </div>
                                       );
                                     } else {
-                                      return row.tagging_end_date; // or return an empty string, or a different JSX element
+                                      return formatDate(row.tagging_end_date); // or return an empty string, or a different JSX element
                                     }
                                   }, },
                                 {
@@ -1559,28 +1653,28 @@ const TaxiEmployee : React.FC = () => {
                                       },
                                    
                                 },
-                                {
-                                    accessor: 'edit',
-                                    title: 'Edit',
-                                    sortable: false,
-                                    render: (rowData) => {
-                                        const isMobileView = window.innerWidth <= 768;
-                                        if (isMobileView) {
-                                          return (
-                                            <div className="table-row">
-                                              <span className="label">Edit  </span>
-                                              <span className="data"onClick={() => handleEditClick(rowData)}>
-                                              <IconPencil className='datatable-icon' /></span>
-                                            </div>
-                                          );
-                                        } else {
-                                          return <div onClick={() => handleEditClick(rowData)}>
-                                          <IconPencil />
-                                      </div>; // or return an empty string, or a different JSX element
-                                        }
-                                      },
+                                // {
+                                //     accessor: 'edit',
+                                //     title: 'Edit',
+                                //     sortable: false,
+                                //     render: (rowData) => {
+                                //         const isMobileView = window.innerWidth <= 768;
+                                //         if (isMobileView) {
+                                //           return (
+                                //             <div className="table-row">
+                                //               <span className="label">Edit  </span>
+                                //               <span className="data"onClick={() => handleEditClick(rowData)}>
+                                //               <IconPencil className='datatable-icon' /></span>
+                                //             </div>
+                                //           );
+                                //         } else {
+                                //           return <div onClick={() => handleEditClick(rowData)}>
+                                //           <IconPencil />
+                                //       </div>; // or return an empty string, or a different JSX element
+                                //         }
+                                //       },
                                     
-                                },
+                                // },
                             ]}
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}

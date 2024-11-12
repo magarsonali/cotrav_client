@@ -590,6 +590,7 @@ const Detail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />

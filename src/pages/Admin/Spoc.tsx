@@ -78,7 +78,7 @@ const OrderSorting : React.FC = () => {
 
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
-    const [modal3, setModal3] = useState(false);
+    // const [modal3, setModal3] = useState(false);
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
@@ -93,10 +93,7 @@ const OrderSorting : React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
 
-    const closeModal2AndOpenModal3 = () => {
-        setModal2(false); // Close modal2
-        setModal3(true); // Open modal3
-    };
+    
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab1, setActiveTab1] = useState<any>(1);
     // const [activeTab2, setActiveTab2] = useState<any>(1);
@@ -324,11 +321,11 @@ const OrderSorting : React.FC = () => {
             newErrors.email = 'Email is invalid';
         }
     
-        if (!inputValues.username) {
+        if (!inputValues.username) 
             newErrors.username = 'Username is required';
-        } else if (!/\S+@\S+\.\S+/.test(inputValues.username)) {
-            newErrors.username = 'Username is invalid';
-        }
+        // } else if (!/\S+@\S+\.\S+/.test(inputValues.username)) {
+        //     newErrors.username = 'Username is invalid';
+        // }
         
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
         if (!inputValues.user_cid) newErrors.user_cid = 'ID is required';
@@ -455,8 +452,9 @@ const OrderSorting : React.FC = () => {
                 formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
                 // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to edit Spoc Details ?',
+                    title: 'Edit Spoc Details',
+                    html: '<span style="color: green;">Are you sure you want to edit Spoc Details ?</span>',
+                    // text: '',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -609,11 +607,42 @@ const OrderSorting : React.FC = () => {
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'User_list.xlsx');
     };
+    const handleModel = async()=>
+    {
+        setModal1(false);
+        setModal2(false);
+        // setModal3(false);
+        setInputValues({
+            user_name: '',
+            group_id: '',
+            subgroup_id: '',
+            username: '',
+            user_cid: '',
+            email: '',
+            user_contact: '',
+            status: '',
+            user_id: '',
+            gender: '',
+            subgroup_name: '',
+            date_of_birth:'',
+        })
+        setCheckboxValues({
+            is_bus: false,
+            is_train: false,
+            is_flight: false,
+            is_local: false,
+            is_outstation: false,
+            is_hotel: false,
+            is_radio: false,
+            is_meal: false,
+            is_frro: false,
+        })
+    }
     return (
         <div>
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -638,8 +667,8 @@ const OrderSorting : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
-                                            <div className="text-lg font-bold">Add New User</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal2(false)}>
+                                            <div className="text-sm font-bold">Add New User</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModel}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -771,7 +800,7 @@ const OrderSorting : React.FC = () => {
                                                                     <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
-                                                                        className="form-select text-white-dark"
+                                                                        className="form-select"
                                                                         value={inputValues.gender}
                                                                         onChange={(e) => handleInputChange('gender', e.target.value)}
                                                                         required
@@ -792,7 +821,7 @@ const OrderSorting : React.FC = () => {
                                                                     <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
-                                                                        className="form-select text-white-dark"
+                                                                        className="form-select"
                                                                         value={inputValues.group_id}
                                                                         onChange={(e) => handleInputChange('group_id', e.target.value)}
                                                                         required
@@ -816,7 +845,7 @@ const OrderSorting : React.FC = () => {
                                                                     <div className="w-full sm:w-3/4">
                                                                     <select
                                                                         id="ctnSelect1"
-                                                                        className="form-select text-white-dark"
+                                                                        className="form-select "
                                                                         value={inputValues.user_cid}
                                                                         onChange={(e) => handleInputChange('user_cid', e.target.value)}
                                                                         required
@@ -956,7 +985,7 @@ const OrderSorting : React.FC = () => {
 
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -981,7 +1010,7 @@ const OrderSorting : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
-                                            <div className="text-lg font-bold">Edit SPOC</div>
+                                            <div className="text-sm font-bold">Edit Spoc</div>
                                             <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}}  onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
@@ -1216,7 +1245,7 @@ const OrderSorting : React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div className="flex justify-end items-center mt-8">
-                                                    <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
+                                                    <button type="button" className="btn btn-danger danger test2" onClick={handleModel}>
                                                         Cancel
                                                     </button>
                                                     <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleEdit}>

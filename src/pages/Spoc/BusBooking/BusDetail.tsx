@@ -1,12 +1,13 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../../API';
-import moment from 'moment';
-import useAuth from '../../UseAuth';
-import IconLoader from '../../../components/Icon/IconLoader';
-import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
+import React, { Fragment, useEffect, useState } from 'react';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import IconX from '../../../components/Icon/IconX';
+import { API_BASE_URL } from '../../API';
+import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
+import IconLoader from '../../../components/Icon/IconLoader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -17,14 +18,43 @@ interface Passenger {
     seat_no: string;
     // Add other properties if needed
 }
+
+interface InputState {
+    Comment: string;
+}
 interface PackageData {
+    taxivaxi_assign_time:string;
+    rate_name: string; // Add other properties as needed
+    kms: string; // Add other properties as needed
+    hours: string;
+    km_rate: string;
+    bus_mgmt_fee: string;
     invoice_status_str: string;
     assign_time: string;
     booking_status: string;
     user_email: string;
-}
-interface InputState {
-    Comment: string;
+    reference_no:string;
+    booking_datetime:string;
+    bus_type_priority_1:string;
+    bus_type_priority_2:string;
+    bus_type_priority_3:string;
+    auth_accept_time:string;
+    pickup_city:string;
+    drop_city:string;
+    assessment_code:string;
+    reason_of_booking:string;
+    invoice_created:string;
+    bus_type_allocated:string;
+    operator_name:string;
+    ticket_number:string;
+    pnr_number:string;
+    operator_contact:string;
+    boarding_point_taxivaxi:string;
+    pickup_datetime_taxivaxi:string;
+   
+    is_assign: number;
+    is_invoice: number;
+   
 }
 interface Company {
     invoice_status_str: string;
@@ -34,20 +64,28 @@ interface Company {
     sub_total: string;
     ticket: string;
     status: string;
-
 }
 const ActveUnassignBustDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    const {index, id } = location.state || {}; 
+    // console.log(index);
+    const[rowData,setRowData]=useState(location.state?.rowData);
+    var paramsId  = useParams(); // Destructure 'id' from the params
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [Company, setCompany] = useState<Company[]>([]);
-    const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = localStorage.getItem('spoc_access_token');
     const [modal1, setModal1] = useState(false);
     const [invoice, setInvoice] = useState('');
     const navigate = useNavigate();
+    const [status, setStatus] = useState('');
+    const [loading, setLoading] = useState(true); // State to track loading
+    const access_token = localStorage.getItem('spoc_access_token');
+   
+    const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
+    const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+    const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+    const [Ticket , setTicket]=useState('');
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -60,57 +98,81 @@ const ActveUnassignBustDetail : React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLoading(true); // Set loading state to true while fetching data
+                setLoading(true);
                 if (access_token) {
-                    // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
-                    //console.log(booking_id);
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('booking_id', booking_id);
+                  
+                    const booking_id:any = paramsId.id;
+               
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
 
-                    const response = await fetch(`${API_BASE_URL}/bus/viewBusBookingTaxivaxi`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                const response = await fetch(`${API_BASE_URL}/bus/viewBusBookingTaxivaxi`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-
-                    const responseData = await response.json();
-                    console.log(responseData);
-                    const data = responseData.response.BookingDetail;
-                    // console.log(data);
-                    const bookings = responseData.response.BookingDetail.People;
-                    const Company = responseData.response.BookingDetail.InvoiceDetail;
-                    const invoice = data.invoice_id;
-                    // console.log(invoice);
-                    setInvoice(invoice);
-                    setCompany(Company);
-
-                    // console.log('Passenger Data:', bookings); // Add this line to debug
-                    // console.log(data);
-                    setData(data);
-
-                    setPassengerData(bookings);
-                    setLoading(false); // Set loading state to true while fetching data
-
-                    // Extract the invoice_id
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
                 }
-            } catch (error) {
+
+                const responseData = await response.json();
+                // console.log(responseData);
+                const data = responseData.response.BookingDetail;
+                const bookings = responseData.response.BookingDetail.People;
+                const Company = data.InvoiceDetail || [];
+                // const invoice_id = Company[0].id;
+                const Billslip=Company.ticket;
+                setTicket(Billslip);
+                const status = data.invoice_status;
+                if (Company.length > 0 && Company[0].id) {
+                    const invoice_id = data.invoice_id;
+                    const status = data.invoice_status;
+                    // console.log(invoice_id);
+                    setInvoice(invoice_id);
+                    setStatus(status);}
+                // console.log(invoice_id);
+                // const invoice = Company.invoice_id;
+                // setInvoice(invoice_id);
+                // console.log(invoice);
+                // setStatus(status);
+                    setCompany(Company);
+                setData(data);
+                setPassengerData(bookings);
+             
+                setLoading(false); // Set loading state to false when data fetching is complete
+                
+            } 
+        }catch (error) {
                 // console.error('Error fetching data:', error);
-                setLoading(false); // Set loading state to true while fetching data
+                setLoading(false); // Set loading state to false when data fetching is complete
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
+
+    const [isFileAvailable, setIsFileAvailable] = useState(true);
+    useEffect(() => {
+        // Check if the file is available
+        const checkFile = async () => {
+          try {
+            const response = await fetch(Ticket, { method: 'HEAD' });
+            if (!response.ok) {
+              setIsFileAvailable(false);
+            }
+          } catch (error) {
+            setIsFileAvailable(false);
+          }
+        };
+    
+        checkFile();
+      }, [Ticket]);
     const formatDateTime = (dateTimeStr: string) => {
         // Split the dateTimeStr into two parts using "::"
         const parts = dateTimeStr.split('::');
@@ -216,7 +278,104 @@ const ActveUnassignBustDetail : React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+    useEffect(() => {
+        // Fetch data from API
+        pendingData();
+    }, []);
     
+    const pendingData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+    
+                const response = await fetch(`${API_BASE_URL}/bus/getAllSpocBusBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+    
+                const responseData = await response.json();
+                const data = responseData.response;
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+                // console.log(pendingBookings);
+                // setBookingIds(pendingBookings); 
+                if (Array.isArray(pendingBookings)) {
+                    const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                    setBookingIds(bookingIds); // Update state here
+                    // console.log(bookingIds); // Logs the array of booking IDs
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    // console.log(bookingIds);
+    const data2= bookingIds.length;
+    // console.log(data2);
+    const handleNextBooking = () => {
+        if (currentBookingIndex < data2 - 1) {
+          const nextIndex = currentBookingIndex + 1;
+          setCurrentBookingIndex(nextIndex);
+        //   console.log(currentBookingIndex);
+          setFetchBookingId(bookingIds[nextIndex]);
+        //   console.log(fetchBookingId);
+          navigate(`/Spoc/Bus/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+        }
+      };
+    // console.log('bookingid',fetchBookingId);
+     
+    const handlePreviousBooking = () => {
+        if (currentBookingIndex > 0) {
+          const prevIndex = currentBookingIndex - 1;
+          setCurrentBookingIndex(prevIndex);
+        //   console.log(currentBookingIndex);
+          setFetchBookingId(bookingIds[prevIndex]);
+        //   console.log(fetchBookingId);
+          navigate(`/Spoc/Bus/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+        }
+      };
+         const renderNavigationButtons = () => {
+            const data = bookingIds.length-1;
+            // console.log(data);
+            const isLastBooking = currentBookingIndex === data;
+            // console.log(isLastBooking);
+            const isFirstBooking = currentBookingIndex === 0;
+            // console.log(isFirstBooking);
+    
+            return (
+                <div className='flex justify-center gap-2'>
+                   
+                    {!isFirstBooking && (
+                        <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                            <FontAwesomeIcon icon={faArrowLeft} />
+                        </div>
+                    )}
+    
+                    <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                        Approve
+                    </button>
+                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                        Reject
+                    </button>
+    
+                  
+                    {!isLastBooking && (
+                        <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                            <FontAwesomeIcon icon={faArrowRight} />
+                        </div>
+                    )}
+                </div>
+            );
+        };
    
     const Approve = async () => {
         try {
@@ -227,7 +386,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    text: 'Are You Sure You Want To Approve Bus Booking',
+                    html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -252,7 +411,7 @@ const ActveUnassignBustDetail : React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                        
-window.location.reload();
+                    window.location.reload();
                         // navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
@@ -344,11 +503,18 @@ window.location.reload();
             return 'text-black'; // default color
         }
       };
+      const handleClear = async()=>
+      {
+        setModal1(false);
+        setInputValues({
+            Comment:'',
+        })
+      }
     
     // Render details using rowData...
     return (
         <div className="panel">
-         {Company.length > 0 && Company[0].status === '1' && (
+         {/* {Company.length > 0 && Company[0].status === '1' && (
                 <div className="flex justify-center gap-2">
                     <button type="submit" className="btn btn-outline-success" onClick={Approve}>
                         Approver
@@ -357,10 +523,11 @@ window.location.reload();
                         Reject
                     </button>
                 </div>
-            )}
+            )} */}
+             {Company.length > 0 && Company[0].status === '1' && renderNavigationButtons()}
               <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -373,7 +540,7 @@ window.location.reload();
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                            <div className="testste flex min-h-screen items-start justify-center px-4"style={{ width: "30%", margin: "auto" }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -385,20 +552,20 @@ window.location.reload();
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Comment</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
+                                            <div className="text-sm font-bold">Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleClear}>
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-5">
                                             <div className="flex flex-row items-center w-full gap-4">
-                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter Your Comment
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    Rejeaction Reason 
                                                 </label>
                                                 <input
                                                     id="horizontalAssessmentCode"
                                                     type="type"
-                                                    placeholder="Comment"
+                                                       placeholder="Enter the rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="form-input"
@@ -406,7 +573,7 @@ window.location.reload();
                                                 />
                                             </div>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger test2" onClick={handleClear}>
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
@@ -429,7 +596,7 @@ window.location.reload();
                 </div>
             ) : (
         <div className="flex flex-wrap justify-center ">
-        {Data.booking_status== 'Assigned' &&(
+        {Data.booking_status== 'Assigned' && Data.is_invoice== 0 &&(
            <div> 
             
         <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3'>
@@ -1905,7 +2072,328 @@ window.location.reload();
                  
              </div>
         )}
-    </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  " >
+                    {Data.is_invoice == 1&& (
+                        <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
+                              <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
+                                                    </tr>
+                                                    {/* <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
+                                                    </tr> */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Bus Priority Requseted</td>
+                                                        <td className="mb-5 mr-5 table-cell">
+                                                            {Data.bus_type_priority_1}, {Data.bus_type_priority_2}, {Data.bus_type_priority_3}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Pickup City</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Drop City</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
+                                                    </tr>
+                                                    {passengerData.map((passenger, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Passenger Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                        </React.Fragment>
+                                                    ))}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                    </tr>
+                                                    {has_assessment_codes && (
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
+                                                        </tr>
+                                                    )}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {/* {passengerData.map((passenger, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Passenger Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                        </React.Fragment>
+                                                    ))} */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Bus Type</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.bus_type_allocated}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Operator Name</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.operator_name}</td>
+                                                    </tr>
+                                                    {/* <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_number}</td>
+                                                    </tr> */}
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Ticket Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.ticket_number}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">PRN Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Operator Contact</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.operator_contact}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Boarding Point </td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.boarding_point_taxivaxi}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Boarding Date | Time </td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                              <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {Company.map((CompanyData, index) => (
+                                                        <React.Fragment key={index}>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket Price</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.taxivaxi_tax_charge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Sub Total</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.sub_total}</td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Ticket</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.ticket ? (
+                                                                  <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
+                                                                  {' '}
+                                                                  Click To Open
+                                                              </a>
+                                                                ) : (
+                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                )}
+                                                                </td>
+                                                                {/* <td className="mb-5 mr-5 table-cell">
+                                                                    <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
+                                                                        {' '}
+                                                                        Click To Open
+                                                                    </a>
+                                                                </td> */}
+                                                            </tr>
+                                                            
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">{CompanyData.invoice_status_str}</td>
+                                                            </tr>
+                                                           
+                                                        </React.Fragment>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                          
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    {passengerData.map((passenger, index) => (
+                                                        <React.Fragment key={index}>
+                                                              <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8 " style={{textAlign:'center'}}>Passenger {index + 1}</td></tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                            </tr>
+                                                            
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                                </td>
+                                                            </tr><tr>
+                                                <td className="mb-5 mr-5 table-cell">Seat Number</td>
+                                                <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
+                                            </tr>
+                                                        </React.Fragment>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Spoc Email</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                    <div className="py-7 px-6 cards-top-border">
+                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                            <table className="w-full table-auto table-striped">
+                                                <tbody>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {/* <div className="grid grid-rows-1"> */}
+                    <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5" >
+                    {Company.map((CompanyData, index) => (
+                            <div className="  Height-adjustments w-full h-full  bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                           {CompanyData.ticket ?(
+                           <>   {isFileAvailable === null ? (
+                            <img
+                            src="/assets/images/ticketnotfound.png"
+                            alt="File not available"
+                            className="w-full h-full"
+                        
+                            />
+                         ) : isFileAvailable ? (
+                           <iframe className="w-full h-full" src={CompanyData.ticket}></iframe>
+                         ) : (
+                           <img
+                           src="/assets/images/ticketnotfound.png"
+                           alt="File not available"
+                           className="w-full h-full"
+                       
+                           />
+                         )}</>
+                        ):(
+                            <img
+                                src="/assets/images/ticketnotfound.png"
+                                alt="File not available"
+                                className="w-full h-full"
+                            
+                                />
+                        )}
+                               
+                            </div>
+                              ))}
+                    </div>
+                </div>
+                {/* </div> */}
+            </div>
+
             )}
     </div>
     )}

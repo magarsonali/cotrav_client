@@ -846,9 +846,9 @@ const AddBusBookings: React.FC = () => {
                                             createHandleSelect('dropLocation', place);
                                         }}
                                         options={{
-                                            types: ['(cities)'], // Restrict to city names only
+                                            types: ['geocode'],
                                             componentRestrictions: { country: 'in' },
-                                          }}
+                                        }}
                                     />
                                 )}
                             />

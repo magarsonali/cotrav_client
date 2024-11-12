@@ -1384,7 +1384,7 @@ const Flight: React.FC = () => {
         <div>
           <div className="mb-5">
     <Transition appear show={modal5} as={Fragment}>
-        <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
+        <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
             <Transition.Child
                 as={Fragment}
                 enter="ease-out duration-300"
@@ -1430,12 +1430,12 @@ const Flight: React.FC = () => {
                                         htmlFor="horizontalAssessmentCode"
                                         className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                     >
-                                        Enter Rejection Reason
+                                        Rejection Reason
                                     </label>
                                     <textarea
                                         id="horizontalAssessmentCode"
                                         // type="text"
-                                        placeholder="Enter Your Reason"
+                                         placeholder="Enter rejection reason"
                                         value={InputValues.Comment}
                                         onChange={(e) => handleInputChange('Comment', e.target.value)}
                                         className="textarea"

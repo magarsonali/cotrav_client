@@ -52,7 +52,7 @@ const Assessment : React.FC = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Assessment'));
+        dispatch(setPageTitle('Project'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -205,7 +205,7 @@ const Assessment : React.FC = () => {
                             To_Date: '',
                             status: '',
                         });
-                        navigate('/Admin/AssessmentCode', { state: { message} });
+                        navigate('/Admin/ProjectCode', { state: { message} });
                     } else {
                         const message2 = data.error;
                         // console.log('Error Message:', message2);
@@ -218,6 +218,7 @@ const Assessment : React.FC = () => {
             // console.log(error);
         }
     };
+    
 
     const handleEditAssessment = async (e: any) => {
         e.preventDefault();
@@ -237,8 +238,9 @@ const Assessment : React.FC = () => {
                 // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
-                    title: 'Edit Assessment Code / Project Code',
-                    text: 'Are you sure you want to edit  this Assessment Code / Project Code?',
+                    title: 'Edit Assessment / Project Code',
+                    html: '<span style="color: green;">Are you sure you want to edit  this Assessment Code / Project Code?</span>',
+                    // text: '',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -266,7 +268,7 @@ const Assessment : React.FC = () => {
                          window.location.reload();
                         setModal1(false);
                         
-                        navigate('/Admin/AssessmentCode', { state: { message } });
+                        navigate('/Admin/ProjectCode', { state: { message } });
                     } else {
                         const message2 = data.error;
                         setModal1(false);
@@ -436,7 +438,7 @@ const Assessment : React.FC = () => {
                     const message2 = 'No Assessment Service Date found!';
                     // console.log('Error Message:', message2);
                     setModal5(false);
-                    navigate('/Admin/AssessmentCode', { state: { message2 } });
+                    navigate('/Admin/ProjectCode', { state: { message2 } });
                 } else {
                     // console.error('Error fetching data:', responseData.error);
                 }
@@ -466,8 +468,9 @@ const Assessment : React.FC = () => {
                 });
 
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to add Service Date ?',
+                    title: 'Add Service Date',
+                    html: '<span style="color: green;">Are you sure you want to add Service Date ?</span>',
+                    // text: 'Are you sure you want to add Service Date ?',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -485,7 +488,7 @@ const Assessment : React.FC = () => {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
                         setModal3(false);
-                        navigate('/Admin/AssessmentCode', { state: { message } });
+                        navigate('/Admin/ProjectCode', { state: { message } });
                     } else {
                         const message2 = data.error;
                         // console.log('Error Message:', message2);
@@ -523,7 +526,7 @@ const Assessment : React.FC = () => {
                     const message = 'Service Date Deleted!!!';
                     // console.log('Success Message:', message);
                     setModal5(false);
-                    navigate('/Admin/AssessmentCode', { state: { message } });
+                    navigate('/Admin/ProjectCode', { state: { message } });
                 } else {
                     const message2 = 'Service Date Was Not Deleted!!!';
                     // console.log('Error Message:', message2);
@@ -594,12 +597,30 @@ const Assessment : React.FC = () => {
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Assessment-code.xlsx');
       };
+      const handleModal =async()=>
+      {
+        setModal1(false);
+        setModal2(false);
+        setModal3(false);
+        setModal4(false);
+        setModal5(false);
+        setInputValues({
+            Assessment_Code: '',
+            assessment_id: '',
+            Service_To: '',
+            Service_From: '',
+            Code_Desc: '',
+            From_Date: '',
+            To_Date: '',
+            status: '',
+        })
+      }
     
     return (
         <div>
              <div className="mb-5">
             <Transition appear show={modal2} as={Fragment}>
-                <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                     <Transition.Child
                         as={Fragment}
                         enter="ease-out duration-300"
@@ -624,8 +645,8 @@ const Assessment : React.FC = () => {
                             >
                                 <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                        <div className="text-lg font-bold text-center get-text-middle">Add Assessment Code / Project Code </div>
-                                        <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}} onClick={() => setModal2(false)}>
+                                        <div className="text-sm font-bold text-center get-text-middle">Add Assessment Code / Project Code </div>
+                                        <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}} onClick={handleModal}>
                                             <IconX />
                                         </button>
                                     </div>
@@ -761,7 +782,7 @@ const Assessment : React.FC = () => {
                                         </div>
                                         </div>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal2(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4">
@@ -779,7 +800,7 @@ const Assessment : React.FC = () => {
         </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -804,8 +825,8 @@ const Assessment : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Edit Assessment Code / Project Code</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal1(false)}>
+                                            <div className="text-sm font-bold">Edit Assessment Code / Project Code</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModal}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -877,7 +898,7 @@ const Assessment : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
                                                     cancel
                                                 </button>
                                                 <button type="button" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleEditAssessment}>
@@ -894,7 +915,7 @@ const Assessment : React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
-                    <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
+                    <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -919,8 +940,8 @@ const Assessment : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Add Service Date</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal3(false)}>
+                                            <div className="text-sm font-bold">Add Service Date</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModal}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -977,7 +998,7 @@ const Assessment : React.FC = () => {
                                                 </div>
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger danger test2" onClick={() => setModal3(false)}>
+                                                <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
                                                     Close
                                                 </button>
                                                 <button type="button" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleservicedate}>
@@ -1293,7 +1314,7 @@ const Assessment : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">All Service Dates</div>
+                                            <div className="text-sm font-bold">All Service Dates</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal5(false)}>
                                                 <IconX />
                                             </button>
@@ -1302,21 +1323,21 @@ const Assessment : React.FC = () => {
                                             <table >
                                                 <thead>
                                                     <tr>
-                                                        <th className="mb-5 mr-5">Sr No.</th>
-                                                        <th className="mb-5 mr-5">Service Start Date</th>
-                                                        <th className="mb-5 mr-5">Service End Date</th>
-                                                        <th className="mb-5 mr-5">Status</th>
-                                                        <th className="mb-5 mr-5">Action</th>
+                                                        <th className="mb-5 mr-5 text-xs">Sr No.</th>
+                                                        <th className="mb-5 mr-5 text-xs">Service Start Date</th>
+                                                        <th className="mb-5 mr-5 text-xs">Service End Date</th>
+                                                        <th className="mb-5 mr-5 text-xs">Status</th>
+                                                        <th className="mb-5 mr-5 text-xs">Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody className="table_border">
                                                     {serviceDates.map((date, index) => (
                                                         <tr key={date.id}>
-                                                            <td className="mb-5 mr-5">{index + 1}</td>
-                                                            <td className="mb-5 mr-5">{date.valid_from}</td>
-                                                            <td className="mb-5 mr-5">{date.valid_till}</td>
-                                                            <td className="mb-5 mr-5">{date.is_deleted === '0' ? 'Active' : 'Deleted'}</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 text-xs">{index + 1}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{formatDate(date.valid_from)}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{formatDate(date.valid_till)}</td>
+                                                            <td className="mb-5 mr-5 text-xs">{date.is_deleted === '0' ? 'Active' : 'Deleted'}</td>
+                                                            <td className="mb-5 mr-5 text-xs">
                                                                 <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
                                                                     <IconTrash />
                                                                 </div>

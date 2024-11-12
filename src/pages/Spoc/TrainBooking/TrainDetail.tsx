@@ -1,10 +1,14 @@
-
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
-import moment from 'moment';
+import IconX from '../../../components/Icon/IconX';
+import Swal from 'sweetalert2';
+import { Dialog, Transition } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
+import moment from 'moment';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -42,110 +46,237 @@ interface Company {
 
     // Add other properties if needed
 }
+interface InputState {
+    Comment: string;
+}
 
 const Detail: React.FC = () => {
     useAuth();
     const location = useLocation();
-    const rowData = location.state?.rowData;
+    const { index, id } = location.state || {};
+    // console.log(index);
+    const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
-    const access_token = localStorage.getItem('spoc_access_token');
     const [companyData, setCompanyData] = useState<Company[]>([]);
     const [loading, setLoading] = useState(true); // State to track loading
-    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
     const [Data, setData] = useState<PackageData>();
-
+   
+    const access_token = localStorage.getItem('spoc_access_token');
+    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const [status, setStatus] = useState('');
+    const [invoice_id, setInvoice] = useState('');
+    const navigate = useNavigate();
+    var paramsId = useParams(); // Destructure 'id' from the params
+    const [modal1, setModal1] = useState(false);
+    const [Package, setPackage] = useState('');
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
+    const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
+    const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
+    const [Ticket, setTicket]=useState('')
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                setLoading(true); // Set loading state to true while fetching data
-                if(access_token){
-                // const access_token = 'a4496eeb1f66e79ed660a0bf021b078b';
-                const booking_id = rowData.id;
-                //console.log(booking_id);
+        // Fetch data from API
+        unbilliedData();
+    }, []);
+
+    const unbilliedData = async () => {
+        try {
+         
+            if (access_token) {
+               
+
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('booking_id', booking_id);
+                // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
+                const response = await fetch(`${API_BASE_URL}/trains/getAllSpocTrainBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
                     body: formData.toString(),
                 });
+                console.log(formData.toString());
 
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
 
                 const responseData = await response.json();
-                const data =responseData.response.BookingDetail;
-                const bookings = responseData.response.BookingDetail.People;
-                const company = responseData.response.BookingDetail.InvoiceDetail;
-                // console.log( bookings); // Add this line to debug
-                setData(data);
-                setPassengerData(bookings);
-                setCompanyData(company);
-                setLoading(false); // Set loading state to true while fetching data
-
-                // if (Array.isArray(bookings)) {
-                //     setPassengerData(bookings[0]?.People || []);
-                // } else {
-                //     console.error('Error: Response data is not an array');
-                // }
+                const data = responseData.response;
+                // console.log(responseData);
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+// console.log(pendingBookings);
+                if (Array.isArray(pendingBookings)) {
+                    const bookingIds = pendingBookings.map((booking: any) => booking.id);
+                    setBookingIds(bookingIds); // Update state here
+                    // console.log(bookingIds); // Logs the array of booking IDs
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
             }
-         }
-          catch (error) {
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    
+
+    const handleNextBooking = () => {
+        if (currentBookingIndex < bookingIds.length - 1) {
+            const nextIndex = currentBookingIndex + 1;
+            setCurrentBookingIndex(nextIndex);
+            // console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[nextIndex]);
+            navigate(`/Spoc/Train/view/${bookingIds[nextIndex]}`, { state: { rowData } });
+        }
+    };
+    // console.log('bookingid',fetchBookingId);
+
+    const handlePreviousBooking = () => {
+        if (currentBookingIndex > 0) {
+            const prevIndex = currentBookingIndex - 1;
+            setCurrentBookingIndex(prevIndex);
+            // console.log(currentBookingIndex);
+            setFetchBookingId(bookingIds[prevIndex]);
+            navigate(`/Spoc/Train/view/${bookingIds[prevIndex]}`, { state: { rowData } });
+        }
+    };
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length - 1;
+        // console.log(data);
+        const isLastBooking = currentBookingIndex === data;
+        // console.log(currentBookingIndex);
+        const isFirstBooking = currentBookingIndex === 0;
+        // console.log(bookingIds.length);
+
+        return (
+            <div className="flex justify-center gap-2">
+                {!isFirstBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handlePreviousBooking}>
+                        <FontAwesomeIcon icon={faArrowLeft} />
+                    </div>
+                )}
+
+                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+                    Approve
+                </button>
+                <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                    Reject
+                </button>
+
+                {!isLastBooking && (
+                    <div style={{ alignContent: 'center' }} onClick={handleNextBooking}>
+                        <FontAwesomeIcon icon={faArrowRight} />
+                    </div>
+                )}
+            </div>
+        );
+    };
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                setLoading(true); // Set loading state to true while fetching data
+                if (access_token) {
+                    const booking_id: any = paramsId.id;
+                    //console.log(booking_id);
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    formData.append('booking_id', booking_id);
+
+                    const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const responseData = await response.json();
+                    const data = responseData.response.BookingDetail;
+                    setRowData(data);
+
+                    const bookings = responseData.response.BookingDetail.People;
+                    const company = responseData.response.BookingDetail.InvoiceDetail;
+                    // console.log(company)
+                    if(company){
+                        const Status = company[0].status;
+                        setStatus(Status);
+                        setCompanyData(company);
+                    }
+                    const Billslip= company[0].ticket;
+                    setTicket(Billslip);
+
+                    const Packages = data.tour_type_name;
+                    setPackage(Packages);
+                    const id = data.invoice_id;
+
+                    setInvoice(id);
+                    setData(data);
+                    
+                    setPassengerData(bookings);
+                    // console.log(bookings);
+                    setLoading(false); // Set loading state to true while fetching data
+                }
+            } catch (error) {
                 // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-    
+
         if (isNaN(date.getTime())) {
-            return "Invalid date"; // Handle invalid date strings
+            return 'Invalid date'; // Handle invalid date strings
         }
-    
+
         const dateOptions: Intl.DateTimeFormatOptions = {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
         };
-    
+
         const timeOptions: Intl.DateTimeFormatOptions = {
             hour: '2-digit',
             minute: '2-digit',
             hour12: true, // 12-hour format with AM/PM
         };
-    
+
         // Format the date and time
         const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
         const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
-    
+
         // Regex to check if the input string has the correct date and time format
         const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
         const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
         const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
-    
+
         // Convert the input date string to the expected format
         const inputDate = new Date(dateString);
         const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
         const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
-    
+
         // If the entire string is properly formatted, return it
         if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
             return `${inputFormattedDate} | ${inputFormattedTime}`;
-        } 
-    
+        }
+
         // If only the date part is formatted correctly
         const [datePart, timePart] = dateString.split(' ');
-    
+
         if (dateRegex.test(formattedDate)) {
             // If time is properly formatted, return the date with the given time
             if (timePart && timeRegex.test(formattedTime)) {
@@ -154,10 +285,145 @@ const Detail: React.FC = () => {
                 // Otherwise, return the date with the corrected time
                 return `${formattedDate}| ${formattedTime}`;
             }
-        } 
-    
+        }
+
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
+    };
+    const Approve = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: '<span style="color: green;">Are you sure you want to approve this Train booking?</span>',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/trains/spocClearTrainInvoice`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+
+                        // navigate('/Spoc/Train');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                const rejected_by = 'spoc';
+                formData.append('access_token', access_token);
+                formData.append('invoice_id', invoice_id);
+                formData.append('rejected_by', rejected_by);
+                formData.append('comment', InputValues.Comment);
+
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    text: 'Are You Sure You Want To Reject This Train Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/trains/spocCommentTrainInvoice
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+                        // navigate('/Spoc/Train');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+    const getStatusClass = (status: any) => {
+        switch (status) {
+            case 'Approved':
+            case 'Assigned':
+            case 'Invoice Created':
+                return 'text-green-500'; // green color class
+            case 'Active':
+            case 'Accepted By TaxiVaxi':
+                return 'text-blue-500'; // blue color class
+            case 'Pending Approval':
+            case 'Approved':
+            case 'Pending for Approval':
+                return 'text-orange-500'; // orange color class
+            case 'Rejected By Approver':
+            case 'Rejected By TaxiVaxi':
+            case 'Cancelled':
+            case 'Cancelled By SPOC':
+            case 'Rejected | Approver':
+                return 'text-red-500'; // red color class
+            default:
+                return 'text-black'; // default color
+        }
     };
     const formatDateTime = (dateTimeStr: string) => {
         // Split the dateTimeStr into two parts using "::"
@@ -198,7 +464,7 @@ const Detail: React.FC = () => {
             const [datePart, timePart] = part.trim().split(' ');
             const formattedDate = formatDate(datePart); // Format date
             const formattedTime = formatTime(timePart); // Format time with AM/PM
-            return `${formattedDate} |  ${formattedTime}`; // Combine formatted date and time
+            return `${formattedDate} | ${formattedTime}`; // Combine formatted date and time
         };
     
         // Format both date-time parts
@@ -208,36 +474,108 @@ const Detail: React.FC = () => {
         return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
     
-    
-    const getStatusClass = (status:any) => {
-        switch (status) {
-          case 'Approved':
-          case 'Assigned':
-            case'Invoice Created':
-            
-            return 'text-green-500'; // green color class
-          case 'Active':
-            case 'Accepted By TaxiVaxi':
-                
-            return 'text-blue-500'; // blue color class
-          case 'Pending Approval':
-          case 'Approved':
-            case 'Pending for Approval':
-                case 'Pending | Approver':
-            return 'text-orange-500'; // orange color class
-          case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
-                case'Rejected | Approver':
-                case 'Cancelled':
-            case'Cancelled By SPOC':
-            return 'text-red-500'; // red color class
-          default:
-            return 'text-black'; // default color
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+        console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+            //   console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
         }
       };
+  
+      checkFile();
+    }, [Ticket]);
+    
+    const handleClear= ()=>{
+        setModal1(false);
+        setInputValues({
+        //  
+          Comment:'',
+        })
+      }
     return (
-
         <div className="panel">
+            {status === '1' && renderNavigationButtons()}
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4"style={{ width: "30%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <div className="flex flex-row items-center w-full gap-4">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Rejection Reason 
+                                                </label>
+                                                <input
+                                                    id="horizontalAssessmentCode"
+                                                    type="type"
+                                                     placeholder="Enter the rejection reason"
+                                                    value={InputValues.Comment}
+                                                    onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                    className="form-input"
+                                                    required
+                                                />
+                                            </div>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         {Data &&(
             <div>   {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
