@@ -52,6 +52,10 @@ interface PackageData {
     operator_contact:string;
     pnr_number:string;
     ticket_number:string;
+    approver1_name: string;
+    approver2_name: string;
+    approver2_contact: number;
+    approver1_contact: number;
 }
 interface Invoice{
     total: string;
@@ -70,6 +74,8 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     const access_token = localStorage.getItem('employee_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const has_auth_level=localStorage.getItem('employee_has_auth_level')=='1';
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -395,6 +401,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
                 
                 </div>
@@ -492,6 +524,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
                 
                 <div>
@@ -797,6 +855,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
                 <div>
                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -983,7 +1067,34 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
             )}
              {Data.booking_status=='Invoice Cancelled' &&(
@@ -1141,6 +1252,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                 </div>
                             </div>
                         </div>
+
                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
@@ -1168,6 +1280,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                 <div className="py-7 px-6 cards-top-border">
@@ -1328,6 +1466,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
                 </div>
             )}
@@ -1468,6 +1632,32 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                         </div>
                     </div>
                 </div>
+                {has_auth_level && (
+                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                        <div className="py-7 px-6 cards-top-border">
+                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPORVER DETAILS</h5>
+                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                <table className=" w-full table-auto table-striped">
+                                    
+                                    <tbody>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                    </tr>
+                                    
+                                </tbody>
+                               
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )}
                 </div>
                 </div>
             )}

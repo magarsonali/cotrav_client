@@ -1137,7 +1137,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                 className="form-select text-white-dark"
                 onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}
             >
-                {Array.from({ length: Math.min(employee.length, 6) }, (_, index) => (
+                {Array.from({ length: Math.min(employee.length, 4) }, (_, index) => (
                     <option key={index + 1} value={index + 1}>
                         {index + 1}
                     </option>

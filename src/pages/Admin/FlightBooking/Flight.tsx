@@ -2670,24 +2670,24 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
-                                                            accessor: 'ass_code',
-                                                            title: 'Assessment Code',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Assessment Code</span>
-                                                                            <span className="data">{row.ass_code}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return row.ass_code; // or return an empty string, or a different JSX element
-                                                                }
-                                                            },
-                                                        },
+                                                        // {
+                                                        //     accessor: 'ass_code',
+                                                        //     title: 'Assessment Code',
+                                                        //     sortable: true,
+                                                        //     render: (row) => {
+                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                        //         if (isMobileView) {
+                                                        //             return (
+                                                        //                 <div className="table-row">
+                                                        //                     <span className="label">Assessment Code</span>
+                                                        //                     <span className="data">{row.ass_code}</span>
+                                                        //                 </div>
+                                                        //             );
+                                                        //         } else {
+                                                        //             return row.ass_code; // or return an empty string, or a different JSX element
+                                                        //         }
+                                                        //     },
+                                                        // },
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',

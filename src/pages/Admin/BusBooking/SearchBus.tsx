@@ -12,6 +12,7 @@ import useAuth from '../../UseAuth';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
+import IconLoader from '../../../components/Icon/IconLoader';
 
 interface RowData {
     [key: string]: string;
@@ -60,6 +61,7 @@ const SearhBus: React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
         reference_no1: '',
         // pickup_datetime2: '',
@@ -119,6 +121,7 @@ const SearhBus: React.FC = () => {
     // console.log(access_token);
     const fetchData = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
             if (access_token) {
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
@@ -144,7 +147,7 @@ const SearhBus: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -155,6 +158,7 @@ const SearhBus: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -163,7 +167,9 @@ const SearhBus: React.FC = () => {
 
     const handleSearch = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
             if (access_token) {
+
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -199,6 +205,7 @@ const SearhBus: React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -334,6 +341,11 @@ const SearhBus: React.FC = () => {
                         </button>
                     </div>
                 </div>
+                {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : ( 
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
@@ -409,6 +421,7 @@ const SearhBus: React.FC = () => {
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                     />
                 </div>
+            )}
             </div>
         </div>
     );

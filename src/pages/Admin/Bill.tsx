@@ -326,12 +326,12 @@ const Bills: React.FC = () => {
                                                           return row.bill_reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'bill_date', title: 'Bill Date', sortable: true , render: (row) => {
+                                                    { accessor: 'bill_date', title: 'Billing Period / Bill Description', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Bill Date </span>
+                                                              <span className="label">Billing Period / Bill Description</span>
                                                               <span className="data">{formatDate(row.bill_date)}</span>
                                                             </div>
                                                           );
@@ -339,19 +339,7 @@ const Bills: React.FC = () => {
                                                           return formatDate(row.bill_date); // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'services_billed', title: 'Service Billed', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Service Billed  </span>
-                                                              <span className="data">{row.services_billed}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.services_billed; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                   
                                                     { accessor: 'extras', title: 'Reimbursement Amount', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -365,12 +353,12 @@ const Bills: React.FC = () => {
                                                           return row.extras; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'basic_value', title: 'Taxable Amount', sortable: true , render: (row) => {
+                                                    { accessor: 'basic_value', title: 'Base Taxable Amount', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Taxable Amount  </span>
+                                                              <span className="label">Base Taxable Amount  </span>
                                                               <span className="data">{row.basic_value}</span>
                                                             </div>
                                                           );
@@ -378,6 +366,19 @@ const Bills: React.FC = () => {
                                                           return row.basic_value; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
+                                                      { accessor: 'gst', title: 'GST', sortable: true , render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                          return (
+                                                            <div className="table-row">
+                                                              <span className="label">GST  </span>
+                                                              <span className="data">{row.gst}</span>
+                                                            </div>
+                                                          );
+                                                        } else {
+                                                          return row.gst; // or return an empty string, or a different JSX element
+                                                        }
+                                                      },},
                                                     { accessor: 'management_fee', title: 'Management Fee', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -391,25 +392,13 @@ const Bills: React.FC = () => {
                                                           return row.management_fee; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'gst', title: 'GST', sortable: true , render: (row) => {
+                                                    
+                                                    { accessor: 'bill_amount', title: 'Total Amount', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">GST  </span>
-                                                              <span className="data">{row.gst}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.gst; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
-                                                    { accessor: 'bill_amount', title: 'Total Bill Amount', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Total Bill Amount  </span>
+                                                              <span className="label">Total Amount  </span>
                                                               <span className="data">{row.bill_amount}</span>
                                                             </div>
                                                           );
@@ -419,7 +408,7 @@ const Bills: React.FC = () => {
                                                       },},
                                                     { 
                                                         accessor: 'bill_data', 
-                                                        title: 'Bill Data', 
+                                                        title: 'Supporting Excel sheet', 
                                                         sortable: true, 
                                                          render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768;
@@ -433,7 +422,7 @@ const Bills: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Bill Data  </span>
+                                                                  <span className="label">Supporting Excel sheet  </span>
                                                                   <span className="data">{Data()}</span>
                                                                 </div>
                                                               );
@@ -445,7 +434,7 @@ const Bills: React.FC = () => {
                                                     },
                                                     { 
                                                         accessor: 'bill_copy', 
-                                                        title: 'Bill Copy', 
+                                                        title: 'Actual Invoice Copy', 
                                                         sortable: true, 
                                                         render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768;
@@ -459,7 +448,7 @@ const Bills: React.FC = () => {
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Bill Copy </span>
+                                                                  <span className="label">Actual Invoice Copy </span>
                                                                   <span className="data">{billcopy()}</span>
                                                                 </div>
                                                               );
@@ -469,6 +458,19 @@ const Bills: React.FC = () => {
                                                           },
                                                         
                                                     },
+                                                    { accessor: 'is_paid', title: 'Payment Status', sortable: true , render: (row) => {
+                                                      const isMobileView = window.innerWidth <= 768;
+                                                      if (isMobileView) {
+                                                        return (
+                                                          <div className="table-row">
+                                                            <span className="label">Payment Status </span>
+                                                            <span className="data">{row.is_paid}</span>
+                                                          </div>
+                                                        );
+                                                      } else {
+                                                        return row.is_paid; // or return an empty string, or a different JSX element
+                                                      }
+                                                    }, },
                                                 ]}
                                                    
                                             

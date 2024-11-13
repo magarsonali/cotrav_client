@@ -49,7 +49,7 @@ const Header: React.FC = () => {
     const userName = localStorage.getItem('userName');
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
-    const has_auth_level=localStorage.getItem('has_auth_level') == '1';
+    const has_auth_level=localStorage.getItem('admin_has_auth_level') == '1';
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -70,7 +70,7 @@ const Header: React.FC = () => {
     const Bus = localStorage.getItem('is_bus') == '1';
     const Hotel = localStorage.getItem('is_hotel') == '1';
     const Flight = localStorage.getItem('is_flight') == '1';
-    const Admin_id = localStorage.getItem('admin_id') == '1';
+    const Admin_id = localStorage.getItem('admin_admin_id') == '1';
     const Spoc_Admin_id= localStorage.getItem('spoc_admin_id')=='1';
     // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
@@ -463,7 +463,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                {/* {has_assessment_codes && ( */}
+                                {has_assessment_codes && (
                                     <li className={`menu nav-item relative ${selected === '/Admin/ProjectCode' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/ProjectCode')}>
                                         <NavLink to="/Admin/ProjectCode" className="nav-link">
                                             <div className="flex items-center">
@@ -476,8 +476,8 @@ const Header: React.FC = () => {
                                             </div>
                                         </NavLink>
                                     </li>
-                                 {/* )}  */}
-                                 {/* {has_auth_level &&( */}
+                                 )} 
+                                 {has_auth_level &&(
                                 <><li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
                                         <NavLink to="/Admin/Group" className="nav-link">
                                             <div className="flex items-center">
@@ -499,7 +499,7 @@ const Header: React.FC = () => {
                                                 </div>
                                             </NavLink>
                                         </li></>
-                                 {/* )} */}
+                                 )}
                                 <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Spoc')}>
                                     <NavLink to="/Admin/Spoc" className="nav-link">
                                         <div className="flex items-center">
@@ -522,7 +522,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                {/* {Admin_id && ( */}
+                                {Admin_id && (
                                     <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/TaxiEmployee')}>
                                         <NavLink to="/Admin/TaxiEmployee" className="nav-link">
                                             <div className="flex items-center">
@@ -535,7 +535,7 @@ const Header: React.FC = () => {
                                             </div>
                                         </NavLink>
                                     </li>
-                                {/* )} */}
+                                )}
                                 <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Taxi')}>
                                     <NavLink to="/Admin/Taxi" className="nav-link">
                                         <div className="flex items-center">
@@ -647,7 +647,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                               {/* {Spoc_Admin_id && (  */}
+                               {Spoc_Admin_id && ( 
                                 <li className="menu nav-item relative">
                                     <NavLink to="/Spoc/Employee" className="nav-link">
                                         <div className="flex items-center">
@@ -656,7 +656,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                               {/* )} */}
+                               )}
                        
                              
                                 <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Taxi')}>

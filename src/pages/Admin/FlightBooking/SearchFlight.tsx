@@ -11,11 +11,11 @@ import { API_BASE_URL } from '../../API';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
-
+import IconLoader from '../../../components/Icon/IconLoader';
 
 interface RowData {
     [key: string]: string;
-   city_name: string;
+    city_name: string;
     package_name: string;
     taxi_type: string;
     tour_type: string;
@@ -40,7 +40,6 @@ interface InputState {
     date4: string;
 }
 
-
 const serachFlight = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -57,7 +56,8 @@ const serachFlight = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const access_token = localStorage.getItem("admin_access_token");
+    const access_token = localStorage.getItem('admin_access_token');
+    const [loading, setLoading] = useState(true); // State to track loading
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
@@ -112,15 +112,15 @@ const serachFlight = () => {
         }
     };
     useEffect(() => {
-        if (InputValues.reference_no4 || InputValues.prn_no3|| InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
+        if (InputValues.reference_no4 || InputValues.prn_no3 || InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
             fetchData();
         }
     }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
             if (access_token) {
-              
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -145,7 +145,7 @@ const serachFlight = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -157,6 +157,7 @@ const serachFlight = () => {
                     console.error('Error: Response data is not an array');
                 }
             }
+            setLoading(false); // Set loading state to true while fetching data
         } catch (error) {
             console.error('Error fetching data');
         }
@@ -164,6 +165,7 @@ const serachFlight = () => {
 
     const handleSearch = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
             if (access_token) {
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
@@ -189,7 +191,7 @@ const serachFlight = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 const data = responseData.response.Bookings;
                 // console.log(data);
                 const bookings = data;
@@ -200,12 +202,12 @@ const serachFlight = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
         }
     };
-
 
     useEffect(() => {
         setPage(1);
@@ -218,11 +220,7 @@ const serachFlight = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => 
-                value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -244,28 +242,27 @@ const serachFlight = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
 
-    const  handleSearchDeatils = (rowData: RowData) => {
+    const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     return (
         <div>
             <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5" >
-                    <h5 className="font-semibold text-xs dark:text-white-light test" >Search Flight Bookings</h5>
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-xs dark:text-white-light test">Search Flight Bookings</h5>
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
@@ -295,7 +292,7 @@ const serachFlight = () => {
                             value={InputValues.city3}
                             onChange={(e) => handleInputChange('city3', e.target.value)}
                         />
-                         <input
+                        <input
                             id="horizontalCode_desc"
                             type="text"
                             className="form-input w-auto"
@@ -318,29 +315,34 @@ const serachFlight = () => {
                                     </option>
                                 ))}
                         </select> */}
-                      <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date4}
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date4', formattedDate); // Pass the formatted date to your handler
-                                                        }}
-                                                        placeholder="yyyy-mm-dd"
-                                                        className="form-input text-white-dark"
-                                                    />
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                dateFormat: 'Y-m-d',
+                                position: isRtl ? 'auto right' : 'auto left',
+                            }}
+                            value={InputValues.date4}
+                            onChange={(date: Date[]) => {
+                                // Format the date before updating the state
+                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                handleInputChange('date4', formattedDate); // Pass the formatted date to your handler
+                            }}
+                            placeholder="yyyy-mm-dd"
+                            className="form-input text-white-dark"
+                        />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>
-                    </div>
+                </div>
+                {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : ( 
                 <div className="datatables">
-                    <DataTable 
+                    <DataTable
                         highlightOnHover
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
@@ -348,39 +350,60 @@ const serachFlight = () => {
                             { accessor: 'reference_no', title: 'ID', sortable: true },
                             { accessor: 'from_city', title: 'Pickup City', sortable: true },
                             { accessor: 'to_city', title: 'Drop City', sortable: true },
-                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
                             // { accessor: 'boarding_point', title: 'Boarding Point', sortable: true},
-                            { accessor: 'departure_date', title: 'Date Of Journey', sortable: true,render: (rowData: RowData) => formatDate(rowData.departure_date)  },
-                            { accessor: 'user_name', title: 'SPOC Details', sortable: true,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span> },
-                            { accessor: 'employee', title: 'Empolyee Details', sortable: true,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span> },
-                            { accessor: 'status_auth_taxivaxi', title: 'Cotrav Status', sortable: true,
+                            { accessor: 'departure_date', title: 'Date Of Journey', sortable: true, render: (rowData: RowData) => formatDate(rowData.departure_date) },
+                            {
+                                accessor: 'user_name',
+                                title: 'SPOC Details',
+                                sortable: true,
+                                render: (rowData: RowData) => (
+                                    <span>
+                                        {rowData.user_name}
+                                        <br />({rowData.user_contact})
+                                    </span>
+                                ),
+                            },
+                            {
+                                accessor: 'employee',
+                                title: 'Empolyee Details',
+                                sortable: true,
+                                render: (rowData: RowData) => (
+                                    <span>
+                                        {rowData.user_name}
+                                        <br />({rowData.user_contact})
+                                    </span>
+                                ),
+                            },
+                            {
+                                accessor: 'status_auth_taxivaxi',
+                                title: 'Cotrav Status',
+                                sortable: true,
                                 render: (rowData: RowData) => {
-                                    if (rowData.status_auth_taxivaxi ==='0') {
+                                    if (rowData.status_auth_taxivaxi === '0') {
                                         return <span style={{ color: 'orange' }}>Pending</span>;
-                                    } else if (rowData.status_auth_taxivaxi ==='1') {
+                                    } else if (rowData.status_auth_taxivaxi === '1') {
                                         return <span style={{ color: 'blue' }}>Accepted</span>;
-                                    }else if(rowData.status_auth_taxivaxi === '2'){
-                                        return<span style={{ color:'red'}}>Rejected</span>
-                                    }else{
-                                        return<span style={{color:'green'}}>Assigned</span>
+                                    } else if (rowData.status_auth_taxivaxi === '2') {
+                                        return <span style={{ color: 'red' }}>Rejected</span>;
+                                    } else {
+                                        return <span style={{ color: 'green' }}>Assigned</span>;
                                     }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },
-                             },
-                            
-                             {
+                            },
+
+                            {
                                 accessor: 'actions',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
-                                    <div  onClick={() => handleSearchDeatils(rowData)}>
-                                       <IconSearch/>
+                                    <div onClick={() => handleSearchDeatils(rowData)}>
+                                        <IconSearch />
                                     </div>
                                 ),
                             },
-                            
                         ]}
-                        
                         totalRecords={initialRecords.length}
                         recordsPerPage={pageSize}
                         page={page}
@@ -391,9 +414,9 @@ const serachFlight = () => {
                         onSortStatusChange={setSortStatus}
                         minHeight={200}
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        
                     />
                 </div>
+            )}
             </div>
         </div>
     );

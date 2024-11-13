@@ -12,12 +12,11 @@ import useAuth from '../../UseAuth';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
-
-
+import IconLoader from '../../../components/Icon/IconLoader';
 
 interface RowData {
     [key: string]: string;
-   city_name: string;
+    city_name: string;
     package_name: string;
     taxi_type: string;
     tour_type: string;
@@ -42,8 +41,7 @@ interface InputState {
     date3: string;
 }
 
-
-const searchHotel : React.FC = () => {
+const searchHotel: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -60,7 +58,8 @@ const searchHotel : React.FC = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const access_token = localStorage.getItem("admin_access_token");
+    const access_token = localStorage.getItem('admin_access_token');
+    const [loading, setLoading] = useState(true); // State to track loading
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
@@ -115,15 +114,16 @@ const searchHotel : React.FC = () => {
         }
     };
     useEffect(() => {
-        if (InputValues.reference_no3 || InputValues.prn_no2 || InputValues.date3|| InputValues.spoc_name3 || InputValues.city2) {
+        if (InputValues.reference_no3 || InputValues.prn_no2 || InputValues.date3 || InputValues.spoc_name3 || InputValues.city2) {
             fetchData();
         }
     }, [InputValues]);
     // console.log(access_token);
     const fetchData = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
+
             if (access_token) {
-              
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -159,6 +159,7 @@ const searchHotel : React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -166,6 +167,7 @@ const searchHotel : React.FC = () => {
     };
     const handleSearch = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
             if (access_token) {
                 const user = 'cadmin';
                 const formData = new URLSearchParams();
@@ -202,12 +204,12 @@ const searchHotel : React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
         }
     };
-
 
     useEffect(() => {
         setPage(1);
@@ -220,11 +222,7 @@ const searchHotel : React.FC = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => 
-                value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -246,18 +244,18 @@ const searchHotel : React.FC = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
 
-    const  handleSearchDeatils = (rowData: RowData) => {
+    const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
@@ -265,10 +263,9 @@ const searchHotel : React.FC = () => {
     return (
         <div>
             <div className="panel mt-6">
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5" >
-                    <h5 className="font-semibold text-xs dark:text-white-light test" >Search Hotel Bookings</h5>
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-xs dark:text-white-light test">Search Hotel Bookings</h5>
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                        
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
@@ -298,7 +295,7 @@ const searchHotel : React.FC = () => {
                             value={InputValues.city2}
                             onChange={(e) => handleInputChange('city2', e.target.value)}
                         />
-                         <input
+                        <input
                             id="horizontalCode_desc"
                             type="text"
                             className="form-input w-auto"
@@ -321,29 +318,34 @@ const searchHotel : React.FC = () => {
                                     </option>
                                 ))}
                         </select> */}
-                         <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date3}
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to your handler
-                                                        }}
-                                                        placeholder="yyyy-mm-dd"
-                                                        className="form-input text-white-dark"
-                                                    />
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                dateFormat: 'Y-m-d',
+                                position: isRtl ? 'auto right' : 'auto left',
+                            }}
+                            value={InputValues.date3}
+                            onChange={(date: Date[]) => {
+                                // Format the date before updating the state
+                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                handleInputChange('date3', formattedDate); // Pass the formatted date to your handler
+                            }}
+                            placeholder="yyyy-mm-dd"
+                            className="form-input text-white-dark"
+                        />
                         <button className="btn btn-success button_color" onClick={handleSearch}>
                             Search
                         </button>
                     </div>
-                    </div>
+                </div>
+                {loading ? ( // Display loader if loading state is true
+                <div className="loader custom-loader item-center justify-center">
+                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                </div>
+            ) : ( 
                 <div className="datatables">
-                    <DataTable 
+                    <DataTable
                         highlightOnHover
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
@@ -351,52 +353,54 @@ const searchHotel : React.FC = () => {
                             { accessor: 'reference_no', title: 'ID', sortable: true },
                             { accessor: 'city', title: 'Location', sortable: true },
                             { accessor: 'preferred_hotel', title: 'Preferred/Assigned Hotel', sortable: true },
-                            { accessor: 'booking_date', title: 'Booking Date Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_date) },
-                            { accessor: 'arrival_datetime', title: 'CheckIn DateTime', sortable: true,render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
-                            { accessor: 'dep_datetime', title: 'CheckOut DateTime', sortable: true,render: (rowData: RowData) => formatDate(rowData.dep_datetime)  },
+                            { accessor: 'booking_date', title: 'Booking Date Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
+                            { accessor: 'arrival_datetime', title: 'CheckIn DateTime', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
+                            { accessor: 'dep_datetime', title: 'CheckOut DateTime', sortable: true, render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                             // { accessor: 'days', title: 'Room Night', sortable: true },
-                            { accessor: 'room_type', title: 'Room Type Requested', sortable: true,
+                            {
+                                accessor: 'room_type',
+                                title: 'Room Type Requested',
+                                sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.room_type === '1') {
-                                        return <span >Bucket 1</span>;
+                                        return <span>Bucket 1</span>;
                                     } else if (rowData.status === '0') {
-                                        return <span >Bucket 0</span>;
+                                        return <span>Bucket 0</span>;
                                     }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },
-                                
                             },
-                            { accessor: '', title: 'Room Type Assigned', sortable: true},
-                          
-                            { accessor: 'status', title: 'Booking Status', sortable: true,
+                            { accessor: '', title: 'Room Type Assigned', sortable: true },
+
+                            {
+                                accessor: 'status',
+                                title: 'Booking Status',
+                                sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status === 'Approved') {
                                         return <span style={{ color: 'green' }}>Approved</span>;
                                     } else if (rowData.status === 'Pending for Approval') {
                                         return <span style={{ color: 'orange' }}>Pending for Approval</span>;
-                                    }
-                                    else if (rowData.status === 'Rejected By TaxiVaxi') {
+                                    } else if (rowData.status === 'Rejected By TaxiVaxi') {
                                         return <span style={{ color: 'red' }}>Rejected By TaxiVaxi</span>;
-                                    }else if (rowData.status === 'Cancelled By SPOC') {
+                                    } else if (rowData.status === 'Cancelled By SPOC') {
                                         return <span style={{ color: 'red' }}>Cancelled By SPOC</span>;
                                     }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },
-                             },
-                            
-                             {
+                            },
+
+                            {
                                 accessor: 'actions',
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
-                                    <div  onClick={() => handleSearchDeatils(rowData)}>
-                                       <IconSearch/>
+                                    <div onClick={() => handleSearchDeatils(rowData)}>
+                                        <IconSearch />
                                     </div>
                                 ),
                             },
-                            
                         ]}
-                        
                         totalRecords={initialRecords.length}
                         recordsPerPage={pageSize}
                         page={page}
@@ -407,9 +411,9 @@ const searchHotel : React.FC = () => {
                         onSortStatusChange={setSortStatus}
                         minHeight={200}
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        
                     />
                 </div>
+            )}
             </div>
         </div>
     );

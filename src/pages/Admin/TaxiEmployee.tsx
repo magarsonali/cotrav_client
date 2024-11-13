@@ -22,6 +22,7 @@ import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
 import { useForm } from 'react-hook-form';
+import Select from 'react-select';
 
 interface RowData {
     [key: string]: string;
@@ -61,6 +62,10 @@ interface InputState {
     tagging_start_date: string;
     tagging_end_date: string;
 }
+interface PickupOption {
+    value: string;
+    label: string;
+}
 interface City {
     id: number;
     name: string;
@@ -77,10 +82,10 @@ interface ServiceView {
     tagging_start_date: string;
     spoc_name: string;
     region_name: string;
-    is_deleted:string
+    is_deleted: string;
 }
 
-const TaxiEmployee : React.FC = () => {
+const TaxiEmployee: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     // const navigate = useNavigate();
@@ -104,10 +109,10 @@ const TaxiEmployee : React.FC = () => {
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [cities, setCities] = useState<City[]>([]);
-    const [spoc, setSpoc] = useState<Spoc[]>([]);
+
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab2, setActiveTab2] = useState<any>(1);
-    
+
     const access_token = localStorage.getItem('admin_access_token');
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -145,51 +150,19 @@ const TaxiEmployee : React.FC = () => {
             ...prevValues,
             [fieldName]: value,
         }));
-        clearErrors
+        clearErrors;
     };
 
+    const [spoc, setSpoc] = useState<any[]>([]);
     useEffect(() => {
-        // Fetch data from API
-        fetchCities();
-    }, []);
-    const fetchCities = async () => {
-        try {
-            const access_token = '07ff2b094c6bb0a7f9be21e8beba6de5';
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-
-            const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-            const data = await response.json();
-            const data2 = data.response.Cities;
-            // const formatted: AssessmentOption[]= data.response.Cities.map((city:any)=> ({
-            //     key: city.id,
-            //     value:city.name,
-            //     label:city.name,
-            // }));
-            // setcityOptions(formatted);
-            // console.log(data2);
-            setCities(data2); // Set the fetched cities to state
-        } catch (error) {
-            // console.error('Error fetching cities:', error);
-        }
-    };
-    useEffect(() => {
-        // Fetch data from API
         fetchspocData();
     }, []);
-    // console.log(access_token);
+
     const fetchspocData = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                // Fetch data from API
 
                 const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
                     method: 'POST',
@@ -205,13 +178,49 @@ const TaxiEmployee : React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response.Employees;
-                // console.log(data);
                 setSpoc(data);
             }
         } catch (error) {
-            // console.error('Error fetching data');
+            console.error('Error fetching Spocs:', error);
         }
     };
+
+    const spocOptions = spoc.map((spoc) => ({
+        value: spoc.id,
+        label: `${spoc.user_name} (${spoc.subgroup_name})`,
+    }));
+    useEffect(() => {
+        fetchCities();
+    }, []);
+
+    // Function to fetch cities
+    const [PickupOptions, setPickupOptions] = useState<PickupOption[]>([]);
+    const fetchCities = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+                const formatted: PickupOption[] = data.response.Cities.map((city: any) => ({
+                    value: city.id,
+                    label: city.name,
+                }));
+                setPickupOptions(formatted);
+            }
+        } catch (error) {
+            console.error('Error fetching cities:', error);
+        }
+    };
+
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
@@ -222,27 +231,32 @@ const TaxiEmployee : React.FC = () => {
         } else if (inputValues.people_contact.length !== 10) {
             newErrors.people_contact = 'Contact number must be 10 digits long';
         }
-        
+
         if (!inputValues.people_email) {
             newErrors.people_email = 'Email is required';
         } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
             newErrors.people_email = 'Email is invalid';
         }
-       
+        if (!inputValues.aadhar_card_number) {
+            newErrors.aadhar_card_number = 'Aadhar Card Number is required';
+        } else if (inputValues.aadhar_card_number.length !== 12) {
+            newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
+        }
+
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
         if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
-   
-        if(!inputValues.tagging_end_date) newErrors.tagging_end_date ='Select the Date';
-        if(!inputValues.tagging_start_date) newErrors.tagging_start_date='Select the Date';
+
+        if (!inputValues.tagging_end_date) newErrors.tagging_end_date = 'Select the Date';
+        if (!inputValues.tagging_start_date) newErrors.tagging_start_date = 'Select the Date';
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
     const validateForm2 = () => {
         const newErrors: Partial<InputState> = {};
-       
+
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.people_contact) {
             newErrors.people_contact = 'Contact Number is required';
@@ -251,7 +265,6 @@ const TaxiEmployee : React.FC = () => {
         }
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
-        
     };
     useEffect(() => {
         // Fetch data from API
@@ -289,24 +302,54 @@ const TaxiEmployee : React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                // console.log('Response:', response);
-                // console.log('Data:', data);
+                const confirmation = await Swal.fire({
+                    title: 'Add New Taxi Employee',
+                    html: '<span style="color:green">Are you sure you want to add New taxi Employee ?</span>',
+                    // text: 'Are you sure you want to add New Employee ?',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Add',
+                    customClass: 'sweet-alerts',
+                });
 
-                if (response.ok && data.success === '1') {
-                    const message = data.response.message; // Corrected access to the success message
-                    // console.log('Success Message:', message);
-                    setModal2(false);
-                    // window.location.reload();
-                    navigate('/Admin/TaxiEmployee', { state: { message } });
-                } else {
-                    const message2 = data.error;
-                    alert(message2);
-                    // console.log('Error Message:', message2);
-                    // setModal2(false);
-                    // // window.location.reload();
-                    navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                if (confirmation.isConfirmed) {
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message; // Corrected access to the success message
+                        // console.log('Success Message:', message);
+                        setModal2(false);
+                        window.location.reload();
+                        setInputValues({
+                            people_name: '',
+                            people_email: '',
+                            people_cid: '',
+                            people_contact: '',
+                            gender: '',
+                            date_of_birth: '',
+                            aadhar_card_number: '',
+                            is_active: '',
+                            spoc_name: '',
+                            Location: '',
+                            Age: '',
+                            band: '',
+                            department: '',
+                            designation: '',
+                            id: '',
+                            tagging_start_date: '',
+                            tagging_end_date: '',
+                        });
+                        navigate('/Admin/TaxiEmployee', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // console.log('Error Message:', message2);
+                        // setModal2(false);
+                        // // window.location.reload();
+                        navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    }
+                    // console.log(data);
                 }
-                // console.log(data);
             }
         } catch (error) {
             // console.error('Error fetching data');
@@ -323,12 +366,13 @@ const TaxiEmployee : React.FC = () => {
             aadhar_card_number: rowData.aadhar_card_number,
             is_active: rowData.is_active,
             spoc_name: rowData.spoc_name,
-            Location: '',
+
             Age: rowData.Age,
             band: rowData.band,
             department: rowData.department,
             designation: rowData.designation,
             id: rowData.id,
+            Location: rowData.home_city,
             tagging_start_date: rowData.tagging_start_date,
             tagging_end_date: rowData.tagging_end_date,
         });
@@ -384,19 +428,35 @@ const TaxiEmployee : React.FC = () => {
             });
         }
     };
-    
+    const handleChange = (selectedOption: any) => {
+        if (selectedOption) {
+            setInputValues((prevState: any) => ({
+                ...prevState,
+                Location: selectedOption.value, // Save the city ID
+            }));
+
+            // Clear the Location error if a valid option is selected
+            setErrors((prevErrors: any) => ({
+                ...prevErrors,
+                Location: '', // Clear the Location error
+            }));
+        } else {
+            setInputValues((prevState: any) => ({
+                ...prevState,
+                Location: '', // Reset to empty if no option is selected
+            }));
+        }
+    };
     const handleEditTaxiEmployee = async (e: any) => {
         e.preventDefault();
 
         try {
-           
-             if (access_token) {
-            // console.log('hello');
+            if (access_token) {
+                // console.log('hello');
 
-              
                 // if (!validateForm2()) return;
-            // console.log('hello');
-              
+                // console.log('hello');
+
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('user_id', inputValues.id);
@@ -411,11 +471,11 @@ const TaxiEmployee : React.FC = () => {
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('tagging_start_date', inputValues.tagging_start_date);
                 formData.append('tagging_end_date', inputValues.tagging_end_date);
-                formData.append('is_active',inputValues.is_active);
+                formData.append('is_active', inputValues.is_active);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editTcsTaxiPeople`, {
                     method: 'POST',
                     headers: {
@@ -424,10 +484,21 @@ const TaxiEmployee : React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                // console.log('Response:', response);
-                // console.log('Data:', data);
+                const confirmation = await Swal.fire({
+                    title: 'Add Tagging Employee',
+                    html: '<span style="color: green;">Are you sure you Want to add tagging date ?</span>',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Edit',
+                    customClass: 'sweet-alerts',
+                });
 
-                if (response.ok && data.success === '1') {
+                if (confirmation.isConfirmed) {
+                    if (response.ok && data.success === '1') {
+
+               
                     const message = data.response.message; // Corrected access to the success message
                     // console.log('Success Message:', message);
                     setModal1(false);
@@ -441,8 +512,8 @@ const TaxiEmployee : React.FC = () => {
                     // // window.location.reload();
                     // navigate('/Admin/TaxiEmployee', { state: { message2 } });
                 }
-                
             }
+        }
         } catch (error) {
             // console.error('Error fetching data');
         }
@@ -539,8 +610,8 @@ const TaxiEmployee : React.FC = () => {
     useEffect(() => {
         const filteredData = initialRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-       setRecordsData(filteredData.slice(0, pageSize));
+        });
+        setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
 
@@ -568,7 +639,7 @@ const TaxiEmployee : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    
+
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
@@ -690,7 +761,7 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Tagging Employee</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}}onClick={() => setModal1(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -700,7 +771,7 @@ const TaxiEmployee : React.FC = () => {
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID
                                                     </label>
-                                                    
+
                                                     <input
                                                         id="horizontalAssessmentCode"
                                                         type="text"
@@ -772,24 +843,16 @@ const TaxiEmployee : React.FC = () => {
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
-                                                    <select
+
+                                                    <Select
                                                         id="ctnSelect1"
-                                                        className="form-select input-width"
-                                                        onChange={(e) => handleInputChange('Location', e.target.value)}
-                                                        // onBlur={() => handleInputBlur('Location')}
-                                                        // onChange={(e)=> handle}
-                                                        value={inputValues.Location}
-                                                        required
-                                                    >
-                                                        <option value="">Select Base Location City</option>
-                                                        {cities.length > 0 &&
-                                                            cities.map((city) => (
-                                                                <option key={city.id} value={city.id}>
-                                                                    {city.name}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                    
+                                                        className="Select input "
+                                                        onChange={handleChange}
+                                                        value={PickupOptions.find((option) => option.value === inputValues.Location)}
+                                                        options={PickupOptions}
+                                                        isSearchable={true} // Makes the dropdown searchable
+                                                        placeholder="Select Base Location City"
+                                                    />
                                                 </div>
                                                 {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -799,7 +862,6 @@ const TaxiEmployee : React.FC = () => {
                                                     <input
                                                         id="horizontalEmail"
                                                         type="date"
-                                                       
                                                         className="form-input"
                                                         value={inputValues.tagging_start_date}
                                                         onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
@@ -812,7 +874,6 @@ const TaxiEmployee : React.FC = () => {
                                                     <input
                                                         id="horizontalEmail"
                                                         type="date"
-                                                        
                                                         className="form-input"
                                                         value={inputValues.tagging_end_date}
                                                         onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
@@ -881,13 +942,12 @@ const TaxiEmployee : React.FC = () => {
                                                         <option value="0">No</option>
                                                     </select>
                                                 </div>
-                                               
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger test2" onClick={() => setModal2(false)}>
                                                     close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"onClick={handleEditTaxiEmployee} >
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleEditTaxiEmployee}>
                                                     Add Code
                                                 </button>
                                             </div>
@@ -927,7 +987,7 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
                                             <div className="text-sm ">Add New Employee</div>
-                                            <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}}  onClick={() => setModal2(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -959,134 +1019,101 @@ const TaxiEmployee : React.FC = () => {
                                                                         Employee ID
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalAssessmentCode"
-                                                                        type="text"
-                                                                        placeholder="Employee ID"
-                                                                        value={inputValues.people_cid}
-                                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
-                                                                        className="form-input"
-                                                                    />
-                                                              
-                                                                {errors.people_cid && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                        {errors.people_cid}
+                                                                        <input
+                                                                            id="horizontalAssessmentCode"
+                                                                            type="text"
+                                                                            placeholder="Employee ID"
+                                                                            value={inputValues.people_cid}
+                                                                            onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                                            className="form-input"
+                                                                        />
+
+                                                                        {errors.people_cid && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.people_cid}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Name
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalCode_desc"
-                                                                        type="text"
-                                                                        placeholder="Employee Name"
-                                                                        className="form-input"
-                                                                        value={inputValues.people_name}
-                                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
-                                                                    />
-                                                              
-                                                                {errors.people_name && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.people_name}
+                                                                        <input
+                                                                            id="horizontalCode_desc"
+                                                                            type="text"
+                                                                            placeholder="Employee Name"
+                                                                            className="form-input"
+                                                                            value={inputValues.people_name}
+                                                                            onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                                        />
+
+                                                                        {errors.people_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_name}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Email
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalvalid"
-                                                                        type="email"
-                                                                        placeholder="Employee Email"
-                                                                        className="form-input"
-                                                                        value={inputValues.people_email}
-                                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
-                                                                    />
-                                                                
-                                                                {errors.people_email && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                        {errors.people_email}
+                                                                        <input
+                                                                            id="horizontalvalid"
+                                                                            type="email"
+                                                                            placeholder="Employee Email"
+                                                                            className="form-input"
+                                                                            value={inputValues.people_email}
+                                                                            onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                                        />
+
+                                                                        {errors.people_email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.people_email}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Employee Mobile
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalvalidtill"
-                                                                        type="text"
-                                                                        placeholder=" Employee Mobile"
-                                                                        className="form-input"
-                                                                        value={inputValues.people_contact}
-                                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
-                                                                    />
-                                                                
-                                                                {errors.people_contact && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.people_contact}
+                                                                        <input
+                                                                            id="horizontalvalidtill"
+                                                                            type="text"
+                                                                            placeholder=" Employee Mobile"
+                                                                            className="form-input"
+                                                                            value={inputValues.people_contact}
+                                                                            onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                                        />
+
+                                                                        {errors.people_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.people_contact}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
-                                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Select Base Location City
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <select
-                                                                        id="ctnSelect1"
-                                                                        className="form-select "
-                                                                        onChange={(e) => handle('Location', e.target.value)}
-                                                                        // onBlur={() => handleInputBlur('Location')}
-                                                                        // onChange={(e)=> handle}
-                                                                        value={inputValues.Location}
-                                                                        required
-                                                                    >
-                                                                        <option value="">Select Base Location City</option>
-                                                                        {cities.length > 0 &&
-                                                                            cities.map((city) => (
-                                                                                <option key={city.id} value={city.id}>
-                                                                                    {city.name}
-                                                                                </option>
-                                                                            ))}
-                                                                    </select>
-                                                                
-                                                                {errors.Location && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.Location    }
+                                                                        <Select
+                                                                            id="ctnSelect1"
+                                                                            className="Select input "
+                                                                            onChange={handleChange}
+                                                                            value={PickupOptions.find((option) => option.value === inputValues.Location)}
+                                                                            options={PickupOptions}
+                                                                            isSearchable={true} // Makes the dropdown searchable
+                                                                            placeholder="Select Base Location City"
+                                                                        />
+                                                                        {errors.Location && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.Location}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Date Of Birth
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalvalidtill"
-                                                                        type="date"
-                                                                        className="form-input"
-                                                                        value={inputValues.date_of_birth}
-                                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
-                                                                    />
-                                                                
-                                                                {errors.date_of_birth && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                        {errors.date_of_birth}
+                                                                        <input
+                                                                            id="horizontalvalidtill"
+                                                                            type="date"
+                                                                            className="form-input"
+                                                                            value={inputValues.date_of_birth}
+                                                                            onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                                        />
+
+                                                                        {errors.date_of_birth && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.date_of_birth}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                             </form>
                                                         </div>
@@ -1099,116 +1126,91 @@ const TaxiEmployee : React.FC = () => {
                                                                         Gender
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <select
-                                                                        id="ctnSelect1"
-                                                                        className="form-select "
-                                                                        value={inputValues.gender}
-                                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
-                                                                        required
-                                                                    >
-                                                                        <option value="">Select</option>
-                                                                        <option value="Male">Male</option>
-                                                                        <option value="Female">Female</option>
-                                                                        <option value="Others">Others</option>
-                                                                    </select>
-                                                                
-                                                                {errors.gender && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                        {errors.gender}
+                                                                        <select
+                                                                            id="ctnSelect1"
+                                                                            className="form-select "
+                                                                            value={inputValues.gender}
+                                                                            onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                                            required
+                                                                        >
+                                                                            <option value="">Select</option>
+                                                                            <option value="Male">Male</option>
+                                                                            <option value="Female">Female</option>
+                                                                            <option value="Others">Others</option>
+                                                                        </select>
+
+                                                                        {errors.gender && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.gender}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Select Spoc
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <select
-                                                                        id="ctnSelect1"
-                                                                        className="form-select"
-                                                                        onChange={(e) => handle('spoc_name', e.target.value)}
-                                                                        // onBlur={() => handleInputBlur('Location')}
-                                                                        // onChange={(e)=> handle}
-                                                                        value={inputValues.spoc_name}
-                                                                        required
-                                                                    >
-                                                                        <option value="">Select </option>
-                                                                        {spoc.length > 0 &&
-                                                                            spoc.map((Spoc) => (
-                                                                                <option key={Spoc.id} value={Spoc.id}>
-                                                                                    {Spoc.people_name}({Spoc.subgroup_name})
-                                                                                </option>
-                                                                            ))}
-                                                                    </select>
-                                                                
-                                                                {errors.spoc_name && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.spoc_name}
+                                                                        {/* React Select component */}
+                                                                        <Select
+                                                                            id="horizontalSpocid"
+                                                                            className="Select input"
+                                                                            options={spocOptions}
+                                                                            onChange={(selectedOption) => handleInputChange('spoc_name', selectedOption?.value || '')}
+                                                                            // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+
+                                                                            value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                                            // placeholder="Select Spoc"
+                                                                            required
+                                                                        />
+                                                                        {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
                                                                     </div>
-                                                                )}
                                                                 </div>
-                                                                </div>
+
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging Start Date<span>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalEmail"
-                                                                        type="date"
-                                                                        placeholder=" "
-                                                                        className="form-input"
-                                                                        value={inputValues.tagging_start_date}
-                                                                        onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
-                                                                    />
-                                                                
-                                                                {errors.tagging_start_date && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.tagging_start_date}
+                                                                        <input
+                                                                            id="horizontalEmail"
+                                                                            type="date"
+                                                                            placeholder=" "
+                                                                            className="form-input"
+                                                                            value={inputValues.tagging_start_date}
+                                                                            onChange={(e) => handleInputChange('tagging_start_date', e.target.value)}
+                                                                        />
+
+                                                                        {errors.tagging_start_date && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.tagging_start_date}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Tagging End Date<span>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalEmail"
-                                                                        type="date"
-                                                                        placeholder=" "
-                                                                        className="form-input"
-                                                                        value={inputValues.tagging_end_date}
-                                                                        onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
-                                                                    />
-                                                                {errors.tagging_end_date && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
-                                                                        {errors.tagging_end_date}
+                                                                        <input
+                                                                            id="horizontalEmail"
+                                                                            type="date"
+                                                                            placeholder=" "
+                                                                            className="form-input"
+                                                                            value={inputValues.tagging_end_date}
+                                                                            onChange={(e) => handleInputChange('tagging_end_date', e.target.value)}
+                                                                        />
+                                                                        {errors.tagging_end_date && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.tagging_end_date}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         Adhar Card Number
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                    <input
-                                                                        id="horizontalvalidtill"
-                                                                        type="text"
-                                                                        className="form-input"
-                                                                        placeholder="Adhar Card Number"
-                                                                        value={inputValues.aadhar_card_number}
-                                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
-                                                                    />
-                                                                {errors.aadhar_card_number && (
-                                                                    <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                        {errors.aadhar_card_number}
+                                                                        <input
+                                                                            id="horizontalvalidtill"
+                                                                            type="text"
+                                                                            className="form-input"
+                                                                            placeholder="Adhar Card Number"
+                                                                            value={inputValues.aadhar_card_number}
+                                                                            onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                                        />
+                                                                        {errors.aadhar_card_number && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>}
                                                                     </div>
-                                                                )}
-                                                                </div>
                                                                 </div>
                                                                 {/* <div className="flex sm:flex-row flex-col center">
                                                                     <label htmlFor="horizontalSpocid" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1355,7 +1357,7 @@ const TaxiEmployee : React.FC = () => {
                     </Dialog>
                 </Transition>
             </div> */}
-              <div className="mb-5">
+            <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
                     <Dialog as="div" open={modal4} onClose={() => setModal4(false)}>
                         <Transition.Child
@@ -1383,12 +1385,12 @@ const TaxiEmployee : React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">All Service Dates</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={() => setModal4(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal4(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <table className='w-full'>
+                                            <table className="w-full">
                                                 <thead>
                                                     <tr>
                                                         <th className="mb-5 mr-5 text-xs">Sr No.</th>
@@ -1447,7 +1449,10 @@ const TaxiEmployee : React.FC = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUser className='w-10 h-5 px-1'/>Taxi Employees</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex">
+                            <IconUser className="w-10 h-5 px-1" />
+                            Taxi Employees
+                        </h5>
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2 grid lg:grid-cols-3">
                             <div>
                                 <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick}>
@@ -1468,161 +1473,211 @@ const TaxiEmployee : React.FC = () => {
                             className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                             records={recordsData}
                             columns={[
-                                { accessor: 'people_name', title: 'Employee Name', sortable: true, render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Employee Name </span>
-                                          <span className="data">{row.people_name}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.people_name; // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
-                                { accessor: 'people_cid', title: 'Employee ID', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Employee ID </span>
-                                          <span className="data">{row.people_cid}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.people_cid; // or return an empty string, or a different JSX element
-                                    }
-                                  },},
-                                { accessor: 'people_email', title: 'Employee Email', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Employee Email </span>
-                                          <span className="data">{row.people_email}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.people_email; // or return an empty string, or a different JSX element
-                                    }
-                                  },},
-                                { accessor: 'people_contact', title: 'Employee Mobile', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Employee Mobile </span>
-                                          <span className="data">{row.people_contact}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.people_contact; // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
-                                { accessor: 'age', title: 'Age', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Age  </span>
-                                          <span className="data">{row.age}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.age; // or return an empty string, or a different JSX element
-                                    }
-                                  },},
-                                { accessor: 'group_name', title: 'Group Name', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Group Name </span>
-                                          <span className="data">{row.group_name}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.group_name; // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
-                                { accessor: 'subgroup_name', title: 'Region', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label"> Region</span>
-                                          <span className="data">{row.subgroup_name }</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.subgroup_name; // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
-                                { accessor: 'spoc_name', title: 'SPOC Name', sortable: true, render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Spoc Name </span>
-                                          <span className="data">{row.spoc_name}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return row.spoc_name; // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
-                                { accessor: 'tagging_start_date', title: 'Start Date', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Start Date </span>
-                                          <span className="data">{formatDate(row.tagging_start_date)}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return  formatDate(row.tagging_start_date); // or return an empty string, or a different JSX element
-                                    }
-                                  },},
-                                { accessor: 'tagging_end_date', title: 'End Date', sortable: true , render: (row) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">End Date </span>
-                                          <span className="data">{formatDate(row.tagging_end_date)}</span>
-                                        </div>
-                                      );
-                                    } else {
-                                      return formatDate(row.tagging_end_date); // or return an empty string, or a different JSX element
-                                    }
-                                  }, },
+                                {
+                                    accessor: 'people_name',
+                                    title: 'Employee Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee Name </span>
+                                                    <span className="data">{row.people_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.people_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'people_cid',
+                                    title: 'Employee ID',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee ID </span>
+                                                    <span className="data">{row.people_cid}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.people_cid; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'people_email',
+                                    title: 'Employee Email',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee Email </span>
+                                                    <span className="data">{row.people_email}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.people_email; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'people_contact',
+                                    title: 'Employee Mobile',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee Mobile </span>
+                                                    <span className="data">{row.people_contact}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.people_contact; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'age',
+                                    title: 'Age',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Age </span>
+                                                    <span className="data">{row.age}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.age; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'group_name',
+                                    title: 'Group Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Name </span>
+                                                    <span className="data">{row.group_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'subgroup_name',
+                                    title: 'Region',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label"> Region</span>
+                                                    <span className="data">{row.subgroup_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.subgroup_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'spoc_name',
+                                    title: 'SPOC Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Spoc Name </span>
+                                                    <span className="data">{row.spoc_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.spoc_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'tagging_start_date',
+                                    title: 'Start Date',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Start Date </span>
+                                                    <span className="data">{formatDate(row.tagging_start_date)}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return formatDate(row.tagging_start_date); // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'tagging_end_date',
+                                    title: 'End Date',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">End Date </span>
+                                                    <span className="data">{formatDate(row.tagging_end_date)}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return formatDate(row.tagging_end_date); // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
                                 {
                                     accessor: 'is_active',
                                     title: 'Status',
                                     sortable: true,
-                                     render: (rowData) => {
+                                    render: (rowData) => {
                                         const isMobileView = window.innerWidth <= 768;
-                                        const statuslabel =() => {
+                                        const statuslabel = () => {
                                             if (rowData.is_active === '1') {
                                                 return <span style={{ color: 'green' }}>Active</span>;
                                             } else if (rowData.is_active === '0') {
                                                 return <span style={{ color: 'red' }}>InActive</span>;
                                             }
                                             return null;
-                                        }
+                                        };
                                         if (isMobileView) {
-                                          return (
-                                            <div className="table-row">
-                                              <span className="label">Employee Email </span>
-                                              <span className="data">{statuslabel()}</span>
-                                            </div>
-                                          );
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee Email </span>
+                                                    <span className="data">{statuslabel()}</span>
+                                                </div>
+                                            );
                                         } else {
-                                          return statuslabel(); // or return an empty string, or a different JSX element
+                                            return statuslabel(); // or return an empty string, or a different JSX element
                                         }
-                                      },
+                                    },
                                 },
                                 {
                                     accessor: '',
@@ -1631,27 +1686,32 @@ const TaxiEmployee : React.FC = () => {
                                     render: (rowData) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
-                                          return (
-                                            <div className="table-row">
-                                              <span className="label">Employee Email </span>
-                                              <span className="data"><div onClick={() => handleEditClick(rowData)}>
-                                                    <IconPlus className='datatable-icon'/>
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Employee Email </span>
+                                                    <span className="data">
+                                                        <div onClick={() => handleEditClick(rowData)}>
+                                                            <IconPlus className="datatable-icon" />
+                                                        </div>
+                                                        <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                            <IconEye className="datatable-icon" />
+                                                        </div>
+                                                    </span>
                                                 </div>
-                                                <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                    <IconEye className='datatable-icon'/>
-                                                </div></span>
-                                            </div>
-                                          );
+                                            );
                                         } else {
-                                          return <div className='flex'><div onClick={() => handleEditClick(rowData)}>
-                                          <IconPlus />
-                                      </div>
-                                      <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                          <IconEye />
-                                      </div></div>; // or return an empty string, or a different JSX element
+                                            return (
+                                                <div className="flex">
+                                                    <div onClick={() => handleEditClick(rowData)}>
+                                                        <IconPlus />
+                                                    </div>
+                                                    <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                        <IconEye />
+                                                    </div>
+                                                </div>
+                                            ); // or return an empty string, or a different JSX element
                                         }
-                                      },
-                                   
+                                    },
                                 },
                                 // {
                                 //     accessor: 'edit',
@@ -1673,7 +1733,7 @@ const TaxiEmployee : React.FC = () => {
                                 //       </div>; // or return an empty string, or a different JSX element
                                 //         }
                                 //       },
-                                    
+
                                 // },
                             ]}
                             totalRecords={initialRecords.length}

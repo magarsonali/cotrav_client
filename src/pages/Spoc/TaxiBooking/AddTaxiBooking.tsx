@@ -473,9 +473,9 @@ const AddTaxiBookings: React.FC = () => {
             if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
             if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
         }
-        // if(spoc_admin_id){
+        if(spoc_admin_id){
         if (!inputValues.selectReason) newErrors.selectReason = 'Select Booking Reason';
-        // }
+        }
 
         if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
         if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
@@ -1498,6 +1498,7 @@ console.log(formData.toString());
                     body: formData.toString(),
                 });
                 const data = await response.json();
+                // console.log(data);
                 const data2 = data.response.AssCodes;
                 const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
                     key: Assessment.id,
@@ -2048,7 +2049,7 @@ console.log(formData.toString());
                                 </button>
                             )}
                         </Tab>
-                        {/* {spoc_admin_id && ( */}
+                        {spoc_admin_id && (
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -2060,14 +2061,14 @@ console.log(formData.toString());
                                 </button>
                             )}
                         </Tab>
-                        {/* )}   */}
+                        )}  
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
                             <form className="md:space-y-0.5 md:p-5 ">
                                 <div className="grid lg:grid-cols-2 gap-5 p-2 mt-2 Add_form">
                                     <div className="lg:grid-rows-5 ">
-                                        {/* {spoc_admin_id && ( */}
+                                        {spoc_admin_id && (
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Select Booking Reason<span>*</span>
@@ -2092,7 +2093,7 @@ console.log(formData.toString());
                                                 {reqerrors.selectReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason)}</div>}
                                             </div>
                                         </div>
-                                        {/* )} */}
+                                        )}
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Pickup City<span>*</span>
@@ -2230,7 +2231,7 @@ console.log(formData.toString());
                                             </div>
                                         </div>
 
-                                        {/* {has_assessment_codes && ( */}
+                                        {has_assessment_codes && (
                                         <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Code / Project Code<span>*</span>
@@ -2262,8 +2263,8 @@ console.log(formData.toString());
                                                 {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
                                             </div>
                                         </div>
-                                         {/* )} */}
-                                        {/* {has_assessment_codes && ( */}
+                                         )}
+                                        {has_assessment_codes && (
                                         <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment City<span>*</span>
@@ -2296,11 +2297,11 @@ console.log(formData.toString());
                                                 {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
                                             </div>
                                         </div>
-                                         {/* )}  */}
+                                         )} 
                                     </div>
 
                                     <div className="lg:grid-rows-6 ">
-                                        {/* {spoc_admin_id&& ( */}
+                                        {spoc_admin_id&& (
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Expected Hours Usage<span>*</span>
@@ -2316,8 +2317,8 @@ console.log(formData.toString());
                                                 />
                                             </div>
                                         </div>
-                                        {/* )} */}
-                                        {/* {spoc_admin_id && ( */}
+                                        )}
+                                        {spoc_admin_id && (
 
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -2333,8 +2334,8 @@ console.log(formData.toString());
                                                 />
                                             </div>
                                         </div>
-                                          {/* )} */}
-                                        {/* {spoc_admin_id&& (  */}
+                                          )}
+                                        {spoc_admin_id&& ( 
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Suggested Package<span>*</span>
@@ -2350,7 +2351,7 @@ console.log(formData.toString());
                                                 />
                                             </div>
                                         </div>
-                                         {/* )} */}
+                                         )}
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Select Package<span>*</span>
@@ -2620,7 +2621,7 @@ console.log(formData.toString());
                             <form className="md:space-y-0.5 md:p-5 " onSubmit={handleSubmit2}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="lg:grid-rows-6 ">
-                                        {/* {spoc_admin_id && ( */}
+                                        {spoc_admin_id && (
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Select Booking Reason<span>*</span>
@@ -2645,7 +2646,7 @@ console.log(formData.toString());
                                                 {reqerrors.selectReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason2)}</div>}
                                             </div>
                                         </div>
-                                        {/* )} */}
+                                        )}
                                         <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Pickup City<span>*</span>
@@ -3093,7 +3094,7 @@ console.log(formData.toString());
                             <form className="space-y-0.5 p-5 " onSubmit={handleSubmit3}>
                                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                                     <div className="lg:grid-rows-6 ">
-                                        {/* {spoc_admin_id && ( */}
+                                        {spoc_admin_id && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Select Booking Reason<span>*</span>
@@ -3118,7 +3119,7 @@ console.log(formData.toString());
                                                 {reqerrors.selectReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason3)}</div>}
                                             </div>
                                         </div>
-                                        {/* )} */}
+                                        )}
                                         <div className="flex flex-row items-center w-full gap-7 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Pickup City<span>*</span>

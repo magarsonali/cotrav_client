@@ -1103,7 +1103,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
-                                                {Array.from({ length: Math.min(employee.length, 6) }, (_, index) => (
+                                                {Array.from({ length: Math.min(employee.length, 9) }, (_, index) => (
                                                     <option key={index + 1} value={index + 1}>
                                                         {index + 1}
                                                     </option>

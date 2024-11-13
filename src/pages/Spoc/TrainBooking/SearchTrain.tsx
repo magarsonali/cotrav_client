@@ -12,12 +12,12 @@ import useAuth from '../../UseAuth';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
+import IconLoader from '../../../components/Icon/IconLoader';
 interface RowData {
     [key: string]: string;
     reference_no: string;
     pickup_location: string;
     pickup_datetime: string;
-
 }
 interface Spoc {
     id: number;
@@ -28,13 +28,13 @@ interface InputState {
     reference_no2: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
-    spoc_name2:string;
-    prn_no1:string;
-    city1:string;
-    date2:string;
+    spoc_name2: string;
+    prn_no1: string;
+    city1: string;
+    date2: string;
 }
 
-const SearchTrain : React.FC = () => {
+const SearchTrain: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -51,16 +51,17 @@ const SearchTrain : React.FC = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const access_token = localStorage.getItem("spoc_access_token");
+    const access_token = localStorage.getItem('spoc_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
         reference_no2: '',
         // pickup_datetime2: '',
-        spoc_name2:'',
+        spoc_name2: '',
         city1: '',
-        prn_no1:'',
-        date2:'',
+        prn_no1: '',
+        date2: '',
     });
     const handleInputChange = async (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
@@ -104,7 +105,7 @@ const SearchTrain : React.FC = () => {
             console.error('Error fetching data');
         }
     };
-   
+
     useEffect(() => {
         if (InputValues.reference_no2 || InputValues.prn_no1 || InputValues.date2 || InputValues.spoc_name2 || InputValues.city1) {
             fetchData();
@@ -113,73 +114,31 @@ const SearchTrain : React.FC = () => {
     // console.log(access_token);
     const fetchData = async () => {
         try {
+            setLoading(true); // Set loading state to true while fetching data
+
             if (access_token) {
-              
-                const user ='spoc';
+                const user = 'spoc';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id',InputValues.reference_no2);
-                formData.append('pickup_date',InputValues.date2)
+                formData.append('booking_id', InputValues.reference_no2);
+                formData.append('pickup_date', InputValues.date2);
                 // formData.append('spoc_name',InputValues.spoc_name2);
-                formData.append('pnr_no',InputValues.prn_no1);
-                formData.append('city',InputValues.city1);
-             
-                console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchSpocTrainBookings
-`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+                formData.append('pnr_no', InputValues.prn_no1);
+                formData.append('city', InputValues.city1);
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                console.log(responseData);
-                const data = responseData.response.Bookings;
-                // console.log(data);
-                const bookings = data;
-
-                if (Array.isArray(bookings)) {
-                    setInitialRecords(bookings);
-                    setRecordsData(bookings.slice(0, pageSize));
-                } else {
-                    console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
-   
-    const handleSearch = async () => {
-        try {
-            if (access_token) {
-              
-                const user ='spoc';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id',InputValues.reference_no2);
-                formData.append('pickup_date',InputValues.date2)
-                // formData.append('spoc_name',InputValues.spoc_name2);
-                formData.append('pnr_no',InputValues.prn_no1);
-                formData.append('city',InputValues.city1);
-             
                 // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchSpocTrainBookings
-`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+                const response = await fetch(
+                    `${API_BASE_URL}/search/searchSpocTrainBookings
+`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    }
+                );
 
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
@@ -197,6 +156,57 @@ const SearchTrain : React.FC = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
+                setLoading(false); // Set loading state to true while fetching data
+            }
+        } catch (error) {
+            console.error('Error fetching data');
+        }
+    };
+
+    const handleSearch = async () => {
+        try {
+            setLoading(true); // Set loading state to true while fetching data
+            if (access_token) {
+                const user = 'spoc';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                formData.append('booking_id', InputValues.reference_no2);
+                formData.append('pickup_date', InputValues.date2);
+                // formData.append('spoc_name',InputValues.spoc_name2);
+                formData.append('pnr_no', InputValues.prn_no1);
+                formData.append('city', InputValues.city1);
+
+                // console.log(formData.toString());
+                const response = await fetch(
+                    `${API_BASE_URL}/search/searchSpocTrainBookings
+`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                // console.log(responseData);
+                const data = responseData.response.Bookings;
+                // console.log(data);
+                const bookings = data;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -214,11 +224,7 @@ const SearchTrain : React.FC = () => {
     }, [page, pageSize, initialRecords]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) =>
-            Object.values(item).some((value) => 
-                value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = initialRecords.filter((item) => Object.values(item).some((value) => value && typeof value === 'string' && value.toLowerCase().includes(search.toLowerCase())));
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -240,26 +246,25 @@ const SearchTrain : React.FC = () => {
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    const  handleSearchDeatils = (rowData: RowData) => {
+    const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
     };
-  
 
     return (
         <div>
             <div className="panel mt-6">
-            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                     <h5 className="font-semibold text-sm dark:text-white-light test">Search Train Bookings</h5>
 
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -267,33 +272,32 @@ const SearchTrain : React.FC = () => {
                     </div>
                 </div>
                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
-              
-            <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
-                <input
-                    id="horizontalCode_desc"
-                    type="text"
-                    className="form-input w-auto"
-                    placeholder="Booking ID"
-                    value={InputValues.reference_no2}
-                    onChange={(e) => handleInputChange('reference_no2', e.target.value)}
-                />
-                <input
-                    id="horizontalCode_desc"
-                    type="text"
-                    className="form-input w-auto"
-                    placeholder="PRN NO"
-                    value={InputValues.prn_no1}
-                    onChange={(e) => handleInputChange('prn_no1', e.target.value)}
-                />
-                <input
-                    id="horizontalCode_desc"
-                    type="text"
-                    className="form-input w-auto"
-                    placeholder="Pickup Location"
-                    value={InputValues.city1}
-                    onChange={(e) => handleInputChange('city1', e.target.value)}
-                />
-                 {/* <input
+                    <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Booking ID"
+                            value={InputValues.reference_no2}
+                            onChange={(e) => handleInputChange('reference_no2', e.target.value)}
+                        />
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="PRN NO"
+                            value={InputValues.prn_no1}
+                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
+                        />
+                        <input
+                            id="horizontalCode_desc"
+                            type="text"
+                            className="form-input w-auto"
+                            placeholder="Pickup Location"
+                            value={InputValues.city1}
+                            onChange={(e) => handleInputChange('city1', e.target.value)}
+                        />
+                        {/* <input
                             id="horizontalCode_desc"
                             type="text"
                             className="form-input w-auto"
@@ -301,7 +305,7 @@ const SearchTrain : React.FC = () => {
                             value={InputValues.spoc_name2}
                             onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
                         /> */}
-                {/* <select
+                        {/* <select
                     id="ctnSelect1"
                     className="form-select text-white-dark w-full"
                     value={InputValues.spoc_name2}
@@ -316,28 +320,34 @@ const SearchTrain : React.FC = () => {
                             </option>
                         ))}
                 </select> */}
-                <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date2}
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date2', formattedDate); // Pass the formatted date to your handler
-                                                        }}
-                                                        placeholder="yyyy-mm-dd"
-                                                        className="form-input text-white-dark"
-                                                    />
-                <button className="btn btn-success button_color" onClick={handleSearch}>Search</button>
-            </div>
-        
+                        <Flatpickr
+                            data-enable-time
+                            options={{
+                                enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
+                                dateFormat: 'Y-m-d',
+                                position: isRtl ? 'auto right' : 'auto left',
+                            }}
+                            value={InputValues.date2}
+                            onChange={(date: Date[]) => {
+                                // Format the date before updating the state
+                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
+                                handleInputChange('date2', formattedDate); // Pass the formatted date to your handler
+                            }}
+                            placeholder="yyyy-mm-dd"
+                            className="form-input text-white-dark"
+                        />
+                        <button className="btn btn-success button_color" onClick={handleSearch}>
+                            Search
+                        </button>
+                    </div>
                 </div>
+                {loading ? ( // Display loader if loading state is true
+                        <div className="loader custom-loader item-center justify-center">
+                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                        </div>
+                    ) : (
                 <div className="datatables">
-                    <DataTable 
+                    <DataTable
                         highlightOnHover
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
@@ -345,12 +355,25 @@ const SearchTrain : React.FC = () => {
                             { accessor: 'reference_no', title: 'ID', sortable: true },
                             { accessor: 'from_city', title: 'From City', sortable: true },
                             { accessor: 'to_city', title: 'To City', sortable: true },
-                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true,render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                            { accessor: 'boarding_point', title: 'Boarding Point', sortable: true},
-                            { accessor: 'time_range', title: 'Date Of Journey', sortable: true  },
+                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                            { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
+                            { accessor: 'time_range', title: 'Date Of Journey', sortable: true },
                             { accessor: 'coach_type_priority_1', title: 'Train Type Requested(Assigned)', sortable: true },
-                            { accessor: 'user_name', title: 'SPOC Details', sortable: true ,render : (rowData :RowData)=><span>{rowData.user_name}<br/>({rowData.user_contact})</span>},
-                            { accessor: 'status', title: ' TaxiVaxi Status', sortable: true ,
+                            {
+                                accessor: 'user_name',
+                                title: 'SPOC Details',
+                                sortable: true,
+                                render: (rowData: RowData) => (
+                                    <span>
+                                        {rowData.user_name}
+                                        <br />({rowData.user_contact})
+                                    </span>
+                                ),
+                            },
+                            {
+                                accessor: 'status',
+                                title: ' TaxiVaxi Status',
+                                sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status === 'Approved') {
                                         return <span style={{ color: 'blue' }}>Approved</span>;
@@ -365,14 +388,12 @@ const SearchTrain : React.FC = () => {
                                 title: 'Details',
                                 sortable: false,
                                 render: (rowData: RowData) => (
-                                    <div  onClick={() => handleSearchDeatils(rowData)}>
-                                       <IconSearch/>
+                                    <div onClick={() => handleSearchDeatils(rowData)}>
+                                        <IconSearch />
                                     </div>
                                 ),
                             },
-                            
                         ]}
-                        
                         totalRecords={initialRecords.length}
                         recordsPerPage={pageSize}
                         page={page}
@@ -383,12 +404,11 @@ const SearchTrain : React.FC = () => {
                         onSortStatusChange={setSortStatus}
                         minHeight={200}
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        
                     />
                 </div>
+                    )}
             </div>
         </div>
-       
     );
 };
 

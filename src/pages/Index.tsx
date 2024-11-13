@@ -233,6 +233,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('employee_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('contact', roleData.employee_contact);
                 localStorage.setItem('userRole', 'employee');
+                localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
     
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
@@ -299,7 +300,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('admin_admin_id', roleData.admin_id);
                 localStorage.setItem('userRole', 'admin');
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
-                localStorage.setItem('has_auth_level',roleData.has_auth_level);
+                localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 navigate('/Admin/Dashboard', { replace: true });
                 break;
             default:

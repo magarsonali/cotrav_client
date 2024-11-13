@@ -60,6 +60,7 @@ interface InputState {
     department: string;
     designation: string;
     id: string;
+    subgroup_name:string;
 }
 interface City {
     id: number;
@@ -115,6 +116,7 @@ const Employee: React.FC = () => {
         designation: '',
         id: '',
         spoc_id: '',
+        subgroup_name:'',
     });
 
     useEffect(() => {
@@ -178,18 +180,11 @@ const Employee: React.FC = () => {
                 ...prevState,
                 Location: selectedOption.value, // Save the city ID
             }));
-        } else {
-            setInputValues((prevState: any) => ({
-                ...prevState,
-                Location: '', // Reset to empty if no option is selected
-            }));
-        }
-    };
-    const handleChange2 = (selectedOption: any) => {
-        if (selectedOption) {
-            setInputValues((prevState: any) => ({
-                ...prevState,
-                Location: selectedOption.value, // Save the city ID
+    
+            // Clear the Location error if a valid option is selected
+            setErrors((prevErrors: any) => ({
+                ...prevErrors,
+                Location: '', // Clear the Location error
             }));
         } else {
             setInputValues((prevState: any) => ({
@@ -198,6 +193,8 @@ const Employee: React.FC = () => {
             }));
         }
     };
+    
+   
 
     const [errors, setErrors] = useState<Partial<InputState>>({});
 
@@ -280,7 +277,7 @@ const Employee: React.FC = () => {
                 formData.append('people_id', inputValues.id);
                 formData.append('people_name', inputValues.people_name);
                 formData.append('people_cid', inputValues.people_cid);
-                formData.append('spoc_id', inputValues.spoc_name);
+                formData.append('spoc_id', inputValues.spoc_id);
                 formData.append('people_contact', inputValues.people_contact);
                 formData.append('people_email', inputValues.people_email);
                 formData.append('date_of_birth', inputValues.date_of_birth);
@@ -350,7 +347,7 @@ const Employee: React.FC = () => {
         } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
             newErrors.people_email = 'Email is invalid';
         }
-        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
+        if (!inputValues.spoc_id) newErrors.spoc_id = 'Spoc is required';
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
@@ -386,7 +383,7 @@ const Employee: React.FC = () => {
                 // formData.append('user_id', inputValues.id);
                 formData.append('people_name', inputValues.people_name);
                 formData.append('people_cid', inputValues.people_cid);
-                formData.append('user_id', inputValues.spoc_name);
+                formData.append('user_id', inputValues.spoc_id);
                 formData.append('people_contact', inputValues.people_contact);
                 formData.append('people_email', inputValues.people_email);
                 formData.append('date_of_birth', inputValues.date_of_birth);
@@ -397,7 +394,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -441,6 +438,7 @@ const Employee: React.FC = () => {
                             designation: '',
                             id: '',
                             spoc_id: '',
+                            subgroup_name:'',
                         });
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
@@ -459,6 +457,7 @@ const Employee: React.FC = () => {
         }
     };
     const handleEditClick = (rowData: any) => {
+        // console.log(rowData);
         const updatedValues = {
             people_name: rowData.people_name || '',
             people_cid: rowData.people_cid || '',
@@ -468,7 +467,7 @@ const Employee: React.FC = () => {
             gender: rowData.gender || '',
             aadhar_card_number: rowData.aadhar_card_number || '',
             is_active: rowData.is_active || '',
-            spoc_id: rowData.spoc_id || '', // Ensure the spoc_id is passed
+            spoc_id: rowData.user_id || '', // Ensure the spoc_id is passed
             spoc_name: rowData.spoc_name || '', // Ensure the spoc_name is passed (just for display if needed)
             Location: rowData.home_city || '',
             Age: rowData.age || '',
@@ -476,13 +475,14 @@ const Employee: React.FC = () => {
             department: rowData.department || '',
             designation: rowData.designation || '',
             id: rowData.id || '',
+            subgroup_name:rowData.subgroup_name || '',
         };
         // console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
 
         setInputValues(updatedValues);
         setModal1(true);
     };
-    console.log('Selected Spoc Name:', inputValues.spoc_name);
+    // console.log('Selected Spoc Name:', inputValues.spoc_name,);
     // console.log("Available Spocs:", spoc);
 
     const fetchData = async () => {
@@ -685,6 +685,7 @@ const Employee: React.FC = () => {
             designation: '',
             id: '',
             spoc_id: '',
+            subgroup_name:'',
         });
     };
     return (
@@ -786,7 +787,7 @@ const Employee: React.FC = () => {
 
                                                     <Select
                                                         id="ctnSelect1"
-                                                        className="Select input"
+                                                        className="Select input "
                                                         onChange={handleChange}
                                                         value={PickupOptions.find((option) => option.value === inputValues.Location)}
                                                         options={PickupOptions}
@@ -889,9 +890,11 @@ const Employee: React.FC = () => {
                                                         id="horizontalSpocid"
                                                         className="Select input"
                                                         options={spocOptions}
-                                                        onChange={(selectedOption) => handleInputChange('spoc_name', selectedOption?.value || '')}
-                                                        value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                        placeholder="Select Spoc"
+                                                        onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
+                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+
+                                                        // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                        // placeholder="Select Spoc"
                                                         required
                                                     />
                                                 </div>
@@ -1034,27 +1037,25 @@ const Employee: React.FC = () => {
                                                     </div>
                                                 </div>
 
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
+
+                                                    {/* React Select component */}
                                                     <div className="w-full sm:w-3/4">
-                                                        <select
-                                                            id="ctnSelect1"
-                                                            className="form-select "
-                                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                                            value={inputValues.spoc_name}
-                                                            required
-                                                        >
-                                                            <option value="">Select </option>
-                                                            {spoc.length > 0 &&
-                                                                spoc.map((Spoc) => (
-                                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                                        {Spoc.user_name}(Subgroup- {Spoc.subgroup_name})
-                                                                    </option>
-                                                                ))}
-                                                        </select>
-                                                        {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions}
+                                                        onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
+                                                        // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+
+                                                        value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                        // placeholder="Select Spoc"
+                                                        required
+                                                    />
+                                                       {errors.spoc_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>}
                                                     </div>
                                                 </div>
 
@@ -1066,7 +1067,7 @@ const Employee: React.FC = () => {
                                                         <Select
                                                             id="ctnSelect1"
                                                             className="Select input"
-                                                            onChange={handleChange2}
+                                                            onChange={handleChange}
                                                             value={PickupOptions.find((option) => option.value === inputValues.Location)}
                                                             options={PickupOptions}
                                                             isSearchable={true} // Makes the dropdown searchable
