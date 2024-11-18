@@ -536,6 +536,7 @@ const Bus : React.FC = () => {
   };
    
     useEffect(() => {
+      
         setPage(1);
     }, [pageSize]);
 
@@ -920,7 +921,7 @@ const handleCancel = async (rowData: RowData) => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
-
+// console.log(formData.toString());
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
@@ -946,7 +947,8 @@ const handleCancel = async (rowData: RowData) => {
 
                 const data = await response.json();
                 // console.log(data);
-                if (response.ok) {
+                // console.log(data);
+                if (data.success=='1') {
                     // Display success message
                     Swal.fire({
                         title: 'Booking Cancelled',
@@ -961,11 +963,12 @@ const handleCancel = async (rowData: RowData) => {
                 } else {
                     // Handle error or display error message
                     Swal.fire({
-                        title: 'Error',
-                        text: 'Failed to cancel booking. Please try again later.',
-                        icon: 'error',
-                        customClass:'sweet-alerts',
-                    });
+                      title: 'Cancellation Denied',
+                      text: 'You are not allowed to cancel this booking.',
+                      icon: 'error',
+                      customClass: 'sweet-alerts',
+                  });
+                  
                 }
             }
         }
@@ -1740,11 +1743,10 @@ const handleClear= ()=>{
                                                           const Rejectbooking=()=> {
                                                               const id = rowData.id;
                                                               const isCancelled = cancelledIds.includes(id);
-                                                              const { status_taxivaxi } = rowData
-                                                              if (status_taxivaxi === 'Accepted') {
+                                                              const { status_company } = rowData
+                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
                                                                 return null; // Hide the Cancel button
                                                               }
-                                                        
                                                               return (
                                                                   isCancelled ? (
                                                                       <p style={{color:'red'}}>
@@ -1916,27 +1918,40 @@ const handleClear= ()=>{
                                                         }
                                                       }, },
                                                       {
-                                                        accessor: 'Details',
+                                                        accessor: 'actions',
                                                         title: 'Details',
                                                         sortable: false,
-                                                        render: (rowData) => {
+                                                        render: (rowData, index) => { // Keep index as a second parameter
                                                             const isMobileView = window.innerWidth <= 768;
+                                                            const id = rowData.id; // Assuming id is part of rowData
+                                                    
                                                             if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Details  </span>
-                                                                  <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
-                                                                Details
-                                                            </button></span>
-                                                                </div>
-                                                              );
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Employee Email </span>
+                                                                        <span className="data">
+                                                                            <button 
+                                                                                className="btn btn-primary datatable-icon details-button" 
+                                                                               
+                                                                                onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
+                                                                            >
+                                                                                Details
+                                                                            </button>
+                                                                        </span>
+                                                                    </div>
+                                                                );
                                                             } else {
-                                                              return  <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
-                                                              Details
-                                                          </button>; // or return an empty string, or a different JSX element
+                                                                return (
+                                                                    <button 
+                                                                        className="btn btn-primary details-button" 
+                                                                        
+                                                                        onClick={() => handleUnbilled(rowData, index, id)} // Pass the index and id here
+                                                                    >
+                                                                        Details
+                                                                    </button>
+                                                                );
                                                             }
-                                                          },
-                                                       
+                                                        },
                                                     },
                                                 ]}
                                                 totalRecords={assignedRecords.length}

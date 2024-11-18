@@ -507,20 +507,21 @@ const formatForApi = (dateString: string) => {
         // if(!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
-           
-                if (access_token && Employee_admin_id && subgroup_id && group_id && user_type) {
+         
+        //    console.log(Employee_admin_id);
+                if (access_token && Employee_admin_id && subgroup_id && group_id) {
+                    console.log('hello');
                     const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                     const Nearby = NearbyLocationElement.value;
                     const Employee_admin_id = '1';
                     const send_sms='1';
                     const send_email ='1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
-
                     const user_type  ='userRole';
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
-                    // formData.append('has_single_employee', hasSingleEmployee.toString());
+                    formData.append('has_single_employee', '1');
                     formData.append('admin_id', Employee_admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -543,7 +544,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('city_id', selectedCityId||'');
 
                   
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -566,6 +567,7 @@ const formatForApi = (dateString: string) => {
                             body: formData.toString(),
                         });
                         const data = await response.json();
+                        console.log(data);
 
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
@@ -590,7 +592,7 @@ const formatForApi = (dateString: string) => {
                     const user_type  ='userRole';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
-                    // formData.append('has_single_employee', hasSingleEmployee.toString());
+                    formData.append('has_single_employee', '1');
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
                     formData.append('group_id', group_id);
@@ -614,7 +616,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('city_id', selectedCityId||'');
 
                   
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
@@ -858,7 +860,7 @@ const formatForApi = (dateString: string) => {
                         rules={{
                             required: 'Choose the Check Out Date',
                             validate: (value) => {
-                            const checkOutTimeToDate = moment(value, 'DD-MM-YYYY HH:mm');
+                            const checkOutTimeToDate = moment(inputValues.check_out, 'DD-MM-YYYY HH:mm');
                             const checkInFromDate = moment(inputValues.check_in, 'DD-MM-YYYY HH:mm');
                             return (
                                 checkOutTimeToDate.isAfter(checkInFromDate) ||

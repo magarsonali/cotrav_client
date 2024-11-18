@@ -398,7 +398,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                     <td className="mb-5 mr-5 table-cell"> 
-                                                        {isFileAvailable ? (
+                                                        {invoice.ticket ? (
                                                                                     <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open
@@ -448,7 +448,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">PRN Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">PNR Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                                 </tr>
                                                 <tr>

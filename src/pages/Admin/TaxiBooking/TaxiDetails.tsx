@@ -54,6 +54,7 @@ interface PackageData {
     city: string;
     booking_type: string;
     booking_status: string;
+    extra_hours: string;
 }
 interface InputState {
     Comment: string;
@@ -101,14 +102,13 @@ const Detail: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
-    const [Ticket , setTicket]=useState('');
+    const [Ticket, setTicket] = useState('');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
         // Fetch data from API
         pendingData();
     }, []);
-   
 
     const pendingData = async () => {
         try {
@@ -230,7 +230,7 @@ const Detail: React.FC = () => {
                     const status = data.invoice_status;
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
-                    const Billslip=data.duty_slip;
+                    const Billslip = data.duty_slip;
                     setTicket(Billslip);
                     // console.log(Ticket);
                     const id = data.invoice_id;
@@ -254,37 +254,31 @@ const Detail: React.FC = () => {
         }
     }, [paramsId.id]);
 
-
     const [isFileAvailable, setIsFileAvailable] = useState(false);
-  
 
-  useEffect(() => {
-    if (!rowData.duty_slip) {
-        setIsFileAvailable(false); // If no duty_slip, mark as not available
-        // setLoading(false);
-        return;
-      }
-    // Check if the file is available
-    const checkFile = async () => {
-      try {
-        const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
-        if (response.ok) {
-            setIsFileAvailable(true); // File exists
-          } else {
-            // console.error("File not found. Status:", response.status); // Log status if not OK
-            setIsFileAvailable(false); // File does not exist
-          }
-      } catch (error) {
-        setIsFileAvailable(false);
-      }
-    };
+    useEffect(() => {
+        if (!rowData.duty_slip) {
+            setIsFileAvailable(false); // If no duty_slip, mark as not available
+            // setLoading(false);
+            return;
+        }
+        // Check if the file is available
+        const checkFile = async () => {
+            try {
+                const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+                if (response.ok) {
+                    setIsFileAvailable(true); // File exists
+                } else {
+                    // console.error("File not found. Status:", response.status); // Log status if not OK
+                    setIsFileAvailable(false); // File does not exist
+                }
+            } catch (error) {
+                setIsFileAvailable(false);
+            }
+        };
 
-    checkFile();
-  }, [Ticket]);
-
-      
-  
-      
+        checkFile();
+    }, [Ticket]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -340,6 +334,10 @@ const Detail: React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
     const Approve = async () => {
         try {
             if (access_token) {
@@ -357,7 +355,6 @@ const Detail: React.FC = () => {
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
                 });
-
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/taxis/adminClearInvoice`, {
@@ -476,18 +473,18 @@ const Detail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
-    const handleClear= ()=>{
+    const handleClear = () => {
         setModal1(false);
         setInputValues({
-        //   fromdate: '',
-        //   todate: '',
-        //   bookingtype: '',
-        //   people_id: '',
-        //   Assessment_code: '',
-        //   Data: '',
-          Comment:'',
-        })
-      }
+            //   fromdate: '',
+            //   todate: '',
+            //   bookingtype: '',
+            //   people_id: '',
+            //   Assessment_code: '',
+            //   Data: '',
+            Comment: '',
+        });
+    };
 
     // console.log('Index:', Index); // Log the index
     return (
@@ -509,7 +506,7 @@ const Detail: React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -522,19 +519,19 @@ const Detail: React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Reason</div>
-                                            <button type="button" className="text-white-dark hover:text-dark"  style={{color:'red'}} onClick={() => handleClear()}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-5">
                                             <div className="flex flex-row items-center w-full gap-4">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                Rejection Reason
+                                                    Rejection Reason
                                                 </label>
                                                 <input
                                                     id="horizontalAssessmentCode"
                                                     type="type"
-                                                      placeholder="Enter rejection reason"
+                                                    placeholder="Enter rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="form-input"
@@ -588,11 +585,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                 </tr>
                                                                 <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                    </td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -602,7 +599,7 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -794,7 +791,7 @@ const Detail: React.FC = () => {
                                         )}
                                     </div>
                                     <div>
-                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -821,7 +818,7 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        </div>
+                                    </div>
                                 </div>
                             )}
                             {Data.status == 'Cancelled' && (
@@ -847,11 +844,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                 </tr>
                                                                 <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                    </td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -861,7 +858,7 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1077,11 +1074,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                 </tr>
                                                                 <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                    </td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1091,7 +1088,7 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1307,11 +1304,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                 </tr>
                                                                 <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                    </td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1321,7 +1318,7 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1542,11 +1539,13 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                     </tr>
                                                                     <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(rowData.approved_date)}
+                                                                        </td>
+                                                                    </tr>
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1556,7 +1555,7 @@ const Detail: React.FC = () => {
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
@@ -1792,7 +1791,7 @@ const Detail: React.FC = () => {
                             {Data && (
                                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 ">
                                     <div className="sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7   ">
-                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -1812,11 +1811,11 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                 </tr>
                                                                 <tr>
-    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-    <td className="mb-5 mr-5 table-cell">
-        {rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}
-    </td>
-</tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                    </td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -1939,27 +1938,27 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                         </tr>
 
-                                                                        {/* <tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Pickup Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {formatDate(Data.pickup_date)}|{formatDate(Data.pickup_time)}
+                                                                                {formatDate2(Data.pickup_date)} | {Data.pickup_time}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Drop Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.drop_date}|{Data.drop_time}
+                                                                                {formatDate2(Data.drop_date)} | {Data.drop_time}
                                                                             </td>
-                                                                        </tr> */}
+                                                                        </tr>
 
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Days Done</td>
+                                                                            <td className="mb-5 mr-5 table-cell">Hour Done</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                         </tr>
-                                                                        {/* <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Extra Hours</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
-                                                </tr> */}
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Extra Hours</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
+                                                                        </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Base Rate</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
@@ -1967,6 +1966,10 @@ const Detail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Extra Hour Charges</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.extra_hours_charge}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Driver Charge</td>
@@ -2005,7 +2008,7 @@ const Detail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                            {isFileAvailable  ? (
+                                                                                {isFileAvailable ? (
                                                                                     <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open
@@ -2013,7 +2016,6 @@ const Detail: React.FC = () => {
                                                                                 ) : (
                                                                                     <span style={{ color: 'red' }}>Duty Slip Not Available</span>
                                                                                 )}
-                                                                                
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -2163,7 +2165,7 @@ const Detail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {isFileAvailable  ? (
+                                                                                {isFileAvailable ? (
                                                                                     <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open
@@ -2323,7 +2325,7 @@ const Detail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {isFileAvailable  ? (
+                                                                                {isFileAvailable ? (
                                                                                     <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open
@@ -2420,7 +2422,7 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Duty Slip</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {isFileAvailable  ? (
+                                                                            {isFileAvailable ? (
                                                                                 <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                     {' '}
                                                                                     Click To Open
@@ -2573,7 +2575,6 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         )}
-                                        
 
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2644,7 +2645,6 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                       
 
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2672,32 +2672,21 @@ const Detail: React.FC = () => {
                                     {/* <div className="grid grid-rows-1"> */}
                                     <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className="Height-adjustments w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                       {rowData.duty_slip ?(
-                                        <>
-                         {isFileAvailable === null ? (
-         <img
-         src="/assets/images/ticketnotfound.png"
-         alt="File not available"
-         className="w-full h-full"
-     
-         />
-      ) : isFileAvailable ? (
-        <iframe className="w-full h-full" src={rowData.duty_slip    }></iframe>
-      ) : (
-        <img
-        src="/assets/images/ticketnotfound.png"
-        alt="File not available"
-        className="w-full h-full"
-    
-        />
-      )}</>):( <img
-        src="/assets/images/ticketnotfound.png"
-        alt="File not available"
-        className="w-full h-full"
-    
-        />)}
+                                            {rowData.duty_slip ? (
+                                                <>
+                                                    {isFileAvailable === null ? (
+                                                        <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                                    ) : isFileAvailable ? (
+                                                        <iframe className="w-full h-full" src={rowData.duty_slip}></iframe>
+                                                    ) : (
+                                                        <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                                    )}
+                                                </>
+                                            ) : (
+                                                <img src="/assets/images/ticketnotfound.png" alt="File not available" className="w-full h-full" />
+                                            )}
                                         </div>
-                                      </div>
+                                    </div>
                                 </div>
                             )}
                         </div>

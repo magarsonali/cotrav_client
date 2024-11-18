@@ -727,7 +727,7 @@ const AddTaxiBookings: React.FC = () => {
                 const send_email = '1';
                 const days = '0';
                 const formData = new URLSearchParams();
-                // formData.append('has_single_employee', hasSingleEmployee.toString());
+                formData.append('has_single_employee', '1');
                 formData.append('access_token', access_token);
                 formData.append('days', days);
                 formData.append('admin_id', admin_id);

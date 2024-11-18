@@ -532,12 +532,7 @@ const Hotel : React.FC = () => {
                         setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
-                        Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
-                            icon: 'error',
-                            customClass:'sweet-alerts',       
-                        });
+                        v
                     }
                 }
             }
@@ -1813,10 +1808,10 @@ setModal2(false);
                                                                 const Rejectbooking=()=> {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
-                                                                    const { status_taxivaxi } = rowData
-                                                              if (status_taxivaxi === 'Accepted') {
-                                                                return null; // Hide the Cancel button
-                                                              }
+                                                                    const { status_company } = rowData
+                                                                    if (status_company === 'Approved' || status_company ==='Rejected | Approver' || status_company==='Offline Booking | Need NOM Approval') {
+                                                                      return null; // Hide the Cancel button
+                                                                    }
                                                                     return (
                                                                         isCancelled ? (
                                                                             <p style={{color:'red'}}>

@@ -1229,7 +1229,7 @@ const loderData = async () => {
           });
             if (confirmation.isConfirmed) {
                 // Proceed with cancellation
-                const response = await fetch(`${API_BASE_URL}/approver2/rejectBusBooking`, {
+                const response = await fetch(`${API_BASE_URL}/bus/rejectAuthtwoBusBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -1307,7 +1307,7 @@ const loderData = async () => {
           setAcceptIds((prevIds) => [...prevIds, id]);
   
           // Proceed with acceptance
-          const response = await fetch(`${API_BASE_URL}/approver2/acceptBusBooking`, {
+          const response = await fetch(`${API_BASE_URL}/bus/acceptAuthtwoBusBooking`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/x-www-form-urlencoded',

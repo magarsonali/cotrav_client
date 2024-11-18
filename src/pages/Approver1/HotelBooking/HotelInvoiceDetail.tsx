@@ -29,6 +29,8 @@ interface PackageData {
     invoice_status_str: string;
     taxivaxi_tax_charge: string;
     voucher: string;
+    room_type_name:string;
+    room_type_2_name:string;
 }
 interface Invoice{
   total: string;
@@ -241,9 +243,9 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
-                                    <tr>
+                                                        <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
-                                        <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{rowData.room_type_2_name}</td>
+                                        <td className="mb-5 mr-5 table-cell">{Data.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr>
                                     <tr>
                                         <td className="mb-5 mr-5 table-cell">Location</td>
@@ -434,24 +436,26 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                </tr>
+                                               
                                              
-                                               <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">
-                                                    {isFileAvailable ? (
-                                                                                <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
-                                                                                    {' '}
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Duty Slip Not Available</span>
-                                                                            )}
-                                                    </td>
-                                                </tr>
+                                                <tr>
+    <td className="mb-5 mr-5 table-cell">Voucher</td>
+    <td className="mb-5 mr-5 table-cell">
+        {Data.voucher ? (
+            <a 
+                href={Data.voucher} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                style={{ color: 'blue', textDecoration: 'underline' }}
+            >
+                Click To Open
+            </a>
+        ) : (
+            <span style={{ color: 'red' }}>Voucher is not available</span>
+        )}
+    </td>
+</tr>
+
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>

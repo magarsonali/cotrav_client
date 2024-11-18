@@ -1291,7 +1291,7 @@ const handleActionClick9 = (rowData: RowData) => {
 
             if (confirmation.isConfirmed) {
                 // Proceed with cancellation
-                const response = await fetch(`${API_BASE_URL}/approver2/rejectTrainBooking`, {
+                const response = await fetch(`${API_BASE_URL}/trains/rejectAuthtwoTrainBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -1369,7 +1369,7 @@ const handleActionClick9 = (rowData: RowData) => {
           setAcceptIds((prevIds) => [...prevIds, id]);
   
           // Proceed with acceptance
-          const response = await fetch(`${API_BASE_URL}/approver2/acceptTrainBooking`, {
+          const response = await fetch(`${API_BASE_URL}/trains/acceptAuthtwoTrainBooking`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/x-www-form-urlencoded',

@@ -381,7 +381,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Ticket Price</td>
                                                     <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
                                                 </tr>
-                                                <tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                     <td className="mb-5 mr-5 table-cell">
                                                         {isFileAvailable ? (
@@ -393,7 +393,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                                     <span style={{ color: 'red' }}>Ticket Not Available</span>
                                                                 )}
                                                                 </td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                     <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>
@@ -434,7 +434,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">PRN Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">PNR Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                                 </tr>
                                                 <tr>

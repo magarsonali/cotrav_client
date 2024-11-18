@@ -847,19 +847,19 @@ const OrderSorting : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
-
+// console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
-                    title: 'Confirm Cancellation',
-                    text: 'Are you sure you want to cancel this booking?',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#d33',
-                    // cancelButtonText:'No',
-                    confirmButtonText: 'Yes, cancel it!',
-                    customClass: 'sweet-alerts',
-                });
+                  title: 'Confirm Cancellation',
+                  text: 'Are you sure you want to cancel this booking?',
+                  // icon: 'warning',
+                  showCancelButton: true,
+                  confirmButtonColor: '#d33',
+                  cancelButtonColor: '#d33',
+                  // cancelButtonText:'No',
+                  confirmButtonText: 'Yes, cancel it!',
+                  customClass: 'sweet-alerts',
+              });
 
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
@@ -872,6 +872,7 @@ const OrderSorting : React.FC = () => {
                     });
 
                     const data = await response.json();
+                    // console.log(data);
                     if (response.ok) {
                         // Display success message
                         Swal.fire({
@@ -885,10 +886,12 @@ const OrderSorting : React.FC = () => {
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
-                            icon: 'error',
-                        });
+                          title: 'Cancellation Denied',
+                          text: 'You are not allowed to cancel this booking.',
+                          icon: 'error',
+                          customClass: 'sweet-alerts',
+                      });
+                      
                     }
                 }
             }
@@ -1762,10 +1765,10 @@ const confirmation = await Swal.fire({
                                                               const Rejectbooking=()=> {
                                                                   const id = rowData.id;
                                                                   const isCancelled = cancelledIds.includes(id);
-                                                                  const { status_taxivaxi } = rowData
-                                                                  if (status_taxivaxi === 'Accepted') {
-                                                                    return null; // Hide the Cancel button
-                                                                  }
+                                                                  const { status_company } = rowData
+                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
+                                                                return null; // Hide the Cancel button
+                                                              }
                                                                   return (
                                                                       isCancelled ? (
                                                                           <p style={{color:'red'}}>
@@ -1942,28 +1945,41 @@ const confirmation = await Swal.fire({
                                                         },
 
                                                         {
-                                                            accessor: 'Details',
-                                                            title: 'Details',
-                                                            sortable: false,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
+                                                          accessor: 'actions',
+                                                          title: 'Details',
+                                                          sortable: false,
+                                                          render: (rowData, index) => { // Keep index as a second parameter
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const id = rowData.id; // Assuming id is part of rowData
+                                                      
+                                                              if (isMobileView) {
                                                                   return (
-                                                                    <div className="table-row">
-                                                                      <span className="label">Details  </span>
-                                                                      <span className="data"> <button className="btn btn-primary datatable-icon details-button"  onClick={() => handleClick(rowData)}>
-                                                                    Details
-                                                                </button></span>
-                                                                    </div>
+                                                                      <div className="table-row">
+                                                                     
+                                                                          <span className="data">
+                                                                              <button 
+                                                                                  className="btn btn-primary datatable-icon details-button" 
+                                                                                 
+                                                                                  onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                              >
+                                                                                  Details
+                                                                              </button>
+                                                                          </span>
+                                                                      </div>
                                                                   );
-                                                                } else {
-                                                                  return  <button className="btn btn-primary details-button" onClick={() => handleClick(rowData)}>
-                                                                  Details
-                                                              </button>; // or return an empty string, or a different JSX element
-                                                                }
-                                                              },
-                                                           
-                                                        },
+                                                              } else {
+                                                                  return (
+                                                                      <button 
+                                                                          className="btn btn-primary details-button" 
+                                                                         
+                                                                          onClick={() => handlePendingClick(rowData, index, id)} // Pass the index and id here
+                                                                      >
+                                                                          Details
+                                                                      </button>
+                                                                  );
+                                                              }
+                                                          },
+                                                      },
                                                     ]}
                                                     totalRecords={assignedRecords.length}
                                                     recordsPerPage={pageSize}

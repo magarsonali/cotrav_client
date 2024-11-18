@@ -1179,7 +1179,7 @@ const Hotel: React.FC = () => {
     
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
-                    const response = await fetch(`${API_BASE_URL}/approver2/rejectHotelBooking`, {
+                    const response = await fetch(`${API_BASE_URL}/hotels/rejectAuthtwoHotelBooking`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -1257,7 +1257,7 @@ const Hotel: React.FC = () => {
               setAcceptIds((prevIds) => [...prevIds, id]);
       
               // Proceed with acceptance
-              const response = await fetch(`${API_BASE_URL}/approver2/acceptHotelBooking`, {
+              const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthtwoHotelBooking`, {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/x-www-form-urlencoded',

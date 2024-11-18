@@ -419,7 +419,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
-                case 'Booking Requested':
+            case 'Booking Requested':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
             case 'Rejected By TaxiVaxi':
@@ -571,8 +571,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -682,7 +682,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                                {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -692,20 +692,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -744,8 +747,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -855,7 +858,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -865,20 +868,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -917,8 +923,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1028,7 +1034,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1038,20 +1044,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -1090,8 +1099,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1201,7 +1210,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1211,20 +1220,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -1263,8 +1275,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1374,7 +1386,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1384,20 +1396,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -1436,8 +1451,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1547,7 +1562,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1557,20 +1572,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -1609,8 +1627,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1714,7 +1732,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -1724,20 +1742,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                             <div>
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -1820,8 +1841,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel}</td>
+                                                                <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -1955,14 +1976,18 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                 </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5">Voucher</td>
+                                                                <td className="mb-5 mr-5 table-cell">Voucher</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
-                                                                        {' '}
-                                                                        Click To Open
-                                                                    </a>
+                                                                    {Data.voucher ? (
+                                                                        <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
+                                                                            Click To Open
+                                                                        </a>
+                                                                    ) : (
+                                                                        <span style={{ color: 'red' }}>Voucher is not available</span>
+                                                                    )}
                                                                 </td>
                                                             </tr>
+
                                                             <tr>
                                                                 <td className="mb-5 mr-5">Invoice Status</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -2002,29 +2027,32 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                   {has_auth_level &&  Data && (
-                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                            <div className="py-7 px-6 cards-top-border">
-                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
-                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                    <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
-                                                            </tr>
-                                                            
-                                                        </tbody>
-                                                    </table>
+                                    {has_auth_level && Data && (
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                <div className="py-7 px-6 cards-top-border">
+                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                        <table className="w-full table-auto table-striped">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approver 1 </td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Approver 2 </td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
                                     )}
                                 </div>
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -2109,8 +2137,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
 
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Preferred Hotel Point</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
+                                                            <td className="mb-5 mr-5 table-cell">Nearby Location</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.nearby_location}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Check In-date | Time</td>
@@ -2220,7 +2248,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -2230,20 +2258,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}
@@ -2389,7 +2420,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                               {has_auth_level &&  Data && (
+                                {has_auth_level && Data && (
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -2399,20 +2430,23 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 1 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver1_name}( {Data.approver1_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approver 2 </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.approver2_name}( {Data.approver2_contact})</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.approver2_name}( {Data.approver2_contact})
+                                                                </td>
                                                             </tr>
-                                                            
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    )}
+                                )}
                             </div>
                         </div>
                     )}

@@ -951,7 +951,7 @@ const Hotel : React.FC = () => {
 
     
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
+                    const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -1023,7 +1023,7 @@ const Hotel : React.FC = () => {
               });
   
               if (confirmation.isConfirmed) {
-                  const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
+                  const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
                       method: 'POST',
                       headers: {
                           'Content-Type': 'application/x-www-form-urlencoded',

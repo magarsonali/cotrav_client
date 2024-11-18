@@ -1223,7 +1223,7 @@ const Flight : React.FC = () => {
                 formData.append('booking_id', id);
                 formData.append('send_sms',send_sms);
                 formData.append('send_email',send_email);
-
+// console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Approve Booking',
@@ -1250,7 +1250,7 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-                    // console.log(data);
+                    console.log(data);
                     if (response.ok) {
                         // Display success message
 
@@ -1264,25 +1264,25 @@ const Flight : React.FC = () => {
                             });
                         }, 2000);
                     } 
-                    // else {
-                    //     // Handle error or display error message
-                    //     Swal.fire({
-                    //         title: 'Error',
-                    //         text: 'Failed to accept booking. Please try again later.',
-                    //         icon: 'error',
-                    //         customClass:'sweet-alerts',
-                    //     });
-                    // }
+                    else {
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Error',
+                            text: 'Failed to accept booking. Please try again later.',
+                            icon: 'error',
+                            customClass:'sweet-alerts',
+                        });
+                    }
                 }
             }
         } catch (error) {
             // console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
-            // Swal.fire({
-            //     title: 'Error',
-            //     text: 'An error occurred while processing your request. Please try again later.',
-            //     icon: 'error',
-            // });
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+            });
         }
     };
 

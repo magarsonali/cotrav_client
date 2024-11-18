@@ -275,40 +275,40 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         // console.log(rowData.date_of_journey);
         // Check if the journey date is greater than or equal to the current date
         const isJourneyDateValid = journeyDate >= currentDate;
-        return (
-        isJourneyDateValid &&(
-            <div className='flex justify-center gap-2'>
-                {Data && (
-                    <>
-                    {Data.booking_status == 'Pending Approval' &&(
-                    <>
-                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
-                             Approve
-                        </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
-                             Reject
-                         </button>
-                     </>
-                    )}
-                     {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
-                    <>
-                       <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
-                             Reject
-                         </button>
-                     </>
-                    )}
-                     {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
-                    <>
-                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
-                             Approve
-                        </button>
-                     </>
-                    )}
-                </>
+//         return (
+//         isJourneyDateValid &&(
+//             <div className='flex justify-center gap-2'>
+//                 {Data && (
+//                     <>
+//                     {Data.booking_status == 'Pending Approval' &&(
+//                     <>
+//                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+//                              Approve
+//                         </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+//                              Reject
+//                          </button>
+//                      </>
+//                     )}
+//                      {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+//                     <>
+//                        <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+//                              Reject
+//                          </button>
+//                      </>
+//                     )}
+//                      {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
+//                     <>
+//                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+//                              Approve
+//                         </button>
+//                      </>
+//                     )}
+//                 </>
                 
-                )}
-            </div>
-)
-        );
+//                 )}
+//             </div>
+// )
+//         );
     };
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
@@ -820,7 +820,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                           <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
                                       </tr> */}
 
-                                                <tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
                                                                   <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
@@ -831,7 +831,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                                     <span style={{ color: 'red' }}>Ticket Not Available</span>
                                                                 )}
                                                                 </td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Invoice Status</td>
                                                     <td className="mb-5 mr-5 table-cell">{invoice.invoice_status_str}</td>

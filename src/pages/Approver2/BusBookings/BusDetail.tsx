@@ -497,7 +497,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">PRN Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">PNR Number</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
                                                 </tr>
                                                 <tr>

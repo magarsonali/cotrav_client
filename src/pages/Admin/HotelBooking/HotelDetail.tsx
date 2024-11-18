@@ -63,6 +63,10 @@ interface PackageData {
     checkout_acknowledge_mail: string;
     preferred_hotel: string;
     comment_taxivaxi: string;
+    request_payment_status: number;
+    is_prepaid_booking: number;
+    balance_remaining: number;
+    paid_by_taxivaxi: number;
 }
 interface InputState {
     Comment: string;
@@ -260,7 +264,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
+                    const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -312,7 +316,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
+                    const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -405,7 +409,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
             case 'Accepted By TaxiVaxi':
                 return 'text-blue-500'; // blue color class
             case 'Pending for Approval':
-                case 'Booking Requested':
+            case 'Booking Requested':
             case 'Pending for Bucket Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
@@ -551,34 +555,53 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -596,14 +619,15 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Check Out-date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                                         </tr>
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -613,6 +637,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -720,34 +756,53 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -782,6 +837,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -889,20 +956,39 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
@@ -940,6 +1026,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -1026,7 +1124,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                     {rowData.status == 'Booking Requested' && (
+                    {rowData.status == 'Booking Requested' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1047,20 +1145,39 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
@@ -1098,6 +1215,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -1205,26 +1334,45 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
-
+                                                        {/* 
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
@@ -1232,7 +1380,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1267,6 +1415,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -1374,34 +1534,53 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1436,6 +1615,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -1543,34 +1734,53 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1605,6 +1815,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -1713,20 +1935,39 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
@@ -1923,15 +2164,34 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                    {Data.booking_email ? (
+                                                                        <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                            Click to Open
+                                                                        </a>
+                                                                    ) : (
+                                                                        <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                    )}
                                                                 </td>
                                                             </tr>
+
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.checkout_acknowledge_mail ? Data.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                    {rowData.checkout_acknowledge_mail ? (
+                                                                        <a
+                                                                            href={rowData.checkout_acknowledge_mail}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                        >
+                                                                            Click to Open
+                                                                        </a>
+                                                                    ) : (
+                                                                        <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                    )}
                                                                 </td>
                                                             </tr>
+
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
@@ -1961,10 +2221,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Check Out-date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.dep_datetime)}</td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
-                                                            </tr>
+                                                            </tr> */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
@@ -1978,6 +2238,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.is_assign == 0
+                                                                        ? 'NA'
+                                                                        : rowData.checkout_acknowledge_mail
+                                                                        ? 'Email Acknowledged'
+                                                                        : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                        ? 'Email Sent'
+                                                                        : 'Email Not Sent'}
+                                                                </td>
                                                             </tr>
                                                         </tbody>
                                                     )}
@@ -2047,6 +2319,20 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Room Occupancy</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.room_occupancy}</td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Payment Status</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {Data.is_prepaid_booking === 1
+                                                                        ? 'Payment Completed'
+                                                                        : Data.balance_remaining === 0
+                                                                        ? 'Payment Completed'
+                                                                        : Data.balance_remaining < Data.paid_by_taxivaxi
+                                                                        ? 'Partial Payment Done'
+                                                                        : new Date(Data.dep_datetime).getTime() > Date.now()
+                                                                        ? 'Final check-out date awaited. Payment shall be initiated after that.'
+                                                                        : 'Payment Under Process'}
+                                                                </td>
+                                                            </tr>
                                                         </tbody>
                                                     )}
                                                 </table>
@@ -2066,30 +2352,30 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Invoice Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                             </tr>
-                                                            {/* <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Room Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Tax (On Room Price)</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Management Fees</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">GST</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Sub Total</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
-                                                </tr> */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Room Price</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.total}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Tax (On Room Price)</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tax_on_room}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Management Fees</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Sub Total</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
+                                                            </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Vouchar</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {isFileAvailable ? (
+                                                                    {Data.voucher ? (
                                                                         <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                             {' '}
                                                                             Click To Open
@@ -2208,34 +2494,53 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">CheckOut Acknowledge Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.checkout_acknowledge_mail ? rowData.checkout_acknowledge_mail : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                {rowData.checkout_acknowledge_mail ? (
+                                                                    <a
+                                                                        href={rowData.checkout_acknowledge_mail}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        style={{ textDecoration: 'underline', color: 'blue' }}
+                                                                    >
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                 <tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2253,10 +2558,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Check Out-date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
@@ -2270,6 +2575,18 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Reason Of Booking</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Checkout Email Status</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {rowData.is_assign == 0
+                                                                    ? 'NA'
+                                                                    : rowData.checkout_acknowledge_mail
+                                                                    ? 'Email Acknowledged'
+                                                                    : rowData.checkout_mail_log && rowData.checkout_mail_log.length > 0
+                                                                    ? 'Email Sent'
+                                                                    : 'Email Not Sent'}
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 )}

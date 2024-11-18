@@ -917,7 +917,7 @@ const OrderSorting: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
-
+// console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
@@ -942,7 +942,8 @@ const OrderSorting: React.FC = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok) {
+                    // console.log(data);
+                    if (data.success=='1') {
                         // Display success message
                         Swal.fire({
                             title: 'Booking Cancelled',
@@ -956,11 +957,12 @@ const OrderSorting: React.FC = () => {
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
+                            title: 'Cancellation Denied',
+                            text: 'You are not allowed to cancel this booking.',
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
+                        
                     }
                 }
             }
@@ -1675,14 +1677,14 @@ const OrderSorting: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_date',
-                                                            title: 'Booking Date',
+                                                            title: 'Booking Date | Time',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Booking Date</span>
+                                                                            <span className="label">Booking Date | Time</span>
                                                                             <span className="data">{formatDate(row.booking_date)}</span>
                                                                         </div>
                                                                     );
@@ -1759,10 +1761,10 @@ const OrderSorting: React.FC = () => {
                                                                 const Rejectbooking = () => {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
-                                                                    const { status_taxivaxi } = rowData;
-                                                                    if (status_taxivaxi === 'Accepted') {
-                                                                        return null; // Hide the Cancel button
-                                                                    }
+                                                                    const { status_company } = rowData
+                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
+                                                                return null; // Hide the Cancel button
+                                                              }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Cancel</p>
                                                                     ) : (
@@ -2455,7 +2457,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.booking_date; // or return an empty string, or a different JSX element
+                                                                    return formatDate(row.booking_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2473,7 +2475,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.pickup_datetime; // or return an empty string, or a different JSX element
+                                                                    return formatDate(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

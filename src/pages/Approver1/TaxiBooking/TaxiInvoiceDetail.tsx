@@ -246,6 +246,7 @@ const Detail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    // console.log(data);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const status = data.invoice_status;
@@ -417,6 +418,10 @@ const Detail: React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
     const Approve = async () => {
         try {
             if (access_token) {
@@ -700,11 +705,15 @@ const Detail: React.FC = () => {
                                                  <td className="mb-5 mr-5 table-cell">Extra Hours</td>
                                                  <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                              </tr>
-                                             {/* <tr>
-                                                 <td className="mb-5 mr-5 table-cell">Base Rate</td>
-                                                 <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
+                                              <tr>
+                                                 <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                 <td className="mb-5 mr-5 table-cell">{formatDate2(Data.pickup_date)} | {Data.pickup_time}</td>
                                              </tr>
                                              <tr>
+                                                 <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                 <td className="mb-5 mr-5 table-cell">{formatDate2(Data.drop_date)} | {Data.drop_time}</td>
+                                             </tr>
+                                             {/* <tr>
                                                  <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
                                                  <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
                                              </tr>
@@ -731,7 +740,7 @@ const Detail: React.FC = () => {
                                              <tr>
                                                  <td className="mb-5 mr-5 table-cell">GST</td>
                                                  <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
-                                             </tr> */}
+                                             </tr> */} 
                                              {/* <tr>
                                                  <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
                                                  <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>

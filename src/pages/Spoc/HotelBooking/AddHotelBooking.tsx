@@ -1051,14 +1051,7 @@ const AddHotelBookings: React.FC = () => {
                                     name="check_out"
                                     control={control}
                                     defaultValue={defaultCheckOut}
-                                    rules={{
-                                        required: 'Choose the Check Out Date',
-                                        validate: (value) => {
-                                            const checkOutTimeToDate = moment(value, 'DD-MM-YYYY HH:mm');
-                                            const checkInFromDate = moment(inputValues.check_in, 'DD-MM-YYYY HH:mm');
-                                            return checkOutTimeToDate.isAfter(checkInFromDate) || 'Check-in time must be before Check-out time';
-                                        },
-                                    }}
+                                   
                                     render={({ field }) => (
                                         <Flatpickr
                                             data-enable-time
@@ -1081,6 +1074,16 @@ const AddHotelBookings: React.FC = () => {
                                             }}
                                         />
                                     )}
+                                     rules={{
+                                        required: 'Choose the Check Out Date',
+                                        validate: (value) => {
+                                            const checkOutTimeToDate = moment(inputValues.check_out, 'DD-MM-YYYY HH:mm');
+                                            const checkInFromDate = moment(inputValues.check_in, 'DD-MM-YYYY HH:mm');
+                                            // console.log(checkInFromDate);
+                                            // console.log(checkOutTimeToDate);
+                                            return checkOutTimeToDate.isAfter(checkInFromDate) || 'Check-in time must be before Check-out time';
+                                        },
+                                    }}
                                 />
                                 {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
                             </div>

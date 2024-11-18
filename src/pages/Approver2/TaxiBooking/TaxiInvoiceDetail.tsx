@@ -170,6 +170,10 @@ const Unbilled : React.FC = () => {
     // If neither date nor time are in the correct format, return the fully formatted date and time
     return `${formattedDate} | ${formattedTime}`;
 };
+function formatDate2(date: string | Date): string {
+    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+    return new Date(date).toLocaleDateString('en-GB', options);
+}
   const getStatusClass = (status:any) => {
     switch (status) {
       case 'Approved':
@@ -381,6 +385,14 @@ const Unbilled : React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">Extra Hours</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                 </tr>
+                                                <tr>
+                                                 <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                 <td className="mb-5 mr-5 table-cell">{formatDate2(Data.pickup_date)} | {Data.pickup_time}</td>
+                                             </tr>
+                                             <tr>
+                                                 <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                 <td className="mb-5 mr-5 table-cell">{formatDate2(Data.drop_date)} | {Data.drop_time}</td>
+                                             </tr>
                                                 {/* <tr>
                                                     <td className="mb-5 mr-5 table-cell">Base Rate</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>

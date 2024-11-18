@@ -1225,7 +1225,7 @@ const Flight: React.FC = () => {
   
                   if (confirmation.isConfirmed) {
                       // Proceed with cancellation
-                      const response = await fetch(`${API_BASE_URL}/approver2/rejectAuthtwoFlightBooking`, {
+                      const response = await fetch(`${API_BASE_URL}/flights/rejectAuthtwoFlightBooking`, {
                           method: 'POST',
                           headers: {
                               'Content-Type': 'application/x-www-form-urlencoded',
@@ -1284,7 +1284,7 @@ const Flight: React.FC = () => {
                   const formData = new URLSearchParams();
                   formData.append('access_token', access_token);
                   formData.append('booking_id', id);
-  
+  // console.log(formData.toString());
                   const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
@@ -1302,7 +1302,7 @@ const Flight: React.FC = () => {
                       setAcceptIds((prevIds) => [...prevIds, id]);
   
                       // Proceed with acceptance
-                      const response = await fetch(`${API_BASE_URL}/approver2/acceptAuthtwoFlightBooking`, {
+                      const response = await fetch(`${API_BASE_URL}/flights/acceptAuthtwoFlightBooking`, {
                           method: 'POST',
                           headers: {
                               'Content-Type': 'application/x-www-form-urlencoded',

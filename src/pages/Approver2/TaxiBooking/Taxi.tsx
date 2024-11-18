@@ -1269,7 +1269,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
             if (confirmation.isConfirmed) {
                 // Proceed with cancellation
-                const response = await fetch(`${API_BASE_URL}taxis/rejectAuthtwoBooking`, {
+                const response = await fetch(`${API_BASE_URL}/taxis/rejectAuthtwoBooking`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',

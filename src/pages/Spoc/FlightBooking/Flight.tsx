@@ -944,7 +944,7 @@ const handleCancel = async (rowData: RowData) => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
-
+// console.log(formData.toString());
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
@@ -969,7 +969,7 @@ const handleCancel = async (rowData: RowData) => {
                 });
 
                 const data = await response.json();
-                // console.log(data);
+                console.log(data);
                 if (response.ok) {
                     // Display success message
                     Swal.fire({
@@ -985,11 +985,12 @@ const handleCancel = async (rowData: RowData) => {
                 } else {
                     // Handle error or display error message
                     Swal.fire({
-                        title: 'Error',
-                        text: 'Failed to cancel booking. Please try again later.',
-                        icon: 'error',
-                        customClass:'sweet-alerts',
-                    });
+                      title: 'Cancellation Denied',
+                      text: 'You are not allowed to cancel this booking.',
+                      icon: 'error',
+                      customClass: 'sweet-alerts',
+                  });
+                  
                 }
             }
         }
