@@ -19,7 +19,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/mapi': {
-        target: 'http://demo.taxivaxi.com',
+        target: 'http://demo.cotrav.co',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/mapi/, ''),
       },

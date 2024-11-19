@@ -351,20 +351,22 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                </tr>
-                                            </tbody>
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>

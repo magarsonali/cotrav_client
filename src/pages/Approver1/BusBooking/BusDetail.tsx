@@ -212,6 +212,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     
         return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
+ 
     const Approve = async () => {
         try {
             if (access_token) {
@@ -253,6 +254,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                     if (response.ok && data.success === '1') {
                        
                         window.location.reload();
+                      
                         // navigate('/Spoc/Bus');
                     } else {
                         const message2 = data.error;
@@ -265,58 +267,6 @@ const ActiveUnassignedBusDetails : React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
-   
-    const renderNavigationButtons = () => {
-        const data = bookingIds.length-1;
-       
-        const journeyDate = new Date(rowData.date_of_journey);
-        const currentDate = new Date();
-     
-        // console.log(rowData.date_of_journey);
-        // Check if the journey date is greater than or equal to the current date
-        const isJourneyDateValid = journeyDate >= currentDate;
-//         return (
-//         isJourneyDateValid &&(
-//             <div className='flex justify-center gap-2'>
-//                 {Data && (
-//                     <>
-//                     {Data.booking_status == 'Pending Approval' &&(
-//                     <>
-//                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
-//                              Approve
-//                         </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
-//                              Reject
-//                          </button>
-//                      </>
-//                     )}
-//                      {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
-//                     <>
-//                        <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
-//                              Reject
-//                          </button>
-//                      </>
-//                     )}
-//                      {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
-//                     <>
-//                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
-//                              Approve
-//                         </button>
-//                      </>
-//                     )}
-//                 </>
-                
-//                 )}
-//             </div>
-// )
-//         );
-    };
-    const [InputValues, setInputValues] = useState<InputState>({
-        Comment: '',
-    });
-    const handleInputChange = (field: string, value: any) => {
-        setInputValues((prevValues:any) => ({ ...prevValues, [field]: value }));
-    };
-    
     const Reject = async () => {
         if (!InputValues.Comment.trim()) {
             Swal.fire({
@@ -385,6 +335,58 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         }
     };
 
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length-1;
+       
+        const journeyDate = new Date(rowData.date_of_journey);
+        const currentDate = new Date();
+     
+        // console.log(rowData.date_of_journey);
+        // Check if the journey date is greater than or equal to the current date
+        const isJourneyDateValid = journeyDate >= currentDate;
+        return (
+        isJourneyDateValid &&(
+            <div className='flex justify-center gap-2'>
+                {Data && (
+                    <>
+                    {Data.booking_status == 'Pending Approval' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {/* {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button>
+                     </>
+                    )} */}
+                </>
+                
+                )}
+            </div>
+)
+        );
+    };
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues:any) => ({ ...prevValues, [field]: value }));
+    };
+    
+   
   const handleClear= ()=>{
   setModal1(false);
   setInputValues({
@@ -465,12 +467,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                             htmlFor="horizontalAssessmentCode"
                                             className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
                                         >
-                                           Enter The Rejection Reason
+                                           Rejection Reason
                                         </label>
                                         <textarea
                                             id="horizontalAssessmentCode"
                                             // type="text"
-                                            placeholder="Enter Your Comment"
+                                            placeholder="Enter Rejection Reason"
                                             value={InputValues.Comment}
                                             onChange={(e) => handleInputChange('Comment', e.target.value)}
                                             className="textarea"
@@ -631,15 +633,15 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                     {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -725,18 +727,18 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className=" w-full table-auto table-striped">
-                                    {Data &&(
+                                {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -993,15 +995,15 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                     {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -1178,18 +1180,18 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className=" w-full table-auto table-striped">
-                                    {Data &&(
+                                {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -1363,18 +1365,18 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className=" w-full table-auto table-striped">
-                                    {Data &&(
+                                {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -1523,18 +1525,18 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className=" w-full table-auto table-striped">
-                                    {Data &&(
+                                {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>
@@ -1662,18 +1664,18 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                 <table className=" w-full table-auto table-striped">
-                                    {Data &&(
+                                {Data &&(
                                     <tbody>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                         </tr>
                                         <tr>
-                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                         </tr>
                                     </tbody>

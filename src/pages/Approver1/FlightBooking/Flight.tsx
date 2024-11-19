@@ -1250,7 +1250,7 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok) {
                         // Display success message
 
@@ -1826,7 +1826,7 @@ const Flight : React.FC = () => {
                                                                   const isCancelled = cancelledIds.includes(id);
                                                                   const { status_taxivaxi } = rowData
                                                                   const { status_company } = rowData
-                                                                  if (status_taxivaxi === 'Accepted' || status_company==='Approved') {
+                                                                  if (status_taxivaxi === 'Accepted') {
                                                                     return null; // Hide the Cancel button
                                                                   }
                                                                   return (

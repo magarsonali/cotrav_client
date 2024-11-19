@@ -532,7 +532,13 @@ const Hotel : React.FC = () => {
                         setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
-                        v
+                        Swal.fire({
+                          title: 'Cancellation Denied',
+                          text: 'You are not allowed to cancel this booking.',
+                          icon: 'error',
+                          customClass: 'sweet-alerts',
+                      });
+                      
                     }
                 }
             }
@@ -1808,8 +1814,8 @@ setModal2(false);
                                                                 const Rejectbooking=()=> {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
-                                                                    const { status_company } = rowData
-                                                                    if (status_company === 'Approved' || status_company ==='Rejected | Approver' || status_company==='Offline Booking | Need NOM Approval') {
+                                                                    const { status_taxivaxi } = rowData
+                                                                    if (status_taxivaxi === 'Accepted') {
                                                                       return null; // Hide the Cancel button
                                                                     }
                                                                     return (

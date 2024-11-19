@@ -54,6 +54,7 @@ interface PackageData {
     requested_from_time:string;
     date_of_journey:string;
     comment_client:string;
+    booking_email:string;
     
 }
 interface Company {
@@ -774,16 +775,16 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                     </tr>
                                                                     {Data && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                         </tr>
                                                                     )}
@@ -1076,22 +1077,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                </tr>
-                                                                {Data && (
+                                                              <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
-                                                                )}
-                                                            </tbody>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -1170,12 +1171,18 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                <td className="mb-5 mr-5 table-cell" style={{ color: 'red' }}>
-                                                                    Email Not Attached
-                                                                </td>
-                                                            </tr>
+                                                              <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
+                                                            </td>
+                                                        </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1285,22 +1292,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                </tr>
-                                                                {Data && (
+                                                              <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
-                                                                )}
-                                                            </tbody>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -1333,12 +1340,18 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                <td className="mb-5 mr-5 table-cell" style={{ color: 'red' }}>
-                                                                    Email Not Attached
-                                                                </td>
-                                                            </tr>
+                                                              <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
+                                                            </td>
+                                                        </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1448,22 +1461,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                </tr>
-                                                                {Data && (
+                                                              <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
-                                                                )}
-                                                            </tbody>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -1496,12 +1509,18 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                <td className="mb-5 mr-5 table-cell" style={{ color: 'red' }}>
-                                                                    Email Not Attached
-                                                                </td>
-                                                            </tr>
+                                                              <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
+                                                            </td>
+                                                        </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1611,22 +1630,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                </tr>
-                                                                {Data && (
+                                                              <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
-                                                                )}
-                                                            </tbody>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -1656,12 +1675,18 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                <td className="mb-5 mr-5 table-cell" style={{ color: 'red' }}>
-                                                                    Email Not Attached
-                                                                </td>
-                                                            </tr>
+                                                              <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                                            <td className="mb-5 mr-5 table-cell">
+                                                                {Data.booking_email ? (
+                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        Click to Open
+                                                                    </a>
+                                                                ) : (
+                                                                    <strong style={{ color: 'red' }}>Email Not Attached</strong>
+                                                                )}
+                                                            </td>
+                                                        </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1771,22 +1796,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                                </tr>
-                                                                {Data && (
+                                                        <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
-                                                                )}
-                                                            </tbody>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
@@ -1917,22 +1942,22 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
+                                                        <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
+                                                                    {Data && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    )}
                                                                 </tbody>
-                                                            )}
                                                         </table>
                                                     </div>
                                                 </div>

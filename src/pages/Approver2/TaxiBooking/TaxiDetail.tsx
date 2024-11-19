@@ -1,15 +1,18 @@
 import { right } from '@popperjs/core';
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import IconShare from '../../../components/Icon/IconShare';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
 interface InputState {
     comment: string;
     issue_type: string;
     rating: string;
+    Comment:string;
 }
 interface Passenger {
     people_cid: string;
@@ -62,7 +65,7 @@ const Detail: React.FC = () => {
     const handlecomment = (e: any) => {
         setComment(e);
     };
-
+    
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -91,7 +94,6 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
                     const packages = data.tour_type_name;
                     setPackage(packages);
                     const bookings = responseData.response.BookingDetail.People;
@@ -149,7 +151,7 @@ const Detail: React.FC = () => {
 
                 const responseData = await response.json();
 
-                if (responseData.ok) {
+                if (responseData.success=='1') {
                     // If the API call is successful, display the success message
                     // Display success message
                     Swal.fire({
@@ -252,11 +254,285 @@ const Detail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Approve = async () => {
+        try {
+            if (access_token) {
+                const id = rowData.id;
+                const formData = new URLSearchParams();
+                const send_sms='1';
+                const send_email ='1';
+                formData.append('access_token', access_token);
+                formData.append('booking_id', id);
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    // text: 'Are You Sure You Want To Approve Bus Booking',
+                    html: '<span style="color: green;">Are you sure you want to approve this Taxi booking?</span>',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthtwoBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                       
+                        window.location.reload();
+                      
+                        // navigate('/Spoc/Bus');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+    const [modal1, setModal1] = useState(false);
+    const [bookingIds, setBookingIds] = useState<number[]>([]);
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+        comment: '',
+        issue_type: '',
+        rating: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues:any) => ({ ...prevValues, [field]: value }));
+    };
+    
+    const Reject = async () => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const id = rowData.id;
+            const formData = new URLSearchParams();
+            const send_sms='1';
+            const send_email ='1';
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
+            formData.append('send_sms',send_sms);
+            formData.append('send_email',send_email);
+            formData.append('reason_cancel',InputValues.Comment);
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    text: 'Are You Sure You Want To Reject This Taxi Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/taxis/rejectAuthtwoBooking
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+
+                        // navigate('/Spoc/Bus');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length-1;
+       
+        const journeyDate = new Date(rowData.pickup_datetime);
+        const currentDate = new Date();
+     
+        // console.log(rowData.date_of_journey);
+        // Check if the journey date is greater than or equal to the current date
+        const isJourneyDateValid = journeyDate >= currentDate;
+        return (
+        isJourneyDateValid &&(
+            <div className='flex justify-center gap-2'>
+                {Data && (
+                    <>
+                    {Data.booking_status == 'Pending Approval' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {/* {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button>
+                     </>
+                    )} */}
+                </>
+                
+                )}
+            </div>
+)
+        );
+    };
+    const handleClear= ()=>{
+        setModal1(false);
+        setInputValues({
+          Comment:'',
+          comment: '',
+          issue_type: '',
+          rating: '',
+        })
+      }
     return (
         <div className="panel">
-            {/* <div className=''>
-            <IconShare/>
-        </div> */}
+             <div className="mb-5">
+        <Transition appear show={modal1} as={Fragment}>
+            <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0"
+                    enterTo="opacity-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100"
+                    leaveTo="opacity-0"
+                >
+                    <div className="fixed inset-0" />
+                </Transition.Child>
+
+                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                        >
+                            <Dialog.Panel
+                                as="div"
+                                className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                            >
+                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                    <div className="text-sm font-bold">Reason</div>
+                                    <button
+                                        type="button"
+                                        className="text-white-dark hover:text-dark"
+                                        style={{ color: 'red' }}
+                                        onClick={() => handleClear()}
+                                    >
+                                        <IconX />
+                                    </button>
+                                </div>
+
+                                <div className="p-5">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label
+                                            htmlFor="horizontalAssessmentCode"
+                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                        >
+                                           Rejection Reason
+                                        </label>
+                                        <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                            placeholder="Enter Rejection Reason"
+                                            value={InputValues.Comment}
+                                            onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="mt-8 flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            className="btn btn-danger test2"
+                                            onClick={() => handleClear()}
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                            onClick={() => Reject()}
+                                        >
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </Dialog.Panel>
+                        </Transition.Child>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    </div>
+           
+                
+            { renderNavigationButtons()}
+            
+        <div>
             <div className="flex flex-wrap justify-center  ">
                 {Data && (
                     <div>
@@ -319,12 +595,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                             </tr>
-                                                            {Package === 'Outstation' && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                                                </tr>
-                                                            )}
+                                                            {/* {Package === 'Outstation' &&( */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                                            </tr>
+                                                            {/* )} */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -399,22 +675,22 @@ const Detail: React.FC = () => {
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                     <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                            </tr>
-                                                            {Data && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                </tr>
-                                                            )}
-                                                        </tbody>
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                                     </table>
                                                 </div>
                                             </div>
@@ -545,12 +821,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                             </tr>
-                                                            {Package === 'Outstation' && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                                                </tr>
-                                                            )}
+                                                            {/* {Package === 'Outstation' &&( */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                                            </tr>
+                                                            {/* )} */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -586,22 +862,22 @@ const Detail: React.FC = () => {
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                     <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                            </tr>
-                                                            {Data && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                </tr>
-                                                            )}
-                                                        </tbody>
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                                     </table>
                                                 </div>
                                             </div>
@@ -629,83 +905,61 @@ const Detail: React.FC = () => {
                                         </div>
                                     </div> */}
                                     {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                            <div className="py-7 px-6 cards-top-border">
-                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                    <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="1"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="2"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="3"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="4"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="5"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
-                                                                        <option>--Select One--</option>
-                                                                        <option value="Reporting Time">Reporting Time</option>
-                                                                        <option value="Cab Quanlity">Cab Quanlity</option>
-                                                                        <option value="Driver Quality">Driver Quality</option>
-                                                                        <option value="Travel Experience">Travel Experience</option>
-                                                                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                                        <option value="Others">Others</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <textarea id="horizontalPassword" placeholder="Comment" className="from-textarea" onChange={(e) => handlecomment(e.target.value)} />
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                    <div className="button-center">
-                                                        <div className="ltr:ml-auto rtl:mr-auto">
-                                                            <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                                                                Submit Feedback
-                                                            </button>
-                                                        </div>
+                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="1"  onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="2"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="3"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="4"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="5"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
+                                                            <option>--Select One--</option>
+                                                            <option value="Reporting Time">Reporting Time</option>
+                                                            <option value="Cab Quanlity">Cab Quanlity</option>
+                                                            <option value="Driver Quality">Driver Quality</option>
+                                                            <option value="Travel Experience">Travel Experience</option>
+                                                            <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                            <option value="Others">Others</option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <textarea id="horizontalPassword" placeholder='Comment' className="from-textarea" onChange={(e)=>handlecomment(e.target.value)}/>
+                                                    </td>
+                                                </tr>
+                                                
+                                            </tbody>
+                                        </table>
+                                        <div className="button-center">
+                                                <div className='ltr:ml-auto rtl:mr-auto'>
+                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                        Submit Feedback
+                                                    </button>
                                                     </div>
+                                                    
                                                 </div>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+               */}
+                                </div>
 
-                                <div> */}
+                                <div>
                                     {Data && (
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -808,12 +1062,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                             </tr>
-                                                            {Package === 'Outstation' && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                                                </tr>
-                                                            )}
+                                                            {/* {Package === 'Outstation' &&( */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                                            </tr>
+                                                            {/* )} */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -849,22 +1103,22 @@ const Detail: React.FC = () => {
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                     <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                            </tr>
-                                                            {Data && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                </tr>
-                                                            )}
-                                                        </tbody>
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                                     </table>
                                                 </div>
                                             </div>
@@ -891,81 +1145,59 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                            <div className="py-7 px-6 cards-top-border">
-                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                    <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="1"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="2"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="3"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="4"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                    <input
-                                                                        type="radio"
-                                                                        className="form-radio outline-primary peer w-3 h-3"
-                                                                        value="5"
-                                                                        onChange={(e) => handleRatingChange(e.target.value)}
-                                                                    />
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
-                                                                        <option>--Select One--</option>
-                                                                        <option value="Reporting Time">Reporting Time</option>
-                                                                        <option value="Cab Quanlity">Cab Quanlity</option>
-                                                                        <option value="Driver Quality">Driver Quality</option>
-                                                                        <option value="Travel Experience">Travel Experience</option>
-                                                                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                                        <option value="Others">Others</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">
-                                                                    <textarea id="horizontalPassword" placeholder="Comment" className="from-textarea" onChange={(e) => handlecomment(e.target.value)} />
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                    <div className="button-center">
-                                                        <div className="ltr:ml-auto rtl:mr-auto">
-                                                            <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                                                                Submit Feedback
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                <div className="py-7 px-6 cards-top-border">
+                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                        <table className="w-full table-auto table-striped">
+                                            <tbody>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="1"  onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="2"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="3"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="4"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                        <input type="radio" className="form-radio outline-primary peer w-3 h-3" value="5"   onChange={(e)=>handleRatingChange(e.target.value)} />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
+                                                            <option>--Select One--</option>
+                                                            <option value="Reporting Time">Reporting Time</option>
+                                                            <option value="Cab Quanlity">Cab Quanlity</option>
+                                                            <option value="Driver Quality">Driver Quality</option>
+                                                            <option value="Travel Experience">Travel Experience</option>
+                                                            <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                            <option value="Others">Others</option>
+                                                        </select>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Comment</td>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        <textarea id="horizontalPassword" placeholder='Comment' className="from-textarea" onChange={(e)=>handlecomment(e.target.value)}/>
+                                                    </td>
+                                                </tr>
+                                               
+                                            </tbody>
+                                        </table>
+                                        <div className="button-center">
+                                                     <div className='ltr:ml-auto rtl:mr-auto'>
+                                                         <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                             Submit Feedback
+                                                         </button>
+                                                         </div>
+                                                         
+                                                     </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                  */}
                                 </div>
 
                                 <div>
@@ -1072,12 +1304,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                             </tr>
-                                                            {Package === 'Outstation' && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                                                </tr>
-                                                            )}
+                                                            {/* {Package === 'Outstation' &&( */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                                            </tr>
+                                                            {/* )} */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1113,22 +1345,22 @@ const Detail: React.FC = () => {
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                     <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                            </tr>
-                                                            {Data && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                </tr>
-                                                            )}
-                                                        </tbody>
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                                     </table>
                                                 </div>
                                             </div>
@@ -1339,12 +1571,12 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                             </tr>
-                                                            {Package === 'Outstation' && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
-                                                                </tr>
-                                                            )}
+                                                            {/* {Package === 'Outstation' &&( */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.drop_location}</td>
+                                                            </tr>
+                                                            {/* )} */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
@@ -1401,22 +1633,22 @@ const Detail: React.FC = () => {
                                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                     <table className="w-full table-auto table-striped">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Spoc Mobile Number</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                            </tr>
-                                                            {Data && (
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Spoc Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                </tr>
-                                                            )}
-                                                        </tbody>
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                                     </table>
                                                 </div>
                                             </div>
@@ -1509,7 +1741,8 @@ const Detail: React.FC = () => {
                                          </div>
                                      </div>
                                  </div>
-                             </div> */}
+                             </div>
+                             */}
                                 </div>
 
                                 <div>
@@ -1565,6 +1798,7 @@ const Detail: React.FC = () => {
                     </div>
                 )}
             </div>
+        </div>
         </div>
     );
 };

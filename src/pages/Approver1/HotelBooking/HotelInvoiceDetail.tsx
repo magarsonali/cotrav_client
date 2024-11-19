@@ -300,15 +300,15 @@ const PendingSpocApprovalHotelDetail: React.FC = () => {
                                         <table className=" w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                    <td className="mb-5 mr-5 table-cell">Name</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">Email</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">Contact</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                 </tr>
                                             </tbody>

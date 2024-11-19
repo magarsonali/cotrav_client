@@ -15,6 +15,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    ticket: string | undefined;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -49,7 +50,7 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver2_access_token');
     const has_assessment_codes=localStorage.getItem('has_assessment_codes')==='1';
-
+    const [Ticket ,setTicket]=useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -80,6 +81,9 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
+                    const Billslip=data.ticket;
+                    setTicket(Billslip);
+                    // console.log(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
@@ -217,6 +221,23 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
+    const [isFileAvailable, setIsFileAvailable] = useState(true);
+
+    useEffect(() => {
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(Ticket, { method: 'HEAD' });
+          if (!response.ok) {
+            setIsFileAvailable(false);
+          }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -260,11 +281,11 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -326,15 +347,15 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                         <table className="w-full table-auto table-striped">
                                             <tbody>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
+                                                    <td className="mb-5 mr-5 table-cell">Name </td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
+                                                    <td className="mb-5 mr-5 table-cell">Email</td>
                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
+                                                    <td className="mb-5 mr-5 table-cell">Contact</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                 </tr>
                                             </tbody>
@@ -362,8 +383,9 @@ const PendingSpocApprovalBusDetail : React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.ticket ? (
-                                                                  <a href={rowData.ticket} target="blank" style={{color:'blue'}}>
+                                                    <td className="mb-5 mr-5 table-cell">
+                                                        {Data.ticket ? (
+                                                                  <a href={Data.ticket} target="blank"  style={{color:'blue'}}>
                                                                   {' '}
                                                                   Click To Open
                                                               </a>

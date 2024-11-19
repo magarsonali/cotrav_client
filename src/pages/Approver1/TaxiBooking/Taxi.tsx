@@ -986,9 +986,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    // Immediately show "Accepted"
-                    setAcceptIds((prevIds) => [...prevIds, id]);
-
+                    
                     // Proceed with acceptance
                     const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthoneBooking`, {
                         method: 'POST',
@@ -997,9 +995,12 @@ const Taxi: React.FC = () => {
                         },
                         body: formData.toString(),
                     });
-
-                    if (response.ok) {
+                    const data = await response.json();
+                    console.log(data);
+                    if (response.ok && data.success === '1') {
                         // Display success message
+// Immediately show "Accepted"
+setAcceptIds((prevIds) => [...prevIds, id]);
 
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
@@ -1013,9 +1014,10 @@ const Taxi: React.FC = () => {
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to accept booking. Please try again later.',
+                            title: 'Booking Error',
+                            text: 'Cannot Accept the Booking.',
                             icon: 'error',
+                            customClass: 'sweet-alerts',
                         });
                     }
                 }
@@ -1569,7 +1571,7 @@ const Taxi: React.FC = () => {
                                                                     const isCancelled = cancelledIds.includes(id);
                                                                     const { status_taxivaxi } = rowData;
                                                                     const { status_company } = rowData;
-                                                                    if (status_taxivaxi === 'Accepted' || status_company === 'Approved') {
+                                                                    if (status_taxivaxi === 'Accepted') {
                                                                         return null; // Hide the Cancel button
                                                                     }
                                                                     return isCancelled ? (

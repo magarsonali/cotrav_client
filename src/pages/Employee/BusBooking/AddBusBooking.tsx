@@ -407,6 +407,7 @@ const AddBusBookings: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
                         // console.log(message);

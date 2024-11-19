@@ -1915,7 +1915,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                                   const isCancelled = cancelledIds.includes(id);
                                                                   const { status_taxivaxi } = rowData
                                                                   const { status_company } = rowData
-                                                                  if (status_taxivaxi === 'Accepted' || status_company==='Approved') {
+                                                                  if (status_taxivaxi === 'Accepted') {
                                                                     return null; // Hide the Cancel button
                                                                   }
                                                                   return (

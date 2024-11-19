@@ -1765,10 +1765,10 @@ const confirmation = await Swal.fire({
                                                               const Rejectbooking=()=> {
                                                                   const id = rowData.id;
                                                                   const isCancelled = cancelledIds.includes(id);
-                                                                  const { status_company } = rowData
-                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
-                                                                return null; // Hide the Cancel button
-                                                              }
+                                                                  const { status_taxivaxi } = rowData
+                                                                  if (status_taxivaxi === 'Accepted') {
+                                                                    return null; // Hide the Cancel button
+                                                                  }
                                                                   return (
                                                                       isCancelled ? (
                                                                           <p style={{color:'red'}}>

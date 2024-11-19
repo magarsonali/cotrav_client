@@ -79,7 +79,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice= responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
-                    const Billslip=Invoice.ticket;
+                    const Billslip= Invoice.ticket;
                     setTicket(Billslip);
                     setData(data);
                     setInvoiceData(Invoice);
@@ -87,7 +87,7 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
@@ -219,7 +219,33 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
         // Join the formatted parts with the original delimiter
         return formattedParts.join(' To ');
     };
-    
+    const [isFileAvailable, setIsFileAvailable] = useState(false);
+  
+
+    useEffect(() => {
+      if (!Ticket) {
+          setIsFileAvailable(false); // If no duty_slip, mark as not available
+          // setLoading(false);
+          return;
+        }
+        // console.log(Ticket)
+      // Check if the file is available
+      const checkFile = async () => {
+        try {
+          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
+          if (response.ok) {
+              setIsFileAvailable(true); // File exists
+            } else {
+            //   console.error("File not found. Status:", response.status); // Log status if not OK
+              setIsFileAvailable(false); // File does not exist
+            }
+        } catch (error) {
+          setIsFileAvailable(false);
+        }
+      };
+  
+      checkFile();
+    }, [Ticket]);
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -244,32 +270,6 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
             return 'text-black'; // default color
         }
       };
-      const [isFileAvailable, setIsFileAvailable] = useState(false);
-  
-
-    useEffect(() => {
-      if (!Ticket) {
-          setIsFileAvailable(false); // If no duty_slip, mark as not available
-          // setLoading(false);
-          return;
-        }
-      // Check if the file is available
-      const checkFile = async () => {
-        try {
-          const response = await fetch(`https://cors-anywhere.herokuapp.com/${Ticket}`, { method: 'HEAD' });
-          if (response.ok) {
-              setIsFileAvailable(true); // File exists
-            } else {
-              console.error("File not found. Status:", response.status); // Log status if not OK
-              setIsFileAvailable(false); // File does not exist
-            }
-        } catch (error) {
-          setIsFileAvailable(false);
-        }
-      };
-  
-      checkFile();
-    }, [Ticket]);
     return (
           <div className="panel">
         <div className="flex flex-wrap justify-center ">
@@ -290,11 +290,11 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                     <table className="w-full table-auto table-striped">
                                         <tbody>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time </td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                             </tr>
                                             <tr>
@@ -351,20 +351,22 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className="w-full table-auto table-striped">
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Email</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Contact Number</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                </tr>
-                                            </tbody>
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -397,7 +399,8 @@ const PendingSpocApprovalTrainDetail : React.FC = () => {
 
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell">Ticket</td>
-                                                    <td className="mb-5 mr-5 table-cell"> {invoice.ticket ? (
+                                                    <td className="mb-5 mr-5 table-cell"> 
+                                                        {invoice.ticket ? (
                                                                                     <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open

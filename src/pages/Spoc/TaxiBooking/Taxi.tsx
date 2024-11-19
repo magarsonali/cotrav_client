@@ -1559,11 +1559,7 @@ const OrderSorting: React.FC = () => {
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </div>
-                                                <div>
-                                                    <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal2(true)}>
-                                                        Advance&nbsp;Search
-                                                    </button>
-                                                </div>
+                                               
                                             </div>
                                         </div>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -1761,10 +1757,10 @@ const OrderSorting: React.FC = () => {
                                                                 const Rejectbooking = () => {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
-                                                                    const { status_company } = rowData
-                                                              if (status_company === 'Approved' || status_company ==='Rejected | Approver') {
-                                                                return null; // Hide the Cancel button
-                                                              }
+                                                                    const { status_taxivaxi } = rowData
+                                                                    if (status_taxivaxi === 'Accepted') {
+                                                                      return null; // Hide the Cancel button
+                                                                    }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Cancel</p>
                                                                     ) : (

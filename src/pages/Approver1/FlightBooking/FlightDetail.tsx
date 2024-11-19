@@ -1,8 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { Fragment } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { useDispatch, useSelector } from 'react-redux';
+import { IRootState } from '../../../store';
 import { API_BASE_URL } from '../../API';
+import { useEffect, useState } from 'react';
+import sortBy from 'lodash/sortBy';
+import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import Swal from 'sweetalert2';
+import { Dialog, Transition } from '@headlessui/react';
+import IconX from '../../../components/Icon/IconX';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -21,8 +32,11 @@ interface PackageData{
     voucher: string ;
     invoice_status_str:string;
     user_email:string;
+    status:string;
 }
-
+interface InputState {
+    Comment: string;
+}
 const ActiveUnassignedFlightDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
@@ -138,6 +152,190 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
+
+    const [modal1, setModal1] = useState(false);
+    const [bookingIds, setBookingIds] = useState<number[]>([]);
+    const Approve = async () => {
+        try {
+            if (access_token) {
+                const id = rowData.id;
+                const formData = new URLSearchParams();
+                const send_sms='1';
+                const send_email ='1';
+                formData.append('access_token', access_token);
+                formData.append('booking_id', id);
+                formData.append('send_sms',send_sms);
+                formData.append('send_email',send_email);
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    // text: 'Are You Sure You Want To Approve Bus Booking',
+                    html: '<span style="color: green;">Are you sure you want to approve this Flight booking?</span>',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/flights/acceptAuthoneFlightBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                       
+                        window.location.reload();
+                      
+                        // navigate('/Spoc/Bus');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+    const Reject = async () => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const id = rowData.id;
+            const formData = new URLSearchParams();
+            const send_sms='1';
+            const send_email ='1';
+            formData.append('access_token', access_token);
+            formData.append('booking_id', id);
+            formData.append('send_sms',send_sms);
+            formData.append('send_email',send_email);
+            formData.append('reason_cancel',InputValues.Comment);
+                // console.log('Form Data:', formData.toString());
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    text: 'Are You Sure You Want To Reject This Flight Booking',
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(
+                        `${API_BASE_URL}/flights/rejectAuthoneFlightBooking
+`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+
+                    const data = await response.json();
+                    if (response.ok && data.success === '1') {
+                        window.location.reload();
+
+                        // navigate('/Spoc/Bus');
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+
+    const renderNavigationButtons = () => {
+        const data = bookingIds.length-1;
+       
+        const journeyDate = new Date(rowData.departure_date);
+        // console.log(journeyDate);
+        const currentDate = new Date();
+     
+        // console.log(rowData.date_of_journey);
+        // Check if the journey date is greater than or equal to the current date
+        const isJourneyDateValid = journeyDate >= currentDate;
+        return (
+        isJourneyDateValid &&(
+            <div className='flex justify-center gap-2'>
+                {Data && (
+                    <>
+                    {Data.status == 'Pending for Approval' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {Data.status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                             Reject
+                         </button>
+                     </>
+                    )}
+                     {/* {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
+                    <>
+                       <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                             Approve
+                        </button>
+                     </>
+                    )} */}
+                </>
+                
+                )}
+            </div>
+)
+        );
+    };
+    const [InputValues, setInputValues] = useState<InputState>({
+        Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues:any) => ({ ...prevValues, [field]: value }));
+    };
+    
+   
+  const handleClear= ()=>{
+  setModal1(false);
+  setInputValues({
+    Comment:'',
+  })
+}
     const getStatusClass = (status:any) => {
         switch (status) {
           case 'Approved':
@@ -165,6 +363,93 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
       
     return (
         <div className="panel">
+               <div className="mb-5">
+        <Transition appear show={modal1} as={Fragment}>
+            <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0"
+                    enterTo="opacity-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100"
+                    leaveTo="opacity-0"
+                >
+                    <div className="fixed inset-0" />
+                </Transition.Child>
+
+                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                        >
+                            <Dialog.Panel
+                                as="div"
+                                className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                            >
+                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                    <div className="text-sm font-bold">Reason</div>
+                                    <button
+                                        type="button"
+                                        className="text-white-dark hover:text-dark"
+                                        style={{ color: 'red' }}
+                                        onClick={() => handleClear()}
+                                    >
+                                        <IconX />
+                                    </button>
+                                </div>
+
+                                <div className="p-5">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label
+                                            htmlFor="horizontalAssessmentCode"
+                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                        >
+                                           Rejection Reason
+                                        </label>
+                                        <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                            placeholder="Enter Rejection Reason"
+                                            value={InputValues.Comment}
+                                            onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="mt-8 flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            className="btn btn-danger test2"
+                                            onClick={() => handleClear()}
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
+                                            onClick={() => Reject()}
+                                        >
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </Dialog.Panel>
+                        </Transition.Child>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    </div>
+          
+            { renderNavigationButtons()}
    {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -304,24 +589,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -453,24 +736,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    )}
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -600,24 +881,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    )}
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -823,24 +1102,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    )}
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -1048,24 +1325,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    )}
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -1197,24 +1472,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                         <table className=" w-full table-auto table-striped">
-                                            {Data && (
-                                                <tbody>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                    </tr>
-                                                    {Data && (
-                                                    <tr>
-                                                        <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                    </tr>
-                                                    )}
-                                                </tbody>
-                                            )}
+                                        {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                         </table>
                                     </div>
                                 </div>
@@ -1346,24 +1619,22 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                 <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                 <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                     <table className=" w-full table-auto table-striped">
-                                        {Data && (
-                                            <tbody>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Name </td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Mobile Number:</td>
-                                                    <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                                </tr>
-                                                {Data && (
-                                                <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Spoc Email:</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                </tr>
-                                                )}
-                                            </tbody>
-                                        )}
+                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
                                     </table>
                                 </div>
                             </div>
